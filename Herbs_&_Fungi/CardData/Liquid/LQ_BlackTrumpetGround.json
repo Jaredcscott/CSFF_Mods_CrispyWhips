@@ -1,0 +1,148 @@
+{
+    "UniqueID": "herbs_fungi_lq_black_trumpet_ground",
+    "TradingValue": 5.0,
+    "CardName": {
+        "ParentObjectID": "herbs_fungi_lq_black_trumpet_ground",
+        "LocalizationKey": "herbsfungiblacktrumpetground_CardName",
+        "DefaultText": "Black Trumpet Powder"
+    },
+    "CardDescription": {
+        "ParentObjectID": "herbs_fungi_lq_black_trumpet_ground",
+        "LocalizationKey": "Herbs_And_Fungi_PowderLiquid_CardDescription",
+        "DefaultText": "Loose powder held in a pouch or jar. Take it out to use it."
+    },
+    "CardType": 9,
+    "CardTagsWarpData": [
+        "tag_Preservable",
+        "tag_PowderLiquid"
+    ],
+    "CardTagsWarpType": 3,
+    "CardTags": [],
+    "InventorySlotsWarpData": [],
+    "InventorySlotsWarpType": 3,
+    "CardImage": {
+        "m_FileID": 0,
+        "m_PathID": 0
+    },
+    "CardImageWarpData": "BlackTrumpetGround",
+    "CardImageWarpType": 3,
+    "DismantleActions": [
+        {
+            "ActionName": {
+                "ParentObjectID": "herbs_fungi_lq_black_trumpet_ground",
+                "LocalizationKey": "Herbs_And_Fungi_PowderLiquid_TakeOut_ActionName",
+                "DefaultText": "Take Out"
+            },
+            "ActionDescription": {
+                "ParentObjectID": "",
+                "LocalizationKey": "",
+                "DefaultText": ""
+            },
+            "DaytimeCost": 0,
+            "RequiredReceivingDurabilities": {
+                "RequiredLiquidQuantity": 5.0
+            },
+            "ProducedCards": [
+                {
+                    "CollectionName": "Take Out",
+                    "CollectionWeight": 1,
+                    "DroppedCards": [
+                        {
+                            "DroppedCard": {"m_FileID": 0, "m_PathID": 0},
+                            "DroppedCardWarpData": "herbs_fungi_black_trumpet_ground",
+                            "DroppedCardWarpType": 3,
+                            "Quantity": {
+                                "x": 1,
+                                "y": 1
+                            },
+                            "TransferRules": {
+                                "Spoilage": 1,
+                                "Special2": 1
+                            }
+                        }
+                    ]
+                }
+            ],
+            "ReceivingCardChanges": {
+                "ModType": 0,
+                "ModifyLiquid": true,
+                "LiquidQuantityChange": {
+                    "x": -5.0,
+                    "y": -5.0
+                }
+            }
+        },
+        {
+            "ActionName": {
+                "ParentObjectID": "herbs_fungi_lq_black_trumpet_ground",
+                "LocalizationKey": "Herbs_And_Fungi_PowderLiquid_TakeOut10_ActionName",
+                "DefaultText": "Take Out 10"
+            },
+            "ActionDescription": {
+                "ParentObjectID": "",
+                "LocalizationKey": "",
+                "DefaultText": ""
+            },
+            "DaytimeCost": 0,
+            "RequiredReceivingDurabilities": {
+                "RequiredLiquidQuantity": 50.0
+            },
+            "ProducedCards": [
+                {
+                    "CollectionName": "Take Out 10",
+                    "CollectionWeight": 1,
+                    "DroppedCards": [
+                        {
+                            "DroppedCard": {"m_FileID": 0, "m_PathID": 0},
+                            "DroppedCardWarpData": "herbs_fungi_black_trumpet_ground",
+                            "DroppedCardWarpType": 3,
+                            "Quantity": {
+                                "x": 10,
+                                "y": 10
+                            },
+                            "TransferRules": {
+                                "Spoilage": 1,
+                                "Special2": 1
+                            }
+                        }
+                    ]
+                }
+            ],
+            "ReceivingCardChanges": {
+                "ModType": 0,
+                "ModifyLiquid": true,
+                "LiquidQuantityChange": {
+                    "x": -50.0,
+                    "y": -50.0
+                }
+            }
+        }
+    ],
+    "CardInteractions": [],
+    "ObjectWeight": 0.66,
+    "MaxStack": 20,
+    "DroppedCardShadow": 1,
+    "FlavourTags": [
+        {
+            "Flavour": {
+                "m_FileID": 0,
+                "m_PathID": 0
+            },
+            "FlavourWarpData": "79e30fba7cf532345b483833c449a3ae",
+            "FlavourWarpType": 3,
+            "Intensity": 0
+        },
+        {
+            "Flavour": {
+                "m_FileID": 0,
+                "m_PathID": 0
+            },
+            "FlavourWarpData": "55ebfecd567382b44a9d2c176c5b5156",
+            "FlavourWarpType": 3,
+            "Intensity": 0
+        }
+    ],
+    "OnStatsChangeActions": [],
+    "AlwaysUpdate": true,
+    "ToggleablePiling": false
+}

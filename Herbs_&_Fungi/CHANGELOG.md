@@ -5,6 +5,29 @@ All notable changes to this mod. Dates are release dates.
 ---
 
 
+## [1.14.22] - 2026-11-22
+
+### Fixed
+
+Seven reports from Banana Monk on Discord (2026-11-17 to 2026-11-20).
+
+- **A pouch of ground powder is named for its powder and no longer piles with empty pouches.** The ten ground powders (Black Trumpet, Chaga, Ginseng, Hemp Flower, King Oyster, Lion's Mane, Reishi, Shiitake, Yarrow and Truffle Salt) and the four flours (Camas, Chestnut, Pea and Turnroot) now go into a Pouch or a Clay Jar the way base-game powders do: drag the powder onto the pouch, the pouch takes the powder's name, and **Take Out** or **Take Out 10** hands the powder back. A Pouch holds up to 30 of one ground powder. Before, the powder sat inside the pouch as loose cards, so the pouch still read "Pouch" and stacked with empty ones.
+- If a save has powder inside a Pouch from an earlier version, the game puts that powder beside the pouch the first time the save loads. Nothing is lost; drag it back in. Forager's Seasoning no longer goes in a Pouch (it is already its own three-pinch pouch).
+- Technical: `LiquidConversions.json` (read by CSFF Mod Framework 2.29.0 and newer) pairs each powder with a new liquid card in `CardData/Liquid/LQ_*.json` (CardType 9, `tag_PowderLiquid`, the powder's own name and picture, Quantity 5 per ground powder and 112.5 per flour, the amounts vanilla's own pairs use). `PatchVanillaPouchForPowderStorage` is removed from `Patcher/GameLoadPatch.cs`, so the vanilla Pouch is no longer modified. A pile is keyed on a card and the liquid it holds, never on cards inside it, which is why the old solid storage piled. The move of old contents is read from the game's code, not yet seen in a running game.
+- **Everything you can grind by hand also goes in the Rotary Quern.** Dried Black Trumpet, Dried King Oyster, Dried Shiitake, Camas Cake, Oats, Roasted Chestnuts, Roasted Peanuts, Split Peas and Turnroot Chips were refused with "doesn't have room". They now mill into the same thing the hand grind gives.
+- Technical: `tag_Millable` (the only tag the quern's filter accepts) and a `SpecialDurability3` "Mill" stat on those nine cards, whose OnFull is the card's own Grind result.
+- **Steeping a tea takes no time, as in the base game.** Mix into Hot Water and Steep in Hot Water each took 15 minutes; the base game's own soaking is instant. Applies to Ground Chaga, Dried Chamomile, Roasted Chicory, Dried Dandelion, Dried Elderflower, Ground Ginseng, Ground Lion's Mane, Mandrake Root, Ground Reishi and Ground Yarrow.
+- Technical: `DaytimeCost` 1 to 0 and `UseMiniTicks` 2 to 0 on those ten card interactions.
+- **Mushrooms boil.** Black Trumpet, Chanterelle, Chicken of the Woods, Golden Oyster, King Oyster, Lion's Mane, Morel, Giant Puffball and Shiitake, and dried Black Trumpet, Chanterelle, Chicken of the Woods and Shiitake, sat unchanged in a Clay Bowl or Cooking Pot of hot water. They now boil into the same cooked mushroom that cooking by the fire gives.
+- Technical: a vessel holding water runs only its Boil recipe, which takes `tag_Boilable` cards and fills `SpecialDurability4`. Those thirteen cards gain the tag and a "Boil" stat whose OnFull is their Cook result.
+- **Dried herbs, mushrooms and berries stay where they dried.** On the base game's Drying Rack and on this mod's Drying Tray, an item that finished drying was thrown onto the ground. All 29 dried goods now stay in their slot until you take them, and a dried item can be put back on a rack or tray. Like the base game's dried food, they now burn to Charred Remains in a Hearth or Oven at firing heat.
+- Technical: the game asks a container's filter again when a card changes inside it. The 29 dried products gain `tag_FastlyCharsOnHighHeat`, one of the three tags the vanilla Drying Rack accepts and the one vanilla's own dried cards keep, and their UIDs join `DryingTray.json` `InventoryFilter.AcceptedCardsWarpData`. The tray's 1.14.20 rule stands for everything else: it still refuses the raw dishes, oils, teas and stews it cannot dry.
+- **The Ginger Effect status has a picture.** Eating Cut Ginger or Dried Ginger raises the base game's Ginger Effect. Nothing in the base game raises it, so it ships with no icon and showed as a blank square. It now shows the ginger root.
+- Technical: `GameSourceModify/5a8bc3ef47ca9484082a804d2e8decc0.json` sets `DefaultStatusIconWarpData` to this mod's `Ginger_Fresh` picture on vanilla `GingerEffect`.
+- Gate for those six: `Development_Tools/Tests/HerbsAndFungi-PlayerReports-2026-11-17.Tests.ps1`, red on every one against the released 1.14.21 files. The one new Chinese line (the powder-in-a-pouch description) is agent-written, not reviewed by a native speaker.
+- **Morels are no longer found in winter.** Morel Mushrooms turned up when foraging in every season. They are now found from spring to autumn, like this mod's other seasonal mushrooms, and the card and the Botanical Field Guide's Mushrooms page say so. Golden Oyster, King Oyster and Chaga are still found all year. Morels you already hold, and the ones the starting perks give, are unchanged.
+- Technical: the three `herbs_fungi_morel_mushroom` rows of `DropInjections.json` (oak and alder woods with river banks, the wider woods rule, and Pine Meadows) gain `"Seasons": ["Spring", "Summer", "Autumn"]`; the chances are unchanged. `MorelMushroom.json`, `BotanicalFieldGuide.json` and their `SimpEn.csv` and `SimpCn.csv` rows follow (the three changed Chinese cells are agent-written, not reviewed by a native speaker). Gates: the season register of `Development_Tools/Tests/HerbsAndFungi-ForageSeasons.Tests.ps1` (red on the 1.14.21 rows) and the field-guide check of `HerbsAndFungi-TextHonesty.Tests.ps1`.
+
 ## [1.14.21] - 2026-11-18
 
 ### Fixed

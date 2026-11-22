@@ -1,0 +1,162 @@
+{
+    "UniqueID": "herbs_fungi_lq_truffle_salt",
+    "CardName": {
+        "ParentObjectID": "herbs_fungi_lq_truffle_salt",
+        "LocalizationKey": "Herbs_And_Fungi_TruffleSalt_CardName",
+        "DefaultText": "Truffle Salt"
+    },
+    "CardDescription": {
+        "ParentObjectID": "herbs_fungi_lq_truffle_salt",
+        "LocalizationKey": "Herbs_And_Fungi_PowderLiquid_CardDescription",
+        "DefaultText": "Loose powder held in a pouch or jar. Take it out to use it."
+    },
+    "CardHelpSection": {
+        "ParentObjectID": "herbs_fungi_lq_truffle_salt",
+        "LocalizationKey": "",
+        "DefaultText": ""
+    },
+    "CardType": 9,
+    "ObjectWeight": 0.66,
+    "TradingValue": 43.33,
+    "MaxStack": 20,
+    "DroppedCardShadow": 1,
+    "CardImage": {
+        "m_FileID": 0,
+        "m_PathID": 0
+    },
+    "CardImageWarpData": "TruffleSalt",
+    "CardImageWarpType": 3,
+    "CardTags": [],
+    "CardTagsWarpData": [
+        "tag_Preservable",
+        "tag_PowderLiquid"
+    ],
+    "CardTagsWarpType": 3,
+    "InventorySlotsWarpData": [],
+    "InventorySlotsWarpType": 3,
+    "CardInteractions": [],
+    "FlavourTags": [
+        {
+            "Flavour": {
+                "m_FileID": 0,
+                "m_PathID": 0
+            },
+            "FlavourWarpData": "79e30fba7cf532345b483833c449a3ae",
+            "FlavourWarpType": 3,
+            "Intensity": 1
+        },
+        {
+            "Flavour": {
+                "m_FileID": 0,
+                "m_PathID": 0
+            },
+            "FlavourWarpData": "55ebfecd567382b44a9d2c176c5b5156",
+            "FlavourWarpType": 3,
+            "Intensity": 1
+        },
+        {
+            "Flavour": {
+                "m_FileID": 0,
+                "m_PathID": 0
+            },
+            "FlavourWarpData": "d455b33aa8ba42947a71cc5ba2b8be7c",
+            "FlavourWarpType": 3,
+            "Intensity": 2
+        }
+    ],
+    "OnStatsChangeActions": [],
+    "AlwaysUpdate": true,
+    "ToggleablePiling": false,
+    "DismantleActions": [
+        {
+            "ActionName": {
+                "ParentObjectID": "herbs_fungi_lq_truffle_salt",
+                "LocalizationKey": "Herbs_And_Fungi_PowderLiquid_TakeOut_ActionName",
+                "DefaultText": "Take Out"
+            },
+            "ActionDescription": {
+                "ParentObjectID": "",
+                "LocalizationKey": "",
+                "DefaultText": ""
+            },
+            "DaytimeCost": 0,
+            "RequiredReceivingDurabilities": {
+                "RequiredLiquidQuantity": 5.0
+            },
+            "ProducedCards": [
+                {
+                    "CollectionName": "Take Out",
+                    "CollectionWeight": 1,
+                    "DroppedCards": [
+                        {
+                            "DroppedCard": {"m_FileID": 0, "m_PathID": 0},
+                            "DroppedCardWarpData": "herbs_fungi_truffle_salt",
+                            "DroppedCardWarpType": 3,
+                            "Quantity": {
+                                "x": 1,
+                                "y": 1
+                            },
+                            "TransferRules": {
+                                "Spoilage": 1,
+                                "Special2": 1
+                            }
+                        }
+                    ]
+                }
+            ],
+            "ReceivingCardChanges": {
+                "ModType": 0,
+                "ModifyLiquid": true,
+                "LiquidQuantityChange": {
+                    "x": -5.0,
+                    "y": -5.0
+                }
+            }
+        },
+        {
+            "ActionName": {
+                "ParentObjectID": "herbs_fungi_lq_truffle_salt",
+                "LocalizationKey": "Herbs_And_Fungi_PowderLiquid_TakeOut10_ActionName",
+                "DefaultText": "Take Out 10"
+            },
+            "ActionDescription": {
+                "ParentObjectID": "",
+                "LocalizationKey": "",
+                "DefaultText": ""
+            },
+            "DaytimeCost": 0,
+            "RequiredReceivingDurabilities": {
+                "RequiredLiquidQuantity": 50.0
+            },
+            "ProducedCards": [
+                {
+                    "CollectionName": "Take Out 10",
+                    "CollectionWeight": 1,
+                    "DroppedCards": [
+                        {
+                            "DroppedCard": {"m_FileID": 0, "m_PathID": 0},
+                            "DroppedCardWarpData": "herbs_fungi_truffle_salt",
+                            "DroppedCardWarpType": 3,
+                            "Quantity": {
+                                "x": 10,
+                                "y": 10
+                            },
+                            "TransferRules": {
+                                "Spoilage": 1,
+                                "Special2": 1
+                            }
+                        }
+                    ]
+                }
+            ],
+            "ReceivingCardChanges": {
+                "ModType": 0,
+                "ModifyLiquid": true,
+                "LiquidQuantityChange": {
+                    "x": -50.0,
+                    "y": -50.0
+                }
+            }
+        }
+    ]
+}

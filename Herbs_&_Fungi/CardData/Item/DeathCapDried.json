@@ -31,7 +31,8 @@
         "tag_Foraged",
         "tag_Fungus",
         "tag_Poisonous",
-        "tag_Preservable"
+        "tag_Preservable",
+        "tag_FastlyCharsOnHighHeat"
     ],
     "CardTagsWarpType": 3,
     "SpoilageTime": {

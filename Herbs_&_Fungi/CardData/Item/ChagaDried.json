@@ -18,7 +18,8 @@
         "tag_Fungus",
         "tag_Dried",
         "tag_Millable",
-        "tag_Preservable"
+        "tag_Preservable",
+        "tag_FastlyCharsOnHighHeat"
     ],
     "CardTagsWarpType": 3,
     "CardTags": [],

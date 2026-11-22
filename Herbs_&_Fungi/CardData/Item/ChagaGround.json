@@ -43,8 +43,8 @@
                 "LocalizationKey": "herbsfungichagaground_MixTea_Desc",
                 "DefaultText": "Mix chaga powder into hot water to brew Chaga Tea."
             },
-            "DaytimeCost": 1,
-            "UseMiniTicks": 2,
+            "DaytimeCost": 0,
+            "UseMiniTicks": 0,
             "CompatibleCards": {
                 "TriggerCards": [],
                 "TriggerCardsWarpData": [

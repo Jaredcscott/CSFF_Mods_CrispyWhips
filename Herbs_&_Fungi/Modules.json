@@ -5,7 +5,7 @@
     "BlueprintTabs.json",
     "DropInjections.json",
     "UidAliases.json",
-    "TagGroups.json",
+    "TagGroups.json", "LiquidConversions.json",
     "GameSourceModify/ClayBowl_LiquidImages.json"
   ],
   "modules": [
@@ -16,7 +16,7 @@
       "paths": ["CardData/Item/*Chanterelle*", "CardData/Item/ChickenOfWoods.json", "CardData/Item/CookedChickenOfWoods.json", "CardData/Item/DriedChickenOfWoods.json",
                 "CardData/Item/*Puffball*", "CardData/Item/BlackTrumpet*", "CardData/Item/Morel*", "CardData/Item/Shiitake*", "CardData/Item/LionsMane*",
                 "CardData/Item/GoldenOyster*", "CardData/Item/KingOyster*", "CardData/Item/Reishi*", "CardData/Item/DriedReishi.json",
-                "CardData/Item/DeathCap.json", "CardData/Item/DeathCapDried.json", "CardData/Item/Chaga*", "CardData/Item/*Truffle*",
+                "CardData/Item/DeathCap.json", "CardData/Item/DeathCapDried.json", "CardData/Item/Chaga*", "CardData/Item/*Truffle*", "CardData/Liquid/LQ_BlackTrumpetGround.json", "CardData/Liquid/LQ_ChagaGround.json", "CardData/Liquid/LQ_KingOysterMushroomGround.json", "CardData/Liquid/LQ_LionsManeMushroomGround.json", "CardData/Liquid/LQ_ReishiGround.json", "CardData/Liquid/LQ_ShiitakeGround.json", "CardData/Liquid/LQ_TruffleSalt.json",
                 "GameStat/HF_ToxinTolerance.json", "GameStat/HF_AcademyHerbalism.json", "Patcher/AcademyHerbalismBridgePatch.cs"]
     },
     {
@@ -30,7 +30,7 @@
       "name": "Medicinal Herbs and Wild Flowers",
       "summary": "Chamomile, Dandelion, Ginseng, Yarrow, Common Plantain and Ginger (fresh, dried, ground) with their garden plants, Wild Flowers and the Flower Garland.",
       "paths": ["CardData/Item/Chamomile*", "CardData/Item/Dandelion*", "CardData/Item/Ginseng*", "CardData/Item/DriedGinseng.json", "CardData/Item/Yarrow*",
-                "CardData/Item/CommonPlantain*", "CardData/Item/Ginger*", "CardData/Item/DriedGinger.json",
+                "CardData/Item/CommonPlantain*", "CardData/Item/Ginger*", "CardData/Item/DriedGinger.json", "CardData/Liquid/LQ_GinsengGround.json", "CardData/Liquid/LQ_YarrowGround.json", "GameSourceModify/5a8bc3ef47ca9484082a804d2e8decc0.json",
                 "CardData/Location/ChamomilePlant*", "CardData/Location/DandelionPlant*", "CardData/Location/GinsengPlant*", "CardData/Location/YarrowPlant*", "CardData/Location/PlantainPlant*",
                 "CardData/Blueprint/Bp_ChamomilePlant.json", "CardData/Blueprint/Bp_DandelionPlant.json", "CardData/Blueprint/Bp_GinsengPlant.json", "CardData/Blueprint/Bp_YarrowPlant.json", "CardData/Blueprint/Bp_PlantainPlant.json",
                 "CardData/**/*WildFlowers*", "CardData/**/*FlowerGarland*"]
@@ -56,7 +56,7 @@
       "id": "breads",
       "name": "Wild Flours and Breads",
       "summary": "Camas, chestnut, turnroot and pea flour chains with their doughs, flatbreads and breads, nettle and sprout bread, split peas, ful, oatmeal, bark meal, and the mushroom and wild-berry pasties.",
-      "paths": ["CardData/**/*Camas*", "CardData/Item/Chestnut?*.json", "CardData/**/*Turnroot*", "CardData/**/*PeaBread*", "CardData/Item/PeaDough.json", "CardData/Item/PeaFlour.json",
+      "paths": ["CardData/**/*Camas*", "CardData/Item/Chestnut?*.json", "CardData/**/*Turnroot*", "CardData/**/*PeaBread*", "CardData/Item/PeaDough.json", "CardData/Item/PeaFlour.json", "CardData/Liquid/LQ_ChestnutFlour.json", "CardData/Liquid/LQ_PeaFlour.json",
                 "CardData/**/*SplitPeas*", "CardData/Item/Ful.json", "CardData/Blueprint/Bp_Ful.json", "CardData/**/*NettleBread*", "CardData/**/*SproutBread*", "CardData/Item/Oatmeal.json",
                 "CardData/**/*BarkMeal*", "CardData/**/*Pasty*"]
     },
@@ -72,7 +72,7 @@
       "id": "hemp",
       "name": "Hemp, Paper and the Herb Pipe",
       "summary": "Hemp field and plant, seeds, stalks, flower, butter, pulp and seed oil, hemp paper, and the Herb Pipe with its four loads.",
-      "paths": ["CardData/**/Hemp*", "CardData/**/Bp_Hemp*", "SpiceTag/Spice_Hemp*", "CardData/**/*HerbPipe*", "CardData/Item/Paper.json", "CardData/Blueprint/Bp_Paper.json"]
+      "paths": ["CardData/**/Hemp*", "CardData/**/Bp_Hemp*", "CardData/Liquid/LQ_HempFlowerPowder.json", "SpiceTag/Spice_Hemp*", "CardData/**/*HerbPipe*", "CardData/Item/Paper.json", "CardData/Blueprint/Bp_Paper.json"]
     },
     {
       "id": "peanut",

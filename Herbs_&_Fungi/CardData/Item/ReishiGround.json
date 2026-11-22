@@ -371,8 +371,8 @@
                 "LocalizationKey": "herbsfungireishiground_MixTea_Desc",
                 "DefaultText": "Mix reishi powder into hot water to create therapeutic medicinal tea."
             },
-            "DaytimeCost": 1,
-            "UseMiniTicks": 2,
+            "DaytimeCost": 0,
+            "UseMiniTicks": 0,
             "CompatibleCards": {
                 "TriggerCards": [],
                 "TriggerCardsWarpData": [

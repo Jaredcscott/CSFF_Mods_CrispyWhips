@@ -29,7 +29,8 @@
         "tag_Grindable",
         "tag_Preservable",
         "tag_Millable",
-        "tag_Quality"
+        "tag_Quality",
+        "tag_FastlyCharsOnHighHeat"
     ],
     "CardTagsWarpType": 3,
     "WhenCreatedSoundsWarpData": [

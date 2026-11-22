@@ -1,0 +1,72 @@
+[
+    {
+        "Solid": "herbs_fungi_black_trumpet_ground",
+        "Liquid": "herbs_fungi_lq_black_trumpet_ground",
+        "Quantity": 5.0
+    },
+    {
+        "Solid": "herbs_fungi_chaga_ground",
+        "Liquid": "herbs_fungi_lq_chaga_ground",
+        "Quantity": 5.0
+    },
+    {
+        "Solid": "herbs_fungi_ginseng_ground",
+        "Liquid": "herbs_fungi_lq_ginseng_ground",
+        "Quantity": 5.0
+    },
+    {
+        "Solid": "herbs_fungi_hemp_flower_powder",
+        "Liquid": "herbs_fungi_lq_hemp_flower_powder",
+        "Quantity": 5.0
+    },
+    {
+        "Solid": "herbs_fungi_king_oyster_ground",
+        "Liquid": "herbs_fungi_lq_king_oyster_ground",
+        "Quantity": 5.0
+    },
+    {
+        "Solid": "herbs_fungi_lions_mane_ground",
+        "Liquid": "herbs_fungi_lq_lions_mane_ground",
+        "Quantity": 5.0
+    },
+    {
+        "Solid": "herbs_fungi_reishi_ground",
+        "Liquid": "herbs_fungi_lq_reishi_ground",
+        "Quantity": 5.0
+    },
+    {
+        "Solid": "herbs_fungi_shiitake_ground",
+        "Liquid": "herbs_fungi_lq_shiitake_ground",
+        "Quantity": 5.0
+    },
+    {
+        "Solid": "herbs_fungi_yarrow_ground",
+        "Liquid": "herbs_fungi_lq_yarrow_ground",
+        "Quantity": 5.0
+    },
+    {
+        "Solid": "herbs_fungi_truffle_salt",
+        "Liquid": "herbs_fungi_lq_truffle_salt",
+        "Quantity": 5.0
+    },
+    {
+        "Solid": "herbs_fungi_camas_flour",
+        "Liquid": "herbs_fungi_lq_camas_flour",
+        "Quantity": 112.5
+    },
+    {
+        "Solid": "herbs_fungi_chestnut_flour",
+        "Liquid": "herbs_fungi_lq_chestnut_flour",
+        "Quantity": 112.5
+    },
+    {
+        "Solid": "herbs_fungi_pea_flour",
+        "Liquid": "herbs_fungi_lq_pea_flour",
+        "Quantity": 112.5
+    },
+    {
+        "Solid": "herbs_fungi_turnroot_flour",
+        "Liquid": "herbs_fungi_lq_turnroot_flour",
+        "Quantity": 112.5
+    }
+]

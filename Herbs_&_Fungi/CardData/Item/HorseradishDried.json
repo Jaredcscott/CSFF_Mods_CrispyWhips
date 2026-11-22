@@ -18,7 +18,8 @@
     },
     "CardType": 0,
     "CardTagsWarpData": [
-        "tag_Preservable"
+        "tag_Preservable",
+        "tag_FastlyCharsOnHighHeat"
     ],
     "CardTagsWarpType": 3,
     "CardTags": [],

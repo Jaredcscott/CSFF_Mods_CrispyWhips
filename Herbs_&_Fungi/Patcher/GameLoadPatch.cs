@@ -105,7 +105,7 @@ namespace Herbs_And_Fungi.Patcher
                 // ForageDropDensityScale (default 1.0 = no-op) scales every H&F forage/dig drop added above.
                 ApplyForageDropDensityScale(allDataEnumerable);
 
-                // Cache CardTag scan once for both fermentable-tag and pouch-patch methods
+                // Cache the CardTag scan for the fermentable-tag method
                 var cardTagType = AccessTools.TypeByName("CardTag");
                 var allCardTags = cardTagType != null && typeof(UnityEngine.Object).IsAssignableFrom(cardTagType)
                     ? Resources.FindObjectsOfTypeAll(cardTagType)
@@ -116,9 +116,6 @@ namespace Herbs_And_Fungi.Patcher
 
                 // Accelerate Tendon drying on the vanilla DryingRack and ACT Tea Blending Station
                 AddTendonDryingRecipe(allDataEnumerable);
-
-                // Allow the vanilla Pouch to store herb/mushroom powders
-                PatchVanillaPouchForPowderStorage(allDataEnumerable, allCardTags);
 
                 // The Herbal Salve's oil slot takes any oil, and Sirus23's Lanolin when that mod is installed:
                 // TagGroups.json (GpTag_HnF_SalveBase), filled by the framework (2.28.9), not here.
@@ -713,7 +710,7 @@ namespace Herbs_And_Fungi.Patcher
 
         // Cached (Type, fieldName) -> FieldInfo lookups for the load-time per-item loops below
         // (AddDigForTrufflesActions, ApplyForageDropDensityScale, AddFermentableTagToVanillaRoots,
-        // AddTendonDryingRecipe, PatchVanillaPouchForPowderStorage), each of which walks the
+        // AddTendonDryingRecipe), each of which walks the
         // ENTIRE card database once. Reflect.GetMember already caches by (Type, name) for
         // value-only reads, but callers here that need the raw FieldInfo itself (SetValue,
         // FieldType) can't use it — this mirrors the same Dictionary<(Type,string), FieldInfo>
@@ -730,148 +727,6 @@ namespace Herbs_And_Fungi.Patcher
                 _fieldCache[key] = fi = type.GetField(name,
                     BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
             return fi;
-        }
-
-        // The crafted vanilla Pouch, "ideal for preserving powders". The one traders sell (PouchTrader,
-        // 3a242c4a86f9d9c44958bca5ad499072) is not patched: it turns into this Pouch on its first tick or
-        // action, so no player ever holds it empty (T2.2025, 2026-10-25; owner, 2026-10-26).
-        private const string VanillaPouchUid = "80fb7f8100618414d9abb10dec0e31a5";
-
-        // Vanilla Salt carries tag_Powder, which vanilla allows once per container. A bought pouch arrives
-        // with 150 Salt, and when it is taken out the last 10 Salt spawn into any container that accepts
-        // them; inside the pouch they then block every other powder. Kept out of the filter, they land
-        // beside the pouch as they do in the base game (owner option C, 2026-10-26).
-        private const string VanillaSaltUid = "f91b5676fc26c0e48a4ee6fd9dfc2ffa";
-
-        /// <summary>
-        /// Patches the vanilla Pouch (description: "ideal for preserving powders") to actually function as
-        /// a powder container. Sets MaxWeightCapacity, adds tag_Powder / tag_PowderLiquid to its
-        /// InventoryFilter so H&amp;F ground herbs fit inside, and keeps vanilla Salt out of it.
-        /// </summary>
-        static void PatchVanillaPouchForPowderStorage(IEnumerable allDataEnumerable, UnityEngine.Object[] allCardTags)
-        {
-            object pouch = null, salt = null;
-            foreach (var item in allDataEnumerable)
-            {
-                if (item == null) continue;
-                var uid = CachedField(item.GetType(), "UniqueID")?.GetValue(item) as string;
-                if (uid == VanillaPouchUid) pouch = item;
-                else if (uid == VanillaSaltUid) salt = item;
-                if (pouch != null && salt != null) break;
-            }
-            if (pouch == null) { Logger?.LogWarning($"[PouchPatch] Vanilla Pouch ({VanillaPouchUid}) not found in AllData."); return; }
-            if (salt == null) Logger?.LogWarning($"[PouchPatch] Vanilla Salt ({VanillaSaltUid}) not found in AllData; a bought pouch's last Salt will stay inside it.");
-            PatchPouchForPowderStorage(pouch, salt, "Pouch", allCardTags);
-        }
-
-        static void PatchPouchForPowderStorage(object pouch, object salt, string label, UnityEngine.Object[] allCardTags)
-        {
-            const BindingFlags Flags = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
-
-            try
-            {
-                // Give it enough weight capacity for ~10 powder items (each weighs 10)
-                var weightField = CachedField(pouch.GetType(), "MaxWeightCapacity");
-                if (weightField == null) { Logger?.LogError("[PouchPatch] MaxWeightCapacity field not found."); return; }
-                weightField.SetValue(pouch, 100.0f);
-
-                if (allCardTags == null || allCardTags.Length == 0)
-                {
-                    Logger?.LogWarning("[PouchPatch] CardTag scan was empty; powder filter not added.");
-                    return;
-                }
-
-                UnityEngine.Object tagPowder = null, tagPowderLiquid = null;
-                foreach (var tag in allCardTags)
-                {
-                    if (tag == null) continue;
-                    if (tag.name == "tag_Powder")       tagPowder       = tag;
-                    else if (tag.name == "tag_PowderLiquid") tagPowderLiquid = tag;
-                    if (tagPowder != null && tagPowderLiquid != null) break;
-                }
-
-                if (tagPowder == null) { Logger?.LogWarning("[PouchPatch] tag_Powder not found; powder filter not added."); return; }
-
-                // Access InventoryFilter on the Pouch CardData
-                var filterField = AccessTools.Field(pouch.GetType(), "InventoryFilter");
-                if (filterField == null) { Logger?.LogError("[PouchPatch] InventoryFilter field not found."); return; }
-                var filterObj = filterField.GetValue(pouch);
-                if (filterObj == null) { Logger?.LogError("[PouchPatch] InventoryFilter is null."); return; }
-
-                // Access the TagFilters collection inside InventoryFilter
-                var tagFiltersField = filterObj.GetType().GetField("TagFilters", Flags);
-                if (tagFiltersField == null) { Logger?.LogError("[PouchPatch] TagFilters field not found."); return; }
-                var tagFiltersObj = tagFiltersField.GetValue(filterObj);
-
-                // Determine the TagFilter element type
-                Type tagFilterType = null;
-                if (tagFiltersObj is Array ta) tagFilterType = ta.GetType().GetElementType();
-                else if (tagFiltersObj != null)
-                {
-                    var ga = tagFiltersObj.GetType().GetGenericArguments();
-                    if (ga.Length > 0) tagFilterType = ga[0];
-                }
-                if (tagFilterType == null) { Logger?.LogError("[PouchPatch] Cannot resolve TagFilter element type."); return; }
-
-                // Resolve TagFilter.Tag once: a renamed field would otherwise append tagless entries
-                // (a null CardTag in vanilla data) while still logging the patch as applied.
-                var tagField = tagFilterType.GetField("Tag", Flags);
-                if (tagField == null) { Logger?.LogError($"[PouchPatch] {tagFilterType.Name}.Tag field not found; powder filter not added."); return; }
-
-                // Build the new TagFilter entries for tag_Powder and (optionally) tag_PowderLiquid
-                var newFilters = new List<object>();
-                foreach (var tag in new[] { tagPowder, tagPowderLiquid })
-                {
-                    if (tag == null) continue;
-                    var tf = Activator.CreateInstance(tagFilterType);
-                    tagField.SetValue(tf, tag);
-                    // NOT = false, OnlyWithLiquid = false  (value-type defaults are already correct)
-                    newFilters.Add(tf);
-                }
-
-                // Append the new entries – handles both Array and List<T>
-                if (tagFiltersObj is Array existingArr)
-                {
-                    int old = existingArr.Length;
-                    var newArr = Array.CreateInstance(tagFilterType, old + newFilters.Count);
-                    Array.Copy(existingArr, newArr, old);
-                    for (int i = 0; i < newFilters.Count; i++) newArr.SetValue(newFilters[i], old + i);
-                    tagFiltersField.SetValue(filterObj, newArr);
-                }
-                else if (tagFiltersObj is IList list)
-                {
-                    foreach (var tf in newFilters) list.Add(tf);
-                }
-                else { Logger?.LogError("[PouchPatch] TagFilters is neither Array nor IList."); return; }
-
-                // Keep vanilla Salt out (see VanillaSaltUid): append it to NOTAcceptedCards.
-                bool saltExcluded = false;
-                if (salt != null)
-                {
-                    var notField = filterObj.GetType().GetField("NOTAcceptedCards", Flags);
-                    if (notField == null) Logger?.LogWarning("[PouchPatch] NOTAcceptedCards field not found; Salt not excluded.");
-                    else
-                    {
-                        var oldNot = notField.GetValue(filterObj) as Array;
-                        var elemType = notField.FieldType.GetElementType();
-                        int n = oldNot?.Length ?? 0;
-                        var newNot = Array.CreateInstance(elemType, n + 1);
-                        if (oldNot != null) Array.Copy(oldNot, newNot, n);
-                        newNot.SetValue(salt, n);
-                        notField.SetValue(filterObj, newNot);
-                        saltExcluded = true;
-                    }
-                }
-
-                // Write the (potentially boxed) filter struct back onto the card
-                filterField.SetValue(pouch, filterObj);
-
-                Logger?.LogDebug($"[PouchPatch] Vanilla {label} patched: capacity=100, accepts tag_Powder + tag_PowderLiquid, Salt excluded={saltExcluded}.");
-            }
-            catch (Exception ex)
-            {
-                Logger?.LogError($"[PouchPatch] {ex.InnerException?.ToString() ?? ex.ToString()}");
-            }
         }
 
         static void AppendFermentableTag(object card, UnityEngine.Object fermentableTag, string label)

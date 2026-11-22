@@ -533,8 +533,8 @@
                 "LocalizationKey": "herbsfungiyarrowground_MixTea_Desc",
                 "DefaultText": "Mix yarrow powder into hot water to create healing tea."
             },
-            "DaytimeCost": 1,
-            "UseMiniTicks": 2,
+            "DaytimeCost": 0,
+            "UseMiniTicks": 0,
             "CompatibleCards": {
                 "TriggerCards": [],
                 "TriggerCardsWarpData": [

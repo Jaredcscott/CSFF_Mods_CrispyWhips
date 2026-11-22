@@ -1,6 +1,6 @@
 # Herbs and Fungi: Player Guide
 
-**Version:** 1.14.21
+**Version:** 1.14.22
 **Author:** Jared (crispywhips)
 **For:** Card Survival: Fantasy Forest (EA 0.69c)
 
@@ -233,7 +233,7 @@ All 16 perks appear in the **Situational** tab. The items from a perk land on th
 4. Items dry in place and their quality builds up.
 5. Dried items keep longer and can be ground into medicinal powders.
 
-The vanilla Drying Rack can also dry Tendon, and the vanilla Pouch can hold powders. The Drying Stack needs a Drying Tray on the board before you can research it.
+The vanilla Drying Rack can also dry Tendon. Dried herbs, mushrooms and berries stay on the rack or tray they dried on. Ground powders and flours go into a vanilla Pouch or Clay Jar the way base-game powders do: the pouch takes the powder's name, and **Take Out** hands it back. The Drying Stack needs a Drying Tray on the board before you can research it.
 
 ### Medicinal Processing
 1. **Dry** the herb or mushroom on a Drying Tray.
@@ -459,7 +459,7 @@ Four patches ship in `GameSourceModify/`:
 - the vanilla **Clay Bowl** (`ClayBowl_LiquidImages.json`) gains a picture for each of this mod's liquids, so a bowl of one no longer draws as water;
 - vanilla **Honeycomb** (`33cf4067563dac649b026a87ba0766bd.json`) gains the **Stir into Tea to Ferment** interaction behind Herbal Ferment.
 
-The mod adds forage and dig actions to vanilla locations and tags vanilla Turnroot and Fireroot `tag_Fermentable`. `GameLoadPatch` also gives the vanilla Drying Rack a Tendon drying recipe and lets the vanilla Pouch hold powders. The Herbal Salve's oil slot also takes Sirus23's Lanolin when that mod is installed: `TagGroups.json` lists it in `GpTag_HnF_SalveBase`, and the framework (2.28.9 or later) fills the group.
+The mod adds forage and dig actions to vanilla locations and tags vanilla Turnroot and Fireroot `tag_Fermentable`. `GameLoadPatch` also gives the vanilla Drying Rack a Tendon drying recipe. `LiquidConversions.json` gives each ground powder and flour a liquid form, so it pours into the vanilla Pouch as vanilla powders do (the Pouch itself is not modified), and `GameSourceModify/5a8bc3ef47ca9484082a804d2e8decc0.json` gives vanilla's Ginger Effect status an icon. The Herbal Salve's oil slot also takes Sirus23's Lanolin when that mod is installed: `TagGroups.json` lists it in `GpTag_HnF_SalveBase`, and the framework (2.28.9 or later) fills the group.
 
 Most vanilla locations are named by ID in `DropInjections.json` (river places match `tag_River`), so a location a game update adds gets nothing until it has an entry.
 

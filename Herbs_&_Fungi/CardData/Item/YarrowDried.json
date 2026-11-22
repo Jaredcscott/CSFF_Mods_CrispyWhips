@@ -20,7 +20,8 @@
         "tag_Millable",
         "tag_Plateable",
         "tag_Preservable",
-        "tag_x_AnimalRemedy"
+        "tag_x_AnimalRemedy",
+        "tag_FastlyCharsOnHighHeat"
     ],
     "CardTagsWarpType": 3,
     "CardTags": [],

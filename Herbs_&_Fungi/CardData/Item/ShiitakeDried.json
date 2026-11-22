@@ -20,7 +20,10 @@
         "tag_Heatable",
         "tag_Cookable",
         "tag_Plateable",
-        "tag_Preservable"
+        "tag_Preservable",
+        "tag_Millable",
+        "tag_Boilable",
+        "tag_FastlyCharsOnHighHeat"
     ],
     "CardTagsWarpType": 3,
     "CardTags": [],
@@ -67,6 +70,65 @@
         },
         "OverrideIconWarpData": "Cooking",
         "OverrideIconWarpType": 3
+    },
+    "SpecialDurability4": {
+        "ParentObjectID": "herbs_fungi_shiitake_dried",
+        "LocalizationKey": "herbsfungishiitakedried_SpecialDurability1_StatName",
+        "Active": true,
+        "FloatValue": 0.0,
+        "CardStatName": {
+            "ParentObjectID": "herbs_fungi_shiitake_dried",
+            "LocalizationKey": "herbsfungishiitakedried_SpecialDurability4_CardStatName",
+            "DefaultText": "Boil"
+        },
+        "MinValue": 0.0,
+        "MaxValue": 1.0,
+        "RatePerDaytimePoint": 0.0,
+        "RateMultiplier": 1.0,
+        "HidingOptions": 3,
+        "HasActionOnFull": true,
+        "OnFull": {
+            "ActionDescription": {
+                "ParentObjectID": "herbs_fungi_shiitake_dried",
+                "LocalizationKey": "herbsfungishiitakedried_SpecialDurability1_Cooked",
+                "DefaultText": "The dried shiitake has been cooked."
+            },
+            "ReceivingCardChanges": {
+                "ModType": 2,
+                "TransformInto": {
+                    "m_FileID": 0,
+                    "m_PathID": 0
+                },
+                "TransformIntoWarpData": "herbs_fungi_shiitake_cooked",
+                "TransformIntoWarpType": 3,
+                "SpawnTransformAtSource": false
+            }
+        },
+        "OverrideIconWarpData": "Cooking",
+        "OverrideIconWarpType": 3
+    },
+    "SpecialDurability3": {
+        "Active": true,
+        "FloatValue": 0.0,
+        "CardStatName": {
+            "ParentObjectID": "herbs_fungi_shiitake_dried",
+            "LocalizationKey": "herbsfungishiitakedried_SpecialDurability3_CardStatName",
+            "DefaultText": "Mill"
+        },
+        "MaxValue": 1.0,
+        "HidingOptions": 2,
+        "TextDisplay": 0,
+        "NumberPrecision": 0,
+        "CountsForTradingValue": false,
+        "HasActionOnFull": true,
+        "OnFull": {
+            "ReceivingCardChanges": {
+                "ModType": 2,
+                "TransferSpoilage": true,
+                "TransformIntoWarpData": "herbs_fungi_shiitake_ground",
+                "TransformIntoWarpType": 3
+            }
+        }
     },
     "DismantleActions": [
         {
@@ -712,5 +774,88 @@
                 "ModType": 3
             }
         }
-    }
+    },
+    "OnStatsChangeActions": [
+        {
+            "ActionName": {
+                "ParentObjectID": "herbs_fungi_shiitake_dried",
+                "LocalizationKey": "herbsfungishiitakedried_OnStatsChangeActions[0]_ActionName",
+                "DefaultText": "Finish Rotary Quern Grinding"
+            },
+            "ActionDescription": {
+                "ParentObjectID": "",
+                "LocalizationKey": "",
+                "DefaultText": ""
+            },
+            "DaytimeCost": 0,
+            "RequiredReceivingDurabilities": {
+                "RequiredSpoilagePercent": {
+                    "Active": false,
+                    "FloatValue": 0.0,
+                    "MaxValue": 0.0
+                },
+                "RequiredUsagePercent": {
+                    "Active": false,
+                    "FloatValue": 0.0,
+                    "MaxValue": 0.0
+                },
+                "RequiredFuelPercent": {
+                    "Active": false,
+                    "FloatValue": 0.0,
+                    "MaxValue": 0.0
+                },
+                "RequiredProgressPercent": {
+                    "Active": false,
+                    "FloatValue": 0.0,
+                    "MaxValue": 0.0
+                },
+                "RequiredLiquidQuantity": 0.0,
+                "RequiredSpecial1Percent": {
+                    "Active": false,
+                    "FloatValue": 0.0,
+                    "MaxValue": 0.0
+                },
+                "RequiredSpecial2Percent": {
+                    "Active": false,
+                    "FloatValue": 0.0,
+                    "MaxValue": 0.0
+                },
+                "RequiredSpecial3Percent": {
+                    "Active": true,
+                    "FloatValue": 1.0,
+                    "MaxValue": 1.0
+                },
+                "RequiredSpecial4Percent": {
+                    "Active": false,
+                    "FloatValue": 0.0,
+                    "MaxValue": 0.0
+                },
+                "HideActionIfNotMet": false,
+                "FailMessage": {
+                    "ParentObjectID": "",
+                    "LocalizationKey": "",
+                    "DefaultText": ""
+                },
+                "SpecificFailMessages": []
+            },
+            "ReceivingCardChanges": {
+                "ModType": 2,
+                "TransferSpoilage": true,
+                "TransformIntoWarpData": "herbs_fungi_shiitake_ground",
+                "TransformIntoWarpType": 3
+            },
+            "StatChangeTrigger": [
+                {
+                    "StatWarpData": "a1a2efb9e793dbb4294f48220ff8f11b",
+                    "StatWarpType": 3,
+                    "TriggerRange": {
+                        "x": 0.0,
+                        "y": 1000000000.0
+                    },
+                    "NotifyWhenNotMet": false,
+                    "HideAllWhenNotMet": false
+                }
+            ]
+        }
+    ]
 }

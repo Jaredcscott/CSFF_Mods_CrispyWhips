@@ -1,0 +1,185 @@
+{
+    "UniqueID": "herbs_fungi_lq_pea_flour",
+    "CardName": {
+        "ParentObjectID": "herbs_fungi_lq_pea_flour",
+        "LocalizationKey": "Herbs_And_Fungi_PeaFlour_CardName",
+        "DefaultText": "Pea Flour"
+    },
+    "CardDescription": {
+        "ParentObjectID": "herbs_fungi_lq_pea_flour",
+        "LocalizationKey": "Herbs_And_Fungi_PowderLiquid_CardDescription",
+        "DefaultText": "Loose powder held in a pouch or jar. Take it out to use it."
+    },
+    "CardHelpSection": {
+        "ParentObjectID": "herbs_fungi_lq_pea_flour",
+        "LocalizationKey": "",
+        "DefaultText": ""
+    },
+    "CardType": 9,
+    "CardImage": {
+        "m_FileID": 0,
+        "m_PathID": 0
+    },
+    "CardImageWarpData": "Flour_Rye",
+    "CardImageWarpType": 3,
+    "ObjectWeight": 0.66,
+    "TradingValue": 1.33,
+    "CardTags": [],
+    "CardTagsWarpData": [
+        "tag_Preservable",
+        "tag_PowderLiquid"
+    ],
+    "CardTagsWarpType": 3,
+    "FlavourTags": [],
+    "AlwaysUpdate": true,
+    "MaxStack": 10,
+    "DroppedCardShadow": 1,
+    "SpoilageTime": {
+        "Active": true,
+        "FloatValue": 0.0,
+        "CardStatName": {
+            "ParentObjectID": "herbs_fungi_lq_pea_flour",
+            "LocalizationKey": "Herbs_And_Fungi_PeaFlour_SpoilageTime_CardStatName",
+            "DefaultText": "Spoilage"
+        },
+        "MaxValue": 3840.0,
+        "RatePerDaytimePoint": 1.0,
+        "HidingOptions": 1,
+        "OverrideIconWarpData": "Bacteria",
+        "OverrideIconWarpType": 3,
+        "HasActionOnFull": true,
+        "OnFullNotification": 1,
+        "OnFull": {
+            "ActionDescription": {
+                "ParentObjectID": "herbs_fungi_lq_pea_flour",
+                "LocalizationKey": "Herbs_And_Fungi_PeaFlour_SpoilageTime_OnFull_ActionDescription",
+                "DefaultText": "The pea flour has gone off."
+            },
+            "ReceivingCardChanges": {
+                "ModType": 2,
+                "TransformInto": {
+                    "m_FileID": 0,
+                    "m_PathID": 0
+                },
+                "TransformIntoWarpData": "25a487b16088c2046a51935973ba6a90",
+                "TransformIntoWarpType": 3
+            }
+        }
+    },
+    "UsageDurability": {
+        "Active": false
+    },
+    "FuelCapacity": {
+        "Active": false
+    },
+    "Progress": {
+        "Active": false
+    },
+    "SpecialDurability1": {
+        "Active": false
+    },
+    "SpecialDurability2": {
+        "Active": false
+    },
+    "SpecialDurability3": {
+        "Active": false
+    },
+    "SpecialDurability4": {
+        "Active": false
+    },
+    "CardInteractions": [],
+    "DismantleActions": [
+        {
+            "ActionName": {
+                "ParentObjectID": "herbs_fungi_lq_pea_flour",
+                "LocalizationKey": "Herbs_And_Fungi_PowderLiquid_TakeOut_ActionName",
+                "DefaultText": "Take Out"
+            },
+            "ActionDescription": {
+                "ParentObjectID": "",
+                "LocalizationKey": "",
+                "DefaultText": ""
+            },
+            "DaytimeCost": 0,
+            "RequiredReceivingDurabilities": {
+                "RequiredLiquidQuantity": 112.5
+            },
+            "ProducedCards": [
+                {
+                    "CollectionName": "Take Out",
+                    "CollectionWeight": 1,
+                    "DroppedCards": [
+                        {
+                            "DroppedCard": {"m_FileID": 0, "m_PathID": 0},
+                            "DroppedCardWarpData": "herbs_fungi_pea_flour",
+                            "DroppedCardWarpType": 3,
+                            "Quantity": {
+                                "x": 1,
+                                "y": 1
+                            },
+                            "TransferRules": {
+                                "Spoilage": 1,
+                                "Special2": 1
+                            }
+                        }
+                    ]
+                }
+            ],
+            "ReceivingCardChanges": {
+                "ModType": 0,
+                "ModifyLiquid": true,
+                "LiquidQuantityChange": {
+                    "x": -112.5,
+                    "y": -112.5
+                }
+            }
+        },
+        {
+            "ActionName": {
+                "ParentObjectID": "herbs_fungi_lq_pea_flour",
+                "LocalizationKey": "Herbs_And_Fungi_PowderLiquid_TakeOut10_ActionName",
+                "DefaultText": "Take Out 10"
+            },
+            "ActionDescription": {
+                "ParentObjectID": "",
+                "LocalizationKey": "",
+                "DefaultText": ""
+            },
+            "DaytimeCost": 0,
+            "RequiredReceivingDurabilities": {
+                "RequiredLiquidQuantity": 1125.0
+            },
+            "ProducedCards": [
+                {
+                    "CollectionName": "Take Out 10",
+                    "CollectionWeight": 1,
+                    "DroppedCards": [
+                        {
+                            "DroppedCard": {"m_FileID": 0, "m_PathID": 0},
+                            "DroppedCardWarpData": "herbs_fungi_pea_flour",
+                            "DroppedCardWarpType": 3,
+                            "Quantity": {
+                                "x": 10,
+                                "y": 10
+                            },
+                            "TransferRules": {
+                                "Spoilage": 1,
+                                "Special2": 1
+                            }
+                        }
+                    ]
+                }
+            ],
+            "ReceivingCardChanges": {
+                "ModType": 0,
+                "ModifyLiquid": true,
+                "LiquidQuantityChange": {
+                    "x": -1125.0,
+                    "y": -1125.0
+                }
+            }
+        }
+    ],
+    "OnStatsChangeActions": [],
+    "ToggleablePiling": false
+}

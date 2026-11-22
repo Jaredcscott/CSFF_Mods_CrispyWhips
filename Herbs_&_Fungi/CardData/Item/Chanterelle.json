@@ -22,7 +22,8 @@
         "tag_HumanFood",
         "tag_Fermentable",
         "tag_Plateable",
-        "tag_Preservable"
+        "tag_Preservable",
+        "tag_Boilable"
     ],
     "CardTagsWarpType": 3,
     "CardTags": [],
@@ -119,6 +120,46 @@
         "RatePerDaytimePoint": 0.0,
         "RateMultiplier": 1.0,
         "HidingOptions": 1,
+        "OverrideIcon": {
+            "m_FileID": 0,
+            "m_PathID": 0
+        },
+        "HasActionOnFull": true,
+        "OnFull": {
+            "ActionDescription": {
+                "ParentObjectID": "herbs_fungi_chanterelle",
+                "LocalizationKey": "herbsfungichanterelle_SpecialDurability1_Cooked",
+                "DefaultText": "The chanterelle is cooked."
+            },
+            "ReceivingCardChanges": {
+                "ModType": 2,
+                "TransformInto": {
+                    "m_FileID": 0,
+                    "m_PathID": 0
+                },
+                "TransformIntoWarpData": "herbs_fungi_cooked_chanterelle",
+                "TransformIntoWarpType": 3,
+                "SpawnTransformAtSource": false
+            }
+        },
+        "OverrideIconWarpData": "Cooking",
+        "OverrideIconWarpType": 3
+    },
+    "SpecialDurability4": {
+        "ParentObjectID": "herbs_fungi_chanterelle",
+        "LocalizationKey": "herbsfungichanterelle_SpecialDurability1_StatName",
+        "Active": true,
+        "FloatValue": 0.0,
+        "CardStatName": {
+            "ParentObjectID": "herbs_fungi_chanterelle",
+            "LocalizationKey": "herbsfungichanterelle_SpecialDurability4_CardStatName",
+            "DefaultText": "Boil"
+        },
+        "MinValue": 0.0,
+        "MaxValue": 1.0,
+        "RatePerDaytimePoint": 0.0,
+        "RateMultiplier": 1.0,
+        "HidingOptions": 3,
         "OverrideIcon": {
             "m_FileID": 0,
             "m_PathID": 0

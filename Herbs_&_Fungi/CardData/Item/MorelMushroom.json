@@ -8,7 +8,7 @@
     "CardDescription": {
         "ParentObjectID": "herbs_fungi_morel_mushroom",
         "LocalizationKey": "Herbs_And_Fungi_MorelMushroom_CardDescription",
-        "DefaultText": "A prized honeycomb-capped morel found in every season. Delicious when cooked but must never be eaten raw."
+        "DefaultText": "A prized honeycomb-capped morel found from spring to autumn. Delicious when cooked but must never be eaten raw."
     },
     "CanBeRenamed": false,
     "AlternateNames": [],
@@ -20,7 +20,7 @@
     "CardHelpSection": {
         "ParentObjectID": "herbs_fungi_morel_mushroom",
         "LocalizationKey": "Herbs_And_Fungi_MorelMushroom_CardHelpSection",
-        "DefaultText": "<b>Season:</b> Year-round\n\n<b>Warning:</b> Must be cooked before eating - raw morels give you a short bout of food poisoning.\n\n<b>Nutrition:</b> Excellent protein and mineral content when cooked."
+        "DefaultText": "<b>Season:</b> Spring to Autumn\n\n<b>Warning:</b> Must be cooked before eating - raw morels give you a short bout of food poisoning.\n\n<b>Nutrition:</b> Excellent protein and mineral content when cooked."
     },
     "CardImage": {
         "m_FileID": 0,
@@ -49,7 +49,8 @@
         "tag_HumanFood",
         "tag_Fermentable",
         "tag_Plateable",
-        "tag_Preservable"
+        "tag_Preservable",
+        "tag_Boilable"
     ],
     "CardTagsWarpType": 3,
     "EquipmentTags": [],
@@ -201,7 +202,35 @@
         "Active": false
     },
     "SpecialDurability4": {
-        "Active": false
+        "Active": true,
+        "FloatValue": 0.0,
+        "CardStatName": {
+            "ParentObjectID": "herbs_fungi_morel_mushroom",
+            "LocalizationKey": "Herbs_And_Fungi_MorelMushroom_SpecialDurability4_CardStatName",
+            "DefaultText": "Boil"
+        },
+        "MaxValue": 1.0,
+        "RatePerDaytimePoint": 0.0,
+        "HidingOptions": 3,
+        "OverrideIcon": {
+            "m_FileID": 0,
+            "m_PathID": 0
+        },
+        "HasActionOnFull": true,
+        "OnFull": {
+            "ActionDescription": {
+                "ParentObjectID": "herbs_fungi_morel_mushroom",
+                "LocalizationKey": "Herbs_And_Fungi_MorelMushroom_SpecialDurability1_OnFull_ActionDescription",
+                "DefaultText": "Morel Cooked!"
+            },
+            "ReceivingCardChanges": {
+                "ModType": 2,
+                "TransformIntoWarpData": "herbs_fungi_morel_mushroom_cooked",
+                "TransformIntoWarpType": 3
+            }
+        },
+        "OverrideIconWarpData": "Cooking",
+        "OverrideIconWarpType": 3
     },
     "DurabilitySorting": {
         "SortingList": []

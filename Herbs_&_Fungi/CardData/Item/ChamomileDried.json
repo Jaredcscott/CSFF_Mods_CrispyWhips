@@ -18,7 +18,8 @@
         "tag_Foraged",
         "tag_Herb",
         "tag_Plateable",
-        "tag_Preservable"
+        "tag_Preservable",
+        "tag_FastlyCharsOnHighHeat"
     ],
     "CardTagsWarpType": 3,
     "CardTags": [],
@@ -77,8 +78,8 @@
                 "LocalizationKey": "herbsfungichamomiledried_MixTea_Desc",
                 "DefaultText": "Steep dried chamomile in hot water to brew a soothing tea."
             },
-            "DaytimeCost": 1,
-            "UseMiniTicks": 2,
+            "DaytimeCost": 0,
+            "UseMiniTicks": 0,
             "CompatibleCards": {
                 "TriggerCards": [],
                 "TriggerCardsWarpData": [

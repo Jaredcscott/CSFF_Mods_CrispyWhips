@@ -1073,12 +1073,12 @@ Herbs_And_Fungi_DryingStackPlaced_DismantleActions_PickUp_ActionName,Pick Up,拾
 Herbs_And_Fungi_LionsManeDried_OnStatsChangeActions[0]_ActionName,Finish Rotary Quern Grinding,完成旋转磨盘研磨
 Herbs_And_Fungi_LionsManeDried_SpecialDurability3_CardStatName,Mill,磨碎度
 Herbs_And_Fungi_MorelMushroom_CardName,Morel Mushroom,羊肚菌
-Herbs_And_Fungi_MorelMushroom_CardDescription,A prized honeycomb-capped morel found in every season. Delicious when cooked but must never be eaten raw.,一种四季都能发现的珍贵蜂窝状羊肚菌。烹熟后美味可口，但绝不可生吃。
-Herbs_And_Fungi_MorelMushroom_CardHelpSection,"<b>Season:</b> Year-round
+Herbs_And_Fungi_MorelMushroom_CardDescription,A prized honeycomb-capped morel found from spring to autumn. Delicious when cooked but must never be eaten raw.,一种春季至秋季都能发现的珍贵蜂窝状羊肚菌。烹熟后美味可口，但绝不可生吃。
+Herbs_And_Fungi_MorelMushroom_CardHelpSection,"<b>Season:</b> Spring to Autumn
 
 <b>Warning:</b> Must be cooked before eating - raw morels give you a short bout of food poisoning.
 
-<b>Nutrition:</b> Excellent protein and mineral content when cooked.","<b>季节：</b> 全年
+<b>Nutrition:</b> Excellent protein and mineral content when cooked.","<b>季节：</b>春季至秋季
 
 <b>警告：</b> 食用前必须烹熟，生羊肚菌会让你短暂食物中毒。
 
@@ -2184,7 +2184,7 @@ Birch stands: 17 birch-tree places","森林中每种植物何时何地出现。�
 Herbs_And_Fungi_BotanicalFieldGuide_DismantleActions_ReadMushrooms_ActionName,Read: Mushrooms,阅读：蘑菇
 Herbs_And_Fungi_BotanicalFieldGuide_DismantleActions_ReadMushrooms_ActionDescription,"Unless a line says otherwise, a plant is found by foraging from spring to autumn and never in winter. The Read: Places page explains the place names.
 
-Morel Mushroom: all year. Oak woods, alder woods, river banks, Pine Meadows, Old Grove.
+Morel Mushroom: oak woods, alder woods, river banks, Pine Meadows, Old Grove.
 Lion's Mane Mushroom: oak woods, alder woods.
 King Oyster: all year. Oak woods, alder woods, pine woods.
 Golden Oyster: all year. Oak woods, alder woods, pine woods, willow places, Secret Grove, Mossy Clearing, Alder Grove.
@@ -2198,7 +2198,7 @@ Chaga: all year. Mossy Clearing, Alder Grove, Pine Clearing, Pine Meadows, birch
 Death Cap (deadly): north, Secret Grove, Mossy Clearing, Alder Grove, Pine Clearing.
 Truffle: spring to autumn, rarely, by digging up mud at a river, and by foraging the Old Grove; in any season with Dig for Truffles at the oak and alder groves, thickets and clearings.","除非另有说明，植物只能在春季至秋季采集，冬季找不到。地点名称见“阅读：地点”页。
 
-羊肚菌：全年。橡树林，桤木林，河岸，松林草场，老树林。
+羊肚菌：橡树林，桤木林，河岸，松林草场，老树林。
 狮鬃菇：橡树林，桤木林。
 杏鲍菇：全年。橡树林，桤木林，松树林。
 金顶侧耳：全年。橡树林，桤木林，松树林，柳树地点，隐秘林地，覆苔林隙，桤木林地。
@@ -4513,3 +4513,37 @@ Herbs_And_Fungi_StewRootMix_Heat_TooThick,Too thick: use fresh water,太稠了�
 Herbs_And_Fungi_StewRootMix_Heat_NotHot,Not hot enough,不够热
 Herbs_And_Fungi_Carrot_StewCombine_ActionName,Chop Together (Stew),切拌在一起（炖菜）
 Herbs_And_Fungi_Carrot_StewCombine_ActionDescription,Chop the carrot together with Ginger or Cut Ginger: the first step of a Herbalist's Root Stew.,把胡萝卜和生姜或姜片切拌在一起：这是草药师根茎炖菜的第一步。
+herbsfungiblacktrumpetdried_SpecialDurability3_CardStatName,Mill,磨碎度
+herbsfungiblacktrumpetdried_OnStatsChangeActions[0]_ActionName,Finish Rotary Quern Grinding,完成旋转磨盘研磨
+Herbs_And_Fungi_CamasCake_SpecialDurability3_CardStatName,Mill,磨碎度
+Herbs_And_Fungi_CamasCake_OnStatsChangeActions[0]_ActionName,Finish Rotary Quern Grinding,完成旋转磨盘研磨
+Herbs_And_Fungi_KingOysterDried_SpecialDurability3_CardStatName,Mill,磨碎度
+Herbs_And_Fungi_KingOysterDried_OnStatsChangeActions[0]_ActionName,Finish Rotary Quern Grinding,完成旋转磨盘研磨
+herbsfungioats_SpecialDurability3_CardStatName,Mill,磨碎度
+herbsfungioats_OnStatsChangeActions[0]_ActionName,Finish Rotary Quern Grinding,完成旋转磨盘研磨
+Herbs_And_Fungi_RoastedChestnut_SpecialDurability3_CardStatName,Mill,磨碎度
+Herbs_And_Fungi_RoastedChestnut_OnStatsChangeActions[0]_ActionName,Finish Rotary Quern Grinding,完成旋转磨盘研磨
+Herbs_And_Fungi_RoastedPeanuts_SpecialDurability3_CardStatName,Mill,磨碎度
+Herbs_And_Fungi_RoastedPeanuts_OnStatsChangeActions[0]_ActionName,Finish Rotary Quern Grinding,完成旋转磨盘研磨
+herbsfungishiitakedried_SpecialDurability3_CardStatName,Mill,磨碎度
+herbsfungishiitakedried_OnStatsChangeActions[0]_ActionName,Finish Rotary Quern Grinding,完成旋转磨盘研磨
+Herbs_And_Fungi_SplitPeas_SpecialDurability3_CardStatName,Mill,磨碎度
+Herbs_And_Fungi_SplitPeas_OnStatsChangeActions[0]_ActionName,Finish Rotary Quern Grinding,完成旋转磨盘研磨
+Herbs_And_Fungi_TurnrootChips_SpecialDurability3_CardStatName,Mill,磨碎度
+Herbs_And_Fungi_TurnrootChips_OnStatsChangeActions[0]_ActionName,Finish Rotary Quern Grinding,完成旋转磨盘研磨
+herbsfungiblacktrumpet_SpecialDurability4_CardStatName,Boil,烹煮
+herbsfungiblacktrumpetdried_SpecialDurability4_CardStatName,Boil,烹煮
+herbsfungichanterelle_SpecialDurability4_CardStatName,Boil,烹煮
+herbsfungichickenofwoods_SpecialDurability4_CardStatName,Boil,烹煮
+herbsfungidriedchanterelle_SpecialDurability4_CardStatName,Boil,烹煮
+herbsfungidriedchickenofwoods_SpecialDurability4_CardStatName,Boil,烹煮
+Herbs_And_Fungi_GoldenOyster_SpecialDurability4_CardStatName,Boil,烹煮
+Herbs_And_Fungi_KingOyster_SpecialDurability4_CardStatName,Boil,烹煮
+Herbs_And_Fungi_LionsMane_SpecialDurability4_CardStatName,Boil,烹煮
+Herbs_And_Fungi_MorelMushroom_SpecialDurability4_CardStatName,Boil,烹煮
+herbsfungipuffball_SpecialDurability4_CardStatName,Boil,烹煮
+herbsfungishiitake_SpecialDurability4_CardStatName,Boil,烹煮
+herbsfungishiitakedried_SpecialDurability4_CardStatName,Boil,烹煮
+Herbs_And_Fungi_PowderLiquid_TakeOut_ActionName,Take Out,取出
+Herbs_And_Fungi_PowderLiquid_TakeOut10_ActionName,Take Out 10,拿出10份
+Herbs_And_Fungi_PowderLiquid_CardDescription,Loose powder held in a pouch or jar. Take it out to use it.,装在袋子或罐子里的散粉。取出后即可使用。

@@ -151,7 +151,7 @@
     "Action": "Forage",
     "ActionMode": "contains",
     "Drops": [
-      { "Card": "herbs_fungi_morel_mushroom", "Chance": 4.0, "Quantity": [1, 1] },
+      { "Card": "herbs_fungi_morel_mushroom", "Chance": 4.0, "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
       { "Card": "ffbc6fdc5dc0eec43b100d0feb63b70d", "Chance": 4.0, "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
       { "Card": "herbs_fungi_ginger", "Chance": 3.0, "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
       { "Card": "herbs_fungi_blackcurrant", "Chance": 4.0, "Quantity": [1, 1], "Seasons": ["Summer"] },
@@ -227,7 +227,7 @@
     "Action": "Forage",
     "ActionMode": "contains",
     "Drops": [
-      { "Card": "herbs_fungi_morel_mushroom", "Chance": 4.0, "Quantity": [1, 1] },
+      { "Card": "herbs_fungi_morel_mushroom", "Chance": 4.0, "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
       { "Card": "herbs_fungi_lions_mane", "Chance": 4.0, "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
       { "Card": "herbs_fungi_king_oyster", "Chance": 4.0, "Quantity": [1, 1] },
       { "Card": "herbs_fungi_golden_oyster", "Chance": 7.0, "Quantity": [1, 1] },
@@ -499,7 +499,7 @@
       { "Card": "herbs_fungi_carrot",        "Chance": 2.0, "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
       { "Card": "herbs_fungi_oats",          "Chance": 2.5, "Quantity": [1, 1], "Seasons": ["Summer", "Autumn"] },
       { "Card": "herbs_fungi_broad_beans",   "Chance": 2.0, "Quantity": [1, 1], "Seasons": ["Spring", "Summer"] },
-      { "Card": "herbs_fungi_morel_mushroom", "Chance": 3.0, "Quantity": [1, 1] },
+      { "Card": "herbs_fungi_morel_mushroom", "Chance": 3.0, "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
       { "Card": "herbs_fungi_shiitake",       "Chance": 2.5, "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
       { "Card": "herbs_fungi_black_trumpet",  "Chance": 2.0, "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"], "SeasonChance": { "Autumn": 8.0 } }
     ]

@@ -49,7 +49,8 @@
         "tag_HumanFood",
         "tag_Fermentable",
         "tag_Plateable",
-        "tag_Preservable"
+        "tag_Preservable",
+        "tag_Boilable"
     ],
     "CardTagsWarpType": 3,
     "EquipmentTags": [],
@@ -201,7 +202,35 @@
         "Active": false
     },
     "SpecialDurability4": {
-        "Active": false
+        "Active": true,
+        "FloatValue": 0.0,
+        "CardStatName": {
+            "ParentObjectID": "herbs_fungi_golden_oyster",
+            "LocalizationKey": "Herbs_And_Fungi_GoldenOyster_SpecialDurability4_CardStatName",
+            "DefaultText": "Boil"
+        },
+        "MaxValue": 1.0,
+        "RatePerDaytimePoint": 0.0,
+        "HidingOptions": 3,
+        "OverrideIcon": {
+            "m_FileID": 0,
+            "m_PathID": 0
+        },
+        "HasActionOnFull": true,
+        "OnFull": {
+            "ActionDescription": {
+                "ParentObjectID": "herbs_fungi_golden_oyster",
+                "LocalizationKey": "Herbs_And_Fungi_GoldenOyster_SpecialDurability1_OnFull_ActionDescription",
+                "DefaultText": "Golden Oyster Cooked!"
+            },
+            "ReceivingCardChanges": {
+                "ModType": 2,
+                "TransformIntoWarpData": "herbs_fungi_golden_oyster_cooked",
+                "TransformIntoWarpType": 3
+            }
+        },
+        "OverrideIconWarpData": "Cooking",
+        "OverrideIconWarpType": 3
     },
     "DurabilitySorting": {
         "SortingList": []

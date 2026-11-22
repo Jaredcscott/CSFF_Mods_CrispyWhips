@@ -126,8 +126,8 @@
                 "LocalizationKey": "Herbs_And_Fungi_LionsManeGround_MixTea_Desc",
                 "DefaultText": "Mix lion's mane powder into hot water to create a brain-boosting medicinal tea."
             },
-            "DaytimeCost": 1,
-            "UseMiniTicks": 2,
+            "DaytimeCost": 0,
+            "UseMiniTicks": 0,
             "CompatibleCards": {
                 "TriggerCards": [],
                 "TriggerCardsWarpData": [

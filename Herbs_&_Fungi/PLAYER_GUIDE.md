@@ -151,7 +151,7 @@ Crafted from the **Support** tab. Holds 6 items simultaneously.
 
 1. Place fresh herbs, mushrooms, hemp flowers, cut ginger, or meat on the tray. It takes only what it can dry.
 2. The tray auto-ticks — each item dries over time.
-3. When an item reaches its dry threshold, it transforms into its dried form (Dried Yarrow, Dried Shiitake, etc.).
+3. When an item reaches its dry threshold, it transforms into its dried form (Dried Yarrow, Dried Shiitake, etc.) and stays on the tray until you take it.
 
 **Tip:** Dry quickly — most fresh mushrooms spoil within 2–3 days. A Drying Tray can save items you can't process immediately.
 
