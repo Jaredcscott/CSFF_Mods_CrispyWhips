@@ -5,13 +5,13 @@
     "ActionMode": "contains",
     "Drops": [
       { "Card": "ecff0e5482448a54e9e54c4f788286ef", "Chance": 15.0, "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_ginseng",          "Chance": 8.0,  "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_yarrow",           "Chance": 8.0,  "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_chamomile",        "Chance": 8.0,  "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_common_plantain",  "Chance": 8.0,  "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_wild_flowers",     "Chance": 10.0, "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_dandelion",        "Chance": 10.0, "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_hemp_seeds",       "Chance": 6.0,  "Quantity": [1, 1] }
+      { "Card": "herbs_fungi_ginseng",          "Chance": 8.0,  "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
+      { "Card": "herbs_fungi_yarrow",           "Chance": 8.0,  "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
+      { "Card": "herbs_fungi_chamomile",        "Chance": 8.0,  "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
+      { "Card": "herbs_fungi_common_plantain",  "Chance": 8.0,  "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
+      { "Card": "herbs_fungi_wild_flowers",     "Chance": 10.0, "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
+      { "Card": "herbs_fungi_dandelion",        "Chance": 10.0, "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
+      { "Card": "herbs_fungi_hemp_seeds",       "Chance": 6.0,  "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] }
     ]
   },
   {
@@ -19,13 +19,13 @@
     "Action": "Forage",
     "ActionMode": "contains",
     "Drops": [
-      { "Card": "herbs_fungi_ginseng",         "Chance": 6.0,  "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_yarrow",          "Chance": 8.0,  "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_chamomile",       "Chance": 6.0,  "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_common_plantain", "Chance": 8.0,  "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_wild_flowers",    "Chance": 8.0,  "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_puffball",        "Chance": 5.0,  "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_death_cap",       "Chance": 2.0,  "Quantity": [1, 1] }
+      { "Card": "herbs_fungi_ginseng",         "Chance": 6.0,  "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
+      { "Card": "herbs_fungi_yarrow",          "Chance": 8.0,  "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
+      { "Card": "herbs_fungi_chamomile",       "Chance": 6.0,  "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
+      { "Card": "herbs_fungi_common_plantain", "Chance": 8.0,  "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
+      { "Card": "herbs_fungi_wild_flowers",    "Chance": 8.0,  "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
+      { "Card": "herbs_fungi_puffball",        "Chance": 5.0,  "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
+      { "Card": "herbs_fungi_death_cap",       "Chance": 2.0,  "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] }
     ]
   },
   {
@@ -33,12 +33,12 @@
     "Action": "Forage",
     "ActionMode": "contains",
     "Drops": [
-      { "Card": "herbs_fungi_ginseng",         "Chance": 5.0,  "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_yarrow",          "Chance": 6.0,  "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_chamomile",       "Chance": 6.0,  "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_dandelion",       "Chance": 8.0,  "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_wild_flowers",    "Chance": 8.0,  "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_hemp_seeds",      "Chance": 4.0,  "Quantity": [1, 1] }
+      { "Card": "herbs_fungi_ginseng",         "Chance": 5.0,  "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
+      { "Card": "herbs_fungi_yarrow",          "Chance": 6.0,  "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
+      { "Card": "herbs_fungi_chamomile",       "Chance": 6.0,  "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
+      { "Card": "herbs_fungi_dandelion",       "Chance": 8.0,  "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
+      { "Card": "herbs_fungi_wild_flowers",    "Chance": 8.0,  "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
+      { "Card": "herbs_fungi_hemp_seeds",      "Chance": 4.0,  "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] }
     ]
   },
   {
@@ -46,15 +46,15 @@
     "Action": "Forage",
     "ActionMode": "contains",
     "Drops": [
-      { "Card": "herbs_fungi_ginseng",    "Chance": 6.0,  "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_ginger",     "Chance": 5.0,  "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_yarrow",     "Chance": 6.0,  "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_hemp_seeds", "Chance": 6.0,  "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_chanterelle","Chance": 8.0,  "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_puffball",   "Chance": 6.0,  "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_lingonberry","Chance": 6.0,  "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_cloudberry", "Chance": 5.0,  "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_death_cap",  "Chance": 2.0,  "Quantity": [1, 1] },
+      { "Card": "herbs_fungi_ginseng",    "Chance": 6.0,  "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
+      { "Card": "herbs_fungi_ginger",     "Chance": 5.0,  "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
+      { "Card": "herbs_fungi_yarrow",     "Chance": 6.0,  "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
+      { "Card": "herbs_fungi_hemp_seeds", "Chance": 6.0,  "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
+      { "Card": "herbs_fungi_chanterelle","Chance": 8.0,  "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
+      { "Card": "herbs_fungi_puffball",   "Chance": 6.0,  "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
+      { "Card": "herbs_fungi_lingonberry","Chance": 6.0,  "Quantity": [1, 1], "Seasons": ["Summer", "Autumn"] },
+      { "Card": "herbs_fungi_cloudberry", "Chance": 5.0,  "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
+      { "Card": "herbs_fungi_death_cap",  "Chance": 2.0,  "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
       { "Card": "cmcSilverwortBlossom",   "Chance": 5.0,  "Quantity": [1, 1] }
     ]
   },
@@ -63,14 +63,14 @@
     "Action": "Forage",
     "ActionMode": "contains",
     "Drops": [
-      { "Card": "herbs_fungi_ginseng",    "Chance": 5.0,  "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_ginger",     "Chance": 5.0,  "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_yarrow",     "Chance": 6.0,  "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_hemp_seeds", "Chance": 8.0,  "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_chanterelle","Chance": 6.0,  "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_cloudberry", "Chance": 6.0,  "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_lingonberry","Chance": 5.0,  "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_death_cap",  "Chance": 2.0,  "Quantity": [1, 1] }
+      { "Card": "herbs_fungi_ginseng",    "Chance": 5.0,  "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
+      { "Card": "herbs_fungi_ginger",     "Chance": 5.0,  "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
+      { "Card": "herbs_fungi_yarrow",     "Chance": 6.0,  "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
+      { "Card": "herbs_fungi_hemp_seeds", "Chance": 8.0,  "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
+      { "Card": "herbs_fungi_chanterelle","Chance": 6.0,  "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
+      { "Card": "herbs_fungi_cloudberry", "Chance": 6.0,  "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
+      { "Card": "herbs_fungi_lingonberry","Chance": 5.0,  "Quantity": [1, 1], "Seasons": ["Summer", "Autumn"] },
+      { "Card": "herbs_fungi_death_cap",  "Chance": 2.0,  "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] }
     ]
   },
   {
@@ -78,13 +78,13 @@
     "Action": "Forage",
     "ActionMode": "contains",
     "Drops": [
-      { "Card": "herbs_fungi_ginseng",         "Chance": 5.0,  "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_yarrow",          "Chance": 8.0,  "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_chamomile",       "Chance": 8.0,  "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_common_plantain", "Chance": 10.0, "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_wild_flowers",    "Chance": 8.0,  "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_reishi",          "Chance": 5.0,  "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_black_trumpet",   "Chance": 4.0,  "Quantity": [1, 1] },
+      { "Card": "herbs_fungi_ginseng",         "Chance": 5.0,  "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
+      { "Card": "herbs_fungi_yarrow",          "Chance": 8.0,  "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
+      { "Card": "herbs_fungi_chamomile",       "Chance": 8.0,  "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
+      { "Card": "herbs_fungi_common_plantain", "Chance": 10.0, "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
+      { "Card": "herbs_fungi_wild_flowers",    "Chance": 8.0,  "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
+      { "Card": "herbs_fungi_reishi",          "Chance": 5.0,  "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
+      { "Card": "herbs_fungi_black_trumpet",   "Chance": 4.0,  "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
       { "Card": "ac0e762e7e085914c8b4751a8485cb65", "Chance": 2.5,  "Quantity": [1, 1] }
     ]
   },
@@ -93,13 +93,13 @@
     "Action": "Forage",
     "ActionMode": "contains",
     "Drops": [
-      { "Card": "herbs_fungi_ginseng",         "Chance": 5.0,  "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_yarrow",          "Chance": 6.0,  "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_common_plantain", "Chance": 8.0,  "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_reishi",          "Chance": 6.0,  "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_black_trumpet",   "Chance": 5.0,  "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_puffball",        "Chance": 6.0,  "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_cloudberry",      "Chance": 4.0,  "Quantity": [1, 1] }
+      { "Card": "herbs_fungi_ginseng",         "Chance": 5.0,  "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
+      { "Card": "herbs_fungi_yarrow",          "Chance": 6.0,  "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
+      { "Card": "herbs_fungi_common_plantain", "Chance": 8.0,  "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
+      { "Card": "herbs_fungi_reishi",          "Chance": 6.0,  "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
+      { "Card": "herbs_fungi_black_trumpet",   "Chance": 5.0,  "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
+      { "Card": "herbs_fungi_puffball",        "Chance": 6.0,  "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
+      { "Card": "herbs_fungi_cloudberry",      "Chance": 4.0,  "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] }
     ]
   },
   {
@@ -107,17 +107,17 @@
     "Action": "Forage",
     "ActionMode": "contains",
     "Drops": [
-      { "Card": "herbs_fungi_ginseng",         "Chance": 6.0,  "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_ginger",          "Chance": 5.0,  "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_wild_flowers",    "Chance": 8.0,  "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_morel_mushroom",  "Chance": 6.0,  "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_chanterelle",     "Chance": 6.0,  "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_reishi",          "Chance": 5.0,  "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_chicken_of_woods","Chance": 5.0,  "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_lions_mane",      "Chance": 4.0,  "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_black_trumpet",   "Chance": 5.0,  "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_blackcurrant",    "Chance": 6.0,  "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_death_cap",       "Chance": 2.0,  "Quantity": [1, 1] },
+      { "Card": "herbs_fungi_ginseng",         "Chance": 6.0,  "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
+      { "Card": "herbs_fungi_ginger",          "Chance": 5.0,  "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
+      { "Card": "herbs_fungi_wild_flowers",    "Chance": 8.0,  "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
+      { "Card": "herbs_fungi_morel_mushroom",  "Chance": 6.0,  "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
+      { "Card": "herbs_fungi_chanterelle",     "Chance": 6.0,  "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
+      { "Card": "herbs_fungi_reishi",          "Chance": 5.0,  "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
+      { "Card": "herbs_fungi_chicken_of_woods","Chance": 5.0,  "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
+      { "Card": "herbs_fungi_lions_mane",      "Chance": 4.0,  "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
+      { "Card": "herbs_fungi_black_trumpet",   "Chance": 5.0,  "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
+      { "Card": "herbs_fungi_blackcurrant",    "Chance": 6.0,  "Quantity": [1, 1], "Seasons": ["Summer"] },
+      { "Card": "herbs_fungi_death_cap",       "Chance": 2.0,  "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
       { "Card": "cmcHollowSage",               "Chance": 5.0,  "Quantity": [1, 1] }
     ]
   },
@@ -126,13 +126,13 @@
     "Action": "Forage",
     "ActionMode": "contains",
     "Drops": [
-      { "Card": "herbs_fungi_ginseng",    "Chance": 6.0,  "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_ginger",     "Chance": 5.0,  "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_yarrow",     "Chance": 6.0,  "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_hemp_seeds", "Chance": 6.0,  "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_chanterelle","Chance": 5.0,  "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_cloudberry", "Chance": 5.0,  "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_lingonberry","Chance": 5.0,  "Quantity": [1, 1] }
+      { "Card": "herbs_fungi_ginseng",    "Chance": 6.0,  "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
+      { "Card": "herbs_fungi_ginger",     "Chance": 5.0,  "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
+      { "Card": "herbs_fungi_yarrow",     "Chance": 6.0,  "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
+      { "Card": "herbs_fungi_hemp_seeds", "Chance": 6.0,  "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
+      { "Card": "herbs_fungi_chanterelle","Chance": 5.0,  "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
+      { "Card": "herbs_fungi_cloudberry", "Chance": 5.0,  "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
+      { "Card": "herbs_fungi_lingonberry","Chance": 5.0,  "Quantity": [1, 1], "Seasons": ["Summer", "Autumn"] }
     ]
   },
   {
@@ -140,14 +140,14 @@
     "Action": "Forage",
     "ActionMode": "contains",
     "Drops": [
-      { "Card": "herbs_fungi_ginseng",       "Chance": 6.0,  "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_ginger",        "Chance": 5.0,  "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_wild_flowers",  "Chance": 10.0, "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_chamomile",     "Chance": 8.0,  "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_hemp_seeds",    "Chance": 6.0,  "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_morel_mushroom","Chance": 5.0,  "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_chanterelle",   "Chance": 5.0,  "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_blackcurrant",  "Chance": 5.0,  "Quantity": [1, 1] }
+      { "Card": "herbs_fungi_ginseng",       "Chance": 6.0,  "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
+      { "Card": "herbs_fungi_ginger",        "Chance": 5.0,  "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
+      { "Card": "herbs_fungi_wild_flowers",  "Chance": 10.0, "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
+      { "Card": "herbs_fungi_chamomile",     "Chance": 8.0,  "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
+      { "Card": "herbs_fungi_hemp_seeds",    "Chance": 6.0,  "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
+      { "Card": "herbs_fungi_morel_mushroom","Chance": 5.0,  "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
+      { "Card": "herbs_fungi_chanterelle",   "Chance": 5.0,  "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
+      { "Card": "herbs_fungi_blackcurrant",  "Chance": 5.0,  "Quantity": [1, 1], "Seasons": ["Summer"] }
     ]
   },
   {
@@ -155,14 +155,14 @@
     "Action": "Forage",
     "ActionMode": "contains",
     "Drops": [
-      { "Card": "herbs_fungi_ginseng",         "Chance": 6.0,  "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_ginger",          "Chance": 5.0,  "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_common_plantain", "Chance": 6.0,  "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_puffball",        "Chance": 6.0,  "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_hemp_seeds",      "Chance": 5.0,  "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_truffle",         "Chance": 4.0,  "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_lingonberry",     "Chance": 5.0,  "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_cloudberry",      "Chance": 4.0,  "Quantity": [1, 1] }
+      { "Card": "herbs_fungi_ginseng",         "Chance": 6.0,  "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
+      { "Card": "herbs_fungi_ginger",          "Chance": 5.0,  "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
+      { "Card": "herbs_fungi_common_plantain", "Chance": 6.0,  "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
+      { "Card": "herbs_fungi_puffball",        "Chance": 6.0,  "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
+      { "Card": "herbs_fungi_hemp_seeds",      "Chance": 5.0,  "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
+      { "Card": "herbs_fungi_truffle",         "Chance": 4.0,  "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
+      { "Card": "herbs_fungi_lingonberry",     "Chance": 5.0,  "Quantity": [1, 1], "Seasons": ["Summer", "Autumn"] },
+      { "Card": "herbs_fungi_cloudberry",      "Chance": 4.0,  "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] }
     ]
   },
   {
@@ -183,30 +183,30 @@
       { "Card": "5ad63f32ed767c64190a64d79841d023", "Chance": 2.0, "Quantity": [1, 1] },
       { "Card": "554e6bf7267da2a44b98109c7fd7d7dc", "Chance": 1.5, "Quantity": [1, 1] },
 
-      { "Card": "herbs_fungi_shiitake", "Chance": 8.0, "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_chanterelle", "Chance": 8.0, "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_morel_mushroom", "Chance": 8.0, "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_dandelion", "Chance": 8.0, "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_puffball", "Chance": 6.0, "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_chicken_of_woods", "Chance": 6.0, "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_black_trumpet", "Chance": 6.0, "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_yarrow", "Chance": 6.0, "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_chamomile", "Chance": 6.0, "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_common_plantain", "Chance": 6.0, "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_wild_flowers", "Chance": 6.0, "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_blackcurrant", "Chance": 6.0, "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_redcurrant", "Chance": 6.0, "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_reishi", "Chance": 5.0, "Quantity": [1, 1] },
+      { "Card": "herbs_fungi_shiitake", "Chance": 8.0, "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
+      { "Card": "herbs_fungi_chanterelle", "Chance": 8.0, "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
+      { "Card": "herbs_fungi_morel_mushroom", "Chance": 8.0, "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
+      { "Card": "herbs_fungi_dandelion", "Chance": 8.0, "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
+      { "Card": "herbs_fungi_puffball", "Chance": 6.0, "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
+      { "Card": "herbs_fungi_chicken_of_woods", "Chance": 6.0, "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
+      { "Card": "herbs_fungi_black_trumpet", "Chance": 6.0, "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
+      { "Card": "herbs_fungi_yarrow", "Chance": 6.0, "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
+      { "Card": "herbs_fungi_chamomile", "Chance": 6.0, "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
+      { "Card": "herbs_fungi_common_plantain", "Chance": 6.0, "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
+      { "Card": "herbs_fungi_wild_flowers", "Chance": 6.0, "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
+      { "Card": "herbs_fungi_blackcurrant", "Chance": 6.0, "Quantity": [1, 1], "Seasons": ["Summer"] },
+      { "Card": "herbs_fungi_redcurrant", "Chance": 6.0, "Quantity": [1, 1], "Seasons": ["Summer"] },
+      { "Card": "herbs_fungi_reishi", "Chance": 5.0, "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
       { "Card": "herbs_fungi_king_oyster", "Chance": 5.0, "Quantity": [1, 1] },
       { "Card": "herbs_fungi_golden_oyster", "Chance": 5.0, "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_lions_mane", "Chance": 5.0, "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_ginseng", "Chance": 10.0, "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_ginger", "Chance": 5.0, "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_lingonberry", "Chance": 5.0, "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_hemp_seeds", "Chance": 5.0, "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_cloudberry", "Chance": 4.0, "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_death_cap", "Chance": 3.0, "Quantity": [1, 1] },
-      { "Card": "herbs_fungi_truffle", "Chance": 3.0, "Quantity": [1, 1] },
+      { "Card": "herbs_fungi_lions_mane", "Chance": 5.0, "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
+      { "Card": "herbs_fungi_ginseng", "Chance": 10.0, "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
+      { "Card": "herbs_fungi_ginger", "Chance": 5.0, "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
+      { "Card": "herbs_fungi_lingonberry", "Chance": 5.0, "Quantity": [1, 1], "Seasons": ["Summer", "Autumn"] },
+      { "Card": "herbs_fungi_hemp_seeds", "Chance": 5.0, "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
+      { "Card": "herbs_fungi_cloudberry", "Chance": 4.0, "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
+      { "Card": "herbs_fungi_death_cap", "Chance": 3.0, "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
+      { "Card": "herbs_fungi_truffle", "Chance": 3.0, "Quantity": [1, 1], "Seasons": ["Spring", "Summer", "Autumn"] },
 
       { "Card": "cmcSilverwortBlossom", "Chance": 6.0, "Quantity": [1, 1] },
       { "Card": "cmcHollowSage", "Chance": 6.0, "Quantity": [1, 1] }

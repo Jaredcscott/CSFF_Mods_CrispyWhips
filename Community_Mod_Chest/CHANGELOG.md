@@ -5,6 +5,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [1.70.4] - 2026-11-22
+
+### Fixed
+
+- **With Herbs and Fungi installed, its plants keep their seasons at the village and in the Foraging Forest.** Foraging at this mod's places (the Village, the Village Farm, the Village Path, the Highland Pines, the Pine Trail, the Clay Shoal, the Sodden Hollow, the Moss-Grown Clearing, Hunter's Crossing, the Stillwater Meadow, the Sett Warren and the Foraging Forest) found every Herbs and Fungi herb, mushroom and berry all year, winter included, while the same plants were seasonal everywhere else and the Botanical Field Guide says they are never found in winter. Each now follows its Herbs and Fungi season: most from spring to autumn, Blackcurrants and Redcurrants in summer, Lingonberries in summer and autumn. King Oyster and Golden Oyster are still found all year. Reported by Banana Monk on Discord (2026-11-20, morels in the middle of winter). The chances are unchanged, and this mod's own plants are untouched.
+- Technical: 107 of the 109 `herbs_fungi_*` rows in `DropInjections.json` gain the `Seasons` list their card has in `HerbsAndFungi/DropInjections.json`. Gate: `Development_Tools/Tests/HerbsAndFungi-ForageSeasons.Tests.ps1` reads this file's Herbs and Fungi rows against the same season register (red on the 1.70.3 file: all 107).
+
 ## [1.70.3] - 2026-11-18
 
 ### Fixed
