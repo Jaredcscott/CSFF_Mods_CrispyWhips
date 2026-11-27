@@ -30,7 +30,7 @@
       "name": "Medicinal Herbs and Wild Flowers",
       "summary": "Chamomile, Dandelion, Ginseng, Yarrow, Common Plantain and Ginger (fresh, dried, ground) with their garden plants, Wild Flowers and the Flower Garland.",
       "paths": ["CardData/Item/Chamomile*", "CardData/Item/Dandelion*", "CardData/Item/Ginseng*", "CardData/Item/DriedGinseng.json", "CardData/Item/Yarrow*",
-                "CardData/Item/CommonPlantain*", "CardData/Item/Ginger*", "CardData/Item/DriedGinger.json", "CardData/Liquid/LQ_GinsengGround.json", "CardData/Liquid/LQ_YarrowGround.json", "GameSourceModify/5a8bc3ef47ca9484082a804d2e8decc0.json",
+                "CardData/Item/CommonPlantain*", "CardData/Item/Ginger*", "CardData/Item/DriedGinger.json", "CardData/Liquid/LQ_GinsengGround.json", "CardData/Liquid/LQ_YarrowGround.json", "GameSourceModify/5a8bc3ef47ca9484082a804d2e8decc0.json", "GameSourceModify/GingerEffect_HighDoseRates.json",
                 "CardData/Location/ChamomilePlant*", "CardData/Location/DandelionPlant*", "CardData/Location/GinsengPlant*", "CardData/Location/YarrowPlant*", "CardData/Location/PlantainPlant*",
                 "CardData/Blueprint/Bp_ChamomilePlant.json", "CardData/Blueprint/Bp_DandelionPlant.json", "CardData/Blueprint/Bp_GinsengPlant.json", "CardData/Blueprint/Bp_YarrowPlant.json", "CardData/Blueprint/Bp_PlantainPlant.json",
                 "CardData/**/*WildFlowers*", "CardData/**/*FlowerGarland*"]
