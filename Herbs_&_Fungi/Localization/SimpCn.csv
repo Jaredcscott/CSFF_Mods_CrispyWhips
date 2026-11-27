@@ -582,18 +582,18 @@ herbsfungiginger_SpoilageTime_Spoiled,The ginger has spoiled.,生姜变质了。
 herbsfungiginger_Cut,Cut,切
 herbsfungiginger_Cut_Desc,"Slice the ginger root into thin pieces, ready to be dried.",将生姜根切成薄片，准备干燥。
 herbsfungigingercut_CardName,Cut Ginger,切生姜
-herbsfungigingercut_CardDescription,"Fresh ginger that has been sliced into thin pieces. Ready to be dried for long-term preservation. Eating it gives the vanilla Ginger status (Small Dose): Pain drops, Courage, Appetite and the immune system rise, for a few hours.",切成薄片的新鲜生姜。可以干燥以长期保存。食用后获得原版“生姜”状态（小剂量）：疼痛减轻，勇气、食欲和免疫力提高，持续数小时。
+herbsfungigingercut_CardDescription,"Fresh ginger that has been sliced into thin pieces. Ready to be dried for long-term preservation. Each piece eaten adds 12 to the Ginger status, which falls by 4 an hour; three pieces make a High Dose. Small Dose: Pain -25; Courage, Appetite and Immune System +50; Wakefulness drains slower, Nausea eases, stool firms, and tiredness of one kind of food wears off faster. High Dose doubles the Pain, Courage, Immune System and stool effects.",切成薄片的新鲜生姜。可以干燥以长期保存。每吃一片，“生姜”状态增加12，每小时下降4；吃三片即达到大剂量。小剂量：疼痛-25；勇气、食欲和免疫力+50；清醒度下降变慢，恶心减轻，大便变硬，对同一类食物的腻烦消退更快。大剂量使疼痛、勇气、免疫力和大便效果加倍。
 herbsfungigingercut_Eat,Eat,吃
 herbsfungigingercut_Eat_Desc,Chew the cut ginger pieces. Spicy and warming.,嚼切好的生姜片。辛辣温暖。
 herbsfungigingercut_SpoilageTime_StatName,Spoilage,腐败
 herbsfungigingercut_SpoilageTime_Spoiled,The cut ginger has spoiled.,切好的生姜变质了。
 herbsfungigingercut_UsageDurability_Dried,The cut ginger has dried properly.,切好的生姜已适当干燥。
 herbsfungidriedginger_CardName,Dried Ginger,干生姜
-herbsfungidriedginger_CardDescription,"Dried ginger root. More concentrated flavor and medicinal properties. Keeps indefinitely. Eating it gives the vanilla Ginger status (Small Dose): Pain drops, Courage, Appetite and the immune system rise, for a few hours.",干生姜根。味道和药用特性更浓。无限期保存。食用后获得原版“生姜”状态（小剂量）：疼痛减轻，勇气、食欲和免疫力提高，持续数小时。
+herbsfungidriedginger_CardDescription,"Dried ginger root. More concentrated flavor and medicinal properties. Keeps about five weeks. Each piece eaten adds 16 to the Ginger status, which falls by 4 an hour; two pieces make a High Dose. Small Dose: Pain -25; Courage, Appetite and Immune System +50; Wakefulness drains slower, Nausea eases, stool firms, and tiredness of one kind of food wears off faster. High Dose doubles the Pain, Courage, Immune System and stool effects.",干生姜根。味道和药用特性更浓。约可保存五周。每吃一块，“生姜”状态增加16，每小时下降4；吃两块即达到大剂量。小剂量：疼痛-25；勇气、食欲和免疫力+50；清醒度下降变慢，恶心减轻，大便变硬，对同一类食物的腻烦消退更快。大剂量使疼痛、勇气、免疫力和大便效果加倍。
 herbsfungidriedginger_Eat,Eat,吃
 herbsfungidriedginger_Eat_Desc,Chew the dried ginger. Concentrated flavor and warmth.,嚼干生姜。浓缩的味道和温暖。
 Herbs_And_Fungi_Bp_OilPressSeeds_CardName,Press Hemp Seeds,压榨大麻籽
-Herbs_And_Fungi_Bp_OilPressSeeds_CardDescription,Crush 3 hemp seeds in the press and collect in a clay bowl to extract hemp seed oil.,在压榨机中压碎3粒大麻籽并用陶碗盛装以提取大麻籽油。
+Herbs_And_Fungi_Bp_OilPressSeeds_CardDescription,Crush 3 hemp seeds in the press and collect in a clay bowl to extract hemp seed oil. The pressed seed comes out as a Hemp Seed Cake.,在压榨机中压碎3粒大麻籽并用陶碗盛装以提取大麻籽油。压过的籽渣会成为一块大麻籽饼。
 Herbs_And_Fungi_Bp_OilPressTruffle_CardName,Press Truffle,压榨松露
 Herbs_And_Fungi_Bp_OilPressTruffle_CardDescription,Press 1 fresh truffle into an empty clay bowl to produce 1 bowl of aromatic truffle oil.,将1个新鲜松露压入一个空陶碗中以生产1碗芳香松露油。
 Herbs_And_Fungi_OilPress_PickUp_ActionName,Pick Up,拾起
@@ -1225,9 +1225,9 @@ Herbs_And_Fungi_HempSeedsRoasted_SpoilageTime_OnFull_ActionDescription,Roasted H
 Herbs_And_Fungi_HempSeeds_CardDescription,"Nutritious seeds from hemp plants. Can be eaten raw, pressed for oil, or planted to grow hemp fiber.",大麻植株上的营养种子。可生吃、压榨成油，或种植培育大麻纤维。
 Herbs_And_Fungi_HempSeeds_CardHelpSection,"<b>Found:</b> Character creation perk. 
 
-<b>Uses:</b> Food source, oil production, fiber cultivation.","<b>获取：</b>角色创建特权。
+<b>Uses:</b> Food source, oil production, fiber cultivation, and hen feed: drag them onto a Chicken with <b>Feed Hemp</b> and her Hemp Diet rises by 25. At 50 or more she lays a Hemp Egg into a Nesting Box.","<b>获取：</b>角色创建特权。
 
-<b>用途：</b>食物来源、榨油和纤维种植。"
+<b>用途：</b>食物来源、榨油、纤维种植，也可作鸡饲料：拖到母鸡身上执行<b>喂大麻饲料</b>，她的“大麻饲喂”增加25。达到50或以上时，她会在巢盒里下大麻蛋。"
 Herbs_And_Fungi_HempSeeds_CardInteractions_Add_ActionDescription,Plant a single hemp seed in a garden plot to grow an individual plant.,在花园地块中种下一颗大麻种子以种植单株植物。
 Herbs_And_Fungi_HempSeeds_CardInteractions_Add_ActionName,Add,添加
 Herbs_And_Fungi_HempSeeds_CardInteractions_Plant_ActionDescription,Plant 4 hemp seeds in a tilled field to start growing a hemp crop.,在耕地中种下4颗大麻种子以开始种植大麻作物。
@@ -4547,3 +4547,54 @@ herbsfungishiitakedried_SpecialDurability4_CardStatName,Boil,烹煮
 Herbs_And_Fungi_PowderLiquid_TakeOut_ActionName,Take Out,取出
 Herbs_And_Fungi_PowderLiquid_TakeOut10_ActionName,Take Out 10,拿出10份
 Herbs_And_Fungi_PowderLiquid_CardDescription,Loose powder held in a pouch or jar. Take it out to use it.,装在袋子或罐子里的散粉。取出后即可使用。
+Herbs_And_Fungi_HempEgg_CardName,Hemp Egg,大麻蛋
+Herbs_And_Fungi_HempEgg_CardDescription,"Laid by a hen raised on hemp seed. Richer than a plain egg, and it would taste better cooked.",以大麻籽喂养的母鸡下的蛋。比普通鸡蛋更有营养，煮熟了味道会更好。
+Herbs_And_Fungi_HempEgg_CardHelpSection,"<b>Laid by:</b> a Chicken whose Hemp Diet reads 50 or more when her egg is ready, into a Nesting Box. Raise her Hemp Diet by dragging Hemp Seeds or a Hemp Seed Cake onto her.
+
+<b>Uses:</b> Eat it raw, roast it or boil it. It gives half again the calories of a Chicken Egg, plus vitamins, and it hatches like a Chicken Egg. Bread dough and pies still take only a plain Chicken Egg.","<b>来源：</b>当母鸡的蛋长成时，若其“大麻饲喂”达到50或以上，就会在巢盒里下这种蛋。把大麻种子或大麻籽饼拖到母鸡身上可提高“大麻饲喂”。
+
+<b>用途：</b>可生吃、烤制或水煮。热量比普通鸡蛋多一半，还含有维生素，也能像鸡蛋一样孵化。面团和馅饼仍然只能使用普通鸡蛋。"
+Herbs_And_Fungi_HempEgg_SpoilageTime_CardStatName,Spoilage,变质
+Herbs_And_Fungi_HempEgg_SpoilageTime_OnFull_ActionDescription,Hemp Egg Spoiled!,大麻蛋变质了！
+Herbs_And_Fungi_HempEgg_UsageDurability_CardStatName,Freshness,新鲜度
+Herbs_And_Fungi_HempEgg_FuelCapacity_CardStatName,Fertile,受精
+Herbs_And_Fungi_HempEgg_Progress_CardStatName,Hatch Progress,孵化进度
+Herbs_And_Fungi_HempEgg_SpecialDurability1_CardStatName,Cook,烹饪
+Herbs_And_Fungi_HempEgg_SpecialDurability2_CardStatName,Quality,品质
+Herbs_And_Fungi_HempEgg_SpecialDurability4_CardStatName,Boil,烹煮
+Herbs_And_Fungi_HempEgg_DismantleActions_Eat_ActionName,Eat,吃掉
+Herbs_And_Fungi_HempEggRoasted_CardName,Roasted Hemp Egg,烤大麻蛋
+Herbs_And_Fungi_HempEggRoasted_CardDescription,A rich and tasty egg from a hemp-fed hen.,大麻喂养的母鸡下的蛋，浓郁又美味。
+Herbs_And_Fungi_HempEggRoasted_SpoilageTime_CardStatName,Spoilage,变质
+Herbs_And_Fungi_HempEggRoasted_SpoilageTime_OnFull_ActionDescription,Hemp Egg Spoiled!,大麻蛋变质了！
+Herbs_And_Fungi_HempEggRoasted_FuelCapacity_CardStatName,Temperature,温度
+Herbs_And_Fungi_HempEggRoasted_SpecialDurability1_CardStatName,Burned,烤焦的
+Herbs_And_Fungi_HempEggRoasted_SpecialDurability2_CardStatName,Quality,品质
+Herbs_And_Fungi_HempEggRoasted_SpecialDurability4_CardStatName,Boil,烹煮
+Herbs_And_Fungi_HempEggRoasted_DismantleActions_Eat_ActionName,Eat,吃掉
+Herbs_And_Fungi_HempEggBoiled_CardName,Boiled Hemp Egg,煮大麻蛋
+Herbs_And_Fungi_HempEggBoiled_CardDescription,Boiled and tasty. The yolk is a deep gold.,煮熟的美味蛋，蛋黄呈深金色。
+Herbs_And_Fungi_HempEggBoiled_SpoilageTime_CardStatName,Spoilage,变质
+Herbs_And_Fungi_HempEggBoiled_SpoilageTime_OnFull_ActionDescription,Hemp Egg Spoiled!,大麻蛋变质了！
+Herbs_And_Fungi_HempEggBoiled_FuelCapacity_CardStatName,Temperature,温度
+Herbs_And_Fungi_HempEggBoiled_SpecialDurability2_CardStatName,Quality,品质
+Herbs_And_Fungi_HempEggBoiled_SpecialDurability4_CardStatName,Boil,烹煮
+Herbs_And_Fungi_HempEggBoiled_DismantleActions_Eat_ActionName,Eat,吃掉
+Herbs_And_Fungi_HempSeedCake_FeedHemp_ActionName,Feed Hemp,喂大麻饲料
+Herbs_And_Fungi_HempSeedCake_FeedHemp_ActionDescription,Feed it to the hen. Once enough of her feed is hemp she lays Hemp Eggs.,把它喂给母鸡。当她的饲料里大麻足够多时，她就会下大麻蛋。
+Herbs_And_Fungi_HempSeedCake_FeedHemp_FailMessage,She has had her fill of hemp for now.,她暂时吃够大麻了。
+Herbs_And_Fungi_HempSeedCake_CardName,Hemp Seed Cake,大麻籽饼
+Herbs_And_Fungi_HempSeedCake_CardDescription,"The pressed hemp seed left in the bag after the oil is out, packed into a dry, oily cake. Hens thrive on it, and it crumbles into a placed Dry Fodder for the cattle.",榨完油后留在榨袋里的大麻籽，压成一块干而带油的饼。母鸡很爱吃，也可以掰碎放进已放置的干草料里喂牛。
+Herbs_And_Fungi_HempSeedCake_CardHelpSection,"<b>Made by:</b> pressing Hemp Seeds on a placed Oil Press, beside the Hemp Seed Oil.
+
+<b>Uses:</b> Drag it onto a Chicken with <b>Feed Hemp</b>: her Hemp Diet rises by 35 and the cake is used up. At 50 or more she lays a Hemp Egg into a Nesting Box in place of a Chicken Egg. Or drag it onto a placed Dry Fodder with <b>Add to Fodder</b>: the fodder gains 6 Amount and 25 Nutrition (Amount stops at 12, Nutrition at 100) and the cake is used up.","<b>制作：</b>在已放置的榨油机上压榨大麻种子时，与大麻籽油一同得到。
+
+<b>用途：</b>用<b>喂大麻饲料</b>把它拖到母鸡身上：她的“大麻饲喂”增加35，饼会被用掉。达到50或以上时，她会在巢盒里下大麻蛋而不是普通鸡蛋。也可以用<b>加入草料</b>把它拖到已放置的干草料上：草料的份量增加6、营养增加25（份量最多12，营养最多100），饼会被用掉。"
+Herbs_And_Fungi_HempSeedCake_SpoilageTime_CardStatName,Spoilage,腐坏
+Herbs_And_Fungi_HempSeedCake_SpoilageTime_OnFull_ActionDescription,Hemp Seed Cake Spoiled!,大麻籽饼腐坏了！
+Herbs_And_Fungi_HempSeedCake_AddToFodder_ActionName,Add to Fodder,加入草料
+Herbs_And_Fungi_HempSeedCake_AddToFodder_ActionDescription,Crumble the cake into the fodder for the cattle.,把饼掰碎放进草料里喂牛。
+Herbs_And_Fungi_Chicken_HempDiet_CardStatName,Hemp Diet,大麻饲喂
+Herbs_And_Fungi_HempSeeds_FeedHemp_ActionName,Feed Hemp,喂大麻饲料
+Herbs_And_Fungi_HempSeeds_FeedHemp_ActionDescription,Feed it to the hen. Once enough of her feed is hemp she lays Hemp Eggs.,把它喂给母鸡。当她的饲料里大麻足够多时，她就会下大麻蛋。
+Herbs_And_Fungi_HempSeeds_FeedHemp_FailMessage,She has had her fill of hemp for now.,她暂时吃够大麻了。

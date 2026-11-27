@@ -5,6 +5,39 @@ All notable changes to this mod. Dates are release dates.
 ---
 
 
+## [1.14.24] - 2026-11-26
+
+Three reports by Banana Monk on Discord (2026-11-26).
+
+### Fixed
+
+- **Ginger at High Dose is no longer weaker than at Small Dose.** The base game's Ginger status, which only this mod's Cut and Dried Ginger give, makes you tire of one kind of food more slowly: each food Saturation falls 1 a tick faster at Small Dose, but at High Dose the base game wrote "somewhere from 1 to nothing", half as strong on average. High Dose now matches Small Dose there; its Pain, Courage, Immune System and stool effects were already twice Small Dose's.
+- **The Cut Ginger and Dried Ginger descriptions are true now.** Dried Ginger said it keeps indefinitely; it spoils in about five weeks. Both now say what a piece adds to the Ginger status (Cut 12, Dried 16), that it falls by 4 an hour, how many pieces make a High Dose (three Cut, two Dried) and what both stages do.
+- **Camas Bulb has a picture of its own.** It showed the base game's Wild Garlic.
+- Technical: `GameSourceModify/GingerEffect_HighDoseRates.json` patches the base-game stat by index (`StatusesWarpData` and `EffectsOnStatsWarpData`, WarpType 5): High Dose `EffectsOnStats` 7 to 24, base-game `RateModifier` -1 to 0, become -1 to -1, the lower bound the base game wrote; 10 of those 18 entries name a food Saturation and 8 name no stat in the base game either. `HF_CamasBulb.png` is generated (OpenArt nano-banana-2, base-game root pictures as style references, `.art/HF_CamasBulb.json`). Gate `Development_Tools/Tests/HerbsAndFungi-GingerDose.Tests.ps1` (7 tests) re-reads the base-game entries, checks the patch entry by entry and checks every number in both descriptions against the cards and the stat, each rule with planted breaks; watched red on the 1.14.23 files. The Chinese descriptions are agent-written, not reviewed by a native speaker. Not seen in a running game: the patch taking effect, the new descriptions on screen and the picture (tracker row T2.2238).
+
+### Changed
+
+- Technical: the Hemp Eggs entry of `Features.json` now names its tracker row, T2.2236 (filed, pending), where it said no tracker row was recorded. Nothing in the game changes.
+
+## [1.14.23] - 2026-11-22
+
+### Added
+
+Suggested by SimplySomebody on Discord (2026-11-21), from the real finding that hens fed hemp seed cake lay richer eggs.
+
+- **Hens fed on hemp lay Hemp Eggs.** Drag Hemp Seeds or a Hemp Seed Cake onto a Chicken (**Feed Hemp**). She gains a **Hemp Diet** bar: Hemp Seeds add 25, a Hemp Seed Cake adds 35, and it falls by about 24 a day. If it reads 50 or more when her egg is ready, she lays a **Hemp Egg** into the Nesting Box in place of a Chicken Egg. She refuses more hemp while the bar is above 80. Feeding hemp also fills her Satiation a little (2 for seeds, 3 for a cake); it does not raise Happiness or Trust, and it needs no hunger. Only the hen has the bar: a Cock, a chick and partridges are unchanged.
+- **Hemp Egg.** 12 Stomach Calories where a Chicken Egg gives 8, and 12 Stomach Vitamins where a Chicken Egg gives none; everything else matches a Chicken Egg. It roasts in a fire into a **Roasted Hemp Egg** and boils into a **Boiled Hemp Egg**, and both keep the extra calories and the vitamins. Beside a Cock it turns fertile in the Nesting Box and hatches a chick, as a Chicken Egg does. The raw egg trades for 15 (Chicken Egg 10). The roasted and the boiled egg are Partner food like the base game's cooked eggs; the raw one is not, as a raw Chicken Egg is not.
+- **Hemp Seed Cake.** Pressing Hemp Seeds on the Oil Press now leaves a Hemp Seed Cake beside the Hemp Seed Oil. Feed it to a hen, or crumble it into a placed Dry Fodder exactly as a Linseed Cake (**Add to Fodder**: 6 Amount and 25 Nutrition).
+- What a Hemp Egg does not do: recipes of the base game that name the Chicken Egg itself (bread dough and pies, for example) do not take a Hemp Egg.
+- Technical: no code. `GameSourceModify/e87ae2eade4a9664fb3bb2f3b2585b89.json` switches on the base-game hen's unused `SpecialDurability4` as Hemp Diet (max 100, `RatePerDaytimePoint` -0.25, hidden at 0). `GameSourceModify/bc052eb56bfef764782f7cd7d90a88ea.json` gives the base-game Nesting Box a `SpecialDurability3` "Hemp Egg Ready" whose OnFull drops `herbs_fungi_hemp_egg` inside the box, appends (`DurabilityTransferEffectsWarpType` 4) a transfer effect that takes the finished egg of a hen at Hemp Diet 50 to 100, and appends the Hemp Egg to the box's `InventoryFilter.CardFilters`. `GameSourceModify/NestingBox_PlainEggBelowHempDiet.json` narrows the base game's own "Chicken Lays an Egg" effect (index 1, WarpType 5) to a Hemp Diet of 0 to 49.9, so one finished egg can never make two eggs. New cards `HempEgg.json`, `HempEggRoasted.json`, `HempEggBoiled.json` (the base game's three chicken egg cards with their own ids) and `HempSeedCake.json`; **Feed Hemp** is a `WorksInverted` card interaction on `HempSeeds.json` and `HempSeedCake.json` aimed at the hen card; `Bp_OilPressSeeds.json` gains the cake as a second result. Not patched: the base game's dough and pie interactions and `LQ_Water`'s "Absorb Egg Chicken" effect, which name the three chicken egg ids. All of it is written by `Development_Tools/HerbsAndFungi/derive_hemp_egg.py`, which holds the numbers and stops if a game update changes the cards it copies.
+- Pictures: `HF_HempEgg.png` is the base game's own chicken egg sprite recoloured pale olive green, and `HF_HempSeedCake.png` is this mod's Linseed Cake recoloured (`.art/make_hemp_egg_art.py`); nothing was generated.
+- Checked: gate `Development_Tools/Tests/HerbsAndFungi-HempEgg.Tests.ps1` (27 checks, 24 of them planted breaks). Played on a test rig through `TestHarness/client/scenarios/HF/` scenario `T2.2237_hf_hemp_egg_from_hemp_fed_hen` (138 steps green, 2026-11-22): feeding, the refusal above 80, a fed and an unfed hen laying one Hemp Egg and one Chicken Egg into the same box, the threshold either side of 50, the box still taking Chicken Eggs, fertilising beside a Cock, eating, roasting in a lit Campfire, the press, and a fresh Hemp Flower spoiling into Rotten Remains. Not played: boiling in real water (the Boil bar was set by hand), a full hatch (it starts; the 7 days were not waited out), a Partner eating a cooked Hemp Egg, and the Chinese text on screen. The Chinese rows are agent-written, not reviewed by a native speaker.
+
+### Fixed
+
+- **A fresh Hemp Flower that spoils now leaves Rotten Remains.** It used to vanish with nothing left behind, unlike this mod's other perishables. Played on a test rig (T2.2237).
+
 ## [1.14.22] - 2026-11-22
 
 ### Fixed

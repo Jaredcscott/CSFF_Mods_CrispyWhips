@@ -9,7 +9,7 @@
     "CardDescription": {
         "ParentObjectID": "herbs_fungi_dried_ginger",
         "LocalizationKey": "herbsfungidriedginger_CardDescription",
-        "DefaultText": "Dried ginger root. More concentrated flavor and medicinal properties. Keeps indefinitely. Eating it gives the vanilla Ginger status (Small Dose): Pain drops, Courage, Appetite and the immune system rise, for a few hours."
+        "DefaultText": "Dried ginger root. More concentrated flavor and medicinal properties. Keeps about five weeks. Each piece eaten adds 16 to the Ginger status, which falls by 4 an hour; two pieces make a High Dose. Small Dose: Pain -25; Courage, Appetite and Immune System +50; Wakefulness drains slower, Nausea eases, stool firms, and tiredness of one kind of food wears off faster. High Dose doubles the Pain, Courage, Immune System and stool effects."
     },
     "CardType": 0,
     "CardTagsWarpData": [

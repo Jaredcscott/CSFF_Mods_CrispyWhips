@@ -1,0 +1,15 @@
+{
+    "UniqueID": "bc052eb56bfef764782f7cd7d90a88ea",
+    "DurabilityTransferEffectsWarpData": [
+        {},
+        {
+            "TargetConditions": {
+                "Special4Range": {
+                    "x": 0.0,
+                    "y": 49.9
+                }
+            }
+        }
+    ],
+    "DurabilityTransferEffectsWarpType": 5
+}

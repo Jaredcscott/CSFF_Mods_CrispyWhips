@@ -71,8 +71,10 @@
     {
       "id": "hemp",
       "name": "Hemp, Paper and the Herb Pipe",
-      "summary": "Hemp field and plant, seeds, stalks, flower, butter, pulp and seed oil, hemp paper, and the Herb Pipe with its four loads.",
-      "paths": ["CardData/**/Hemp*", "CardData/**/Bp_Hemp*", "CardData/Liquid/LQ_HempFlowerPowder.json", "SpiceTag/Spice_Hemp*", "CardData/**/*HerbPipe*", "CardData/Item/Paper.json", "CardData/Blueprint/Bp_Paper.json"]
+      "summary": "Hemp field and plant, seeds, stalks, flower, butter, pulp and seed oil, hemp paper, the Herb Pipe with its four loads, and hemp eggs: the Hemp Diet stat on the base game's hen, the two Nesting Box patches, the Hemp Egg with its roasted and boiled forms, and the Hemp Seed Cake.",
+      "paths": ["CardData/**/Hemp*", "CardData/**/Bp_Hemp*", "CardData/Liquid/LQ_HempFlowerPowder.json", "SpiceTag/Spice_Hemp*", "CardData/**/*HerbPipe*", "CardData/Item/Paper.json", "CardData/Blueprint/Bp_Paper.json",
+                "GameSourceModify/e87ae2eade4a9664fb3bb2f3b2585b89.json", "GameSourceModify/bc052eb56bfef764782f7cd7d90a88ea.json",
+                "GameSourceModify/NestingBox_PlainEggBelowHempDiet.json", ".art/HF_HempEgg.json", ".art/HF_HempSeedCake.json", ".art/make_hemp_egg_art.py"]
     },
     {
       "id": "peanut",

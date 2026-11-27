@@ -304,7 +304,7 @@ Drag the ingredient onto the placed Oil Press to see and start the recipe:
 
 | Ingredient | Output |
 |------------|--------|
-| Hemp Seeds | Hemp Seed Oil |
+| Hemp Seeds | Hemp Seed Oil, plus a Hemp Seed Cake |
 | Truffle | Truffle Oil |
 | Fairyweed | Fairyweed Herbal Oil |
 | Appleweed | Appleweed Herbal Oil |
@@ -320,6 +320,10 @@ Drag the ingredient onto the placed Oil Press to see and start the recipe:
 Every pressing also takes a Clay Bowl.
 
 **Linseed Cake** - the pressed flax seed comes out as a cake beside the Linseed Oil. Drag it onto a placed Dry Fodder (Add to Fodder) and the fodder gains 6 Amount and 25 Nutrition, so your cattle eat longer and are better fed; Amount still stops at 12 and Nutrition at 100. Add it before the fodder runs out, because an empty fodder is gone. The numbers are starting values, not tuned, and it has not been checked in game.
+
+**Hemp Seed Cake** - pressing Hemp Seeds leaves a cake beside the Hemp Seed Oil. It goes into a placed Dry Fodder exactly as a Linseed Cake does (Add to Fodder: 6 Amount and 25 Nutrition), and it is the richest hen feed in this mod (below).
+
+**Hemp Eggs** - drag Hemp Seeds or a Hemp Seed Cake onto a Chicken and choose Feed Hemp. The hen gains a Hemp Diet bar, shown on her card once it is above 0: Hemp Seeds add 25 and a Hemp Seed Cake adds 35. The bar falls by about 24 a day, and she refuses more hemp while it is above 80. If it reads 50 or more at the moment her egg is ready, the egg she lays into the Nesting Box is a Hemp Egg in place of a Chicken Egg. Three Hemp Seeds or two cakes take a hen from nothing to well above 50, with most of a day to spare; after that one seed or one cake a day keeps her there. A Hemp Egg gives 12 Stomach Calories (a Chicken Egg gives 8) and 12 Stomach Vitamins (a Chicken Egg gives none). It roasts in a fire, boils, turns fertile beside a Cock and hatches a chick like a Chicken Egg. Bread dough and pies still take only a Chicken Egg.
 
 The Appleweed, Fairyweed, Frostleaf and Hemp herbal oils provide the same mood/relaxation effects as their pipe equivalents: an alternative for players who prefer not to smoke.
 

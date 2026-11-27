@@ -1,0 +1,14 @@
+{
+  "target": "HF_HempEgg.png",
+  "sourceCards": [
+    "CardData/Item/HempEgg.json",
+    "CardData/Item/HempEggRoasted.json",
+    "CardData/Item/HempEggBoiled.json"
+  ],
+  "kind": "egg (vanilla Egg_Chicken, shell recoloured pale olive green)",
+  "method": "HerbsAndFungi/.art/make_hemp_egg_art.py recolour() on the base game's Egg_Chicken sprite (hue turned, saturation cut, ink and cast shadow kept), framed by trim_card_art.trim(); no generation, no credits",
+  "looks": "pale olive green egg, vanilla shading and outline",
+  "credits": 0,
+  "generated": "2026-11-22",
+  "note": "One picture for the raw, roasted and boiled Hemp Egg, as the base game draws Egg_Chicken for all three Chicken Egg cards."
+}

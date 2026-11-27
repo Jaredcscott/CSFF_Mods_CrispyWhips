@@ -560,18 +560,18 @@ herbsfungiginger_SpoilageTime_Spoiled,The ginger has spoiled.
 herbsfungiginger_Cut,Cut
 herbsfungiginger_Cut_Desc,"Slice the ginger root into thin pieces, ready to be dried."
 herbsfungigingercut_CardName,Cut Ginger
-herbsfungigingercut_CardDescription,"Fresh ginger that has been sliced into thin pieces. Ready to be dried for long-term preservation. Eating it gives the vanilla Ginger status (Small Dose): Pain drops, Courage, Appetite and the immune system rise, for a few hours."
+herbsfungigingercut_CardDescription,"Fresh ginger that has been sliced into thin pieces. Ready to be dried for long-term preservation. Each piece eaten adds 12 to the Ginger status, which falls by 4 an hour; three pieces make a High Dose. Small Dose: Pain -25; Courage, Appetite and Immune System +50; Wakefulness drains slower, Nausea eases, stool firms, and tiredness of one kind of food wears off faster. High Dose doubles the Pain, Courage, Immune System and stool effects."
 herbsfungigingercut_Eat,Eat
 herbsfungigingercut_Eat_Desc,Chew the cut ginger pieces. Spicy and warming.
 herbsfungigingercut_SpoilageTime_StatName,Spoilage
 herbsfungigingercut_SpoilageTime_Spoiled,The cut ginger has spoiled.
 herbsfungigingercut_UsageDurability_Dried,The cut ginger has dried properly.
 herbsfungidriedginger_CardName,Dried Ginger
-herbsfungidriedginger_CardDescription,"Dried ginger root. More concentrated flavor and medicinal properties. Keeps indefinitely. Eating it gives the vanilla Ginger status (Small Dose): Pain drops, Courage, Appetite and the immune system rise, for a few hours."
+herbsfungidriedginger_CardDescription,"Dried ginger root. More concentrated flavor and medicinal properties. Keeps about five weeks. Each piece eaten adds 16 to the Ginger status, which falls by 4 an hour; two pieces make a High Dose. Small Dose: Pain -25; Courage, Appetite and Immune System +50; Wakefulness drains slower, Nausea eases, stool firms, and tiredness of one kind of food wears off faster. High Dose doubles the Pain, Courage, Immune System and stool effects."
 herbsfungidriedginger_Eat,Eat
 herbsfungidriedginger_Eat_Desc,Chew the dried ginger. Concentrated flavor and warmth.
 Herbs_And_Fungi_Bp_OilPressSeeds_CardName,Press Hemp Seeds
-Herbs_And_Fungi_Bp_OilPressSeeds_CardDescription,Crush 3 hemp seeds in the press and collect in a clay bowl to extract hemp seed oil.
+Herbs_And_Fungi_Bp_OilPressSeeds_CardDescription,Crush 3 hemp seeds in the press and collect in a clay bowl to extract hemp seed oil. The pressed seed comes out as a Hemp Seed Cake.
 Herbs_And_Fungi_Bp_OilPressTruffle_CardName,Press Truffle
 Herbs_And_Fungi_Bp_OilPressTruffle_CardDescription,Press 1 fresh truffle into an empty clay bowl to produce 1 bowl of aromatic truffle oil.
 Herbs_And_Fungi_OilPress_PickUp_ActionName,Pick Up
@@ -1154,9 +1154,7 @@ Herbs_And_Fungi_HempSeedsRoasted_SpoilageTime_OnFull_ActionDescription,Roasted H
 Herbs_And_Fungi_HempSeeds_CardDescription,"Nutritious seeds from hemp plants. Can be eaten raw, pressed for oil, or planted to grow hemp fiber."
 Herbs_And_Fungi_HempSeeds_CardHelpSection,"<b>Found:</b> Character creation perk. 
 
-<b>Uses:</b> Food source, oil production, fiber cultivation.","<b>获取：</b>角色创建特权。
-
-<b>用途：</b>食物来源、榨油和纤维种植。"
+<b>Uses:</b> Food source, oil production, fiber cultivation, and hen feed: drag them onto a Chicken with <b>Feed Hemp</b> and her Hemp Diet rises by 25. At 50 or more she lays a Hemp Egg into a Nesting Box."
 Herbs_And_Fungi_HempSeeds_CardInteractions_Add_ActionDescription,Plant a single hemp seed in a garden plot to grow an individual plant.
 Herbs_And_Fungi_HempSeeds_CardInteractions_Add_ActionName,Add
 Herbs_And_Fungi_HempSeeds_CardInteractions_Plant_ActionDescription,Plant 4 hemp seeds in a tilled field to start growing a hemp crop.
@@ -3937,3 +3935,50 @@ herbsfungishiitakedried_SpecialDurability4_CardStatName,Boil
 Herbs_And_Fungi_PowderLiquid_TakeOut_ActionName,Take Out
 Herbs_And_Fungi_PowderLiquid_TakeOut10_ActionName,Take Out 10
 Herbs_And_Fungi_PowderLiquid_CardDescription,Loose powder held in a pouch or jar. Take it out to use it.
+Herbs_And_Fungi_HempEgg_CardName,Hemp Egg
+Herbs_And_Fungi_HempEgg_CardDescription,"Laid by a hen raised on hemp seed. Richer than a plain egg, and it would taste better cooked."
+Herbs_And_Fungi_HempEgg_CardHelpSection,"<b>Laid by:</b> a Chicken whose Hemp Diet reads 50 or more when her egg is ready, into a Nesting Box. Raise her Hemp Diet by dragging Hemp Seeds or a Hemp Seed Cake onto her.
+
+<b>Uses:</b> Eat it raw, roast it or boil it. It gives half again the calories of a Chicken Egg, plus vitamins, and it hatches like a Chicken Egg. Bread dough and pies still take only a plain Chicken Egg."
+Herbs_And_Fungi_HempEgg_SpoilageTime_CardStatName,Spoilage
+Herbs_And_Fungi_HempEgg_SpoilageTime_OnFull_ActionDescription,Hemp Egg Spoiled!
+Herbs_And_Fungi_HempEgg_UsageDurability_CardStatName,Freshness
+Herbs_And_Fungi_HempEgg_FuelCapacity_CardStatName,Fertile
+Herbs_And_Fungi_HempEgg_Progress_CardStatName,Hatch Progress
+Herbs_And_Fungi_HempEgg_SpecialDurability1_CardStatName,Cook
+Herbs_And_Fungi_HempEgg_SpecialDurability2_CardStatName,Quality
+Herbs_And_Fungi_HempEgg_SpecialDurability4_CardStatName,Boil
+Herbs_And_Fungi_HempEgg_DismantleActions_Eat_ActionName,Eat
+Herbs_And_Fungi_HempEggRoasted_CardName,Roasted Hemp Egg
+Herbs_And_Fungi_HempEggRoasted_CardDescription,A rich and tasty egg from a hemp-fed hen.
+Herbs_And_Fungi_HempEggRoasted_SpoilageTime_CardStatName,Spoilage
+Herbs_And_Fungi_HempEggRoasted_SpoilageTime_OnFull_ActionDescription,Hemp Egg Spoiled!
+Herbs_And_Fungi_HempEggRoasted_FuelCapacity_CardStatName,Temperature
+Herbs_And_Fungi_HempEggRoasted_SpecialDurability1_CardStatName,Burned
+Herbs_And_Fungi_HempEggRoasted_SpecialDurability2_CardStatName,Quality
+Herbs_And_Fungi_HempEggRoasted_SpecialDurability4_CardStatName,Boil
+Herbs_And_Fungi_HempEggRoasted_DismantleActions_Eat_ActionName,Eat
+Herbs_And_Fungi_HempEggBoiled_CardName,Boiled Hemp Egg
+Herbs_And_Fungi_HempEggBoiled_CardDescription,Boiled and tasty. The yolk is a deep gold.
+Herbs_And_Fungi_HempEggBoiled_SpoilageTime_CardStatName,Spoilage
+Herbs_And_Fungi_HempEggBoiled_SpoilageTime_OnFull_ActionDescription,Hemp Egg Spoiled!
+Herbs_And_Fungi_HempEggBoiled_FuelCapacity_CardStatName,Temperature
+Herbs_And_Fungi_HempEggBoiled_SpecialDurability2_CardStatName,Quality
+Herbs_And_Fungi_HempEggBoiled_SpecialDurability4_CardStatName,Boil
+Herbs_And_Fungi_HempEggBoiled_DismantleActions_Eat_ActionName,Eat
+Herbs_And_Fungi_HempSeedCake_FeedHemp_ActionName,Feed Hemp
+Herbs_And_Fungi_HempSeedCake_FeedHemp_ActionDescription,Feed it to the hen. Once enough of her feed is hemp she lays Hemp Eggs.
+Herbs_And_Fungi_HempSeedCake_FeedHemp_FailMessage,She has had her fill of hemp for now.
+Herbs_And_Fungi_HempSeedCake_CardName,Hemp Seed Cake
+Herbs_And_Fungi_HempSeedCake_CardDescription,"The pressed hemp seed left in the bag after the oil is out, packed into a dry, oily cake. Hens thrive on it, and it crumbles into a placed Dry Fodder for the cattle."
+Herbs_And_Fungi_HempSeedCake_CardHelpSection,"<b>Made by:</b> pressing Hemp Seeds on a placed Oil Press, beside the Hemp Seed Oil.
+
+<b>Uses:</b> Drag it onto a Chicken with <b>Feed Hemp</b>: her Hemp Diet rises by 35 and the cake is used up. At 50 or more she lays a Hemp Egg into a Nesting Box in place of a Chicken Egg. Or drag it onto a placed Dry Fodder with <b>Add to Fodder</b>: the fodder gains 6 Amount and 25 Nutrition (Amount stops at 12, Nutrition at 100) and the cake is used up."
+Herbs_And_Fungi_HempSeedCake_SpoilageTime_CardStatName,Spoilage
+Herbs_And_Fungi_HempSeedCake_SpoilageTime_OnFull_ActionDescription,Hemp Seed Cake Spoiled!
+Herbs_And_Fungi_HempSeedCake_AddToFodder_ActionName,Add to Fodder
+Herbs_And_Fungi_HempSeedCake_AddToFodder_ActionDescription,Crumble the cake into the fodder for the cattle.
+Herbs_And_Fungi_Chicken_HempDiet_CardStatName,Hemp Diet
+Herbs_And_Fungi_HempSeeds_FeedHemp_ActionName,Feed Hemp
+Herbs_And_Fungi_HempSeeds_FeedHemp_ActionDescription,Feed it to the hen. Once enough of her feed is hemp she lays Hemp Eggs.
+Herbs_And_Fungi_HempSeeds_FeedHemp_FailMessage,She has had her fill of hemp for now.

@@ -134,6 +134,15 @@
       ]
     },
     {
+      "name": "Hemp Eggs",
+      "status": "Implemented",
+      "confidence": "MEDIUM",
+      "evidence": "Added 2026-11-22 (SimplySomebody, Discord). Static gate Development_Tools/Tests/HerbsAndFungi-HempEgg.Tests.ps1. Played by the harness on a lane rig the same day, and again on the deployed 1.14.23 build (138 steps, T2.2237 PASS) (scenario HF/T2.2237_hf_hemp_egg_from_hemp_fed_hen: feed, refusal above 80, one Hemp Egg and one Chicken Egg into one box, the threshold either side of 50, fertilising, eating, roasting in a Campfire, the press). Tracker row T2.2236 is filed and pending, and no person has played it: boiling in real water, a full hatch, a Partner eating a cooked Hemp Egg and the Chinese text on screen are unplayed.",
+      "cards": [
+        "herbs_fungi_hemp_egg", "herbs_fungi_hemp_egg_roasted", "herbs_fungi_hemp_egg_boiled", "herbs_fungi_hemp_seed_cake"
+      ]
+    },
+    {
       "name": "Oil Press Station",
       "status": "Implemented",
       "confidence": "VERIFIED",

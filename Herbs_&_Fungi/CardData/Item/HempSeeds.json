@@ -20,7 +20,7 @@
     "CardHelpSection": {
         "ParentObjectID": "herbs_fungi_hemp_seeds",
         "LocalizationKey": "Herbs_And_Fungi_HempSeeds_CardHelpSection",
-        "DefaultText": "<b>Found:</b> Character creation perk. \n\n<b>Uses:</b> Food source, oil production, fiber cultivation."
+        "DefaultText": "<b>Found:</b> Character creation perk. \n\n<b>Uses:</b> Food source, oil production, fiber cultivation, and hen feed: drag them onto a Chicken with <b>Feed Hemp</b> and her Hemp Diet rises by 25. At 50 or more she lays a Hemp Egg into a Nesting Box."
     },
     "CardImage": {
         "m_FileID": 0,
@@ -146,7 +146,1087 @@
     "DurabilitySorting": {
         "SortingList": []
     },
-    "CardInteractions": [],
+    "CardInteractions": [
+        {
+            "ActionName": {
+                "ParentObjectID": "herbs_fungi_hemp_seeds",
+                "LocalizationKey": "Herbs_And_Fungi_HempSeeds_FeedHemp_ActionName",
+                "DefaultText": "Feed Hemp"
+            },
+            "ActionDescription": {
+                "ParentObjectID": "herbs_fungi_hemp_seeds",
+                "LocalizationKey": "Herbs_And_Fungi_HempSeeds_FeedHemp_ActionDescription",
+                "DefaultText": "Feed it to the hen. Once enough of her feed is hemp she lays Hemp Eggs."
+            },
+            "NoveltyShared": false,
+            "VictorySettings": {
+                "Victory": false,
+                "SpecialEnding": false,
+                "VictoryMessage": {
+                    "ParentObjectID": "",
+                    "LocalizationKey": "",
+                    "DefaultText": ""
+                }
+            },
+            "UnavailableInDemo": false,
+            "SaveGame": false,
+            "ConfirmPopup": false,
+            "CustomConfirmText": {
+                "ParentObjectID": "",
+                "LocalizationKey": "",
+                "DefaultText": ""
+            },
+            "NotInterruptedByEncounters": false,
+            "StackCompatible": false,
+            "DaytimeCost": 0,
+            "UseMiniTicks": 1,
+            "MinDaytimeCost": {
+                "Active": false,
+                "IntValue": 0
+            },
+            "ActionSounds": [],
+            "DisablePitchVariation": false,
+            "CompatibleNPCDuties": [],
+            "ActionTags": [],
+            "RequiredStatValues": [],
+            "RequiredNPCStatValues": [],
+            "RequiredCardsOnBoard": [],
+            "RequiredTagsOnBoard": [],
+            "RequiredPresentNPCS": [],
+            "RequiredAlreadyVisitedEnvironments": [],
+            "RequiredReceivingContainer": [],
+            "RequiredReceivingContainerTag": [],
+            "RequiredNOTReceivingContainerTag": [],
+            "RequiredReceivingContainerDurabilities": {
+                "RequiredSpoilagePercent": {
+                    "Active": false,
+                    "FloatValue": 0.0,
+                    "MaxValue": 0.0,
+                    "ScaleRequirementPerPortionOfLiquid": {
+                        "Active": false,
+                        "FloatValue": 0.0
+                    }
+                },
+                "RequiredUsagePercent": {
+                    "Active": false,
+                    "FloatValue": 0.0,
+                    "MaxValue": 0.0,
+                    "ScaleRequirementPerPortionOfLiquid": {
+                        "Active": false,
+                        "FloatValue": 0.0
+                    }
+                },
+                "RequiredFuelPercent": {
+                    "Active": false,
+                    "FloatValue": 0.0,
+                    "MaxValue": 0.0,
+                    "ScaleRequirementPerPortionOfLiquid": {
+                        "Active": false,
+                        "FloatValue": 0.0
+                    }
+                },
+                "RequiredProgressPercent": {
+                    "Active": false,
+                    "FloatValue": 0.0,
+                    "MaxValue": 0.0,
+                    "ScaleRequirementPerPortionOfLiquid": {
+                        "Active": false,
+                        "FloatValue": 0.0
+                    }
+                },
+                "RequiredLiquidQuantity": 0.0,
+                "RequiredSpecial1Percent": {
+                    "Active": false,
+                    "FloatValue": 0.0,
+                    "MaxValue": 0.0,
+                    "ScaleRequirementPerPortionOfLiquid": {
+                        "Active": false,
+                        "FloatValue": 0.0
+                    }
+                },
+                "RequiredSpecial2Percent": {
+                    "Active": false,
+                    "FloatValue": 0.0,
+                    "MaxValue": 0.0,
+                    "ScaleRequirementPerPortionOfLiquid": {
+                        "Active": false,
+                        "FloatValue": 0.0
+                    }
+                },
+                "RequiredSpecial3Percent": {
+                    "Active": false,
+                    "FloatValue": 0.0,
+                    "MaxValue": 0.0,
+                    "ScaleRequirementPerPortionOfLiquid": {
+                        "Active": false,
+                        "FloatValue": 0.0
+                    }
+                },
+                "RequiredSpecial4Percent": {
+                    "Active": false,
+                    "FloatValue": 0.0,
+                    "MaxValue": 0.0,
+                    "ScaleRequirementPerPortionOfLiquid": {
+                        "Active": false,
+                        "FloatValue": 0.0
+                    }
+                },
+                "HideActionIfNotMet": false,
+                "FailMessage": {
+                    "ParentObjectID": "",
+                    "LocalizationKey": "",
+                    "DefaultText": ""
+                },
+                "SpecificFailMessages": []
+            },
+            "RequiredReceivingDurabilities": {
+                "RequiredSpoilagePercent": {
+                    "Active": false,
+                    "FloatValue": 0.0,
+                    "MaxValue": 0.0,
+                    "ScaleRequirementPerPortionOfLiquid": {
+                        "Active": false,
+                        "FloatValue": 0.0
+                    }
+                },
+                "RequiredUsagePercent": {
+                    "Active": false,
+                    "FloatValue": 0.0,
+                    "MaxValue": 0.0,
+                    "ScaleRequirementPerPortionOfLiquid": {
+                        "Active": false,
+                        "FloatValue": 0.0
+                    }
+                },
+                "RequiredFuelPercent": {
+                    "Active": false,
+                    "FloatValue": 0.0,
+                    "MaxValue": 0.0,
+                    "ScaleRequirementPerPortionOfLiquid": {
+                        "Active": false,
+                        "FloatValue": 0.0
+                    }
+                },
+                "RequiredProgressPercent": {
+                    "Active": false,
+                    "FloatValue": 0.0,
+                    "MaxValue": 0.0,
+                    "ScaleRequirementPerPortionOfLiquid": {
+                        "Active": false,
+                        "FloatValue": 0.0
+                    }
+                },
+                "RequiredLiquidQuantity": 0.0,
+                "RequiredSpecial1Percent": {
+                    "Active": false,
+                    "FloatValue": 0.0,
+                    "MaxValue": 0.0,
+                    "ScaleRequirementPerPortionOfLiquid": {
+                        "Active": false,
+                        "FloatValue": 0.0
+                    }
+                },
+                "RequiredSpecial2Percent": {
+                    "Active": false,
+                    "FloatValue": 0.0,
+                    "MaxValue": 0.0,
+                    "ScaleRequirementPerPortionOfLiquid": {
+                        "Active": false,
+                        "FloatValue": 0.0
+                    }
+                },
+                "RequiredSpecial3Percent": {
+                    "Active": false,
+                    "FloatValue": 0.0,
+                    "MaxValue": 0.0,
+                    "ScaleRequirementPerPortionOfLiquid": {
+                        "Active": false,
+                        "FloatValue": 0.0
+                    }
+                },
+                "RequiredSpecial4Percent": {
+                    "Active": false,
+                    "FloatValue": 0.0,
+                    "MaxValue": 0.0,
+                    "ScaleRequirementPerPortionOfLiquid": {
+                        "Active": false,
+                        "FloatValue": 0.0
+                    }
+                },
+                "HideActionIfNotMet": false,
+                "FailMessage": {
+                    "ParentObjectID": "",
+                    "LocalizationKey": "",
+                    "DefaultText": ""
+                },
+                "SpecificFailMessages": []
+            },
+            "RequiredReceivingLiquidContent": {
+                "IsActive": false,
+                "RequiredLiquid": {
+                    "m_FileID": 0,
+                    "m_PathID": 0
+                },
+                "RequiredGroup": {
+                    "m_FileID": 0,
+                    "m_PathID": 0
+                },
+                "RequiredQuantity": {
+                    "x": 0.0,
+                    "y": 0.0
+                }
+            },
+            "RequiredActiveHidingGroups": [],
+            "HideIfConditionsNotMet": false,
+            "NotBaseAction": false,
+            "Cancellable": false,
+            "InstantStatModifications": false,
+            "LocksCardsForUse": false,
+            "DontDoStatModificationsOnCancel": false,
+            "InstantDurabilityModifications": false,
+            "ReceivingCardFlavourBonus": false,
+            "GivenCardFlavourBonus": false,
+            "ResetWhenDone": {
+                "m_FileID": 0,
+                "m_PathID": 0
+            },
+            "StatInterruptions": [],
+            "StartDialog": {
+                "m_FileID": 0,
+                "m_PathID": 0
+            },
+            "ProducedCards": [],
+            "StatModifications": [],
+            "InterpolatedStatModifications": [],
+            "NPCStatModifications": [],
+            "NPCSetDuties": [],
+            "TemporaryStatModifications": [],
+            "MovePlayer": {
+                "MoveOption": 0,
+                "ToEnv": {
+                    "m_FileID": 0,
+                    "m_PathID": 0
+                },
+                "Pathfinding": {
+                    "m_FileID": 0,
+                    "m_PathID": 0
+                },
+                "Direction": 0
+            },
+            "MoveReceivingCard": {
+                "Card": {
+                    "m_FileID": 0,
+                    "m_PathID": 0
+                },
+                "UseCardinalDirection": false,
+                "MoveInDirection": 0,
+                "Pathfinding": {
+                    "m_FileID": 0,
+                    "m_PathID": 0
+                }
+            },
+            "SpawnNPCS": [],
+            "DeleteNPCS": [],
+            "MoveNPC": [],
+            "SetNPCHome": [],
+            "SetNPCSpecialLocation": [],
+            "ExtraDurabilityModifications": [
+                {
+                    "Conditions": {
+                        "NotInBackground": false,
+                        "InBackground": false,
+                        "PlayerUsesCard": 0,
+                        "RequiredEnvironment": {
+                            "m_FileID": 0,
+                            "m_PathID": 0
+                        },
+                        "InvertEnvironmentRequirement": false,
+                        "RequiredEnvironmentTags": [],
+                        "RequiredNOTEnvironmentTags": [],
+                        "RequiredContainer": [],
+                        "RequiredNOTContainer": [],
+                        "RequiredContainerTags": [],
+                        "RequiredNOTContainerTags": [],
+                        "RequiredCardsOnBoard": [],
+                        "RequiredTagsOnBoard": [],
+                        "RequiredCardsNOTOnBoard": [],
+                        "RequiredTagsNOTOnBoard": [],
+                        "RequiredComplexCardConditions": [],
+                        "RequiredCardsInInventory": [],
+                        "RequiredTagsInInventory": [],
+                        "RequiredInventoryWeight": {
+                            "Active": false,
+                            "Range": {
+                                "x": 0.0,
+                                "y": 0.0
+                            },
+                            "UsePercentage": false,
+                            "Invert": false
+                        },
+                        "CardWasBuiltWith": [],
+                        "CardWasNOTBuiltWith": [],
+                        "RequiredPlayerOwnedCards": [],
+                        "RequiredPlayerNOTOwnedCards": [],
+                        "ReceivingRequiredDurabilityRanges": {
+                            "SpoilageRange": {
+                                "x": 0.0,
+                                "y": 0.0
+                            },
+                            "UsageRange": {
+                                "x": 0.0,
+                                "y": 0.0
+                            },
+                            "FuelRange": {
+                                "x": 0.0,
+                                "y": 0.0
+                            },
+                            "ProgressRange": {
+                                "x": 0.0,
+                                "y": 0.0
+                            },
+                            "Special1Range": {
+                                "x": 0.0,
+                                "y": 0.0
+                            },
+                            "Special2Range": {
+                                "x": 0.0,
+                                "y": 0.0
+                            },
+                            "Special3Range": {
+                                "x": 0.0,
+                                "y": 0.0
+                            },
+                            "Special4Range": {
+                                "x": 0.0,
+                                "y": 0.0
+                            },
+                            "LiquidQuantityRange": {
+                                "x": 0.0,
+                                "y": 0.0
+                            }
+                        },
+                        "GivenRequiredDurabilityRanges": {
+                            "SpoilageRange": {
+                                "x": 0.0,
+                                "y": 0.0
+                            },
+                            "UsageRange": {
+                                "x": 0.0,
+                                "y": 0.0
+                            },
+                            "FuelRange": {
+                                "x": 0.0,
+                                "y": 0.0
+                            },
+                            "ProgressRange": {
+                                "x": 0.0,
+                                "y": 0.0
+                            },
+                            "Special1Range": {
+                                "x": 0.0,
+                                "y": 0.0
+                            },
+                            "Special2Range": {
+                                "x": 0.0,
+                                "y": 0.0
+                            },
+                            "Special3Range": {
+                                "x": 0.0,
+                                "y": 0.0
+                            },
+                            "Special4Range": {
+                                "x": 0.0,
+                                "y": 0.0
+                            },
+                            "LiquidQuantityRange": {
+                                "x": 0.0,
+                                "y": 0.0
+                            }
+                        },
+                        "ReceivingContainerRequiredDurabilityRanges": {
+                            "SpoilageRange": {
+                                "x": 0.0,
+                                "y": 0.0
+                            },
+                            "UsageRange": {
+                                "x": 0.0,
+                                "y": 0.0
+                            },
+                            "FuelRange": {
+                                "x": 0.0,
+                                "y": 0.0
+                            },
+                            "ProgressRange": {
+                                "x": 0.0,
+                                "y": 0.0
+                            },
+                            "Special1Range": {
+                                "x": 0.0,
+                                "y": 0.0
+                            },
+                            "Special2Range": {
+                                "x": 0.0,
+                                "y": 0.0
+                            },
+                            "Special3Range": {
+                                "x": 0.0,
+                                "y": 0.0
+                            },
+                            "Special4Range": {
+                                "x": 0.0,
+                                "y": 0.0
+                            },
+                            "LiquidQuantityRange": {
+                                "x": 0.0,
+                                "y": 0.0
+                            }
+                        },
+                        "GivenContainerRequiredDurabilityRanges": {
+                            "SpoilageRange": {
+                                "x": 0.0,
+                                "y": 0.0
+                            },
+                            "UsageRange": {
+                                "x": 0.0,
+                                "y": 0.0
+                            },
+                            "FuelRange": {
+                                "x": 0.0,
+                                "y": 0.0
+                            },
+                            "ProgressRange": {
+                                "x": 0.0,
+                                "y": 0.0
+                            },
+                            "Special1Range": {
+                                "x": 0.0,
+                                "y": 0.0
+                            },
+                            "Special2Range": {
+                                "x": 0.0,
+                                "y": 0.0
+                            },
+                            "Special3Range": {
+                                "x": 0.0,
+                                "y": 0.0
+                            },
+                            "Special4Range": {
+                                "x": 0.0,
+                                "y": 0.0
+                            },
+                            "LiquidQuantityRange": {
+                                "x": 0.0,
+                                "y": 0.0
+                            }
+                        },
+                        "ReceivingCardTags": [],
+                        "GivenCardTags": [],
+                        "ReceivingCardSpices": [],
+                        "GivenCardSpices": [],
+                        "RequiredEnvironmentWeight": {
+                            "Active": false,
+                            "FloatValue": 0.0,
+                            "MaxValue": 0.0
+                        },
+                        "RequiredStatValues": [],
+                        "RequiredNPCStatValues": [],
+                        "RequiredNPCActiveDuties": [],
+                        "RequiredNPCAtHome": [],
+                        "RequiredNPCAtSpecialLocation": [],
+                        "RequiredPresentNPCS": [],
+                        "RequiredInGameTimes": [],
+                        "RequiredAlreadyVisitedEnvironments": [],
+                        "RequiredUnlockedBps": [],
+                        "RequiredNOTUnlockedBps": [],
+                        "NPCInventoryConditions": [],
+                        "NPCExists": []
+                    },
+                    "AffectedCards": [],
+                    "AffectedTags": [],
+                    "AffectedTagsWarpData": [
+                        "tag_EnvIndoors"
+                    ],
+                    "AffectedTagsWarpType": 3,
+                    "NOTAffectedThings": [],
+                    "AppliesTo": 0,
+                    "LookInInventories": false,
+                    "IncludeEquippedCards": false,
+                    "RequiredDurabilities": {
+                        "SpoilageRange": {
+                            "x": 0.0,
+                            "y": 0.0
+                        },
+                        "UsageRange": {
+                            "x": 0.0,
+                            "y": 0.0
+                        },
+                        "FuelRange": {
+                            "x": 0.0,
+                            "y": 0.0
+                        },
+                        "ProgressRange": {
+                            "x": 0.0,
+                            "y": 0.0
+                        },
+                        "Special1Range": {
+                            "x": 0.0,
+                            "y": 0.0
+                        },
+                        "Special2Range": {
+                            "x": 0.0,
+                            "y": 0.0
+                        },
+                        "Special3Range": {
+                            "x": 0.0,
+                            "y": 0.0
+                        },
+                        "Special4Range": {
+                            "x": 0.0,
+                            "y": 0.0
+                        },
+                        "LiquidQuantityRange": {
+                            "x": 0.0,
+                            "y": 0.0
+                        }
+                    },
+                    "SpoilageChange": {
+                        "x": 200.0,
+                        "y": 200.0
+                    },
+                    "UsageChange": {
+                        "x": 0.0,
+                        "y": 0.0
+                    },
+                    "FuelChange": {
+                        "x": 0.0,
+                        "y": 0.0
+                    },
+                    "ChargesChange": {
+                        "x": 0.0,
+                        "y": 0.0
+                    },
+                    "LiquidChange": {
+                        "x": 0.0,
+                        "y": 0.0
+                    },
+                    "Special1Change": {
+                        "x": 0.0,
+                        "y": 0.0
+                    },
+                    "Special2Change": {
+                        "x": 0.0,
+                        "y": 0.0
+                    },
+                    "Special3Change": {
+                        "x": 0.0,
+                        "y": 0.0
+                    },
+                    "Special4Change": {
+                        "x": 0.0,
+                        "y": 0.0
+                    },
+                    "CardChanges": 0,
+                    "DropOnDestroyList": false,
+                    "RandomlyAffectedCards": 0.0,
+                    "RandomAmountType": 0,
+                    "SendToEnvironment": [],
+                    "AddedFlavours": []
+                }
+            ],
+            "BlueprintsFullUnlock": [],
+            "AddedCardsInOtherEnvs": [],
+            "CompletedImprovements": [],
+            "AddedInRunPerks": [],
+            "DontShowDestroyMessage": false,
+            "CustomDestroyMessage": {
+                "ParentObjectID": "",
+                "LocalizationKey": "",
+                "DefaultText": ""
+            },
+            "NoCardsAffectedMessage": {
+                "ParentObjectID": "",
+                "LocalizationKey": "",
+                "DefaultText": ""
+            },
+            "ReceivingCardChanges": {
+                "ModType": 3,
+                "TransformInto": {
+                    "m_FileID": 0,
+                    "m_PathID": 0
+                },
+                "TransformToLiquidQuantity": 0.0,
+                "TransferSpoilage": false,
+                "TransferUsage": false,
+                "TransferFuel": false,
+                "TransferCharges": false,
+                "TransferSpecial1": false,
+                "TransferSpecial2": false,
+                "TransferSpecial3": false,
+                "TransferSpecial4": false,
+                "TransferInventory": false,
+                "TransferSavedIngredients": false,
+                "AverageGivenAndReceivingCards": false,
+                "TransferLiquid": false,
+                "SpoilageTransferScale": {
+                    "Active": false,
+                    "FloatValue": 0.0
+                },
+                "UsageTransferScale": {
+                    "Active": false,
+                    "FloatValue": 0.0
+                },
+                "FuelTransferScale": {
+                    "Active": false,
+                    "FloatValue": 0.0
+                },
+                "ProgressTransferScale": {
+                    "Active": false,
+                    "FloatValue": 0.0
+                },
+                "Special1TransferScale": {
+                    "Active": false,
+                    "FloatValue": 0.0
+                },
+                "Special2TransferScale": {
+                    "Active": false,
+                    "FloatValue": 0.0
+                },
+                "Special3TransferScale": {
+                    "Active": false,
+                    "FloatValue": 0.0
+                },
+                "Special4TransferScale": {
+                    "Active": false,
+                    "FloatValue": 0.0
+                },
+                "ModifyDurability": false,
+                "ModifyLiquid": false,
+                "DropOnDestroyList": false,
+                "LiquidEffectScaling": 0,
+                "AddFlavoursFromTargetCard": false,
+                "AddFlavoursFromOtherCard": false,
+                "AddSpicesFromTargetCard": false,
+                "AddSpicesFromOtherCard": false,
+                "AddedFlavours": [],
+                "AddedSpiceTags": [],
+                "SpoilageChange": {
+                    "x": 0.0,
+                    "y": 0.0
+                },
+                "GetSpoilageFromOtherCard": false,
+                "UsageChange": {
+                    "x": 0.0,
+                    "y": 0.0
+                },
+                "GetUsageFromOtherCard": false,
+                "FuelChange": {
+                    "x": 0.0,
+                    "y": 0.0
+                },
+                "GetFuelFromOtherCard": false,
+                "ChargesChange": {
+                    "x": 0.0,
+                    "y": 0.0
+                },
+                "GetProgressFromOtherCard": false,
+                "LiquidQuantityChange": {
+                    "x": 0.0,
+                    "y": 0.0
+                },
+                "Special1Change": {
+                    "x": 0.0,
+                    "y": 0.0
+                },
+                "GetSpecial1FromOtherCard": false,
+                "Special2Change": {
+                    "x": 0.0,
+                    "y": 0.0
+                },
+                "GetSpecial2FromOtherCard": false,
+                "Special3Change": {
+                    "x": 0.0,
+                    "y": 0.0
+                },
+                "GetSpecial3FromOtherCard": false,
+                "Special4Change": {
+                    "x": 0.0,
+                    "y": 0.0
+                },
+                "GetSpecial4FromOtherCard": false,
+                "StatInterpolatedDurabilityChanges": [],
+                "DurabilityInterpolatedTransfers": [],
+                "ScaleChangesPerPortionOfLiquid": {
+                    "Active": false,
+                    "FloatValue": 0.0
+                },
+                "UseOtherCardForLiquidQuantity": false
+            },
+            "CustomWindowPrefab": {
+                "m_FileID": 0,
+                "m_PathID": 0
+            },
+            "OpenQuestLog": false,
+            "OpenMap": false,
+            "UpdateMap": false,
+            "EditDescription": false,
+            "FadeToBlack": 0,
+            "FadeMessage": {
+                "ParentObjectID": "",
+                "LocalizationKey": "",
+                "DefaultText": ""
+            },
+            "FadeTips": false,
+            "TravelToPreviousEnv": false,
+            "TravelToOtherRoom": false,
+            "RoomDirection": 0,
+            "ExitDirection": 0,
+            "RequiredGivenContainer": [],
+            "RequiredGivenContainerTag": [],
+            "RequiredGivenContainerDurabilities": {
+                "RequiredSpoilagePercent": {
+                    "Active": false,
+                    "FloatValue": 0.0,
+                    "MaxValue": 0.0,
+                    "ScaleRequirementPerPortionOfLiquid": {
+                        "Active": false,
+                        "FloatValue": 0.0
+                    }
+                },
+                "RequiredUsagePercent": {
+                    "Active": false,
+                    "FloatValue": 0.0,
+                    "MaxValue": 0.0,
+                    "ScaleRequirementPerPortionOfLiquid": {
+                        "Active": false,
+                        "FloatValue": 0.0
+                    }
+                },
+                "RequiredFuelPercent": {
+                    "Active": false,
+                    "FloatValue": 0.0,
+                    "MaxValue": 0.0,
+                    "ScaleRequirementPerPortionOfLiquid": {
+                        "Active": false,
+                        "FloatValue": 0.0
+                    }
+                },
+                "RequiredProgressPercent": {
+                    "Active": false,
+                    "FloatValue": 0.0,
+                    "MaxValue": 0.0,
+                    "ScaleRequirementPerPortionOfLiquid": {
+                        "Active": false,
+                        "FloatValue": 0.0
+                    }
+                },
+                "RequiredLiquidQuantity": 0.0,
+                "RequiredSpecial1Percent": {
+                    "Active": false,
+                    "FloatValue": 0.0,
+                    "MaxValue": 0.0,
+                    "ScaleRequirementPerPortionOfLiquid": {
+                        "Active": false,
+                        "FloatValue": 0.0
+                    }
+                },
+                "RequiredSpecial2Percent": {
+                    "Active": false,
+                    "FloatValue": 0.0,
+                    "MaxValue": 0.0,
+                    "ScaleRequirementPerPortionOfLiquid": {
+                        "Active": false,
+                        "FloatValue": 0.0
+                    }
+                },
+                "RequiredSpecial3Percent": {
+                    "Active": false,
+                    "FloatValue": 0.0,
+                    "MaxValue": 0.0,
+                    "ScaleRequirementPerPortionOfLiquid": {
+                        "Active": false,
+                        "FloatValue": 0.0
+                    }
+                },
+                "RequiredSpecial4Percent": {
+                    "Active": false,
+                    "FloatValue": 0.0,
+                    "MaxValue": 0.0,
+                    "ScaleRequirementPerPortionOfLiquid": {
+                        "Active": false,
+                        "FloatValue": 0.0
+                    }
+                },
+                "HideActionIfNotMet": false,
+                "FailMessage": {
+                    "ParentObjectID": "",
+                    "LocalizationKey": "",
+                    "DefaultText": ""
+                },
+                "SpecificFailMessages": []
+            },
+            "RequiredGivenDurabilities": {
+                "RequiredSpoilagePercent": {
+                    "Active": false,
+                    "FloatValue": 0.0,
+                    "MaxValue": 0.0,
+                    "ScaleRequirementPerPortionOfLiquid": {
+                        "Active": false,
+                        "FloatValue": 0.0
+                    }
+                },
+                "RequiredUsagePercent": {
+                    "Active": false,
+                    "FloatValue": 0.0,
+                    "MaxValue": 0.0,
+                    "ScaleRequirementPerPortionOfLiquid": {
+                        "Active": false,
+                        "FloatValue": 0.0
+                    }
+                },
+                "RequiredFuelPercent": {
+                    "Active": false,
+                    "FloatValue": 0.0,
+                    "MaxValue": 0.0,
+                    "ScaleRequirementPerPortionOfLiquid": {
+                        "Active": false,
+                        "FloatValue": 0.0
+                    }
+                },
+                "RequiredProgressPercent": {
+                    "Active": false,
+                    "FloatValue": 0.0,
+                    "MaxValue": 0.0,
+                    "ScaleRequirementPerPortionOfLiquid": {
+                        "Active": false,
+                        "FloatValue": 0.0
+                    }
+                },
+                "RequiredLiquidQuantity": 0.0,
+                "RequiredSpecial1Percent": {
+                    "Active": false,
+                    "FloatValue": 0.0,
+                    "MaxValue": 0.0,
+                    "ScaleRequirementPerPortionOfLiquid": {
+                        "Active": false,
+                        "FloatValue": 0.0
+                    }
+                },
+                "RequiredSpecial2Percent": {
+                    "Active": false,
+                    "FloatValue": 0.0,
+                    "MaxValue": 0.0,
+                    "ScaleRequirementPerPortionOfLiquid": {
+                        "Active": false,
+                        "FloatValue": 0.0
+                    }
+                },
+                "RequiredSpecial3Percent": {
+                    "Active": false,
+                    "FloatValue": 0.0,
+                    "MaxValue": 0.0,
+                    "ScaleRequirementPerPortionOfLiquid": {
+                        "Active": false,
+                        "FloatValue": 0.0
+                    }
+                },
+                "RequiredSpecial4Percent": {
+                    "Active": true,
+                    "FloatValue": 0.0,
+                    "MaxValue": 0.8,
+                    "ScaleRequirementPerPortionOfLiquid": {
+                        "Active": false,
+                        "FloatValue": 0.0
+                    }
+                },
+                "HideActionIfNotMet": false,
+                "FailMessage": {
+                    "ParentObjectID": "herbs_fungi_hemp_seeds",
+                    "LocalizationKey": "Herbs_And_Fungi_HempSeeds_FeedHemp_FailMessage",
+                    "DefaultText": "She has had her fill of hemp for now."
+                },
+                "SpecificFailMessages": []
+            },
+            "RequiredGivenLiquidContent": {
+                "IsActive": false,
+                "RequiredLiquid": {
+                    "m_FileID": 0,
+                    "m_PathID": 0
+                },
+                "RequiredGroup": {
+                    "m_FileID": 0,
+                    "m_PathID": 0
+                },
+                "RequiredQuantity": {
+                    "x": 0.0,
+                    "y": 0.0
+                }
+            },
+            "GivenCardChanges": {
+                "ModType": 1,
+                "TransformInto": {
+                    "m_FileID": 0,
+                    "m_PathID": 0
+                },
+                "TransformToLiquidQuantity": 0.0,
+                "TransferSpoilage": false,
+                "TransferUsage": false,
+                "TransferFuel": false,
+                "TransferCharges": false,
+                "TransferSpecial1": false,
+                "TransferSpecial2": false,
+                "TransferSpecial3": false,
+                "TransferSpecial4": false,
+                "TransferInventory": false,
+                "TransferSavedIngredients": false,
+                "AverageGivenAndReceivingCards": false,
+                "TransferLiquid": false,
+                "SpoilageTransferScale": {
+                    "Active": false,
+                    "FloatValue": 0.0
+                },
+                "UsageTransferScale": {
+                    "Active": false,
+                    "FloatValue": 0.0
+                },
+                "FuelTransferScale": {
+                    "Active": false,
+                    "FloatValue": 0.0
+                },
+                "ProgressTransferScale": {
+                    "Active": false,
+                    "FloatValue": 0.0
+                },
+                "Special1TransferScale": {
+                    "Active": false,
+                    "FloatValue": 0.0
+                },
+                "Special2TransferScale": {
+                    "Active": false,
+                    "FloatValue": 0.0
+                },
+                "Special3TransferScale": {
+                    "Active": false,
+                    "FloatValue": 0.0
+                },
+                "Special4TransferScale": {
+                    "Active": false,
+                    "FloatValue": 0.0
+                },
+                "ModifyDurability": false,
+                "ModifyLiquid": false,
+                "DropOnDestroyList": false,
+                "LiquidEffectScaling": 0,
+                "AddFlavoursFromTargetCard": false,
+                "AddFlavoursFromOtherCard": false,
+                "AddSpicesFromTargetCard": false,
+                "AddSpicesFromOtherCard": false,
+                "AddedFlavours": [],
+                "AddedSpiceTags": [],
+                "SpoilageChange": {
+                    "x": 2.0,
+                    "y": 2.0
+                },
+                "GetSpoilageFromOtherCard": false,
+                "UsageChange": {
+                    "x": 0.0,
+                    "y": 0.0
+                },
+                "GetUsageFromOtherCard": false,
+                "FuelChange": {
+                    "x": 0.0,
+                    "y": 0.0
+                },
+                "GetFuelFromOtherCard": false,
+                "ChargesChange": {
+                    "x": 0.0,
+                    "y": 0.0
+                },
+                "GetProgressFromOtherCard": false,
+                "LiquidQuantityChange": {
+                    "x": 0.0,
+                    "y": 0.0
+                },
+                "Special1Change": {
+                    "x": 0.0,
+                    "y": 0.0
+                },
+                "GetSpecial1FromOtherCard": false,
+                "Special2Change": {
+                    "x": 0.0,
+                    "y": 0.0
+                },
+                "GetSpecial2FromOtherCard": false,
+                "Special3Change": {
+                    "x": 0.0,
+                    "y": 0.0
+                },
+                "GetSpecial3FromOtherCard": false,
+                "Special4Change": {
+                    "x": 25.0,
+                    "y": 25.0
+                },
+                "GetSpecial4FromOtherCard": false,
+                "StatInterpolatedDurabilityChanges": [],
+                "DurabilityInterpolatedTransfers": [],
+                "ScaleChangesPerPortionOfLiquid": {
+                    "Active": false,
+                    "FloatValue": 0.0
+                },
+                "UseOtherCardForLiquidQuantity": false
+            },
+            "CreatedLiquidInGivenCard": {
+                "LiquidCard": {
+                    "m_FileID": 0,
+                    "m_PathID": 0
+                },
+                "Quantity": {
+                    "x": 0.0,
+                    "y": 0.0
+                },
+                "Durabilities": {
+                    "Spoilage": 0,
+                    "Usage": 0,
+                    "Fuel": 0,
+                    "Progress": 0,
+                    "Special1": 0,
+                    "Special2": 0,
+                    "Special3": 0,
+                    "Special4": 0,
+                    "SpoilageValue": 0.0,
+                    "UsageValue": 0.0,
+                    "FuelValue": 0.0,
+                    "ProgressValue": 0.0,
+                    "Special1Value": 0.0,
+                    "Special2Value": 0.0,
+                    "Special3Value": 0.0,
+                    "Special4Value": 0.0,
+                    "SpoilageFrom": 0,
+                    "UsageFrom": 0,
+                    "FuelFrom": 0,
+                    "ProgressFrom": 0,
+                    "Special1From": 0,
+                    "Special2From": 0,
+                    "Special3From": 0,
+                    "Special4From": 0
+                }
+            },
+            "CarryOverGivenCard": false,
+            "CompatibleCards": {
+                "TriggerCards": [],
+                "TriggerCardsWarpData": [
+                    "e87ae2eade4a9664fb3bb2f3b2585b89"
+                ],
+                "TriggerCardsWarpType": 3,
+                "TriggerTags": []
+            },
+            "NOTCompatibleCards": {
+                "TriggerCards": [],
+                "TriggerTags": []
+            },
+            "WorksInverted": true,
+            "WorksBothWays": false
+        }
+    ],
     "DismantleActions": [
         {
             "CompatibleNPCDuties": [

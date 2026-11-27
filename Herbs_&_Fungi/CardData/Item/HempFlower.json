@@ -51,7 +51,7 @@
                 "DefaultText": "Hemp Flower Spoiled!"
             },
             "ReceivingCardChanges": {
-                "ModType": 3,
+                "ModType": 2,
                 "TransformIntoWarpData": "25a487b16088c2046a51935973ba6a90",
                 "TransformIntoWarpType": 3
             }

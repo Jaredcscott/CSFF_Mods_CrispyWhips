@@ -1,6 +1,6 @@
 # Herbs and Fungi: Player Guide
 
-**Version:** 1.14.22
+**Version:** 1.14.24
 **Author:** Jared (crispywhips)
 **For:** Card Survival: Fantasy Forest (EA 0.69c)
 
@@ -55,7 +55,7 @@ Eat them raw, stew them or dry them. They stack to 20 and spoil in about 6 days 
 - **Wild Ginseng**: dry and grind it for Ginseng Tea. Grow it with **Plant Ginseng**.
 - **Chamomile**: dry the flowers for a calming tea. Grow it with **Plant Chamomile**.
 - **Dandelion**: eat it fresh or dried, or brew dried flowers into tea. Grow it with **Plant Dandelion**.
-- **Ginger**: a foraged spice. Cut it into Cut Ginger, which dries into Dried Ginger, or process it. Eating Cut Ginger or Dried Ginger also gives vanilla's Ginger status (Small Dose): Pain drops, Courage, Appetite and the immune system rise for a few hours.
+- **Ginger**: a foraged spice. Cut it into Cut Ginger, which dries into Dried Ginger, or process it. Eating Cut Ginger (adds 12) or Dried Ginger (adds 16) also raises vanilla's Ginger status, which falls by 4 an hour. Small Dose cuts Pain and lifts Courage, Appetite and the immune system; three Cut or two Dried pieces make a High Dose, which doubles the Pain, Courage and immune effects. Dried Ginger keeps about five weeks.
 - **Common Plantain**: dry the leaves for a Plantain Poultice. Grow it with **Plant Plantain**.
 - **Wild Flowers**: dry them and make a Flower Garland.
 
@@ -104,6 +104,8 @@ Everything above goes into a stew.
 - **Hemp Flower Powder**: ground from dried flower. You can smoke it.
 - **Hemp Butter**: fat plus powder. Heat activates it. A mild dose lifts Morale about as much as a pipe, a high dose about three times as much, and every dose clouds the mind.
 - **Hemp Seed Oil**: pressed from seeds in the Oil Press.
+- **Hemp Seed Cake**: left beside the oil when you press Hemp Seeds. Feed it to a hen, or crumble it into a placed Dry Fodder (**Add to Fodder**: 6 Amount, 25 Nutrition).
+- **Hemp Eggs**: drag Hemp Seeds or a Hemp Seed Cake onto a Chicken (**Feed Hemp**) and she gains a **Hemp Diet** bar (seeds add 25, a cake 35; it falls about 24 a day, and she refuses more while it is above 80). At 50 or more she lays a **Hemp Egg** into a Nesting Box in place of a Chicken Egg: 12 Stomach Calories where a Chicken Egg gives 8, plus 12 Stomach Vitamins. It roasts, boils, turns fertile and hatches like a Chicken Egg. Bread dough and pies still take only a Chicken Egg.
 
 ### Mushroom Log Cultivation
 - **Start a log** from a Tree Log, a Metal Spoon Auger, wood shavings and 10 matching mushrooms. It works for Shiitake, Lion's Mane, Reishi, Chicken of the Woods, Golden Oyster and King Oyster.
@@ -196,6 +198,7 @@ Hemp Seed Oil, Hemp Herbal Oil, Appleweed Herbal Oil, Fairyweed Herbal Oil, Fros
 - Every oil counts as lamp oil. With Advanced Copper Tools 1.17.0 or later it refuels that mod's Metal Lantern, Copper Brazier and Copper Oil Flask.
 - Hemp Seed, Peanut, Linseed and Pine Nut Oil also season food. **Add** one to a plateable food (cooked meat, fish, eggs and the like) for its flavour and a little extra nourishment. One Add uses the whole bowl and returns the Clay Bowl.
 - Pressing flax also leaves a **Linseed Cake**. **Add to Fodder** on a placed Dry Fodder gives it 6 Amount and 25 Nutrition.
+- Pressing hemp seeds leaves a **Hemp Seed Cake** the same way. It also feeds hens (see Hemp above).
 
 ---
 

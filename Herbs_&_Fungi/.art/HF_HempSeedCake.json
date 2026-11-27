@@ -1,0 +1,11 @@
+{
+  "target": "HF_HempSeedCake.png",
+  "sourceCards": [
+    "CardData/Item/HempSeedCake.json"
+  ],
+  "kind": "press cake (this mod's HF_LinseedCake, recoloured green-brown)",
+  "method": "HerbsAndFungi/.art/make_hemp_egg_art.py recolour() on HF_LinseedCake.png (hue turned, ink and cast shadow kept), placement unchanged; no generation, no credits",
+  "looks": "green-brown pressed seed cake",
+  "credits": 0,
+  "generated": "2026-11-22"
+}

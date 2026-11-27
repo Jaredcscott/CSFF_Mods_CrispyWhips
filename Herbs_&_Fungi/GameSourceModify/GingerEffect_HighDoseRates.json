@@ -1,0 +1,128 @@
+{
+    "//HF-Ginger-HighDose": "Base-game Ginger status (GingerEffect). Its Small Dose speeds the fall of every food Saturation (RateModifier -1 to -1), but High Dose has the same entries (its EffectsOnStats 7 to 24, 10 of them naming a stat) at -1 to 0, a random roll averaging half as strong, so more ginger gave less. This sets High Dose entries 7 to 24 to -1 to -1, the value the base game wrote as their lower bound. {} leaves an entry unchanged. Banana Monk, Discord 2026-11-26. Gate: Development_Tools/Tests/HerbsAndFungi-GingerDose.Tests.ps1, which re-reads the base-game entries so a game update that moves them goes red.",
+    "UniqueID": "5a8bc3ef47ca9484082a804d2e8decc0",
+    "StatusesWarpData": [
+        {},
+        {
+            "EffectsOnStatsWarpData": [
+                {},
+                {},
+                {},
+                {},
+                {},
+                {},
+                {},
+                {
+                    "RateModifier": {
+                        "x": -1.0,
+                        "y": -1.0
+                    }
+                },
+                {
+                    "RateModifier": {
+                        "x": -1.0,
+                        "y": -1.0
+                    }
+                },
+                {
+                    "RateModifier": {
+                        "x": -1.0,
+                        "y": -1.0
+                    }
+                },
+                {
+                    "RateModifier": {
+                        "x": -1.0,
+                        "y": -1.0
+                    }
+                },
+                {
+                    "RateModifier": {
+                        "x": -1.0,
+                        "y": -1.0
+                    }
+                },
+                {
+                    "RateModifier": {
+                        "x": -1.0,
+                        "y": -1.0
+                    }
+                },
+                {
+                    "RateModifier": {
+                        "x": -1.0,
+                        "y": -1.0
+                    }
+                },
+                {
+                    "RateModifier": {
+                        "x": -1.0,
+                        "y": -1.0
+                    }
+                },
+                {
+                    "RateModifier": {
+                        "x": -1.0,
+                        "y": -1.0
+                    }
+                },
+                {
+                    "RateModifier": {
+                        "x": -1.0,
+                        "y": -1.0
+                    }
+                },
+                {
+                    "RateModifier": {
+                        "x": -1.0,
+                        "y": -1.0
+                    }
+                },
+                {
+                    "RateModifier": {
+                        "x": -1.0,
+                        "y": -1.0
+                    }
+                },
+                {
+                    "RateModifier": {
+                        "x": -1.0,
+                        "y": -1.0
+                    }
+                },
+                {
+                    "RateModifier": {
+                        "x": -1.0,
+                        "y": -1.0
+                    }
+                },
+                {
+                    "RateModifier": {
+                        "x": -1.0,
+                        "y": -1.0
+                    }
+                },
+                {
+                    "RateModifier": {
+                        "x": -1.0,
+                        "y": -1.0
+                    }
+                },
+                {
+                    "RateModifier": {
+                        "x": -1.0,
+                        "y": -1.0
+                    }
+                },
+                {
+                    "RateModifier": {
+                        "x": -1.0,
+                        "y": -1.0
+                    }
+                }
+            ],
+            "EffectsOnStatsWarpType": 5
+        }
+    ],
+    "StatusesWarpType": 5
+}

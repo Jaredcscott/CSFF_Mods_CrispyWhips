@@ -1,0 +1,47 @@
+{
+  "target": "HF_CamasBulb.png",
+  "sourceCard": "CardData/Item/CamasBulb.json",
+  "subject": "three freshly dug common camas bulbs (Camassia quamash), onion-like with split papery dark brown-black skin over pale cream flesh, fine pale roots with a little soil, a short tuft of narrow grass-like leaves and one stalk of small star-shaped blue-violet flowers; not garlic (no cloves, no broad ramp leaves)",
+  "model": "nano-banana-2",
+  "mode": "image2image",
+  "projectId": "RoH182lqmIleNXyuW1Rb",
+  "folderId": null,
+  "params": {
+    "imageCount": 1,
+    "aspectRatio": "2:3",
+    "resolution": "1K",
+    "autoEnhancePrompt": false,
+    "visualReferences": [
+      "vanilla Turnroot_Fresh (style) TXRpFzqq9IIQETeqJs5N",
+      "vanilla Cattail_Roots (style) KNtYSOyccEiiuA6ZMZrS"
+    ]
+  },
+  "prompt": "Use the attached reference images for one purpose only.\nReference images 1 and 2 are style references only: match their bold dark ink outline, flat posterized colour fills in a few tonal steps, small ink hatch marks, darker muted naturalistic palette; do not copy their subject or composition.\nDraw a game item illustration of three freshly dug common camas bulbs (Camassia quamash) lying together, drawn bare: each bulb a smooth egg-shaped onion-like bulb tapering to a point, wrapped in thin papery dark brown-black outer skin that is split to show the pale cream-white bulb beneath, a small tuft of fine pale tan roots at each bulb's base with a little dark soil clinging to them, and from the top of the bulbs a short tuft of a few narrow, grass-like, pale green leaves, thin as blades of grass, plus one slender stalk carrying a short spike of small six-petalled star-shaped blue-violet flowers. Single subject, slight three-quarter angle, light from the upper left, a continuous dark ink outline around the whole subject, the subject large and centred with a white margin on every side, never touching an edge, isolated on a solid flat pure white background (#FFFFFF) that fills every edge of the frame, no ground shadow, no cast shadow, no scenery, no surface. No text, no watermark, no signature, no border, no frame.\nAvoid: footprints, tracks, prints in the ground, photo, photorealistic, 3D render, watercolor wash, soft gradients, anime, pixel art, neon colours, lens flare, cropped, blurry, text, watermark, signature, logo, border, frame, scenery behind the subject, grey background, off-white background, checkerboard, transparency grid, garlic, garlic cloves, segmented garlic head, wild garlic, ramps, broad flat leaves, wide lance-shaped leaves, white garlic flowers, purple-streaked garlic skin, onion rings, sliced bulb, bowl, plate, basket, cloth.\n",
+  "historyId": "sVC6NhoUiVCl2KXFbOu0",
+  "resource_url": "https://cdn.openart.ai/openart-ai/production/2026-11/create-image/XbhdRvvhTk0K7JCPQP3H/image_1795751280256_2c0a4be8_1795751280433_c69f5615.png",
+  "credits": 20,
+  "candidates": [
+    {
+      "n": 1,
+      "resource_url": "https://cdn.openart.ai/openart-ai/production/2026-11/create-image/XbhdRvvhTk0K7JCPQP3H/image_1795751280256_2c0a4be8_1795751280433_c69f5615.png",
+      "verdict": "one sample (owner rule 2026-10-11); checked against its subject phrase by phrase and applied as a new picture; awaiting the owner's gallery review"
+    }
+  ],
+  "finish": "keyed",
+  "processed": {
+    "tool": "Development_Tools/CardArt/process_card_art.py",
+    "source_size": [
+      848,
+      1264
+    ],
+    "size": [
+      512,
+      768
+    ],
+    "transparent_pct": 80.2,
+    "enclosed_paper_keyed": "four enclosed white paper pockets (between the bulbs at the stem base and between the flower stalks; 630 px, neutral ~250,250,248 against the warm 239,233,214 bulb flesh) keyed by a seeded flood fill on the finished PNG with the keyer's 200..250 ramp, then trim_card_art.py --apply; subject box unchanged [76, 192, 435, 730]",
+    "sha256": "4f6d6897165abaf926d59e462b1fdae0201b9fdca16f098f43b969ce0d47c4a9"
+  },
+  "generated": "2026-11-26",
+  "review": "Banana Monk Discord report 2026-11-26 (camas bulb using garlic art; the card borrowed vanilla WildGarlic_Item); owner approved one generation; awaits owner gallery review"
+}
