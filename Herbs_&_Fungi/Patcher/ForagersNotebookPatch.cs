@@ -26,7 +26,7 @@ internal static class ForagersNotebookPatch
     internal static readonly string[] SpeciesUids =
     {
         "herbs_fungi_morel_mushroom", "herbs_fungi_lions_mane", "herbs_fungi_king_oyster", "herbs_fungi_golden_oyster",
-        "herbs_fungi_chanterelle", "herbs_fungi_reishi", "herbs_fungi_puffball", "herbs_fungi_chicken_of_woods",
+        "herbs_fungi_chanterelle", "herbs_fungi_false_chanterelle", "herbs_fungi_reishi", "herbs_fungi_puffball", "herbs_fungi_chicken_of_woods",
         "herbs_fungi_black_trumpet", "herbs_fungi_shiitake", "herbs_fungi_chaga", "herbs_fungi_death_cap",
         "herbs_fungi_truffle", "herbs_fungi_ginseng", "herbs_fungi_ginger",
         "herbs_fungi_yarrow", "herbs_fungi_wild_flowers", "herbs_fungi_dandelion", "herbs_fungi_common_plantain",

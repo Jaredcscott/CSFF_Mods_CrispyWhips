@@ -1,6 +1,6 @@
 # Herbs and Fungi: Player Guide
 
-**Version:** 1.14.24
+**Version:** 1.14.25
 **Author:** Jared (crispywhips)
 **For:** Card Survival: Fantasy Forest (EA 0.69c)
 
@@ -10,7 +10,7 @@
 
 Herbs and Fungi adds foraged mushrooms, medicinal herbs, wild fruit and vegetables, hemp farming, mushroom logs, oil pressing, pickling and drying. You forage, grow and dry, press oils, brew medicinal teas and seal pickles in clay vats.
 
-It ships 500 cards (237 items, 50 liquids, 80 placed structures and growth stages, 133 blueprints), 16 character perks, 11 custom stats, 16 flavour spices and 2 encounter guards. It adds no map locations: everything is foraged at the vanilla woods, groves, clearings and meadows.
+It ships 518 cards (259 items, 46 liquids, 80 placed structures and growth stages, 133 blueprints), 16 character perks, 11 custom stats, 16 flavour spices and 2 encounter guards. It adds no map locations: everything is foraged at the vanilla woods, groves, clearings and meadows.
 
 Many numbers added since 1.14.0 are starting values and may change, and a few cards still share another card's picture. Features marked "not yet confirmed in game" have not been played through by a person.
 
@@ -93,7 +93,7 @@ Everything above goes into a stew.
 - **Hops, Grapes and Oats** are found foraging in summer and autumn (1.5 to 2.5%). Hops at the Alder Grove and Mossy Clearing, Grapes at the Mossy Clearing and Secret Grove, Oats at Pine Meadows and the Secret Grove.
   - **Hops** are not eaten. Drag them onto finished rye ale (**Steep in Ale**) for **Hopped Ale**: Bitter and Floral, drinks like rye ale, spoils half as fast. Fresh wort will not take them.
   - **Grapes** can be eaten. **Crush into Must** on a container of water makes Grape Must, which becomes **Grape Wine** after 4 days in any container. It needs no Fermentation Bin and does not freeze or age in a barrel.
-  - **Oats** can be eaten and count as livestock feed. **Grind** them with a stone mortar, a grinding tool or Water Driven Infrastructure's Grinding Mill into **Oatmeal**, then drag it onto hot water for porridge.
+  - **Oats** can be eaten and count as livestock feed. **Grind** them with a stone mortar, a grinding tool, the Rotary Quern or Water Driven Infrastructure's Grinding Mill into **Oatmeal**, then drag it onto hot water for porridge.
   - **Plant Hops** and **Plant Grapes** take 2 of the crop and a hoe that loses 1 use. Hops give 2 to 4 after 30 days, Grapes 3 to 5 after 30 days.
     - **Oat Field** takes 6 Oats and a hoe that loses 3 uses, needs light and stamina, and gives 6 to 9 Oats after 27 days.
 - **Broad Beans** are found in spring and summer at Pine Meadows and the Alder Grove (2%). Eat them or stew them. The **Broad Bean Field** (6 Broad Beans, a hoe that loses 3 uses) gives 6 to 9 after 30 days.
@@ -141,7 +141,7 @@ Blueprints are in the Cooking tab unless noted. No vanilla card changes.
 - **Forager's Pasties**: drag a foraged mushroom or berry onto greased rye or wheat dough in daylight to make a raw pasty, then bake it in an oven into a **Mushroom Pasty** or **Wild Berry Pasty**.
   - Food values and flavours are copied from vanilla's rye bilberry and rye meat pasties.
 - **Breads**: 2 Rye Grist and 1 Rye Dough bake into **Sprouted Rye Bread**. 1 Dried Nettle Leaves and 1 rye or wheat dough bake into **Nettle Bread**. 2 Pea Dough bake into **Pea Bread**. Food values are copied from vanilla rye flatbread.
-- **Flours**: **Split Peas** (2 Dried Peas) and **Turnroot Chips** (1 Dried Turnroot, also edible as they are) **Grind** into Pea Flour and Turnroot Flour with a stone mortar, any grinding tool or Water Driven Infrastructure's Grinding Mill.
+- **Flours**: **Split Peas** (2 Dried Peas) and **Turnroot Chips** (1 Dried Turnroot, also edible as they are) **Grind** into Pea Flour and Turnroot Flour with a stone mortar, any grinding tool, the Rotary Quern or Water Driven Infrastructure's Grinding Mill.
   - Drag a flour onto a bowl or pot holding at least 150 of cool fresh water to **Soak** it into dough. Turnroot Dough bakes into **Turnroot Flatbread**, a dense brick that nourishes like Dried Turnroot, a little less filling. Camas Flour makes Camas Dough and **Camas Flatbread** the same way.
 - **Ful**: 3 Broad Beans and 1 bowl of any oil make a bean mash you **Eat**. You get the clay bowl back.
 - **Nut Milk and Nut Tofu**: drag **Peanut Meal** (2 Roasted Peanuts) onto a bowl of cool fresh water to **Soak** it into **Nut Milk**, which sours in about three days. **Nut Tofu** takes 1 Salt and a bowl holding 150 Nut Milk.
@@ -182,7 +182,7 @@ Blueprints are in the Cooking tab unless noted. No vanilla card changes.
 | **Herbal Salve** | Eases pain. Made from Ground Yarrow and any oil |
 | **Plantain Poultice** | Simple relief for pain and inflammation |
 | **Herbal Honey Syrup** | A spoonful raises the Heather Effect, which slows chest and throat infections |
-| **Herbal Tincture** | An alcohol-based herbal extract |
+| **Herbal Tincture** | A bitter extract that eases stress a little; it treats no pain or illness |
 | **Healer's Moss Tincture** | Strong pain relief |
 | **Pain Relief Powder** | A ground herbal painkiller |
 | **Death Cap Tincture** | A bitter extract that kills gut parasites |
@@ -221,7 +221,7 @@ All 16 perks appear in the **Situational** tab. The items from a perk land on th
 | **Oil Press** | 3 Moons | Oil Press Kit, so you skip the multi-stage build |
 | **Alchemist** | 10 Suns | A full remedy kit plus Ginseng, Reishi and Yarrow Tea |
 | **Master Herbalist** | 10 Suns | Wild Ginseng, Reishi Mushroom and Yarrow, fresh and dried |
-| **Smoke Kit** | 1 Moon | Herb Pipe, 4 each of hemp, fairyweed, appleweed and frostleaf powder, and fiber |
+| **Smoke Kit** | 1 Moon | Herb Pipe, 4 each of hemp, fairyweed, appleweed and frostleaf powder, and 10 fiber |
 | **Hemp Farmer** | 2 Moons | Pipe, hemp powder, seeds, fresh and dried flowers, stalks for fiber |
 | **Herbalist's Advantage** | 15 Suns | A head start in Herbalism instead of items |
 
@@ -484,7 +484,7 @@ Patch classes in `Patcher/`:
 Full notes are in `CHANGELOG.md`.
 
 - **1.14.20** (2026-11-14): the four mushroom broths can be made again (since 1.14.9 the recipe refused every bowl; it now takes a Clay Bowl of at least 150 hot water, heated on a fire and taken off it); build-menu pictures show the thing you are building; breads, plant dishes and meat and fish dishes carry the right diet tag for the Carnivore, Herbivore, Meat Lover and Salad Lover traits, and rubbing in a Herbal Oil no longer counts as eating vegetables; the Drying Tray takes only what it can dry (cut Ginger first); the Forager's Notebook has a picture of its own.
-- **1.14.19** (2026-11-11): two four-step stews cooked in a Clay Bowl, Forager's Mushroom Stew and Herbalist's Root Stew; stews and broths show the game's taste line when eaten; look-alike plants are folded into Wild Plums, Chestnuts, Turnroot Greens, Golden Oyster and Camas Bulb, and saves keep working; each of this mod's drinks has its own picture in a Clay Bowl; Uncap gives the clay bowl back; a refused pickle build no longer empties the vat's Brine; the Botanical Field Guide reads in five pages; the Drying Tray's Finish Drying step runs; honest text for burning hemp and the Wooden Pantry.
+- **1.14.19** (2026-11-11): two four-step stews cooked in a Clay Bowl, Forager's Mushroom Stew and Herbalist's Root Stew; stews and broths show the game's taste line when eaten; look-alike plants are folded into Wild Plums, Chestnuts, Turnroot Greens, Golden Oyster and Camas Bulb, and saves keep working; each of this mod's drinks has its own picture in a Clay Bowl; Uncap gives the clay bowl back; a refused pickle build no longer empties the vat's Brine (not yet checked in a running game); the Botanical Field Guide reads in five pages; the Drying Tray's Finish Drying step runs; honest text for burning hemp and the Wooden Pantry.
 - **1.14.18** (2026-10-30): pickle vats use the CSFF Mod Framework's Brine, made by dissolving salt in water; Pickle Brine and Make Brine are retired and a saved vat keeps its brine; actions that were silent make a sound. Needs CSFF Mod Framework 2.29.0.
 - **1.14.15**: Turnroot Flatbread is a dense brick that nourishes like Dried Turnroot, a little less filling; Turnroot Chips can be eaten; both have their own pictures.
 - **1.14.14**: the mod list description names the six herb grow bags as well as Kale's.

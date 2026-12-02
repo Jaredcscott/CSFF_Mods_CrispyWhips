@@ -5,6 +5,37 @@ All notable changes to this mod. Dates are release dates.
 ---
 
 
+## [1.14.25] - 2026-12-01
+
+Fixes from the 2026-12-01 audit of the whole mod.
+
+### Fixed
+
+- **Seven dried cards now spoil as their Spoilage bar says.** Dried Ginger and Dried Yarrow (about five weeks), Dried Black Trumpet, Dried Truffle and Dried Shiitake (about 19 days), and Cut Dried Truffle and Fat-Coated Dried Truffle Slices (about five weeks) showed a Spoilage bar that filled and then nothing happened, so they kept for ever. They now spoil away when the bar fills, like Dried Chamomile and the other dried herbs. Dried Ginger's "Keeps about five weeks" is now true.
+- Technical: the seven `CardData/Item/*.json` `SpoilageTime` blocks set `HasActionOnFull: true` and carry their destroy (`ModType: 3`) in `OnFull`; it sat in `OnEmpty` behind `HasActionOnEmpty`, keys `DurabilityStat` does not have, since `d37e5d857` (2026-06-09). The seven `_SpoilageTime_OnEmpty` rows in `SimpEn.csv` and `SimpCn.csv` are renamed `_SpoilageTime_OnFull`. `DurabilityStat-FieldNames.Tests.ps1` now lists `OnEmpty` and `HasActionOnEmpty` as bogus keys; `HerbsAndFungi-GingerDose.Tests.ps1` counts a keeping time only with an `OnFull` end action (it had passed the false text); the `Mods-KeepingTimeClaims.Tests.ps1` pin on Dried Ginger is gone. All three watched red on the 1.14.24 cards. Not seen in a running game (tracker row T2.2298). Summary MC13, owner call D15.
+- **Dried Truffle Slices and Fat-Coated Dried Truffle Slices now show a fat icon on the Fat bar instead of the default icon.** Nothing else changes.
+- Technical: `HerbsAndFungi/CardData/Item/CutDriedTruffle.json` and `HerbsAndFungi/CardData/Item/FatCoatedDriedTruffleSlices.json` now set `OverrideIconWarpData` to `Fat` (keeping `OverrideIconWarpType: 3`), and the two no-longer-needed H&F truffle pin lines were removed from `Development_Tools/Tests/Sprite-NameResolves.Tests.ps1` (summary W11; gate `Sprite-NameResolves`).
+
+- **The Herb Pipe no longer uses up your metal spoon auger.** Its recipe spent the auger as an ingredient; it now only wears it by one use, as the mushroom logs do.
+- **The Herbal Tincture says what it does.** It was billed a potent, all-purpose remedy, but drinking it only eases stress a little and takes the edge off hunger. The card, its Drink and its blueprint now say so and add that it treats no pain or illness.
+- **The Healer's Moss Tincture and Herbal Salve blueprints promise pain relief.** They promised an antiseptic that fights infection and a wound-healing salve; both make pain relief only, as their own cards already said.
+- **Chewing a fresh Lion's Mane gives the weak immune boost it promises.** The Chew now gives Herbal Tonic 6 (cooked and dried Lion's Mane give 12, ground 24).
+- **The Hemp Field blueprint says 30 days.** It said 11; the field takes 30 days to mature.
+- **Roasted Peanuts and Roasted Chestnuts keep about eight days.** Their help said over a month. Both, and Camas Cake, Split Peas, Turnroot Chips and Oats, now also name the Grinding Mill and the Rotary Quern as ways to grind them.
+- **Chestnuts say they keep about a month.** Their help said about three weeks; they spoil after 30 days. The Dried Wild Flowers fallback description no longer says their colour keeps indefinitely (they crumble after about 37 days); it now matches the text players see.
+- Technical: `Chestnut.json` CardHelpSection, its `SimpEn.csv` and `SimpCn.csv` rows, and `WildFlowersDried.json` CardDescription DefaultText (fleet plan FG-23; gate `Development_Tools/Tests/Mods-KeepingTimeClaims.Tests.ps1`, every mod).
+- **The Forager's Notebook writes down a False Chanterelle.** Identifying an Unknown Chanterelle as a False Chanterelle left no entry.
+- README: the card count is 518 (259 items, 46 liquids, 80 structures, 133 blueprints), the Smoke Kit gives 10 fiber, and the 1.14.19 brine-refusal fix is marked not yet checked in a running game. PLAYER_GUIDE no longer calls the forage finds the harness played in October untested.
+- Technical: `Bp_HerbPipe.json` stage 0 element 1 `DontSpend: true`; `LionsManeMushroom.json` Chew adds `herbs_fungi_stat_herbal_tonic` +6; `ForagersNotebookPatch.SpeciesUids` gains `herbs_fungi_false_chanterelle`; `Features.json` gains Forager's Notebook and Botanical Field Guide groups and the Character Perks evidence cites T2.189 and T4.41 as passed. Gate: `Development_Tools/Tests/HerbsAndFungi-AuditDec1Honesty.Tests.ps1`.
+
+### Changed
+
+- **The sixteen sealed and ready pickle vats now declare spill intent for inventory cards while keeping their liquid capacity path unchanged.** Nothing changes in play.
+- Technical: all 16 `HerbsAndFungi/CardData/Location/*PickleVat*.json` files now set `SpillsInventoryOnDestroy: true` directly after `CannotTakeItemsOut`, and `Development_Tools/Tests/HerbsAndFungi-BalancePass.Tests.ps1` now enforces the CardType 2 pickle-vat rule that any vat with liquid capacity must declare this flag (summary W10; gates `HerbsAndFungi-BalancePass`, `InventoryCapacity-Model`).
+
+- **All 16 Herbs and Fungi perks now write both AddedCards and EquippedCards warp-data pairs.** Nothing changes in play.
+- Technical: 15 perk JSON files now include the previously-missing empty `AddedCardsWarpData`/`AddedCardsWarpType` or `EquippedCardsWarpData`/`EquippedCardsWarpType` pair, and `Development_Tools/Tests/HerbsAndFungi-BalancePass.Tests.ps1` now enforces both pairs with `WarpType` 3 on every H&F perk (summary PF2; gate `HerbsAndFungi-BalancePass`).
+
 ## [1.14.24] - 2026-11-26
 
 Three reports by Banana Monk on Discord (2026-11-26).
@@ -112,7 +143,7 @@ Seven reports from Banana Monk on Discord (2026-11-17 to 2026-11-20).
 
 ### Fixed
 
-- **A refused pickle build no longer empties the vat's Brine.** Salting a Pickling Vat partway, then attempting to build a pickle recipe with the wrong card (or not enough) in a slot, drained the vat's Brine to 0 even though the build failed and produced nothing. Vanilla's own build routine never re-checks readiness internally - it trusts the caller - and the step that drains the vat's liquid for the finished product carries no readiness check of its own, so a build that reaches it at all empties the vat regardless of whether it actually succeeds. The pickle gate (already a prefix that blocks a build on the wrong liquid type) now also refuses on the vat's own required liquid quantity and on the blueprint's own ingredient readiness, the same two checks vanilla's Build button already relies on, so nothing is spent unless the build can actually complete. Found via fleet plan section 10's open findings.
+- **A refused pickle build no longer empties the vat's Brine.** Salting a Pickling Vat partway, then attempting to build a pickle recipe with the wrong card (or not enough) in a slot, drained the vat's Brine to 0 even though the build failed and produced nothing. Vanilla's own build routine never re-checks readiness internally - it trusts the caller - and the step that drains the vat's liquid for the finished product carries no readiness check of its own, so a build that reaches it at all empties the vat regardless of whether it actually succeeds. The pickle gate (already a prefix that blocks a build on the wrong liquid type) now also refuses on the vat's own required liquid quantity and on the blueprint's own ingredient readiness, the same two checks vanilla's Build button already relies on, so nothing is spent unless the build can actually complete. Found via fleet plan section 10's open findings. Not yet checked in a running game: tracker row T2.2214 is pending.
 - **Burning hemp says what it really does.** Burning a Dried Hemp Flower or Hemp Flower Powder on a fire was described as repelling mosquitoes, alerting every animal nearby, filling an indoor space with smoke that turns harmful past three flowers, and easing anxiety. None of that was ever built. The text now gives the real effect: Morale +10 to 12 and Altered Mindstate +10 to 15 (+12 to 18 for the powder), only while your Morale is 70 or lower, and the flower or powder is used up. Hemp Butter no longer compares itself with the mosquito repelling, the Herb Pipe no longer boasts of "no room smoke", and Hemp Butter now says medium doses can bring on anxiety too, as they do.
 - **The Wooden Pantry says when animals can raid it.** Animals can break into the pantry only when the CSFF Mod Framework's optional wildlife raids are turned on (`WildlifeRaidsEnabled` in the framework config, off by default): then each in-game day there is a 35% chance (the default) that they spoil one food item in an open container like the pantry where you are, which adds a little stress, and a bear encounter can raid it too. The pantry's card, help and blueprint, the README and the player guide now say so in English and Chinese, and the Apothecary Shelf again says it is safe from those raids, as it is.
 - The Drying Tray blueprint asks for 4 dry reeds and 2 twine, as the recipe does. It no longer offers willow twigs, which it never accepted.

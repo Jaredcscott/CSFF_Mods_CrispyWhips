@@ -115,14 +115,14 @@ A spice and food ingredient.
 
 ### Fiddleheads and Camas
 
-Two more wild foods, foraged at a few vanilla woods and meadows. Forage chances, food values and spoilage are tunable placeholders, Fiddleheads have their own picture and the others share vanilla or existing ones, and none of this has been checked in game yet.
+Two more wild foods, foraged at a few vanilla woods and meadows. Fiddleheads, the Camas Bulb and the Camas Cake have their own pictures and the others share vanilla or existing ones. Both were played through in a running game by the test harness in October 2026; forage chances, food values and spoilage may still be tuned.
 
 - **Fiddleheads** (spring only, the Alder Grove and the Mossy Clearing): curled fern shoots. **Eat Raw** gives a short bout of food poisoning (+8, the raw-morel dose); cook them by a fire into **Cooked Fiddleheads**, which are safe to **Eat**. Either can go into a stew.
 - **Camas Bulb** (spring to autumn, Pine Meadows, the Secret Grove and the river places): cannot be eaten raw. Roast it by a fire into **Roasted Camas** (**Eat**, or add to a stew). Holding Roasted Camas unlocks the **Camas Cake** blueprint (Cooking tab, 2 Roasted Camas). **Grind** the cake with a stone mortar or any grinding tool (or Water Driven Infrastructure's Grinding Mill) into **Camas Flour**, drag the flour onto a bowl or pot holding at least 150 of cool fresh water to **Soak** it into **Camas Dough**, and bake the dough near a fire into **Camas Flatbread** (**Eat**).
 
 ### Mandrake, Rhubarb and Mustard
 
-Three more wild finds, foraged at a few vanilla woods and meadows. Forage chances, doses, food values and spoilage are tunable placeholders, Mandrake Root, Rhubarb and Mustard Seeds have their own pictures, and none of this has been checked in game yet.
+Three more wild finds, foraged at a few vanilla woods and meadows. Mandrake Root, Rhubarb and Mustard Seeds have their own pictures. All three were played through in a running game by the test harness in October 2026; forage chances, doses, food values and spoilage may still be tuned.
 
 - **Mandrake Root** (summer and autumn, the Mossy Clearing and the Old Grove): a forked root, not food. Drag a bowl of hot water onto it (**Steep in Hot Water**) to make a **Mandrake Draught**. Its **Drink** gives the same soporific effect as vanilla Fairy Tea: stress and wakefulness fall while it lasts, and it fades over about a day. It is a medicine, so an allied Partner never drinks it.
 - **Rhubarb** (spring and summer, the Alder Grove and the Secret Grove): sour red stalks you **Eat** raw or add to a stew. With 2 Honeycomb, 3 Rhubarb make a **Rhubarb Preserve** (Cooking tab, unlocks once you hold Rhubarb and Honeycomb) that keeps for weeks and is eaten like the Berry Preserve. **Plant Rhubarb** (Farming > Agriculture, 2 Rhubarb and a hoe that loses one use) grows a patch on fertile ground that you **Harvest** for 3 to 4 stalks after 5 days.
@@ -130,7 +130,7 @@ Three more wild finds, foraged at a few vanilla woods and meadows. Forage chance
 
 ### Horseradish, Chicory and Goosefoot
 
-Three more wild finds, foraged at a few vanilla woods and meadows. Forage chances, doses, effect rates, food values and spoilage are tunable placeholders, Sliced Horseradish and Chicory Root have their own pictures and the others share vanilla or existing ones, and none of this has been checked in game yet.
+Three more wild finds, foraged at a few vanilla woods and meadows. Sliced Horseradish and Chicory Root have their own pictures and the others share vanilla or existing ones. Every find in this section was played through in a running game by the test harness in October 2026; forage chances, doses, effect rates, food values and spoilage may still be tuned.
 
 - **Horseradish Root** (spring and autumn, the Pine Clearing and the Alder Grove): a fierce, pale root, not food. **Cut** it with a knife into **Sliced Horseradish**. Drag the slices onto a plateable food such as cooked meat, fish or eggs (**Add**) to season it with Horseradish, sharply pungent with a little heat; that uses the slices up. Left alone the slices dry (slowly by themselves, quickly on a Drying Tray) into **Dried Horseradish**, which keeps and seasons three plates.
 - **Chicory Root** (summer and autumn, Pine Meadows and the Secret Grove): a bitter taproot, not food. Roast it by a fire into **Roasted Chicory**, which keeps well, then drag a bowl of hot water onto it (**Steep in Hot Water**) for **Chicory Brew**. Its **Drink** quenches thirst and gives **Chicory Lift** for a few hours: you tire more slowly, and stress rises a little faster. A second cup soon after makes you **Jittery** (both effects doubled). Allied Partners leave it alone.
@@ -385,7 +385,7 @@ Brew ground medicinal powder in hot water.
 
 **Herbal Salve** - Craft from Ground Yarrow and any oil. A topical wound treatment applied directly to injuries. With Sirus23's Mod Collection installed, Lanolin can stand in for the oil.
 
-**Herbal Tincture** — An alcohol-based herbal extract; more potent than tea in some situations.
+**Herbal Tincture** - A bitter extract of dried yarrow and reishi. It eases stress a little and takes the edge off hunger, but it treats no pain or illness.
 
 **Herbal Honey Syrup** - One Honeycomb (see Honeycomb below), two Dried Chamomile or two Dried Common Plantain and a Clay Bowl, from the Medical tab once you hold Honeycomb. **Take a Spoonful** raises the Heather Effect (the same stat vanilla heather tea raises, capped at 48, so they do not add past it), which slows chest and throat infections for a while; three spoonfuls to a bowl, then you get the empty bowl back. The dose and spoonful count are starting values, not tuned, and it has not been checked in game.
 

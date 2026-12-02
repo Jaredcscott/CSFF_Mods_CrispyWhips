@@ -13,7 +13,7 @@
     "CardHelpSection": {
         "ParentObjectID": "herbs_fungi_roasted_chestnut",
         "LocalizationKey": "Herbs_And_Fungi_RoastedChestnut_CardHelpSection",
-        "DefaultText": "<b>Made from:</b> Roasting Chestnuts on a fire.\n\n<b>Uses:</b> Eat for a filling, starchy boost. Keeps for over a month.\n\n<b>Grind:</b> Grind with any grinding tool into Chestnut Flour."
+        "DefaultText": "<b>Made from:</b> Roasting Chestnuts on a fire.\n\n<b>Uses:</b> Eat for a filling, starchy boost. Keeps about eight days.\n\n<b>Grind:</b> Grind with any grinding tool, a Grinding Mill or the Rotary Quern into Chestnut Flour."
     },
     "CardImage": {
         "m_FileID": 0,

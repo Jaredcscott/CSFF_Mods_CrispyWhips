@@ -9,7 +9,7 @@
     "CardDescription": {
         "ParentObjectID": "herbs_fungi_herbal_tincture",
         "LocalizationKey": "herbsfungiherbaltincture_CardDescription",
-        "DefaultText": "An alcohol-based extract of medicinal herbs. A potent remedy for various ailments."
+        "DefaultText": "A bitter extract pressed from dried yarrow and reishi. It calms the nerves a little and takes the edge off hunger but treats no pain or illness."
     },
     "CardType": 0,
     "CardTagsWarpData": [
@@ -73,7 +73,7 @@
             "ActionDescription": {
                 "ParentObjectID": "herbs_fungi_herbal_tincture",
                 "LocalizationKey": "herbsfungiherbaltincture_Drink_Desc",
-                "DefaultText": "Drink the medicinal tincture. Bitter but effective."
+                "DefaultText": "Drink the bitter tincture. It eases stress a little and takes the edge off hunger."
             },
             "DaytimeCost": 0,
             "UseMiniTicks": 1,

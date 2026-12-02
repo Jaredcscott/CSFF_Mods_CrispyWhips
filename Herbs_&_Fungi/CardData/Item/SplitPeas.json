@@ -13,7 +13,7 @@
     "CardHelpSection": {
         "ParentObjectID": "herbs_fungi_split_peas",
         "LocalizationKey": "Herbs_And_Fungi_SplitPeas_CardHelpSection",
-        "DefaultText": "<b>Made from:</b> Blueprint: Split Peas (Cooking tab, 2 Dried Peas).\n\n<b>Uses:</b> Grind with a stone mortar or any grinding tool (or a Grinding Mill) into Pea Flour."
+        "DefaultText": "<b>Made from:</b> Blueprint: Split Peas (Cooking tab, 2 Dried Peas).\n\n<b>Uses:</b> Grind with a stone mortar or any grinding tool (or a Grinding Mill or the Rotary Quern) into Pea Flour."
     },
     "CardType": 0,
     "CardImage": {

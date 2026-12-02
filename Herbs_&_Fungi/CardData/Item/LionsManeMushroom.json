@@ -858,6 +858,30 @@
                     },
                     "StatWarpData": "3d050c79732f42d4a95ffa8e672ddb7a",
                     "StatWarpType": 3
+                },
+                {
+                    "Stat": {
+                        "m_FileID": 0,
+                        "m_PathID": 0
+                    },
+                    "ValueModifier": {
+                        "x": 6.0,
+                        "y": 6.0
+                    },
+                    "RateModifier": {
+                        "x": 0.0,
+                        "y": 0.0
+                    },
+                    "MinValueModifier": {
+                        "x": 0.0,
+                        "y": 0.0
+                    },
+                    "MaxValueModifier": {
+                        "x": 0.0,
+                        "y": 0.0
+                    },
+                    "StatWarpData": "herbs_fungi_stat_herbal_tonic",
+                    "StatWarpType": 3
                 }
             ],
             "ReceivingCardChanges": {

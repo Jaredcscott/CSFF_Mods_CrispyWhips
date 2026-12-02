@@ -12,6 +12,8 @@
     "DisplayPriority": 2220.0,
     "EditorOnly": false,
     "EquippedCards": [],
+    "EquippedCardsWarpData": [],
+    "EquippedCardsWarpType": 3,
     "AddedCardsWarpData": [
         "herbs_fungi_ginseng",
         "herbs_fungi_ginseng",

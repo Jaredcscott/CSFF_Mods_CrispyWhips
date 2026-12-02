@@ -160,7 +160,7 @@ Herbs_And_Fungi_MorelDried_SpoilageTime_OnFull_ActionDescription,Dried Morel Spo
 Herbs_And_Fungi_MorelDried_DismantleActions_Eat_ActionName,Eat
 Herbs_And_Fungi_MorelDried_DismantleActions_Eat_ActionDescription,Eat the dried morel. Chewy texture with concentrated earthy flavor.
 Herbs_Fungi_Bp_HempField_CardName,Hemp Field
-Herbs_Fungi_Bp_HempField_CardDescription,"Plant hemp seeds to create a field that produces hemp stalks, flowers, and seeds after 11 days.",种植大麻种子以创建一个在11天后产出大麻茎、花和种子的田地。
+Herbs_Fungi_Bp_HempField_CardDescription,"Plant hemp seeds to create a field that produces hemp stalks, flowers, and seeds after 30 days.",种植大麻种子以创建一个在30天后产出大麻茎、花和种子的田地。
 Herbs_Fungi_Bp_HempField_UnlockConditionsDesc,Unlocked after obtaining a Hemp Seed
 herbsfungihempfieldgrowing_CardName,Hemp Field (Growing)
 herbsfungihempfieldgrowing_CardDescription,A field of hemp plants growing steadily. Will be ready to harvest when mature.
@@ -532,9 +532,9 @@ herbsfungiherbalsalve_CardDescription,A topical salve made from medicinal herbs 
 herbsfungiherbalsalve_Apply,Apply Salve
 herbsfungiherbalsalve_Apply_Desc,Apply the healing salve to your wounds.
 herbsfungiherbaltincture_CardName,Herbal Tincture
-herbsfungiherbaltincture_CardDescription,An alcohol-based extract of medicinal herbs. A potent remedy for various ailments.
+herbsfungiherbaltincture_CardDescription,A bitter extract pressed from dried yarrow and reishi. It calms the nerves a little and takes the edge off hunger but treats no pain or illness.
 herbsfungiherbaltincture_Drink,Drink
-herbsfungiherbaltincture_Drink_Desc,Drink the medicinal tincture. Bitter but effective.
+herbsfungiherbaltincture_Drink_Desc,Drink the bitter tincture. It eases stress a little and takes the edge off hunger.
 herbsfungisleeptea_CardName,Sleep Tea
 herbsfungisleeptea_CardDescription,A soothing herbal tea blend. A cup eases stress and fills the stomach a little.
 herbsfungisleeptea_Drink,Drink
@@ -681,10 +681,10 @@ Herbs_And_Fungi_Bp_PainReliefPowder_CardName,Pain Relief Powder
 Herbs_And_Fungi_Bp_PainReliefPowder_CardDescription,Combine ground yarrow with frostleaf powder in a clay bowl for a powdered pain reliever. Frostleaf adds a mild numbing effect.
 Herbs_And_Fungi_Bp_PainReliefPowder_UnlockConditionsDesc,Unlocked after obtaining Frostleaf Powder
 Herbs_And_Fungi_Bp_HerbalSalve_CardName,Herbal Salve
-Herbs_And_Fungi_Bp_HerbalSalve_CardDescription,Combine 2 ground yarrow with any oil in a clay bowl to make a wound-healing salve. Apply directly for faster recovery.
+Herbs_And_Fungi_Bp_HerbalSalve_CardDescription,Combine 2 ground yarrow with any oil in a clay bowl to make a soothing salve. Apply it to a wound to dull the pain for several hours.
 Herbs_And_Fungi_Bp_HerbalSalve_UnlockConditionsDesc,Unlocked after obtaining any oil
 Herbs_And_Fungi_Bp_HerbalTincture_CardName,Herbal Tincture
-Herbs_And_Fungi_Bp_HerbalTincture_CardDescription,Press 2 dried yarrow and 1 dried reishi into a clay bowl at the oil press to extract a medicinal tincture. A bitter but effective all-purpose remedy.
+Herbs_And_Fungi_Bp_HerbalTincture_CardDescription,Press 2 dried yarrow and 1 dried reishi into a clay bowl at the oil press to extract a bitter tincture. It eases stress a little but treats no pain or illness.
 Herbs_And_Fungi_Bp_HerbalTincture_UnlockConditionsDesc,Unlocked after obtaining Dried Yarrow and an Oil Press
 Herbs_And_Fungi_Bp_DeathCapTincture_CardName,Death Cap Tincture
 Herbs_And_Fungi_Bp_DeathCapTincture_CardDescription,Press 5 death caps at the oil press into a clay bowl to extract a parasite-killing tincture. A folk remedy that risks the cure being as bad as the affliction.
@@ -1394,19 +1394,19 @@ herbsfungichamomiletea_Spoiled,The chamomile tea has spoiled.
 herbsfungichamomiletea_Drink,Drink
 herbsfungichamomiletea_Drink_Desc,Drink the calming chamomile tea. Reduces stress and soothes the spirit.
 herbsfungiblacktrumpetdried_SpoilageTime_CardStatName,Spoilage
-herbsfungiblacktrumpetdried_SpoilageTime_OnEmpty,This has spoiled.
+herbsfungiblacktrumpetdried_SpoilageTime_OnFull,This has spoiled.
 herbsfungidriedginger_SpoilageTime_CardStatName,Spoilage
-herbsfungidriedginger_SpoilageTime_OnEmpty,This has spoiled.
+herbsfungidriedginger_SpoilageTime_OnFull,This has spoiled.
 herbsfungidriedtruffle_SpoilageTime_CardStatName,Spoilage
-herbsfungidriedtruffle_SpoilageTime_OnEmpty,This has spoiled.
+herbsfungidriedtruffle_SpoilageTime_OnFull,This has spoiled.
 herbsfungidriedtrufflecut_SpoilageTime_CardStatName,Spoilage
-herbsfungidriedtrufflecut_SpoilageTime_OnEmpty,This has spoiled.
+herbsfungidriedtrufflecut_SpoilageTime_OnFull,This has spoiled.
 herbsfungidriedtrufflecutfatcoated_SpoilageTime_CardStatName,Spoilage
-herbsfungidriedtrufflecutfatcoated_SpoilageTime_OnEmpty,This has spoiled.
+herbsfungidriedtrufflecutfatcoated_SpoilageTime_OnFull,This has spoiled.
 herbsfungishiitakedried_SpoilageTime_CardStatName,Spoilage
-herbsfungishiitakedried_SpoilageTime_OnEmpty,This has spoiled.
+herbsfungishiitakedried_SpoilageTime_OnFull,This has spoiled.
 herbsfungiyarrowdried_SpoilageTime_CardStatName,Spoilage
-herbsfungiyarrowdried_SpoilageTime_OnEmpty,This has spoiled.
+herbsfungiyarrowdried_SpoilageTime_OnFull,This has spoiled.
 herbsfungimushroombroth_CardName,Mushroom Broth
 herbsfungimushroombroth_CardDescription,"A bowl of rich, earthy broth simmered from dried shiitake and king oyster mushrooms. Warming, nourishing, and deeply satisfying."
 herbsfungimushroombroth_CardHelpSection,"<b>Made by:</b> Blueprint: Mushroom Broth
@@ -1433,7 +1433,7 @@ herbsfungihealersmosstincture_Spoiled,The healer's moss tincture has spoiled.
 herbsfungihealersmosstincture_Drink,Drink
 herbsfungihealersmosstincture_Drink_Desc,"Drink the tincture. Bitter and mossy, but the pain dulls and stays down for hours."
 Herbs_And_Fungi_Bp_HealersMossTincture_CardName,Healer's Moss Tincture
-Herbs_And_Fungi_Bp_HealersMossTincture_CardDescription,Press 3 healer's moss into a clay bowl at the oil press to extract a powerful antiseptic tincture. Fights infection effectively.
+Herbs_And_Fungi_Bp_HealersMossTincture_CardDescription,Press 3 healer's moss into a clay bowl at the oil press to extract a strong pain-relief tincture. It dulls pain for about a day.
 Herbs_And_Fungi_Bp_HealersMossTincture_UnlockConditionsDesc,Unlocked after obtaining Healer's Moss and an Oil Press
 Herbs_And_Fungi_PeanutPod_CardName,Peanut Pod
 Herbs_And_Fungi_PeanutPod_CardDescription,Clumps of peanut pods just dug from the soil. Still caked in dirt — rinse them in water before shelling.
@@ -1466,9 +1466,9 @@ Herbs_And_Fungi_RoastedPeanuts_CardName,Roasted Peanuts
 Herbs_And_Fungi_RoastedPeanuts_CardDescription,"Warm, fragrant peanuts roasted over a fire. Packed with fat and protein — a dense, satisfying meal, though you'll want water nearby."
 Herbs_And_Fungi_RoastedPeanuts_CardHelpSection,"<b>Made from:</b> Raw Peanuts left in a lit fire for about 15 minutes. Take them out within a few hours, or they char.
 
-<b>Uses:</b> Eat for a substantial fat and protein boost. High in calories, but very drying — have water on hand. Keeps for over a month.
+<b>Uses:</b> Eat for a substantial fat and protein boost. High in calories, but very drying, so have water on hand. Keeps about eight days.
 
-<b>Grind:</b> Grind with any grinding tool into Peanut Butter.
+<b>Grind:</b> Grind with any grinding tool, a Grinding Mill or the Rotary Quern into Peanut Butter.
 
 <b>Cooking tab:</b> Trail Mix (with dried billberries), Honeyed Nuts (with honeycomb) and Peanut Meal, which soaks into Nut Milk."
 Herbs_And_Fungi_RoastedPeanuts_DismantleActions_Eat_ActionName,Eat
@@ -3020,7 +3020,7 @@ herbsfungioats_CardName,Oats
 herbsfungioats_CardDescription,"A handful of oat grains in their husks. Chewable raw, better ground into oatmeal for porridge, and good animal feed."
 herbsfungioats_CardHelpSection,"<b>Found:</b> Foraging in summer and autumn at Pine Meadows and the Secret Grove.
 
-<b>Uses:</b> Eat raw. Grind with a stone mortar, a grinding tool or a Grinding Mill into Oatmeal. Livestock feed. Holding them unlocks the Oat Field."
+<b>Uses:</b> Eat raw. Grind with a stone mortar, a grinding tool, a Grinding Mill or the Rotary Quern into Oatmeal. Livestock feed. Holding them unlocks the Oat Field."
 herbsfungioats_SpoilageTime_StatName,Spoilage
 herbsfungioats_SpoilageTime_OnFull,The oats have gone mouldy.
 herbsfungioats_Eat,Eat
@@ -3141,7 +3141,7 @@ Herbs_And_Fungi_SplitPeas_CardName,Split Peas
 Herbs_And_Fungi_SplitPeas_CardDescription,"Dried peas split and hulled, ready for the mortar."
 Herbs_And_Fungi_SplitPeas_CardHelpSection,"<b>Made from:</b> Blueprint: Split Peas (Cooking tab, 2 Dried Peas).
 
-<b>Uses:</b> Grind with a stone mortar or any grinding tool (or a Grinding Mill) into Pea Flour."
+<b>Uses:</b> Grind with a stone mortar or any grinding tool (or a Grinding Mill or the Rotary Quern) into Pea Flour."
 Herbs_And_Fungi_PeaFlour_SpoilageTime_CardStatName,Spoilage
 Herbs_And_Fungi_PeaFlour_SpoilageTime_OnFull_ActionDescription,The pea flour has gone off.
 Herbs_And_Fungi_PeaFlour_Soak_ActionName,Soak
@@ -3171,7 +3171,7 @@ Herbs_And_Fungi_TurnrootChips_CardName,Turnroot Chips
 Herbs_And_Fungi_TurnrootChips_CardDescription,"Dried turnroot cut into thin, hard chips. Eat them as they are or grind them into starch."
 Herbs_And_Fungi_TurnrootChips_CardHelpSection,"<b>Made from:</b> Blueprint: Turnroot Chips (Cooking tab, 1 Dried Turnroot).
 
-<b>Uses:</b> Eat them (they nourish like Dried Turnroot), or grind with a stone mortar or any grinding tool (or a Grinding Mill) into Turnroot Flour."
+<b>Uses:</b> Eat them (they nourish like Dried Turnroot), or grind with a stone mortar or any grinding tool (or a Grinding Mill or the Rotary Quern) into Turnroot Flour."
 Herbs_And_Fungi_TurnrootFlour_SpoilageTime_CardStatName,Spoilage
 Herbs_And_Fungi_TurnrootFlour_SpoilageTime_OnFull_ActionDescription,The turnroot flour has gone off.
 Herbs_And_Fungi_TurnrootFlour_Soak_ActionName,Soak
@@ -3364,7 +3364,7 @@ Herbs_And_Fungi_CamasCake_CardName,Camas Cake
 Herbs_And_Fungi_CamasCake_CardDescription,"Roasted camas mashed, pressed flat and dried hard. It keeps for a long time and grinds into a sweet flour."
 Herbs_And_Fungi_CamasCake_CardHelpSection,"<b>Made from:</b> Blueprint: Camas Cake (Cooking tab, 2 Roasted Camas).
 
-<b>Uses:</b> Grind with a stone mortar or any grinding tool (or a Grinding Mill) into Camas Flour."
+<b>Uses:</b> Grind with a stone mortar or any grinding tool (or a Grinding Mill or the Rotary Quern) into Camas Flour."
 Herbs_And_Fungi_CamasCake_SpoilageTime_CardStatName,Spoilage
 Herbs_And_Fungi_CamasCake_SpoilageTime_OnFull_ActionDescription,The camas cake has gone mouldy.
 Herbs_And_Fungi_CamasCake_Grind_ActionName,Grind
@@ -3590,7 +3590,7 @@ Herbs_And_Fungi_Chestnut_CardHelpSection,"<b>Season:</b> Autumn
 
 <b>Found:</b> Foraging at the Mossy Clearing, the Secret Grove and the Alder Grove.
 
-<b>Uses:</b> Eat raw for modest nourishment, or place on a fire and use Roast. Keeps for about three weeks."
+<b>Uses:</b> Eat raw for modest nourishment, or place on a fire and use Roast. Keeps for about a month."
 Herbs_And_Fungi_Chestnut_SpoilageTime_CardStatName,Spoilage
 Herbs_And_Fungi_Chestnut_SpoilageTime_OnFull_ActionDescription,The chestnuts have gone mouldy.
 Herbs_And_Fungi_Chestnut_DismantleActions_Eat_ActionName,Eat
@@ -3599,9 +3599,9 @@ Herbs_And_Fungi_RoastedChestnut_CardName,Roasted Chestnuts
 Herbs_And_Fungi_RoastedChestnut_CardDescription,"Split, steaming chestnuts roasted over a fire. Sweet, floury and filling."
 Herbs_And_Fungi_RoastedChestnut_CardHelpSection,"<b>Made from:</b> Roasting Chestnuts on a fire.
 
-<b>Uses:</b> Eat for a filling, starchy boost. Keeps for over a month.
+<b>Uses:</b> Eat for a filling, starchy boost. Keeps about eight days.
 
-<b>Grind:</b> Grind with any grinding tool into Chestnut Flour."
+<b>Grind:</b> Grind with any grinding tool, a Grinding Mill or the Rotary Quern into Chestnut Flour."
 Herbs_And_Fungi_RoastedChestnut_SpoilageTime_CardStatName,Spoilage
 Herbs_And_Fungi_RoastedChestnut_SpoilageTime_OnFull_ActionDescription,The roasted chestnuts have gone mouldy.
 Herbs_And_Fungi_RoastedChestnut_Grind_ActionName,Grind

@@ -13,7 +13,7 @@
     "CardHelpSection": {
         "ParentObjectID": "herbs_fungi_turnroot_chips",
         "LocalizationKey": "Herbs_And_Fungi_TurnrootChips_CardHelpSection",
-        "DefaultText": "<b>Made from:</b> Blueprint: Turnroot Chips (Cooking tab, 1 Dried Turnroot).\n\n<b>Uses:</b> Eat them (they nourish like Dried Turnroot), or grind with a stone mortar or any grinding tool (or a Grinding Mill) into Turnroot Flour."
+        "DefaultText": "<b>Made from:</b> Blueprint: Turnroot Chips (Cooking tab, 1 Dried Turnroot).\n\n<b>Uses:</b> Eat them (they nourish like Dried Turnroot), or grind with a stone mortar or any grinding tool (or a Grinding Mill or the Rotary Quern) into Turnroot Flour."
     },
     "CardType": 0,
     "CardImage": {

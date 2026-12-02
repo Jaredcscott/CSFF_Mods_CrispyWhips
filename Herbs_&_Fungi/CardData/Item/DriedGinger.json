@@ -48,13 +48,11 @@
         "RatePerDaytimePoint": 1.0,
         "RateMultiplier": 1.0,
         "RandomStartingOffset": 0.0,
-        "HasActionOnFull": false,
-        "HasActionOnEmpty": true,
-        "OnFull": {},
-        "OnEmpty": {
+        "HasActionOnFull": true,
+        "OnFull": {
             "ActionDescription": {
                 "ParentObjectID": "herbs_fungi_dried_ginger",
-                "LocalizationKey": "herbsfungidriedginger_SpoilageTime_OnEmpty",
+                "LocalizationKey": "herbsfungidriedginger_SpoilageTime_OnFull",
                 "DefaultText": "This has spoiled."
             },
             "ReceivingCardChanges": {

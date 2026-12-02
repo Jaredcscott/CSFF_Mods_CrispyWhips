@@ -74,7 +74,7 @@
                         "m_PathID": 0
                     },
                     "RequiredQuantity": 1,
-                    "DontSpend": false,
+                    "DontSpend": true,
                     "EffectOnIngredient": {
                         "ModType": 1,
                         "UsageChange": {

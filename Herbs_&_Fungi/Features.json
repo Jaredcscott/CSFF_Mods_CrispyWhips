@@ -134,6 +134,24 @@
       ]
     },
     {
+      "name": "Forager's Notebook",
+      "status": "Implemented",
+      "confidence": "MEDIUM",
+      "evidence": "Patcher/ForagersNotebookPatch.cs rewrites the carried notebook's saved description the first time each listed wild species spawns, under the place it was found (at most 12 place lines). T2.1034 PASS 2026-10-20 (harness). False Chanterelle joined the species list 2026-12-01 (audit W12); that addition has not been seen in a running game.",
+      "cards": [
+        "herbs_fungi_bp_foragers_notebook", "herbs_fungi_foragers_notebook"
+      ]
+    },
+    {
+      "name": "Botanical Field Guide",
+      "status": "Implemented",
+      "confidence": "MEDIUM",
+      "evidence": "T2.1011 PASS 2026-10-12 (harness, on the old single Read page; its scenario must be repointed at the five pages before it runs again) and T2.1361 PASS 2026-10-19 (art shots, AI judge). The 1.14.19 five-page split and every plant line's seasons are pinned by Development_Tools/Tests/HerbsAndFungi-TextHonesty.Tests.ps1; the in-window layout of the five pages is T2.2162, pending.",
+      "cards": [
+        "herbs_fungi_bp_botanical_field_guide", "herbs_fungi_botanical_field_guide"
+      ]
+    },
+    {
       "name": "Hemp Eggs",
       "status": "Implemented",
       "confidence": "MEDIUM",
@@ -267,8 +285,8 @@
     {
       "name": "Character Perks",
       "status": "Implemented",
-      "confidence": "MEDIUM",
-      "evidence": "No playtest item for the group as a whole; the 15 item-granting perks are structurally sound (correct PerkGroup GUID, correct WarpType companions) and Perk_ForestScout was removed in 1.10.15. Drying Kit's EquippedCardsWarpType fix is T1.122 PASS 2026-09-23. Pending: Herbalist's Advantage (1.11.0, the first stat-biasing perk: a starting Herbalism bonus) at T2.189, and the starting-stockpile weight check across 10 of the 16 perks at T4.41. 1.14.0 only reworded Add Fungi's description (it no longer names a season per mushroom). This group listed 15 UniqueIDs that no file carries (herbsfungiperk*) until 2026-09-27; it now names the real herbs_fungi_perk_* ids.",
+      "confidence": "HIGH",
+      "evidence": "No playtest item for the group as a whole; the 15 item-granting perks are structurally sound (correct PerkGroup GUID, correct WarpType companions) and Perk_ForestScout was removed in 1.10.15. Drying Kit's EquippedCardsWarpType fix is T1.122 PASS 2026-09-23. Herbalist's Advantage (1.11.0, the first stat-biasing perk: a starting Herbalism bonus) passed at T2.189 on 2026-10-07 (harness, AI judge), and the starting-kit check across 10 of the 16 perks passed at T4.41 on 2026-10-14 (harness: every kit arrives). 1.14.0 only reworded Add Fungi's description (it no longer names a season per mushroom). This group listed 15 UniqueIDs that no file carries (herbsfungiperk*) until 2026-09-27; it now names the real herbs_fungi_perk_* ids.",
       "cards": [
         "herbs_fungi_perk_add_fungi",
         "herbs_fungi_perk_add_hemp",

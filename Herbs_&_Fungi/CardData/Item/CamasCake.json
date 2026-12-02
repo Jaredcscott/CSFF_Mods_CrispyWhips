@@ -13,7 +13,7 @@
     "CardHelpSection": {
         "ParentObjectID": "herbs_fungi_camas_cake",
         "LocalizationKey": "Herbs_And_Fungi_CamasCake_CardHelpSection",
-        "DefaultText": "<b>Made from:</b> Blueprint: Camas Cake (Cooking tab, 2 Roasted Camas).\n\n<b>Uses:</b> Grind with a stone mortar or any grinding tool (or a Grinding Mill) into Camas Flour."
+        "DefaultText": "<b>Made from:</b> Blueprint: Camas Cake (Cooking tab, 2 Roasted Camas).\n\n<b>Uses:</b> Grind with a stone mortar or any grinding tool (or a Grinding Mill or the Rotary Quern) into Camas Flour."
     },
     "CardType": 0,
     "CardImage": {

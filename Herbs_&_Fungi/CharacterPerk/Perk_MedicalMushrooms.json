@@ -12,6 +12,8 @@
     "DisplayPriority": 2050.0,
     "EditorOnly": false,
     "EquippedCards": [],
+    "EquippedCardsWarpData": [],
+    "EquippedCardsWarpType": 3,
     "AddedCardsWarpData": [
         "herbs_fungi_lions_mane",
         "herbs_fungi_lions_mane",

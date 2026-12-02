@@ -50,6 +50,7 @@
     "CannotGiveLiquidWithDragNDrop": true,
     "CannotPutItemsIn": true,
     "CannotTakeItemsOut": true,
+    "SpillsInventoryOnDestroy": true,
     "CardImage": {"m_FileID": 0, "m_PathID": 0},
     "CardImageWarpData": "Pickling_Jar_Closed",
     "CardImageWarpType": 3,

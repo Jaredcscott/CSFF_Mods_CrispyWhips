@@ -9,7 +9,7 @@
     "CardDescription": {
         "ParentObjectID": "herbs_fungi_wild_flowers_dried",
         "LocalizationKey": "herbsfungiwildflowersdried_CardDescription",
-        "DefaultText": "Carefully dried wildflowers. Their colour is preserved indefinitely. Used in decoration and crafting."
+        "DefaultText": "Carefully dried wildflowers. Craft them with rope into a flower garland."
     },
     "CardType": 0,
     "CardTagsWarpData": [

@@ -12,6 +12,8 @@
     "DisplayPriority": 2300.0,
     "EditorOnly": false,
     "EquippedCards": [],
+    "EquippedCardsWarpData": [],
+    "EquippedCardsWarpType": 3,
     "AddedCardsWarpData": [
         "herbs_fungi_herb_pipe",
         "herbs_fungi_hemp_flower_powder",

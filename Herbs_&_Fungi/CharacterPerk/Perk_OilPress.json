@@ -12,6 +12,8 @@
     "DisplayPriority": 2240.0,
     "EditorOnly": false,
     "EquippedCards": [],
+    "EquippedCardsWarpData": [],
+    "EquippedCardsWarpType": 3,
     "AddedCardsWarpData": [
         "herbs_fungi_oil_press_kit"
     ],

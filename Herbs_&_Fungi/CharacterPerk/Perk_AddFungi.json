@@ -12,6 +12,8 @@
     "DisplayPriority": 2200.0,
     "EditorOnly": false,
     "EquippedCards": [],
+    "EquippedCardsWarpData": [],
+    "EquippedCardsWarpType": 3,
     "AddedCardsWarpData": [
         "herbs_fungi_morel_mushroom",
         "herbs_fungi_morel_mushroom",
