@@ -424,7 +424,9 @@ namespace Quick_Transfer.Patcher
                 if (onPointerClickMethod == null) return RefuseMoveOne("CardGraphics.OnPointerClick was not found");
                 if (isTransferring || runningBatches > 0) return RefuseMoveOne("a Quick Transfer batch is running");
                 if (card == null || (card is UnityEngine.Object cardObj && cardObj == null)) return RefuseMoveOne("no card");
-                if (GetMemberValue(card, "Destroyed") is bool destroyed && destroyed) return RefuseMoveOne("the card is destroyed");
+                if (!Reflect.TryGetMember(card, "Destroyed", out var destroyedObj) || !(destroyedObj is bool destroyed))
+                    WarnFeatureOnce("Click-move API destroyed guard", "InGameCardBase.Destroyed");
+                else if (destroyed) return RefuseMoveOne("the card is destroyed");
                 var cardModel = GetMemberValue(card, "CardModel");
                 if (cardModel == null) return RefuseMoveOne("the card has no CardModel");
                 if (IsNonItemCard(cardModel)) return RefuseMoveOne("the card is not an Item");
@@ -1505,8 +1507,14 @@ namespace Quick_Transfer.Patcher
             if (cardSlot == null || sourceSlot == null) return false;
             if (cardSlot.GetType() != sourceSlot.GetType()) return false;
 
-            var cardGroup   = GetMemberValue(cardSlot, "ParentLayoutGroup");
-            var sourceGroup = GetMemberValue(sourceSlot, "ParentLayoutGroup");
+            // TryGetMember's bool tells a renamed member (warn once, strict rule stands) from a null value
+            // (a standalone CardSlot, silent by design).
+            if (!Reflect.TryGetMember(cardSlot, "ParentLayoutGroup", out var cardGroup)
+                || !Reflect.TryGetMember(sourceSlot, "ParentLayoutGroup", out var sourceGroup))
+            {
+                WarnFeatureOnce("Sibling-slot widening", "DynamicLayoutSlot.ParentLayoutGroup");
+                return false;
+            }
             if (cardGroup == null || sourceGroup == null || !ReferenceEquals(cardGroup, sourceGroup)) return false;
 
             var cardSlotType   = GetMemberValue(cardSlot, "SlotType");
@@ -1520,13 +1528,12 @@ namespace Quick_Transfer.Patcher
             return GetMemberValue(cardGraphicsInstance, "CardLogic", "Card", "_card");
         }
 
-        // Encapsulates the slot-lookup fallback chain used in both prefix and candidate matching.
+        // The card's slot, used by the click prefix and candidate matching. InGameCardBase.CurrentSlot is the
+        // only name that resolves: the old fallback tail (ContainerSlot, ParentSlot, CardLogic.SlotOwner) named
+        // members no game type declares. A missing CurrentSlot is loud on the click path (WarnSkipOnce("slot")).
         static object GetCurrentSlot(object card)
         {
-            var slot = GetMemberValue(card, "CurrentSlot", "ContainerSlot", "ParentSlot");
-            if (slot != null) return slot;
-            var cardLogic = GetMemberValue(card, "CardLogic");
-            return cardLogic != null ? GetMemberValue(cardLogic, "SlotOwner") : null;
+            return GetMemberValue(card, "CurrentSlot");
         }
 
         #region Reflection helpers
@@ -1534,9 +1541,9 @@ namespace Quick_Transfer.Patcher
         // Delegates the actual property/field resolution + per-(Type,name) caching to the
         // framework's Reflect API. Preserves the original fallback semantics exactly: try each
         // candidate name in turn and only fall through to the next name if the resolved value
-        // is null (not merely if the member is absent) - callers rely on this to skip fields
-        // that exist on the type but aren't populated on a given instance (e.g. CurrentSlot vs
-        // ContainerSlot vs ParentSlot).
+        // is null (not merely if the member is absent) - GetCardFromGraphics relies on this to
+        // try CardLogic, then Card, then _card. It cannot tell a missing member from a null value,
+        // so a single-member data-path read that must notice a rename uses Reflect.TryGetMember.
         private static object GetMemberValue(object obj, params string[] names)
         {
             if (obj == null || names == null) return null;
