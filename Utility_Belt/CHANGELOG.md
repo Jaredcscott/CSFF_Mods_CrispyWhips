@@ -2,6 +2,15 @@
 
 All notable changes to this mod are documented here.
 
+## [0.1.11] - 2026-12-03
+
+Utility Belt now carries Repeat Action 2.2.6, Quick Transfer 1.9.6 and Skill Speed Boost 1.11.3; details are in their own changelogs under those versions.
+
+### Fixed
+
+- **Fantasy Forest EA 0.70: Extra Carry Weight works again.** EA 0.70 gave the game's carry-limit method an extra optional setting, so Utility Belt no longer found it and left the extra weight off, with a warning.
+- Technical: `Capacity.cs` finds `GameManager.ChangeStatMinMaxValues(InGameStat, Vector2, TemporaryStatApplication _Application = null)` by its two leading parameter types with any optional tail and pads the `Invoke` arguments.
+
 ## [0.1.10] - 2026-11-18
 
 ### Fixed

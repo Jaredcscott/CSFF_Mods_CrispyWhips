@@ -5,7 +5,7 @@ Audit score: 10/10 (PASS, 0 CRITICAL / 0 DESIGN GAP / 0 WARNING / 0 MINOR - rele
 
 ## Current State
 
-**Theme**: A quality-of-life mod that gathers small utilities into one download for players who would rather install one thing. It bundles Repeat Action 2.2.5, Quick Transfer 1.9.5 and Skill Speed Boost 1.11.2, and adds its own accessibility, display, inventory, capacity and equipment options. It ships no cards, items, blueprints, structures or perks by design.
+**Theme**: A quality-of-life mod that gathers small utilities into one download for players who would rather install one thing. It bundles Repeat Action 2.2.6, Quick Transfer 1.9.6 and Skill Speed Boost 1.11.3, and adds its own accessibility, display, inventory, capacity and equipment options. It ships no cards, items, blueprints, structures or perks by design.
 
 **Content**: 0 items / 0 blueprints / 0 structures / 0 perks / 0 custom images (adds no card content by design). ~33 C# source files; ~32 `Config.Bind` entries in `Plugin.cs` across its config sections (Accessibility, Capacity, Card Size, Character, Diagnostics, Display, Equipment, General, Hotkeys, RepeatAction).
 
@@ -33,7 +33,7 @@ Audit score: 10/10 (PASS, 0 CRITICAL / 0 DESIGN GAP / 0 WARNING / 0 MINOR - rele
 | SimpCn.csv parity (30/30 clean) | Localization | done | Quick |
 | W1 fixed: `OverlayText.Format` broken-template fallback raised to a per-key-latched `LogWarning` (`2097484cd`), gated by `UtilityBelt-OverlayTextFallbackLog.Tests.ps1` | Log hygiene | done | Quick |
 | Audit freshness: whole-mod `.audit/` trio consolidated 2026-11-13; live `modwide` module run SOLID / 10/10 at 0.1.9 (re-run 2026-11-13, commit `2097484cd` / `45fa565524`) | Audit freshness | done | Quick |
-| Bundled-module versions re-embedded in lockstep (RA 2.2.5, QT 1.9.5, SSB 1.11.2), checked by `UtilityBelt-Bundle.Tests.ps1` | Bundle hygiene | done | Quick |
+| Bundled-module versions re-embedded in lockstep (RA 2.2.6, QT 1.9.6, SSB 1.11.3), checked by `UtilityBelt-Bundle.Tests.ps1` | Bundle hygiene | done | Quick |
 | Pending `ub_*` tracker rows (person-looks plus `ub_u2_clock`, and the 0.1.6 T2.1429 Never Follow Cards check) | Verification debt | P2 | human, not code |
 
 ---
@@ -49,7 +49,7 @@ Audit score: 10/10 (PASS, 0 CRITICAL / 0 DESIGN GAP / 0 WARNING / 0 MINOR - rele
 > The mod's integration surface is its reason for existing: it bundles and hooks three standalone mods.
 
 ### Keep bundled module versions in lockstep with their standalones
-**What**: Repeat Action 2.2.5, Quick Transfer 1.9.5 and Skill Speed Boost 1.11.2 are embedded from `..\RepeatAction`, `..\QuickTransfer` and `..\SkillSpeedBoost` (`Utility_Belt.csproj`). When a standalone ships a new version, rebuild UB to re-embed it and bump UB. The 0.1.7-0.1.10 bumps were exactly this (0.1.10 carries QT 1.9.5; 0.1.9 carries QT 1.9.4 and RA 2.2.5: Prioritize Most Spoiled ranks every card of each sibling pile first, and a run stops when a wild animal walks onto the board).
+**What**: Repeat Action 2.2.6, Quick Transfer 1.9.6 and Skill Speed Boost 1.11.3 are embedded from `..\RepeatAction`, `..\QuickTransfer` and `..\SkillSpeedBoost` (`Utility_Belt.csproj`). When a standalone ships a new version, rebuild UB to re-embed it and bump UB. The 0.1.7-0.1.11 bumps were exactly this (0.1.11 carries RA 2.2.6, QT 1.9.6 and SSB 1.11.3; 0.1.10 carries QT 1.9.5; 0.1.9 carries QT 1.9.4 and RA 2.2.5: Prioritize Most Spoiled ranks every card of each sibling pile first, and a run stops when a wild animal walks onto the board).
 **Why**: a bundled module drifting behind its standalone is the one honesty risk unique to this mod's design.
 **Requires**: each module's own release commit and version bump.
 **Complexity**: Quick per bump, checked by `Development_Tools/Tests/UtilityBelt-Bundle.Tests.ps1`.

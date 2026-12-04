@@ -75,7 +75,9 @@ internal static class Capacity
             return;
         }
 
-        _changeMinMax ??= AccessTools.Method(typeof(GameManager), "ChangeStatMinMaxValues", new[] { typeof(InGameStat), typeof(Vector2) });
+        // EA 0.70b appended TemporaryStatApplication _Application = null, so the exact two-type lookup found nothing
+        // and Extra Carry Weight stayed off. Take the two leading types with any optional tail; pad the call.
+        _changeMinMax ??= FindMethodWithOptionalTail(typeof(GameManager), "ChangeStatMinMaxValues", typeof(InGameStat), typeof(Vector2));
         if (_changeMinMax == null)
         {
             if (!_warnedMinMax)
@@ -89,10 +91,42 @@ internal static class Capacity
 
         // An IEnumerator: Invoke only builds it, so the game's own coroutine runner must drive it (CLAUDE.md
         // "Runtime Card Removal"). It also refreshes the Weight stat's statuses against the new limit.
-        if (_changeMinMax.Invoke(gm, new object[] { gm.InGamePlayerWeight, new Vector2(0f, delta) }) is IEnumerator routine)
+        if (_changeMinMax.Invoke(gm, PadOptional(_changeMinMax, gm.InGamePlayerWeight, new Vector2(0f, delta))) is IEnumerator routine)
         {
             gm.StartCoroutine(routine);
             _weightApplied += delta;
         }
+    }
+
+    private static MethodInfo FindMethodWithOptionalTail(Type type, string name, params Type[] leading)
+    {
+        MethodInfo exact = null, tailed = null;
+        foreach (var m in type.GetMethods(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic))
+        {
+            if (m.Name != name) continue;
+            var ps = m.GetParameters();
+            if (ps.Length < leading.Length) continue;
+            bool match = true;
+            for (int i = 0; i < leading.Length && match; i++) match = ps[i].ParameterType == leading[i];
+            for (int i = leading.Length; i < ps.Length && match; i++) match = ps[i].IsOptional;
+            if (!match) continue;
+            if (ps.Length == leading.Length) exact ??= m;
+            else tailed ??= m;
+        }
+        return exact ?? tailed;
+    }
+
+    private static object[] PadOptional(MethodInfo method, params object[] leading)
+    {
+        var ps = method.GetParameters();
+        if (ps.Length <= leading.Length) return leading;
+        var args = new object[ps.Length];
+        Array.Copy(leading, args, leading.Length);
+        for (int i = leading.Length; i < ps.Length; i++)
+        {
+            var d = ps[i].DefaultValue;
+            args[i] = d == null || d is DBNull || d == Type.Missing ? null : d;
+        }
+        return args;
     }
 }
