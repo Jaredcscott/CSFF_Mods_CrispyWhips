@@ -51,7 +51,7 @@
             },
             "Description": {
                 "LocalizationKey": "HarshWilds_Blight_StatusDescription",
-                "DefaultText": "A blight is spreading fungus through your planted crops for about two days, and infected plants lose health. Put fungicide or garlic water on the garden plot, and do not overwater it."
+                "DefaultText": "A blight is spreading fungus through your planted crops for about two days, and infected plants lose health. Put garlic water on the garden plot, and do not overwater it."
             },
             "StatusLog": {
                 "LogText": {"ParentObjectID": "", "LocalizationKey": "", "DefaultText": ""},

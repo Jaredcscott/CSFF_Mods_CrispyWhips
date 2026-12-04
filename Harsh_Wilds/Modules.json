@@ -104,7 +104,7 @@
       "name": "Mod-wide",
       "modWide": true,
       "summary": "Plugin entry, the threat Switchboard (config to hw_switch stats), ActionUser, the shared noon/dusk/daylight clocks, project files, player docs, card motion, and art tooling state.",
-      "paths": ["Plugin.cs", "GlobalUsing.cs", "ModInfo.json", "*.csproj", "*.sln", "README.md", "CHANGELOG.md", "PLAYER_GUIDE.md", "CLAUDE.md", "LICENSE", "ASSET_CREDITS.md", ".gitignore",
+      "paths": ["Plugin.cs", "Patcher/InitStatsHook.cs", "GlobalUsing.cs", "ModInfo.json", "*.csproj", "*.sln", "README.md", "CHANGELOG.md", "PLAYER_GUIDE.md", "CLAUDE.md", "LICENSE", "ASSET_CREDITS.md", ".gitignore",
                 "Features.json", "Modules.json", "Patcher/Switchboard.cs", "Patcher/ActionUser.cs", "GameStat/hw_clock_*.json", "CardData/Motion/**",
                 ".art/RUN_LOG.md", ".art/liquid_bowls.json", ".art/reference-uploads.json", ".art/review/**"]
     }

@@ -112,7 +112,7 @@ internal static class BlightSpreadGuard
             Plugin.Logger.LogWarning("BlightSpreadGuard: GameManager.InitializeStatsAndActions not found; the crop blight could not be verified.");
             return;
         }
-        harmony.Patch(target, postfix: new HarmonyMethod(typeof(BlightSpreadGuard), nameof(InitializeStatsAndActions_Postfix)));
+        InitStatsHook.Register(harmony, target, "BlightSpreadGuard", gm => InitializeStatsAndActions_Postfix());
 
         // The engine scales a self-triggered action's remote durability edit by CancelledAtTick / max(1, the
         // action's own cost) (.decomp/GameManager.cs, ActionRoutine and ApplyExtraDurabilitiesChanges), and

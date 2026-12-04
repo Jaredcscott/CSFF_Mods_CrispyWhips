@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.11.13 (2026-12-03)
+
+### Fixed
+
+- **Fantasy Forest EA 0.70: the threat switches, the RaidPressure dial and the four run-start guards apply again.** EA 0.70 made the game's run setup finish over several frames, so these would have run before the setup instead of after it: the switchboard before the threat stats it switches exist, and the bandit theft, crop blight, heron raid and incense rite guards before the data they check is in place. The switches also need CSFF Mod Framework 2.29.4, which repairs the stat writes they go through on EA 0.70.
+- Technical: `Patcher/Switchboard.cs`, `BanditTheftGuard.cs`, `BlightSpreadGuard.cs`, `HeronRaidGuard.cs` and `IncenseRiteGuard.cs` register through `Patcher/InitStatsHook.cs` (new) patches the compiled `MoveNext` of `GameManager.InitializeStatsAndActions` (a `private IEnumerator` since EA 0.70b, `private void` through 0.69e) and runs each registered hook once, on the call that returns false, which is where the old postfix ran; a postfix on the method itself now runs before its body. It falls back to a plain postfix where the method is still void. Gate: `Development_Tools/Tests/Framework-IteratorBuilderPostfix.Tests.ps1` (watched red on the pre-fix files).
+
+- **The crop blight's advice names garlic water only.** Fantasy Forest EA 0.70b removed vanilla Fungicide (and its blueprint); the garden plot's "Apply Fungicide" now takes Garlic Water alone. The blight's status text, its config switch description and this README no longer tell you to use fungicide.
+- **The Blood, Dragon, Goat and Lynx charms, the Spirit Mask and the Beast Totem can be built again on EA 0.70.** The game renamed the sharp-knife tool group `GpTag_SharpKnife` to `GpTag_SharpCuttingTool` at EA 0.70a, so each recipe's knife slot named a group that no longer exists and no tool fitted it. The six blueprints now name the new group; harness rows T2.1805 and T2.1814 follow.
+- **The Restless Dead event has its picture again on EA 0.70.** The game removed the `Skull` sprite it drew; it now draws vanilla's `Skull&Bones`. Gate: `Development_Tools/Tests/Sprite-NameResolves.Tests.ps1`.
+
+### Changed
+
+- **The read-me now says the screen darkens during an eclipse's quarter hour of total darkness.** It said whether the screen dims was unmeasured; a test run measured it: the screen darkens at totality only, and the hour around it lowers only the Light. Nothing in the game changed.
+
 ## 0.11.12 (2026-11-18)
 
 ### Changed

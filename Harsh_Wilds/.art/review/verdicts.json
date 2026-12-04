@@ -711,6 +711,12 @@
         }
       ]
     },
+    "Picture/hw_fairy_stone.png": {
+      "status": "approved",
+      "notes": "Owner call D14 (CSFF fleet plan, tile 14), answered 2026-12-02 \"Keep it\".",
+      "sha1": "87ed3d0008e77e3d713e6700e57c63d606f67e26",
+      "at": "2026-12-02T09:26:40+00:00"
+    },
     "Picture/hw_frostdemon.png": {
       "status": "approved",
       "notes": "",

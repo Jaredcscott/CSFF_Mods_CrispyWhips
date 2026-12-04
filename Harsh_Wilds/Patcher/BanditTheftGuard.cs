@@ -47,7 +47,7 @@ internal static class BanditTheftGuard
             Plugin.Logger.LogWarning("BanditTheftGuard: GameManager.InitializeStatsAndActions not found; the bandit theft could not be verified.");
             return;
         }
-        harmony.Patch(target, postfix: new HarmonyMethod(typeof(BanditTheftGuard), nameof(InitializeStatsAndActions_Postfix)));
+        InitStatsHook.Register(harmony, target, "BanditTheftGuard", gm => InitializeStatsAndActions_Postfix());
     }
 
     private static void InitializeStatsAndActions_Postfix()

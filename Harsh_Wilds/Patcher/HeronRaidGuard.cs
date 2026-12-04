@@ -46,7 +46,7 @@ internal static class HeronRaidGuard
             Plugin.Logger.LogWarning("HeronRaidGuard: GameManager.InitializeStatsAndActions not found; the heron's take could not be verified.");
             return;
         }
-        harmony.Patch(target, postfix: new HarmonyMethod(typeof(HeronRaidGuard), nameof(InitializeStatsAndActions_Postfix)));
+        InitStatsHook.Register(harmony, target, "HeronRaidGuard", gm => InitializeStatsAndActions_Postfix());
     }
 
     private static void InitializeStatsAndActions_Postfix()

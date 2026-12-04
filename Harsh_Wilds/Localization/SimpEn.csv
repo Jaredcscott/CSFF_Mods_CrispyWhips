@@ -59,7 +59,7 @@ HarshWilds_SwitchCropBlight_StatDescription,Hidden 0/1 switch: 1 while the Crop 
 HarshWilds_Blight_StatName,Crop Blight
 HarshWilds_Blight_StatDescription,A blight is spreading fungus through the planted crops until it passes.
 HarshWilds_Blight_StatusName,Crop Blight
-HarshWilds_Blight_StatusDescription,"A blight is spreading fungus through your planted crops for about two days, and infected plants lose health. Put fungicide or garlic water on the garden plot, and do not overwater it."
+HarshWilds_Blight_StatusDescription,"A blight is spreading fungus through your planted crops for about two days, and infected plants lose health. Put garlic water on the garden plot, and do not overwater it."
 HarshWilds_SwitchBloodMoon_StatName,Harsh Wilds: Blood Moon
 HarshWilds_SwitchBloodMoon_StatDescription,Hidden 0/1 switch: 1 while the Blood Moon is on in the Harsh Wilds config.
 HarshWilds_DuskClock_StatName,Harsh Wilds: Dusk Clock

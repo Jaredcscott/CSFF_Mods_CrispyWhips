@@ -32,7 +32,7 @@ internal static class IncenseRiteGuard
             Plugin.Logger.LogWarning("IncenseRiteGuard: GameManager.InitializeStatsAndActions not found; the athame's incense rows could not be verified.");
             return;
         }
-        harmony.Patch(target, postfix: new HarmonyMethod(typeof(IncenseRiteGuard), nameof(InitializeStatsAndActions_Postfix)));
+        InitStatsHook.Register(harmony, target, "IncenseRiteGuard", gm => InitializeStatsAndActions_Postfix());
     }
 
     private static void InitializeStatsAndActions_Postfix()

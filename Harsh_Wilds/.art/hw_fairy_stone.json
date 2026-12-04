@@ -23,7 +23,7 @@
     {
       "n": 1,
       "resource_url": "https://cdn.openart.ai/openart-ai/production/2026-11/create-image/XbhdRvvhTk0K7JCPQP3H/image_1794670174446_a8509267_1794670174820_958888fd.png",
-      "verdict": "one sample (owner rule 2026-10-11); checked against its subject phrase by phrase and applied as a new picture; awaiting the owner's /review-art look"
+      "verdict": "one sample (owner rule 2026-10-11); checked against its subject phrase by phrase and applied as a new picture; approved by the owner 2026-12-02 (owner call D14 \"Keep it\", verdict in .art/review/verdicts.json at sha1 87ed3d0008e77e3d713e6700e57c63d606f67e26)"
     }
   ],
   "finish": "keyed",

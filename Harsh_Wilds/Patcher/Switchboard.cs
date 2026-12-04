@@ -90,7 +90,7 @@ internal static class Switchboard
             "Takes effect after a full game restart.");
         Add(config, "CropBlight", "hw_switch_cropblight",
             "Crop blight: outside winter, when you stand by a garden plot, a blight may spread fungus through the crops planted in " +
-            "it for about two days, and infected plants lose health unless you treat the plot with fungicide or garlic water and " +
+            "it for about two days, and infected plants lose health unless you treat the plot with garlic water and " +
             "do not overwater it. Set to false to stop blights, including one already under way. " +
             "Takes effect after a full game restart.");
         Add(config, "BloodMoon", "hw_switch_bloodmoon",
@@ -239,7 +239,7 @@ internal static class Switchboard
             Plugin.Logger.LogWarning("Switchboard: GameManager.InitializeStatsAndActions not found; threat switches will not apply.");
             return;
         }
-        harmony.Patch(target, postfix: new HarmonyMethod(typeof(Switchboard), nameof(InitializeStatsAndActions_Postfix)));
+        InitStatsHook.Register(harmony, target, "Switchboard", gm => InitializeStatsAndActions_Postfix(gm as GameManager));
     }
 
     // Low 0, Normal 1, High 2. A value the list does not hold (a hand-edited cfg is clamped by BepInEx to the
