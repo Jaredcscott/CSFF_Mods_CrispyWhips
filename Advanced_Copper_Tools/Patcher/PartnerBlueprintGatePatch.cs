@@ -57,7 +57,7 @@ namespace Advanced_Copper_Tools.Patcher
                 Logger?.LogError("[ACT] GameManager.InitializeStatsAndActions not found; partner blueprint gate not applied.");
                 return;
             }
-            harmony.Patch(method, postfix: new HarmonyMethod(typeof(PartnerBlueprintGatePatch), nameof(InitializeStatsAndActions_Postfix)));
+            InitStatsHook.Register(harmony, method, "PartnerBlueprintGatePatch", gm => InitializeStatsAndActions_Postfix(gm));
         }
 
         // Runs once per GameManager.Awake. The patch is applied once per process, so nothing accumulates

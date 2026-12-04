@@ -110,7 +110,7 @@
       "DaytimeCost": 0,
       "UseMiniTicks": 1,
       "ActionTagsWarpData": [
-        "VegetarianAction",
+        "CarnivorousAction",
         "EatingAction"
       ],
       "ActionTagsWarpType": 3,

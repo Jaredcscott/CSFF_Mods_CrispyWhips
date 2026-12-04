@@ -3,12 +3,12 @@
   "CardName": {
     "ParentObjectID": "act_iron_large_saw",
     "LocalizationKey": "Advanced_Copper_Tools_IronLargeSaw_CardName",
-    "DefaultText": "Iron Large Saw"
+    "DefaultText": "Iron Large Saw (old)"
   },
   "CardDescription": {
     "ParentObjectID": "act_iron_large_saw",
     "LocalizationKey": "Advanced_Copper_Tools_IronLargeSaw_CardDescription",
-    "DefaultText": "A large two-handled saw with a forged iron blade. Tougher than the copper saw, and it drops a large pine or willow in one pull."
+    "DefaultText": "An iron saw from before every metal shared one Large Saw card. Within a quarter of an hour it becomes a Large Saw of iron by itself; Reforge as Large Saw does it at once."
   },
   "CanBeRenamed": false,
   "AlternateNames": [],
@@ -20,7 +20,7 @@
   "CardHelpSection": {
     "ParentObjectID": "act_iron_large_saw",
     "LocalizationKey": "Advanced_Copper_Tools_IronLargeSaw_CardHelpSection",
-    "DefaultText": "<b>Crafted:</b> From 2 iron sheets, 4 metal nails and 2 wood using a hammer.\n\n<b>Uses:</b> Cuts large trees faster than the copper saw while sharp: a large pine or willow falls in one pull and a large birch or oak in two. Each pull adds 1 Dullness; at 25 it is blunt and cuts like an axe until you drag a stone or whetstone onto it. Can be recycled in a furnace."
+    "DefaultText": "<b>Retired:</b> Iron saws are now the Large Saw card built from Iron Sheets and Iron Nails. This old card turns into one by itself within a quarter of an hour, or at once with Reforge as Large Saw, keeping its wear (scaled to the new card), its Dullness and its warmth.\n\n<b>Uses:</b> Until then it cuts large trees faster than the copper saw while sharp: a large pine or willow falls in one pull and a large birch or oak in two. Each pull adds 1 Dullness; at 25 it is blunt and cuts like an axe until you drag a stone or whetstone onto it. Can be recycled in a furnace."
   },
   "CardImage": {
     "m_FileID": 0,

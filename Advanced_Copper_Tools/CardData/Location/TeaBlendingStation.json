@@ -322,7 +322,7 @@
       "ActionDescription": {
         "ParentObjectID": "advanced_copper_tools_tea_blending_station",
         "LocalizationKey": "Advanced_Copper_Tools_TeaBlendingStation_Feed_Wood_ActionDescription",
-        "DefaultText": "Add wood as fuel (96h)"
+        "DefaultText": "Add wood as fuel (+96 fuel)"
       },
       "DaytimeCost": 1,
       "UseMiniTicks": 0,
@@ -361,7 +361,7 @@
       "ActionDescription": {
         "ParentObjectID": "advanced_copper_tools_tea_blending_station",
         "LocalizationKey": "Advanced_Copper_Tools_TeaBlendingStation_Feed_Twigs_ActionDescription",
-        "DefaultText": "Add 3 twigs as fuel (24h)"
+        "DefaultText": "Add 3 twigs as fuel (+24 fuel)"
       },
       "DaytimeCost": 1,
       "UseMiniTicks": 0,
@@ -403,8 +403,8 @@
       },
       "ActionDescription": {
         "ParentObjectID": "advanced_copper_tools_tea_blending_station",
-        "LocalizationKey": "",
-        "DefaultText": ""
+        "LocalizationKey": "Advanced_Copper_Tools_TeaBlendingStation_FeedCharcoal_ActionDescription",
+        "DefaultText": "Add charcoal as fuel (+8 fuel)"
       },
       "DaytimeCost": 0,
       "UseMiniTicks": 0,

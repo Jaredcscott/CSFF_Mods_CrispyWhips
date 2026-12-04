@@ -25,6 +25,9 @@
   },
   "CardImageWarpData": "ToolBelt",
   "CardImageWarpType": 3,
+  "CardTags": [],
+  "CardTagsWarpData": [ "tag_Preservable" ],
+  "CardTagsWarpType": 3,
   "EquipmentTags": [],
   "EquipmentTagsWarpData": [
     "act_eTag_ToolBelt"

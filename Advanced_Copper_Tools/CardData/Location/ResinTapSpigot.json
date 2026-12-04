@@ -13,6 +13,9 @@
   "CardImageWarpData": "ACT_ResinTapSpigot",
   "CardImageWarpType": 3,
   "CardType": 2,
+  "CardTags": [],
+  "CardTagsWarpData": [ "tag_Preservable", "tag_Structure" ],
+  "CardTagsWarpType": 3,
   "AlwaysUpdate": true,
   "ToggleablePiling": true,
   "WhenCreatedSoundsWarpData": [

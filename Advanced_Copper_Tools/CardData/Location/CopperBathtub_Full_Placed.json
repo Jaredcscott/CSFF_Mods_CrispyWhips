@@ -22,6 +22,7 @@
   "DoesNotPile": true,
   "CannotBeTrashed": false,
   "KeepName": true,
+  "AlwaysUpdate": true,
   "CardImage": {
     "m_FileID": 0,
     "m_PathID": 0
@@ -213,14 +214,82 @@
       },
       "ReceivingCardChanges": {
         "ModType": 1,
-        "ModifyLiquid": true,
-        "LiquidQuantityChange": {
-          "x": 300.0,
-          "y": 300.0
-        },
         "Special2Change": {
           "x": 300.0,
           "y": 300.0
+        }
+      }
+    },
+    {
+      "ActionName": {
+        "ParentObjectID": "advanced_copper_tools_copper_bathtub_full_placed",
+        "LocalizationKey": "Advanced_Copper_Tools_CopperBathtub_Full_RefillWater_ActionName",
+        "DefaultText": "Refill with Water"
+      },
+      "ActionDescription": {
+        "ParentObjectID": "advanced_copper_tools_copper_bathtub_full_placed",
+        "LocalizationKey": "Advanced_Copper_Tools_CopperBathtub_Full_RefillWater_ActionDescription",
+        "DefaultText": "Fill the bathtub back up with water from a container."
+      },
+      "DaytimeCost": 4,
+      "UseMiniTicks": 0,
+      "ActionSounds": [],
+      "ActionTags": [],
+      "ActionSoundsWarpData": [
+        "Flowing1"
+      ],
+      "ActionSoundsWarpType": 3,
+      "CompatibleCards": {
+        "TriggerCards": [],
+        "TriggerTags": [],
+        "TriggerCardsWarpData": [],
+        "TriggerCardsWarpType": 3,
+        "TriggerTagsWarpData": [
+          "tag_WaterContainer",
+          "tag_ContainerOpenLarge",
+          "tag_WaterContainerLarge"
+        ],
+        "TriggerTagsWarpType": 3
+      },
+      "WorksBothWays": true,
+      "RequiredGivenLiquidContent": {
+        "IsActive": true,
+        "RequiredLiquid": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "RequiredGroup": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "RequiredGroupWarpData": "GpTag_WaterAny",
+        "RequiredGroupWarpType": 3,
+        "RequiredQuantity": {
+          "x": 50.0,
+          "y": 99999.0
+        }
+      },
+      "GivenCardChanges": {
+        "ModType": 1,
+        "ModifyLiquid": true,
+        "LiquidQuantityChange": {
+          "x": -50.0,
+          "y": -50.0
+        }
+      },
+      "RequiredReceivingDurabilities": {
+        "RequiredSpecial2Percent": {
+          "Active": true,
+          "FloatValue": 0.0,
+          "MaxValue": 0.99
+        },
+        "HideActionIfNotMet": true
+      },
+      "ReceivingCardChanges": {
+        "ModType": 1,
+        "Special2Change": {
+          "x": 2400.0,
+          "y": 2400.0
         }
       }
     },
@@ -777,11 +846,6 @@
       ],
       "ReceivingCardChanges": {
         "ModType": 1,
-        "ModifyLiquid": true,
-        "LiquidQuantityChange": {
-          "x": -300.0,
-          "y": -300.0
-        },
         "Special2Change": {
           "x": -300.0,
           "y": -300.0
@@ -895,7 +959,7 @@
   "MiniInventoryHideDurabilities": {
     "MaskValue": 0
   },
-  "MaxLiquidCapacity": 2400.0,
+  "MaxLiquidCapacity": 0.0,
   "InventorySlots": [],
   "BlueprintStages": [],
   "BlueprintResult": [],

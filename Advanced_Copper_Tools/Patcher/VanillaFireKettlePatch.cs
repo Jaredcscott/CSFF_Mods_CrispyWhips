@@ -55,8 +55,7 @@ namespace Advanced_Copper_Tools.Patcher
             "1939016de9415da4897e862cd1fb8410", // FirePitExtinguished
             "e50543ef8a7e7d543a42e199adeee963", // Fireplace
             "58523f8a86c4e0347b93d4a8ff192a13", // FireplaceExtinguished
-            "e6cc2a4d002a46745abc87aac39680b6", // Hearth
-            "760141d2251da2947b2d537c4b2eeacb", // HearthAwakened
+            "e6cc2a4d002a46745abc87aac39680b6", // Hearth (EA 0.70 removed HearthAwakened)
             "eeef909ec09637145a5ff38003b48d8c", // Oven
         };
 

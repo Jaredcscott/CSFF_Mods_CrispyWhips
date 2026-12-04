@@ -218,6 +218,7 @@ A 3-state relaxation and cleansing structure.
 - Take a **warm bath**: cleans as well as the river (Filth -500) and clears rashes and wolfsbane, with a small morale boost (8 to 12, less on repeats), spiritual benefit and body warmth. Keep the heat above half for a **hot bath**: the same wash and morale plus less Stress. You come out wet.
 
 ### Other Actions
+- **Refill with Water** - drag a bowl or bucket holding 50 or more water onto a Full or Warm tub that is not full to fill it to the top (Water Level 2400); **Refill from River** adds 300
 - **Wash with Soap** - drag vanilla Soap onto the warm tub for a clean as good as soap anywhere else (Filth -400, rashes and wolfsbane cleared) and a mood boost, without lighting the fire
 - **Drying off** - every bath leaves you wet; use Wait by Fire at a lit Small Copper Stove or Copper Brazier to dry
 - **Add Firewood / Add Fuel**: top up the fuel during heating

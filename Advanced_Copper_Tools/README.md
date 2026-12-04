@@ -1,7 +1,7 @@
 # Advanced Copper Tools
 
 **Quality of Life & Advanced Metalworking**
-**Version:** 1.18.17
+**Version:** 1.18.18
 **Author:** Jared (crispywhips)
 **For:** Card Survival: Fantasy Forest (EA 0.69c)
 
@@ -256,6 +256,7 @@ A placed tub for cleaning and morale.
 - **Empty:** place it anywhere and load fuel before filling. Fill it from a bowl or bucket of water, or straight from the river.
 - **Full (cold):** take a Cold Bath, or add firewood and drag any fire source onto the tub (**Light Fire**) to heat the water.
 - **Warm:** Heat holds up to 96 and drops by 1 every hour. Firewood adds 16, charcoal 8. A **Warm Bath** needs 5% to 50% heat and a **Hot Bath** 50% or more. At 0 Heat the tub turns cold again.
+- **Refilling a Full or Warm tub:** drag a bowl or bucket holding 50 or more water onto a tub that is not full (**Refill with Water**) to fill it to the top, or use **Refill from River** (+300 Water Level of 2400).
 
 Every bath and the soap wash clean you like vanilla's river and Soap washes:
 
@@ -589,10 +590,10 @@ Water-Driven Infrastructure 1.12.3 or later builds with the same Tin Solder, and
 | **Wheelbarrow** | 3 Moons | a fully assembled Metal Wheelbarrow |
 | **Wheelbarrow Kit** | 2 Moons | bucket, handles and wheel assembly (you still need a wooden wheelbarrow and a Tin Solder) |
 | **Copper Bathtub** | 2 Moons | a copper bathtub |
-| **Bathtub Kit** | 2 Moons | the bathtub materials: bucket, Small Copper Stove, 4 planks, 8 mud bricks, 1 large cloth, 4 long sticks and 3 small leather, ready to use (you still need a Tin Solder and a hammer) |
+| **Bathtub Kit** | 2 Moons | the bathtub materials: bucket, Small Copper Stove, 4 planks, 8 mud bricks, 1 large cloth, 4 long sticks and 3 small leather, ready to use (you still need a Tin Solder and a hammer); the grant weighs 4650 and starts on the ground |
 | **Large Saw** | 30 Suns | a Large Copper Saw at half durability |
-| **Tea Blending Station** | 3 Moons | a Tea Station Kit ready to place |
-| **Building Materials** | 2 Moons | 10 planks, 10 small leather (ready to use), 10 long sticks, 20 mud bricks and 1 large cloth |
+| **Tea Blending Station** | 3 Moons | a Tea Station Kit ready to place; the grant weighs 1200 and starts on the ground |
+| **Building Materials** | 2 Moons | 10 planks, 10 small leather (ready to use), 10 long sticks, 20 mud bricks and 1 large cloth; the grant weighs 10100 and starts on the ground |
 
 All seven perks are on the Situational tab.
 
@@ -623,7 +624,7 @@ For modders. Each hook is scoped to this mod's own cards unless noted.
 1. Install BepInEx if you have not already.
 2. Install CSFFModFramework in `BepInEx/plugins/CSFF_Mod_Framework/`.
 3. Put this mod's folder at `BepInEx/plugins/Advanced_Copper_Tools/`.
-4. Launch the game. `BepInEx/LogOutput.log` should show `Advanced_Copper_Tools v1.18.17 loaded.`
+4. Launch the game. `BepInEx/LogOutput.log` should show `Advanced_Copper_Tools v1.18.18 loaded.`
 
 ### Configuration
 
@@ -655,7 +656,7 @@ The optional [BepInEx ConfigurationManager](https://github.com/BepInEx/BepInEx.C
 
 ## Troubleshooting
 
-**Blueprints not appearing?** Check that CSFFModFramework loaded: `LogOutput.log` should have `[CSFFModFramework]` lines and `Advanced_Copper_Tools v1.18.17 loaded.`
+**Blueprints not appearing?** Check that CSFFModFramework loaded: `LogOutput.log` should have `[CSFFModFramework]` lines and `Advanced_Copper_Tools v1.18.18 loaded.`
 
 **Pan or kettle won't boil?** It must sit on a lit fire with fuel left, and hold a liquid the game can heat.
 

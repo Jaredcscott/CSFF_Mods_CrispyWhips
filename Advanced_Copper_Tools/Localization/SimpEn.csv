@@ -317,9 +317,9 @@ Advanced_Copper_Tools_WearableMetalPan_UsageDurability.CardStatName,Durability,�
 Advanced_Copper_Tools_WearableMetalPan_UsageDurability.OnZero.ActionDescription,Pan Broken!,平底锅破损！
 Advanced_Copper_Tools_WheelHub_FuelCapacity.CardStatName,Temperature,温度
 Advanced_Copper_Tools_WheelRim_FuelCapacity.CardStatName,Temperature,温度
-Advanced_Copper_Tools_Perk_BathtubKit_PerkDescription,"Start with the main materials for a copper bathtub: bucket, copper stove, 4 planks, 8 mud bricks, 1 large cloth, 4 long sticks and 3 small leather. You still need a Tin Solder and a hammer to build it.",初始携带建造铜制浴缸的主要材料：桶、铜炉、4块木板、8块泥砖、1块大布料、4根长棍和3块小块皮革。建造时仍需一块锡焊料和一把锤子。
+Advanced_Copper_Tools_Perk_BathtubKit_PerkDescription,"Start with the main materials for a copper bathtub: bucket, copper stove, 4 planks, 8 mud bricks, 1 large cloth, 4 long sticks and 3 small leather. You still need a Tin Solder and a hammer to build it. The grant weighs 4650; it starts on the ground.",初始携带建造铜制浴缸的主要材料：桶、铜炉、4块木板、8块泥砖、1块大布料、4根长棍和3块小块皮革。建造时仍需一块锡焊料和一把锤子。初始物品总重4650，开局放在地上。
 Advanced_Copper_Tools_Perk_BathtubKit_PerkName,Bathtub Kit,浴缸套件
-Advanced_Copper_Tools_Perk_BuildingMaterials_PerkDescription,"Start with essential building materials: 10 planks, 10 small leather, 10 long sticks, 20 mud bricks and a large cloth.",初始携带基本建筑材料：10块木板、10块小块皮革、10根长棍、20块泥砖和1块大布料。
+Advanced_Copper_Tools_Perk_BuildingMaterials_PerkDescription,"Start with essential building materials: 10 planks, 10 small leather, 10 long sticks, 20 mud bricks and a large cloth. The grant weighs 10100; it starts on the ground.",初始携带基本建筑材料：10块木板、10块小块皮革、10根长棍、20块泥砖和1块大布料。初始物品总重10100，开局放在地上。
 Advanced_Copper_Tools_Perk_BuildingMaterials_PerkName,Building Materials,建筑材料
 Advanced_Copper_Tools_Perk_CopperBathtub_PerkDescription,Start with a copper bathtub. A luxurious way to stay clean and relax.,初始携带一个铜制浴缸。保持清洁和放松的豪华方式。
 Advanced_Copper_Tools_Perk_CopperBathtub_PerkName,Copper Bathtub,铜制浴缸
@@ -333,6 +333,10 @@ Advanced_Copper_Tools_CopperBathtub_Full_RefillRiver_ActionName,Refill from Rive
 Advanced_Copper_Tools_CopperBathtub_Full_RefillRiver_ActionDescription,Haul more water from the river to refill the bathtub.,从河流取更多水以补充浴缸。
 Advanced_Copper_Tools_CopperBathtub_Warm_RefillRiver_ActionName,Refill from River,从河流补水
 Advanced_Copper_Tools_CopperBathtub_Warm_RefillRiver_ActionDescription,Haul more water from the river to refill the warm bathtub.,从河流取更多水以补充温热浴缸。
+Advanced_Copper_Tools_CopperBathtub_Full_RefillWater_ActionName,Refill with Water,用容器补水
+Advanced_Copper_Tools_CopperBathtub_Full_RefillWater_ActionDescription,Fill the bathtub back up with water from a container.,用容器中的水把浴缸重新加满。
+Advanced_Copper_Tools_CopperBathtub_Warm_RefillWater_ActionName,Refill with Water,用容器补水
+Advanced_Copper_Tools_CopperBathtub_Warm_RefillWater_ActionDescription,Fill the warm bathtub back up with water from a container.,用容器中的水把温热浴缸重新加满。
 Advanced_Copper_Tools_LargeSaw_CardName,Large Copper Saw,大型铜锯
 Advanced_Copper_Tools_LargeSaw_CardDescription,A large two-handled saw with a copper blade. Cuts large trees faster than an axe while it is sharp.,一把带铜锯条的大型双手锯。锋利时比斧头更快地砍伐大树。
 Advanced_Copper_Tools_LargeSaw_CardHelpSection,"<b>Crafted:</b> From 3 metal sheets of one metal, 2 Wood, 2 metal nails of the same metal and 1 tin solder using a hammer. The saw is the metal of its sheets, copper, ghost bronze, tin, tin bronze, white bronze or iron; a nail of another metal than the sheets is refused.
@@ -350,13 +354,13 @@ Advanced_Copper_Tools_LargeSaw_FuelCapacity.CardStatName,Temperature,温度
 Advanced_Copper_Tools_Bp_LargeSaw_CardName,Large Copper Saw,大型铜锯
 Advanced_Copper_Tools_Bp_LargeSaw_CardDescription,"Assemble a large saw from 3 metal sheets of one metal, 2 metal nails of that same metal, 2 wood, 1 tin solder and a hammer. The saw takes the sheets' metal: copper, ghost bronze, tin, tin bronze, white bronze or iron. A nail of another metal than the sheets is refused.",用3块同种金属片、2枚同种金属的钉子、2块木材、1块焊锡和一把锤子组装一把大型锯。锯子采用金属片的金属：铜、幽灵青铜、锡、锡青铜、白青铜或铁。与金属片金属不同的钉子会被拒绝。
 Advanced_Copper_Tools_Bp_LargeSaw_UnlockConditionsDesc,Copper Sheet Needed,需要铜片
-Advanced_Copper_Tools_IronLargeSaw_CardName,Iron Large Saw,大型铁锯
-Advanced_Copper_Tools_IronLargeSaw_CardDescription,"A large two-handled saw with a forged iron blade. Tougher than the copper saw, and it drops a large pine or willow in one pull.",一把带锻铁锯条的大型双手锯。比铜锯更耐用，大松树或大柳树一锯即倒。
-Advanced_Copper_Tools_IronLargeSaw_CardHelpSection,"<b>Crafted:</b> From 2 iron sheets, 4 metal nails and 2 wood using a hammer.
+Advanced_Copper_Tools_IronLargeSaw_CardName,Iron Large Saw (old),大型铁锯（旧）
+Advanced_Copper_Tools_IronLargeSaw_CardDescription,"An iron saw from before every metal shared one Large Saw card. Within a quarter of an hour it becomes a Large Saw of iron by itself; Reforge as Large Saw does it at once.",所有金属共用一张大型锯卡之前的旧铁锯。一刻钟内它会自行变成一把铁质大型锯；“重铸为大型锯”可立即完成。
+Advanced_Copper_Tools_IronLargeSaw_CardHelpSection,"<b>Retired:</b> Iron saws are now the Large Saw card built from Iron Sheets and Iron Nails. This old card turns into one by itself within a quarter of an hour, or at once with Reforge as Large Saw, keeping its wear (scaled to the new card), its Dullness and its warmth.
 
-<b>Uses:</b> Cuts large trees faster than the copper saw while sharp: a large pine or willow falls in one pull and a large birch or oak in two. Each pull adds 1 Dullness; at 25 it is blunt and cuts like an axe until you drag a stone or whetstone onto it. Can be recycled in a furnace.","<b>制作：</b> 由2块铁板、4枚金属钉和2块木材使用锤子制成。
+<b>Uses:</b> Until then it cuts large trees faster than the copper saw while sharp: a large pine or willow falls in one pull and a large birch or oak in two. Each pull adds 1 Dullness; at 25 it is blunt and cuts like an axe until you drag a stone or whetstone onto it. Can be recycled in a furnace.","<b>已停用：</b>铁锯现在是用铁板和铁钉制作的大型锯卡。这张旧卡会在一刻钟内自行变成大型锯，或用“重铸为大型锯”立即完成，磨损（按新卡折算）、钝度和温度保持不变。
 
-<b>用途：</b> 锋利时砍伐大树比铜锯更快：大松树或大柳树一锯即倒，大桦树或大橡树需要两锯。每锯一次钝度加1；钝度达到25时变钝，砍伐速度与斧头相同，把石头或磨刀石拖到锯子上即可磨利。可在熔炉中回收。"
+<b>用途：</b>在此之前，锋利时砍伐大树比铜锯更快：大松树或大柳树一锯即倒，大桦树或大橡树需要两锯。每锯一次钝度加1；钝度达到25时变钝，砍伐速度与斧头相同，把石头或磨刀石拖到锯子上即可磨利。可在熔炉中回收。"
 Advanced_Copper_Tools_IronLargeSaw_UsageDurability.CardStatName,Durability,耐久度
 Advanced_Copper_Tools_IronLargeSaw_UsageDurability.OnZero.ActionDescription,Saw Broken!,锯子破损！
 Advanced_Copper_Tools_IronLargeSaw_SpecialDurability1.CardStatName,Dullness,钝度
@@ -420,10 +424,11 @@ Advanced_Copper_Tools_TeaBlendingStation_Progress_CardStatName,Charcoal,木炭
 Advanced_Copper_Tools_TeaBlendingStation_WaterTemp_CardStatName,Water Temp,水温
 Advanced_Copper_Tools_TeaBlendingStation_WaterHot_ActionName,Water is Hot,水已沸腾
 Advanced_Copper_Tools_TeaBlendingStation_Feed_Wood_ActionName,Feed Wood,添加木材
-Advanced_Copper_Tools_TeaBlendingStation_Feed_Wood_ActionDescription,Add wood as fuel (96h),添加木材作为燃料（96小时）
+Advanced_Copper_Tools_TeaBlendingStation_Feed_Wood_ActionDescription,Add wood as fuel (+96 fuel),添加木材作为燃料（+96燃料）
 Advanced_Copper_Tools_TeaBlendingStation_Feed_Twigs_ActionName,Feed Twigs,添加树枝
-Advanced_Copper_Tools_TeaBlendingStation_Feed_Twigs_ActionDescription,Add 3 twigs as fuel (24h),添加3根树枝作为燃料（24小时）
+Advanced_Copper_Tools_TeaBlendingStation_Feed_Twigs_ActionDescription,Add 3 twigs as fuel (+24 fuel),添加3根树枝作为燃料（+24燃料）
 Advanced_Copper_Tools_TeaBlendingStation_FeedCharcoal_ActionName,Feed Charcoal,添加木炭
+Advanced_Copper_Tools_TeaBlendingStation_FeedCharcoal_ActionDescription,Add charcoal as fuel (+8 fuel),添加木炭作为燃料（+8燃料）
 Advanced_Copper_Tools_TeaBlendingStation_Light_ActionName,Light Fire,点火
 Advanced_Copper_Tools_TeaBlendingStation_Light_ActionDescription,Light the stove with any fire source.,用任何火源点燃炉子。
 Advanced_Copper_Tools_TeaBlendingStation_NeedsFuel,The stove needs fuel first.,炉子需要先添加燃料。
@@ -504,7 +509,7 @@ Advanced_Copper_Tools_Bp_CopperOilFlask_CardName,Copper Oil Flask,铜制油瓶
 Advanced_Copper_Tools_Bp_CopperOilFlask_CardDescription,"Hammer two copper sheets into a sealed flask for storing lamp oil, wrapped with a leather carry strap. Holds enough for two full lantern refills. Requires 2 copper sheets, 1 medium leather, 1 Tin Solder and a hammer. Takes copper, tin or bronze sheets, not iron.",将两块铜片锤打成密封油瓶用于储存灯油，并缠绕皮革提手。可存储两次完整提灯补充量。需要2块铜片、1块中型皮革、1块锡焊料和一把锤子。只接受铜、锡或青铜片，不接受铁片。
 Advanced_Copper_Tools_Bp_CopperOilFlask_UnlockConditionsDesc,Copper Sheet Needed,需要铜片
 Advanced_Copper_Tools_Perk_TeaBlendingStation_PerkName,Tea Blending Station,茶站
-Advanced_Copper_Tools_Perk_TeaBlendingStation_PerkDescription,"Start with a Tea Blending Station Kit. Place it to set up a 6-slot workstation that passively dries herbs and, once lit, cooks, heats, and boils. Perfect for brewing calming, focus, and warming teas.",初始携带一个茶站套件。放置后可设置一个6槽工作台，被动晾干草药，点燃后可烹饪、加热和煮沸——非常适合冲泡安神茶、凝神茶和暖身茶。
+Advanced_Copper_Tools_Perk_TeaBlendingStation_PerkDescription,"Start with a Tea Blending Station Kit. Place it to set up a 6-slot workstation that passively dries herbs and, once lit, cooks, heats, and boils. Perfect for brewing calming, focus, and warming teas. The grant weighs 1200; it starts on the ground.",初始携带一个茶站套件。放置后可设置一个6槽工作台，被动晾干草药，点燃后可烹饪、加热和煮沸——非常适合冲泡安神茶、凝神茶和暖身茶。初始物品总重1200，开局放在地上。
 Advanced_Copper_Tools_TeaBlendingStation_WaterCharges_CardStatName,Water Charges,水量格
 Advanced_Copper_Tools_CopperCauldron_FuelCapacity,Container Temperature,容器温度
 Advanced_Copper_Tools_CopperCauldron_Burn_ActionName,Slowly Overcook (Burn) and Reduce Quality,慢速过火（烧焦）并降低质量
