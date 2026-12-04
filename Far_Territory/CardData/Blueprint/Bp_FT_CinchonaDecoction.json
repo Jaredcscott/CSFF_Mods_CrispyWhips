@@ -27,6 +27,7 @@
     "BlueprintUnlockTicksCost": 16,
     "BuildingDaytimeCost": 4,
     "DeconstructDaytimeCost": 1,
+    "BuildingStatConditions": [],
     "CardsOnBoard": [],
     "TagsOnBoard": [],
     "StatValues": [
@@ -322,6 +323,8 @@
         }
     ],
     "BlueprintStatModifications": [],
+    "WhenCreatedSoundsWarpData": ["SticksAppear"],
+    "WhenCreatedSoundsWarpType": 3,
     "BlueprintActionTagsWarpData": [
         "HandAction",
         "CraftAction"

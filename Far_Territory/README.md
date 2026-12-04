@@ -1,6 +1,6 @@
 # Far Territory
 
-**Version:** 0.1.16
+**Version:** 0.1.17
 **Author:** Jared
 **Requires:** CSFFModFramework 2.29.1 or later
 **Status:** pre-release. Version 0.1.7 brought the numbers in line with the base game (crops need care, forage and fishing can come up empty, the crossing takes effort, carcasses give a hide); they may still be tuned. Version 0.1.8 added swamp fever and its cure, fish gutting, cooked island food and sea salt, and 0.1.9 the Island Start perk; their numbers are first guesses.
@@ -174,7 +174,7 @@ Every fishing tool works on every sea card except the fjords, which have no fish
 
 - **Fish with a Line**: the base game's Fishing Line or Fishing Rod, Community Mod Chest's Iron Fishing Rod, or any card tagged as a fishing line. It takes half an hour and trains Fishing. The tool loses 1 use, and a cast can bring up nothing.
 - **Cast the Net**: Community Mod Chest's Fishing Net or any fishing-net card. It lands two fish per catch, and the net loses a cast.
-- **Spear Fish**: any spear, including the base game's and Community Mod Chest's Fire-Hardened Spear. It takes half an hour, needs daylight and stamina and trains Spear Fishing. A spear misses Silver Herring and Mudskipper.
+- **Spear Fish** (any spear, including the base game's and Community Mod Chest's Fire-Hardened Spear; half an hour, needs Light 10 and Stamina 10) trains Spear Fishing. Every open-air place gives Light 10 even at night, so it works at any hour (see the Light note under Coconuts and palms). A spear misses Silver Herring and Mudskipper.
 - **Set the Fish Trap** (the Fish Trap card) or the base game's **Funnel Trap** (**Set the Funnel Trap**) takes 15 minutes and Stamina 10.
 - Spear fishing and both traps work only on the calm coasts: Seaward Sands, Coral Inlet, Rootwater Thicket and Cliffbound Cove.
 
@@ -338,7 +338,7 @@ Open grassland well west of the forest, with the forest's own weather and season
 
 | Place | What is there |
 |---|---|
-| **Wildrye Plain** | Two Meadowgrass Patches, Forage (fibres, stones) and **Search the Grazing Grounds**. West exit to Sedge Fen. |
+| **Wildrye Plain** | A Meadowgrass Patch, Forage (fibres, stones) and **Search the Grazing Grounds**. West exit to Sedge Fen. |
 | **Sedge Fen** | A Cattail Patch and a Reed Patch, Forage (fibres, willow twigs). East exit back. |
 
 **The moose.** A **Moose** browses Sedge Fen and grazes Wildrye Plain, with or without any other mod. It never attacks on its own. **Approach** it to **Leave it alone** or fight it (a hard fight: it swings antlers, knocks you down, charges and stamps, with bruises, sprains, lacerations, fractures and Puncture Wounds). A kill leaves a **Moose Carcass**: **Butcher** it (1.5 hours) for 40 to 50 raw Meat, 6 to 8 Fat Chunks, 3 Bones, one Fresh Skin that fleshes into a very large hide and, half the time, an Antler. The carcass rots in 3.75 days and a killed moose returns after two weeks.

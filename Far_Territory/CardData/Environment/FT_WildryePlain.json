@@ -95,18 +95,6 @@
         "x": 1,
         "y": 1
       }
-    },
-    {
-      "DroppedCard": {
-        "m_FileID": 0,
-        "m_PathID": 0
-      },
-      "DroppedCardWarpData": "77ad4538d55bd774caea034c7dcfd578",
-      "DroppedCardWarpType": 3,
-      "Quantity": {
-        "x": 1,
-        "y": 1
-      }
     }
   ]
 }

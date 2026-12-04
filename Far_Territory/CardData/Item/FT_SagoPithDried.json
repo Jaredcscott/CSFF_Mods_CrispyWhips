@@ -13,7 +13,7 @@
   "CardImageWarpType": 3,
   "ObjectWeight": 120.0,
   "MaxStack": 10,
-  "CardTagsWarpData": [],
+  "CardTagsWarpData": ["tag_FastlyCharsOnHighHeat"],
   "CardTagsWarpType": 3,
   "SpoilageTime": {
     "OverrideIconWarpData": "Bacteria",

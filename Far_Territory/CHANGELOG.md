@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.1.17] - 2026-12-03
+
+### Fixed
+
+- **The README now says Wildrye Plain has one Meadowgrass Patch, which is what it always had.** The plain listed the base game's Meadowgrass Patch twice, but only one can stand on a board, so the second entry did nothing; it is removed and the README no longer says "Two". Nothing changes on an existing or new board. Technical: `CardData/Environment/FT_WildryePlain.json` `DefaultEnvCardDrops` loses the duplicate `77ad4538d55bd774caea034c7dcfd578` entry (owner call D2, 2026-12-02, plan row P10-3, summary M3). Gate: `Development_Tools/Tests/FarTerritory-BalancePass.Tests.ps1` rule FT-B15.
+- **Dried Sago Pith stays on the Drying Rack.** Fresh sago pith dries on a rack as its card says, but the dried card carried none of the rack's tags, so the rack threw it onto the ground the moment it finished. It now carries the tag the base game's dried foods keep. Not yet checked in a running game.
+- Technical: `FT_SagoPithDried.json` `CardTagsWarpData` gains `tag_FastlyCharsOnHighHeat`, one of the vanilla Drying Rack's three filter tags (40 of 44 vanilla dried item cards keep it). Fleet plan FG-26; gate `Development_Tools/Tests/Mods-ProcessingTags.Tests.ps1` (P3, every mod).
+
+### Changed
+
+- **The Cinchona Decoction blueprint now makes the base game's blueprint sound, like every other blueprint.** It was silent when laid out. Not yet heard in a running game.
+- Technical: `Bp_FT_CinchonaDecoction.json` gains `WhenCreatedSoundsWarpData ["SticksAppear"]` with `WhenCreatedSoundsWarpType 3`, and the empty `BuildingStatConditions` list every other Far Territory blueprint carries (no change in play). Gate: `Development_Tools/Tests/FarTerritory-BlueprintFields.Tests.ps1`.
+- **The read-me now says what Spear Fish needs: Light 10 and Stamina 10.** It said "needs daylight", but every open-air coast place gives Light 10 even at night, so spear fishing works outside at any hour, like felling a palm. Nothing in the game changed.
+
 ## [0.1.16] - 2026-11-14
 
 ### Fixed
