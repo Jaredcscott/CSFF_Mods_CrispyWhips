@@ -5,6 +5,15 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [1.22.16] - 2026-12-03
+
+### Fixed
+
+- Technical: Fantasy Forest EA 0.70 removed the Coop location (`Env_Coop`, `617d3fd9af4c9e4499e62d2b3250dcd9`), so `Patcher/IndoorOrCaveEnv.cs` no longer lists it among the man-made shelters. The entry matched nothing on 0.70; nothing in play changes. Found by a GUID diff of the 0.69e and 0.70b exports (mission csff-ea070-map-support-2026-12-02).
+- **Training a Truffle Hog no longer risks feeding the piglet instead.** With Herbs and Fungi, "Train to Root" is now the piglet's first drag action rather than its last. The game runs the first drag action whose conditions pass, and the piglet's three vanilla "Feed" actions sat ahead of it, open whenever the piglet is under three-quarters fed; if one of them accepted the acorn, dragging Edible Acorns onto a fully trusting piglet fed it and the hog could not be made. Below full Trust the drag still feeds the piglet as before. In-game check: harness row T2.574 now checks the order and drops the acorn on a half-fed piglet.
+- Technical: if a game update renames `CardAction.ActionSounds`, the training action now logs one warning (it still works, with no sound) instead of failing silently; its two sibling reflection reads already warned.
+- Technical: removed eight reflection writes of JSON-format keys (`OverrideIconWarpData`/`WarpType`, `RequiredTagsOnBoardWarpData`/`WarpType`, `DroppedCardWarpData`/`WarpType`, `TransformIntoWarpData`/`WarpType`) from the sheep pregnancy and birth setup in `Patcher/GameLoadPatch.cs`. No game type declares them, so every one returned false and did nothing; the resolved reference beside each is unchanged, so pregnancy, birth and lactation behave as before.
+
 ## [1.22.15] - 2026-11-18
 
 ### Changed

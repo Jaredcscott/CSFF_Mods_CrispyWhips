@@ -18,8 +18,9 @@ namespace Sirus23ModCollection.Patcher;
 /// scanning the DismantleActions of every loaded card (the "Dig up Mud" and "Dig up Dirt" drop and the "Truffle"
 /// collection of "Dig for Truffles"; found by scan, not by UID list, because which locations carry them depends on
 /// H&amp;F's localization-key matching);</item>
-/// <item>adds the "Train to Root" CardInteraction to the vanilla BoarFreePiglet (drag Edible Acorns onto a piglet at
-/// full Trust and it becomes the Truffle Hog). This is the HIDE: without H&amp;F nothing is added, so the training action
+/// <item>inserts the "Train to Root" CardInteraction FIRST on the vanilla BoarFreePiglet (drag Edible Acorns onto a
+/// piglet at full Trust and it becomes the Truffle Hog). First, because the game fires the first interaction whose
+/// checks pass, and the vanilla Feeds ahead of it can be open at full Trust. This is the HIDE: without H&amp;F nothing is added, so the training action
 /// does not exist, no foreign UID is written in shipped JSON, and the hog (which needs the action to be made) cannot be
 /// obtained.</item>
 /// </list>
@@ -158,7 +159,9 @@ internal static class TruffleHogPatch
         CardOnCardAction feed = existing.Length > 0 ? existing[0] : null;
         action.ActionTags = feed?.ActionTags ?? Array.Empty<ActionTag>();
         var soundsField = typeof(CardAction).GetField("ActionSounds", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
-        soundsField?.SetValue(action, feed != null && soundsField != null ? soundsField.GetValue(feed) : Array.Empty<AudioClip>());
+        // A miss is not fatal (CardAction.HasActionSounds handles null), so warn and go on without sound.
+        if (soundsField == null) Logger?.LogWarning("[TruffleHog] CardAction.ActionSounds field not found (a game update may have renamed it); Train to Root plays no sound.");
+        else soundsField.SetValue(action, feed != null ? soundsField.GetValue(feed) : Array.Empty<AudioClip>());
         var costField = typeof(CardAction).GetField("DaytimeCost", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
         if (costField == null)
         {
@@ -197,7 +200,12 @@ internal static class TruffleHogPatch
         action.RequiredGivenContainerDurabilities = default;
         action.RequiredGivenLiquidContent = default;
 
-        var grown = new List<CardOnCardAction>(existing) { action };
+        // Train goes FIRST: the game fires the first CardInteraction whose checks pass and stops
+        // (.decomp/InGameCardBase.cs CheckPossibleActions), and the vanilla Feeds are gated only on the piglet's
+        // Spoilage, so behind them an acorn at full Trust would feed the piglet instead. Below TrainMinTrust Train's
+        // durability check fails and the loop falls through to Feed as before.
+        var grown = new List<CardOnCardAction>(existing.Length + 1) { action };
+        grown.AddRange(existing);
         piglet.CardInteractions = grown.ToArray();
         return 1;
     }

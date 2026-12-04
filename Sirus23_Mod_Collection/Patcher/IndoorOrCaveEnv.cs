@@ -84,7 +84,7 @@ internal static class IndoorOrCaveEnv
         "3f89d243941334e4a8e07f953fd4ddd5", // Mud Hut Enclosure
         "dc69d24e60cda004cb484c164bcc0761", // Mud Hut left room expansion
         "d22e2dfb79c4dcf48ba076a6f3a7d1eb", // Mud Hut right room expansion
-        "617d3fd9af4c9e4499e62d2b3250dcd9", // Coop
+        // (Env_Coop 617d3fd9... was removed from the game in EA 0.70.)
 
         // Community_Mod_Chest — village building interiors (also carry "tag_EnvIndoors"
         // directly; listed here too as a redundant, verifiable-offline signal)

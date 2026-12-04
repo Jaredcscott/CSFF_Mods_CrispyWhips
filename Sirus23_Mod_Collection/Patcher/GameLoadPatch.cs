@@ -724,8 +724,7 @@ internal static class GameLoadPatch
         Reflect.SetMember(durability, "MaxValue", SheepGestationMax);
         Reflect.SetMember(durability, "RatePerDaytimePoint", -1f);
         Reflect.SetMember(durability, "HidingOptions", 3);
-        Reflect.SetMember(durability, "OverrideIconWarpData", "Pregnancy_Old");
-        Reflect.SetMember(durability, "OverrideIconWarpType", 3);
+        // OverrideIcon is kept from the deep-cloned cow stat, whose export already names Pregnancy_Old.
         Reflect.SetMember(durability, "HasActionOnFull", true);
         Reflect.SetMember(durability, "RepeatActionOnFull", false);
         Reflect.SetMember(durability, "ShowPopupOnFull", false);
@@ -790,7 +789,7 @@ internal static class GameLoadPatch
         if (impregnate != null)
         {
             Reflect.SetMember(impregnate, "EffectName", ImpregnateEffectPrefix + " (pregnancy +2)");
-            ConfigurePregnancyPassive(impregnate, new[] { ramTagObject }, new[] { RamTag },
+            ConfigurePregnancyPassive(impregnate, new[] { ramTagObject },
                 0f, SheepImpregnationThreshold, 2f);
             passives.Add(impregnate);
         }
@@ -800,7 +799,7 @@ internal static class GameLoadPatch
         if (pregnant != null)
         {
             Reflect.SetMember(pregnant, "EffectName", PregnantEffectPrefix);
-            ConfigurePregnancyPassive(pregnant, Array.Empty<object>(), Array.Empty<string>(),
+            ConfigurePregnancyPassive(pregnant, Array.Empty<object>(),
                 SheepImpregnationThreshold + 1f, SheepGestationMax, 2f);
             passives.Add(pregnant);
         }
@@ -811,14 +810,13 @@ internal static class GameLoadPatch
     }
 
     private static void ConfigurePregnancyPassive(object passiveEffect, object[] requiredTagObjects,
-        string[] requiredTagsOnBoard, float rangeStart, float rangeEnd, float special4Rate)
+        float rangeStart, float rangeEnd, float special4Rate)
     {
         var conditions = Reflect.GetMember(passiveEffect, "Conditions");
         if (conditions != null)
         {
+            // The resolved tag list is the only write: WarpResolver has already run.
             Collections.SetCollection(conditions, "RequiredTagsOnBoard", requiredTagObjects);
-            Reflect.SetMember(conditions, "RequiredTagsOnBoardWarpData", requiredTagsOnBoard);
-            Reflect.SetMember(conditions, "RequiredTagsOnBoardWarpType", 3);
 
             var ranges = Reflect.GetMember(conditions, "ReceivingRequiredDurabilityRanges");
             if (ranges != null)
@@ -866,9 +864,9 @@ internal static class GameLoadPatch
         var lambCardData = CardUtil.GetCardDataById(LambUid);
         if (lambCardData == null)
         {
-            // The WarpData string set in BuildLambCollection is a no-op post-WarpResolver, so a null
-            // here leaves each lamb drop pointing at the cloned cow's card: the ewe would birth the
-            // cow's drops, not lambs.
+            // BuildLambCollection's resolved DroppedCard is the only write (WarpResolver has already
+            // run), so a null here leaves each lamb drop pointing at the cloned cow's card: the ewe
+            // would birth the cow's drops, not lambs.
             Logger?.LogWarning($"[SheepReproduction] lamb card '{LambUid}' not found; the tame ewe would give birth to the cloned cow's drops, not lambs");
         }
         var birthCollection = BuildLambCollection(sourceCollection, existingDrops, templateDrop,
@@ -892,8 +890,6 @@ internal static class GameLoadPatch
         ClearDurabilityWeightModifier(collection);
 
         var lambDrop = Reflect.DeepClone(templateDrop);
-        Reflect.SetMember(lambDrop, "DroppedCardWarpData", LambUid);
-        Reflect.SetMember(lambDrop, "DroppedCardWarpType", 3);
         Reflect.SetMember(lambDrop, "Quantity", new Vector2Int(lambCount, lambCount));
         if (lambCardData != null)
             Reflect.SetMember(lambDrop, "DroppedCard", lambCardData);
@@ -961,16 +957,14 @@ internal static class GameLoadPatch
             Logger?.LogWarning("[SheepReproduction] Could not set the birth swap's ModType to Transform; a ewe will not become a Lactating Sheep after birth");
             return;
         }
-        Reflect.SetMember(receivingChanges, "TransformIntoWarpData", LactatingSheepUid);
-        Reflect.SetMember(receivingChanges, "TransformIntoWarpType", 3);
-        // WarpResolver already ran — set the resolved reference directly.
+        // WarpResolver already ran: the resolved reference is the only write.
         var lactatingSheepData = CardUtil.GetCardDataById(LactatingSheepUid);
         if (lactatingSheepData != null)
             Reflect.SetMember(receivingChanges, "TransformInto", lactatingSheepData);
         else
         {
-            // The WarpData string set above is a no-op post-WarpResolver, so a null here leaves
-            // TransformInto on the cow's target: a ewe would not become a Lactating Sheep after birth.
+            // With no resolved card there is no other write, so TransformInto stays on the cow's
+            // target: a ewe would not become a Lactating Sheep after birth.
             Logger?.LogWarning($"[SheepReproduction] lactating sheep card '{LactatingSheepUid}' not found; a ewe would not become a Lactating Sheep after birth");
         }
         // Nourishment lives on SpoilageTime: carry it across the swap so birth is not a free refill.
