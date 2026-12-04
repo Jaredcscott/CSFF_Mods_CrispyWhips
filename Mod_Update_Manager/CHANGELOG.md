@@ -5,6 +5,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [2.1.79] - 2026-12-03
+
+### Changed
+
+- **Refreshed the embedded mod suite for Fantasy Forest EA 0.70b.** Embeds CSFF Mod Framework 2.29.4, Herbs and Fungi 1.14.25, Advanced Copper Tools 1.18.18, Water Driven Infrastructure 1.13.3, Community Mod Chest 1.70.5, Homestead Perks 1.3.11, Repeat Action 2.2.6, Quick Transfer 1.9.6, Skill Speed Boost 1.11.3, and the pre-release Partner Overhaul 1.1.9, Harsh Wilds 0.11.13, Far Territory 0.1.17, Forest Lore 0.1.11, Utility Belt 0.1.11 and Sirus23 Mod Collection 1.22.16. All fifteen are newer than the ones 2.1.78 carried: the EA 0.70b repairs (renamed tool groups, run-start setup that now finishes over several frames, removed vanilla cards), and the framework keeps gold, silver and lead out of mod any-metal slots; each mod's own changelog lists what changed.
+- Technical: when the update list's version comparison cannot read a version string, the log now says so with a warning, once per cause, instead of a debug line hidden by BepInEx's default log level. `ModComparisonView.cs`: the two version-parse fallbacks (versions behind, major update) go through `ReportParseFallback`, which writes one `LogWarning` per method and exception type for the session; what the list shows is unchanged. Owner call D21 (2026-12-02), plan item 1.1.2, audit G2. Gate: `Development_Tools/Tests/MUM-ComparisonWarnOnce.Tests.ps1`.
+
 ## [2.1.78] - 2026-11-18
 
 ### Changed

@@ -1,3 +1,5 @@
+// Host-free: no BepInEx or UnityEngine reference (logs through MumLog), so
+// Development_Tools/Tests/MUM-ComparisonWarnOnce.Tests.ps1 can compile it and drive the warn-once.
 using System;
 using System.Collections.Generic;
 
@@ -64,10 +66,10 @@ namespace mod_update_manager
             }
             catch (Exception ex)
             {
-                // Data-read path (version string parse, runs per mod per stats refresh) —
-                // breadcrumb so an unexpected version format silently reporting "0 behind"
-                // is diagnosable instead of invisible.
-                Plugin.Logger.LogDebug($"[ModComparisonView] CountVersionsBehind('{currentVersion}', '{latestVersion}') failed: {ex.Message}");
+                // Data-read path (version string parse, runs per mod per stats refresh): a visible
+                // warning, once per cause, so an unexpected version format silently reporting
+                // "0 behind" is diagnosable under BepInEx's default log filter.
+                ReportParseFallback("CountVersionsBehind", currentVersion, latestVersion, "0 versions behind", ex);
                 return 0;
             }
         }
@@ -96,12 +98,32 @@ namespace mod_update_manager
             }
             catch (Exception ex)
             {
-                // Data-read path (version string parse, runs per mod per stats refresh) —
-                // breadcrumb so an unexpected version format silently reporting "not major"
-                // is diagnosable instead of invisible.
-                Plugin.Logger.LogDebug($"[ModComparisonView] DetectBreakingChanges('{currentVersion}', '{latestVersion}') failed: {ex.Message}");
+                // Same as CountVersionsBehind: one visible warning per cause, reading "not major".
+                ReportParseFallback("DetectBreakingChanges", currentVersion, latestVersion, "not a major update", ex);
                 return false;
             }
+        }
+
+        // Causes already warned about this session: the method name plus the exception type. The parse
+        // runs per mod on every stats refresh, so a warning per call would flood the log.
+        private static readonly HashSet<string> WarnedCauses = new HashSet<string>();
+
+        /// <summary>
+        /// The version-parse fallback of CountVersionsBehind and DetectBreakingChanges: one LogWarning
+        /// (through MumLog) per method and exception type for the session, naming the versions read and
+        /// what the fallback reports. Diagnostic only: the caller's return value does not change.
+        /// </summary>
+        internal static bool ReportParseFallback(string method, string currentVersion, string latestVersion, string fallback, Exception ex)
+        {
+            string cause = method + ":" + (ex == null ? "null" : ex.GetType().FullName);
+            lock (WarnedCauses)
+            {
+                if (!WarnedCauses.Add(cause)) return false;
+            }
+            MumLog.Warning("[ModComparisonView] " + method + "('" + currentVersion + "', '" + latestVersion + "') failed, so it reads "
+                + fallback + ": " + (ex == null ? "no exception" : ex.Message)
+                + ". Further " + cause + " failures this session are not logged.");
+            return true;
         }
 
         private static bool IsCriticalUpdate(string currentVersion, string latestVersion)
