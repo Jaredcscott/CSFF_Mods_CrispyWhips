@@ -6,7 +6,7 @@ public class Plugin : BaseUnityPlugin
 {
     public const string PluginGuid = "crispywhips.CSFFModFramework";
     public const string PluginName = "CSFF Mod Framework";
-    public const string PluginVersion = "2.29.4";
+    public const string PluginVersion = "2.29.5";
 
     public static Plugin Instance { get; private set; }
     internal new static ManualLogSource Logger { get; private set; }
@@ -14,6 +14,10 @@ public class Plugin : BaseUnityPlugin
 
     private void Awake()
     {
+        // EA 0.70b (Unity 2022.3) destroys BepInEx's manager GameObject at the first scene load unless it is hidden,
+        // and every plugin on it (this one included) then loses Update, OnGUI and its coroutines. Hiding it is what
+        // BepInEx's HideManagerGameObject = true does; one plugin doing it keeps every plugin alive.
+        gameObject.hideFlags = UnityEngine.HideFlags.HideAndDontSave;
         Instance = this;
         Logger = base.Logger;
         Util.Log.Init(Logger);

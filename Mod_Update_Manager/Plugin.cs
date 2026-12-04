@@ -7,7 +7,7 @@ internal class Plugin : BaseUnityPlugin
 {
     private const string PluginGuid = "crispywhips.mod_update_manager";
     public const string PluginName = "Mod_Update_Manager";
-    public const string PluginVersion = "2.1.79";
+    public const string PluginVersion = "2.1.80";
 
     // PluginMetadataReader is host-free, so it carries BepInEx's DependencyFlags.SoftDependency value as
     // a constant of its own. A division by a constant zero is a compile error, so this line fails the
@@ -40,6 +40,10 @@ internal class Plugin : BaseUnityPlugin
 
     private void Awake()
     {
+        // EA 0.70b (Unity 2022.3) destroys BepInEx's manager GameObject at the first scene load unless it is hidden,
+        // and every plugin on it (this one included) then loses Update, OnGUI and its coroutines. Hiding it is what
+        // BepInEx's HideManagerGameObject = true does; one plugin doing it keeps every plugin alive.
+        gameObject.hideFlags = UnityEngine.HideFlags.HideAndDontSave;
         Instance = this;
         Logger = base.Logger;
         // Before anything is constructed: ModMappingManager logs from its constructor.

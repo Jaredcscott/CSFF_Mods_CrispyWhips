@@ -4,6 +4,15 @@ All notable changes to CSFFModFramework are documented here.
 
 ---
 
+## [2.29.5] - 2026-12-04
+
+### Fixed
+
+- **Fantasy Forest EA 0.70b: The framework, and every mod built on it, works again with the standard BepInEx settings.** EA 0.70b moved the game to a newer Unity, which removes the object BepInEx keeps every mod on as the game starts, unless BepInEx is set to hide it. Every mod then loaded without an error and was switched off a moment later: its changes to the game were undone and nothing it does each frame ran. This version hides that object itself (what BepInEx's own `HideManagerGameObject = true` setting does), which keeps every BepInEx mod you run working, not only this one.
+- Technical: `Plugin.Awake` sets `gameObject.hideFlags = HideFlags.HideAndDontSave` first. Without it the manager object is destroyed after "Chainloader startup complete", each plugin's `OnDestroy` runs (`UnpatchSelf`) and `Update`, `OnGUI` and plugin-hosted coroutines stop. Measured 2026-12-04 on a test copy of EA 0.70b with every suite mod and stock settings: no mod logged anything after the chainloader and the test harness never answered in 153 s; with the object hidden the framework ran on and the harness answered in 15 s.
+- **Fantasy Forest EA 0.70b: no more "Field not found: UIVertex.uv0" errors.** The card-motion effect was built against the old Unity, in which a texture coordinate had two parts; EA 0.70b's has four, so every redraw of the game's screen logged that error and the effect did nothing.
+- Technical: the framework (and every mod's `lib/`) now builds against EA 0.70b's own `UnityEngine*.dll`; `CardMotionEffect.ModifyMesh` binds `UIVertex.uv0` as `Vector4` with no source change (Vector2 and Vector4 convert implicitly). New gate `Development_Tools/Tests/Build-UnityBinaryCompat.Tests.ps1` scans every built mod DLL against the installed game's Unity members (watched red on the 2.29.4 DLL); `/extract-latest-carddata` now copies the Unity modules on every game update.
+
 ## [2.29.4] - 2026-12-03
 
 ### Added

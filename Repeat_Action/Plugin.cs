@@ -12,7 +12,7 @@ public class Plugin : BaseUnityPlugin
 {
     private const string PluginGuid = "crispywhips.repeat_action";
     public const string PluginName = "Repeat_Action";
-    public const string PluginVersion = "2.2.6";
+    public const string PluginVersion = "2.2.7";
 
     internal new static ManualLogSource Logger;
     private static Harmony _harmony;
@@ -121,6 +121,10 @@ public class Plugin : BaseUnityPlugin
 
     private void Awake()
     {
+        // EA 0.70b (Unity 2022.3) destroys BepInEx's manager GameObject at the first scene load unless it is hidden,
+        // and every plugin on it (this one included) then loses Update, OnGUI and its coroutines. Hiding it is what
+        // BepInEx's HideManagerGameObject = true does; one plugin doing it keeps every plugin alive.
+        gameObject.hideFlags = UnityEngine.HideFlags.HideAndDontSave;
         Instance = this;
         Logger = base.Logger;
         

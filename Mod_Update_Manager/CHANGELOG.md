@@ -5,6 +5,19 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [2.1.80] - 2026-12-04
+
+### Fixed
+
+- **Fantasy Forest EA 0.70b: Mod Update Manager, and every mod beside it, works again with the standard BepInEx settings.** EA 0.70b moved the game to a newer Unity, which removes the object BepInEx keeps every mod on as the game starts, unless BepInEx is set to hide it. Every mod then loaded without an error and was switched off a moment later: its changes to the game were undone and nothing it does each frame ran, so this window and its update checks never appeared. This version hides that object itself (what BepInEx's own `HideManagerGameObject = true` setting does).
+- Technical: `Plugin.Awake` sets `gameObject.hideFlags = HideFlags.HideAndDontSave` first (the same line the framework 2.29.5 and the standalone mods carry; one plugin doing it keeps all of them alive).
+
+### Changed
+
+- **Refreshed the embedded mod suite with the EA 0.70b repairs.** Embeds CSFF Mod Framework 2.29.5, Repeat Action 2.2.7, Quick Transfer 1.9.7, Skill Speed Boost 1.11.4, Water Driven Infrastructure 1.13.4, Partner Overhaul 1.1.10 and Utility Belt 0.1.12, which carry that fix (the framework also stops the "Field not found: UIVertex.uv0" errors), beside the unchanged Herbs and Fungi 1.14.25, Advanced Copper Tools 1.18.18, Community Mod Chest 1.70.5, Homestead Perks 1.3.11, Harsh Wilds 0.11.13, Far Territory 0.1.17, Forest Lore 0.1.11 and Sirus23 Mod Collection 1.22.16, now built against EA 0.70b's own Unity libraries.
+
+---
+
 ## [2.1.79] - 2026-12-03
 
 ### Changed

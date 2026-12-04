@@ -2,6 +2,15 @@
 
 All notable changes to this mod are documented here.
 
+## [0.1.12] - 2026-12-04
+
+Utility Belt now carries Repeat Action 2.2.7, Quick Transfer 1.9.7 and Skill Speed Boost 1.11.4, which carry the same fix; details are in their own changelogs under those versions.
+
+### Fixed
+
+- **Fantasy Forest EA 0.70b: Utility Belt, with the mods it carries, works again with the standard BepInEx settings.** EA 0.70b moved the game to a newer Unity, which removes the object BepInEx keeps every mod on as the game starts, unless BepInEx is set to hide it. Every mod then loaded without an error and was switched off a moment later: its changes to the game were undone and nothing it does each frame ran. This version hides that object itself (what BepInEx's own `HideManagerGameObject = true` setting does), which keeps every BepInEx mod you run working, not only this one.
+- Technical: `Plugin.Awake` sets `gameObject.hideFlags = HideFlags.HideAndDontSave` first. Without it the manager object is destroyed after "Chainloader startup complete", each plugin's `OnDestroy` runs (`UnpatchSelf`) and `Update`, `OnGUI` and plugin-hosted coroutines stop. Measured 2026-12-04 on a test copy of EA 0.70b with every suite mod and stock settings: no mod logged anything after the chainloader and the test harness never answered in 153 s; with the object hidden the framework ran on and the harness answered in 15 s.
+
 ## [0.1.11] - 2026-12-03
 
 Utility Belt now carries Repeat Action 2.2.6, Quick Transfer 1.9.6 and Skill Speed Boost 1.11.3; details are in their own changelogs under those versions.

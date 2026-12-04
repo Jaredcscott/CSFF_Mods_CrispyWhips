@@ -1,6 +1,6 @@
 # Skill Speed Boost
 
-**Version:** 1.11.3
+**Version:** 1.11.4
 **Author:** Jared (crispywhips)
 **For:** Card Survival: Fantasy Forest (EA 0.69c)
 

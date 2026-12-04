@@ -1,6 +1,6 @@
 # Repeat Action
 
-**Version:** 2.2.6
+**Version:** 2.2.7
 **Author:** Jared (crispywhips)
 **For:** Card Survival: Fantasy Forest (Early Access)
 
