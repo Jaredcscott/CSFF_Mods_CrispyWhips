@@ -3,12 +3,12 @@
     "CardName": {
         "ParentObjectID": "water_sawmill_bp_water_mill",
         "LocalizationKey": "Water_Sawmill_Bp_WaterMill_CardName",
-        "DefaultText": "Water Mill"
+        "DefaultText": "Water-Driven Mill"
     },
     "CardDescription": {
         "ParentObjectID": "water_sawmill_bp_water_mill",
         "LocalizationKey": "Water_Sawmill_Bp_WaterMill_CardDescription",
-        "DefaultText": "Assemble a compact water mill. A subcomponent for sawmills, grinding mills, and forges."
+        "DefaultText": "Assemble a compact water mill from a Water Wheel, a Mill Race and a Large Copper Gear. The heart of the sawmill, grinding mill, stamp mill, fulling mill, forge and workshop."
     },
     "CardType": 7,
     "UnlockConditionsDesc": {

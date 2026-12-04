@@ -49,8 +49,8 @@ Water_Sawmill_WaterWheel_CardName,Water Wheel,水车
 Water_Sawmill_WaterWheel_CardDescription,A river-driven wheel assembly. Built with a mill race as a required subcomponent.,由河流驱动的水车组件。需要引水渠作为必要子组件。
 Water_Sawmill_WaterWheel_CardHelpSection,<b>Subcomponent:</b> The mill race is required to build this wheel.,<b>子组件：</b> 建造此水车需要引水渠。
 Water_Sawmill_WaterMill_CardName,Water-Driven Mill,水力磨坊
-Water_Sawmill_WaterMill_CardDescription,"A water-driven mill assembly - a subcomponent used to build water-powered sawmills, grinding mills, and forges.",一种水力磨坊组件，用于建造水力锯木厂、磨坊和锻造炉的子部件。
-Water_Sawmill_WaterMill_CardHelpSection,"<b>Subcomponent:</b> A crafting component used in the construction of water-powered mills, forges, and sawmills. Not a standalone structure.",<b>子组件：</b>用于建造水力磨坊、锻造炉和锯木厂的制作部件，不是独立建筑。
+Water_Sawmill_WaterMill_CardDescription,"A water-driven mill assembly - a subcomponent used to build the water-driven sawmill, grinding mill, stamp mill, fulling mill, forge and workshop.",一种水力磨坊组件，用于建造水力锯木厂、研磨坊、捣矿机、缩绒坊、锻炉和工坊的子部件。
+Water_Sawmill_WaterMill_CardHelpSection,"<b>Subcomponent:</b> A crafting component used in the construction of the water-driven sawmill, grinding mill, stamp mill, fulling mill, forge and workshop. Not a standalone structure.",<b>子组件：</b>用于建造水力锯木厂、研磨坊、捣矿机、缩绒坊、锻炉和工坊的制作部件，不是独立建筑。
 Water_Sawmill_CopperGearLarge_CardName,Large Copper Gear,大铜齿轮
 Water_Sawmill_CopperGearLarge_CardDescription,A large cast copper gear used in water-driven machinery. Can be smelted back into copper nuggets.,用于水驱机械的大型铸铜齿轮。可熔炼回铜块。
 Water_Sawmill_CopperGearSmall_CardName,Small Copper Gear,小铜齿轮
@@ -66,7 +66,7 @@ Water_Sawmill_Bp_CastCopperGearSmall_CardName,Cast Small Copper Gear,铸造小�
 Water_Sawmill_Bp_CastCopperGearSmall_CardDescription,"Cast a small copper gear in a mud-brick and clay mold using a small crucible of molten copper, then break it open with a hammer.",用小型熔融铜坩埚在泥砖和黏土模具中铸造小铜齿轮，然后用锤子敲开。
 Water_Sawmill_Bp_CastCopperGearSmall_UnlockConditionsDesc,Small Crucible of Molten Copper Needed,需要小型熔融铜坩埚
 Water_Sawmill_Bp_CastCopperSawBlade_CardName,Cast Copper Saw Blade,铸造铜锯片
-Water_Sawmill_Bp_CastCopperSawBlade_CardDescription,"Cast a copper saw blade in a clay mold using two large crucibles of molten copper, then break it open with a hammer.",用两个大型熔融铜坩埚在黏土模具中铸造铜锯片，然后用锤子敲开。
+Water_Sawmill_Bp_CastCopperSawBlade_CardDescription,"Cast a copper saw blade in a mud-brick and clay mold using one large crucible of molten copper, then break it open with a hammer.",用一个大型熔融铜坩埚在泥砖和黏土模具中铸造铜锯片，然后用锤子敲开。
 Water_Sawmill_Bp_CastCopperSawBlade_UnlockConditionsDesc,Large Crucible of Molten Copper Needed,需要大型熔融铜坩埚
 Water_Sawmill_Bp_MillRace_CardName,Mill Race,引水渠
 Water_Sawmill_Bp_MillRace_CardDescription,Build a wooden mill race segment used for water channels.,建造用于水渠的木制引水渠段。
@@ -75,7 +75,7 @@ Water_Sawmill_Bp_WaterWheel_CardName,Water Wheel,水车
 Water_Sawmill_Bp_WaterWheel_CardDescription,Assemble a large water wheel for power generation.,组装用于发电的大型水车。
 Water_Sawmill_Bp_WaterWheel_UnlockConditionsDesc,Mill Race,引水渠
 Water_Sawmill_Bp_WaterMill_CardName,Water-Driven Mill,水力磨坊
-Water_Sawmill_Bp_WaterMill_CardDescription,Assemble a compact water mill. Requires a mill race as a core subcomponent.,组装紧凑型水力磨坊。需要引水渠作为核心子组件。
+Water_Sawmill_Bp_WaterMill_CardDescription,"Assemble a compact water mill from a Water Wheel, a Mill Race and a Large Copper Gear. The heart of the sawmill, grinding mill, stamp mill, fulling mill, forge and workshop.",用一个水车、一段引水渠和一个大铜齿轮组装紧凑型水力磨坊。它是锯木厂、研磨坊、捣矿机、缩绒坊、锻炉和工坊的核心部件。
 Water_Sawmill_Bp_WaterMill_UnlockConditionsDesc,Water Wheel,水车
 Water_Sawmill_Bp_WaterDrivenForge_CardName,Water-Driven Forge,水力锻炉
 Water_Sawmill_Bp_WaterDrivenForge_CardDescription,"Build a large forge in 4 phases: (1) Water mill and excavation, (2) Stone foundation and mud brick structure, (3) Fire chamber with leather bellows, (4) Final plaster, iron fittings, bearings, and axle. Total construction time: 12 hours (3 hours per phase).",分4阶段建造大型锻炉：(1)水力磨坊和挖掘，(2)石质地基和泥砖结构，(3)带皮风箱的火膛，(4)最终抹灰、铁制配件、轴承和铁轴。总建造时间：12小时（每阶段3小时）。
@@ -106,7 +106,7 @@ Water_Sawmill_WorkshopKit_Disassemble_ActionName,Disassemble,拆卸
 Water_Sawmill_WorkshopKit_Disassemble_ActionDescription,"Break down the workshop kit: the forge kit, Water Mill, tools, metal parts, gears and 8 metal nails come back whole, the charcoal at half.",拆解工坊套件：锻炉套件、水力磨坊、工具、金属零件、齿轮和8枚金属钉全数返还，木炭返还一半。
 Water_Sawmill_WorkshopKit_FuelCapacity.CardStatName,Temperature,温度
 Water_Sawmill_ForgePlaced_CardName,Water-Driven Forge,水力锻炉
-Water_Sawmill_ForgePlaced_CardDescription,"A large water-powered forge for high-temperature metalworking, copper smelting, and clay firing.",用于高温金属加工、铜冶炼和烧陶的大型水力锻炉。
+Water_Sawmill_ForgePlaced_CardDescription,"A large water-powered forge for high-temperature metalworking, copper and lead smelting, and clay firing.",用于高温金属加工、铜与铅冶炼和烧陶的大型水力锻炉。
 Water_Sawmill_ForgePlaced_CardHelpSection,"<b>Requirements:</b> Requires local mill race for water power. Water-powered actions stop while a frozen Mill Race Outlet is the only water. The Winter Station Lock setting (on by default since 1.12.10) also stops them at every location in winter. Heat at the location keeps them running: a lit Campfire, Fire Pit, Fireplace, Oven, Kiln, Furnace, Bloomery or Forge, a lit Copper Brazier (Advanced Copper Tools), or a Water-Driven Forge or Workshop at least half hot.
 
 <b>Operation:</b> Drag firewood or charcoal onto the forge to feed fuel, then light it with embers. The forge naturally heats to about 1000. In a windy highland environment, natural wind gradually raises the forge to smelting temperature (1100) on its own. Use Blast when water is flowing, or drag Bellows onto the lit forge by hand, to quickly reach smelting temperature. You can also place metal nuggets and clay items in the inventory.","<b>需求：</b> 需要本地引水渠提供水力。当唯一的水源是结冰的引水渠出口时，水力动作会停止。设置“Winter Station Lock”（冬季站点锁定，自1.12.10起默认开启）还会在冬季使所有地点的水力动作停止。该地点有热源即可使其继续运转：点燃的营火、火坑、壁炉、烤箱、窑炉、熔炉、块炼炉或锻造台，点燃的铜制火盆（Advanced Copper Tools），或温度至少过半的水力锻炉或水力工坊。
@@ -139,19 +139,19 @@ Water_Sawmill_ForgePlaced_SmeltOre_ActionName,Smelt Ore,冶炼矿石
 Water_Sawmill_ForgePlaced_SmeltOre_ActionDescription,Drag Greenstone onto the hot forge to smelt it into one copper Metal Nugget at the ore's Quality plus one Greenstone Slag.,将绿石拖至热锻炉，冶炼成一块铜块（品质与矿石相同），另得一块绿石矿渣。
 Water_Sawmill_ForgePlaced_SmeltGreenstone_ActionName,Smelt Greenstone,冶炼绿石
 Water_Sawmill_ForgePlaced_RefineCopper_ActionName,Refine Copper,精炼铜
-Water_Sawmill_GrindingMillKit_CardName,Water-Driven Grinding Mill Kit,水力磨坊套件
+Water_Sawmill_GrindingMillKit_CardName,Water-Driven Grinding Mill Kit,水力研磨坊套件
 Water_Sawmill_GrindingMillKit_CardDescription,"A complete grinding mill kit with all components for a large water-powered grain mill, including iron bearing and axle hardware.",包含大型水力谷物磨所有组件的完整套件，包括铁轴承和铁轴五金。
 Water_Sawmill_GrindingMillKit_CardHelpSection,"<b>Use:</b> Place near water or a connected mill race outlet to set up the grinding mill.
 
-<b>Scale:</b> This is a large construction project requiring water power, an iron bearing, and an iron axle.","<b>用途：</b> 放置在水源旁或引水渠出口附近建立磨坊。
+<b>Scale:</b> This is a large construction project requiring water power, an iron bearing, and an iron axle.","<b>用途：</b> 放置在水源旁或引水渠出口附近建立研磨坊。
 
 <b>规模：</b> 这是一个需要水力、铁轴承和铁轴的大型建造项目。"
 Water_Sawmill_GrindingMillKit_Place_ActionName,Place,放置
-Water_Sawmill_GrindingMillKit_Place_ActionDescription,Place the grinding mill kit into the environment.,将磨坊套件放置在环境中。
+Water_Sawmill_GrindingMillKit_Place_ActionDescription,Place the grinding mill kit into the environment.,将研磨坊套件放置在环境中。
 Water_Sawmill_GrindingMillKit_Disassemble_ActionName,Disassemble,拆卸
 Water_Sawmill_GrindingMillKit_Disassemble_ActionDescription,"Break down the kit: the Water Mill, metal parts, fittings and 8 metal nails come back whole, bulk materials at half.",拆解套件：水力磨坊、金属零件、配件和8枚金属钉全数返还，大宗材料返还一半。
-Water_Sawmill_GrindingMillPlaced_CardName,Water-Driven Grinding Mill,水力磨坊
-Water_Sawmill_GrindingMillPlaced_CardDescription,A large water-powered grinding mill for batch processing millable materials.,用于批量处理可磨材料的大型水力磨坊。
+Water_Sawmill_GrindingMillPlaced_CardName,Water-Driven Grinding Mill,水力研磨坊
+Water_Sawmill_GrindingMillPlaced_CardDescription,A large water-powered grinding mill for batch processing millable materials.,用于批量处理可磨材料的大型水力研磨坊。
 Water_Sawmill_GrindingMillPlaced_CardHelpSection,"<b>Requirements:</b> Requires local mill race for water power.
 
 <b>Operation:</b> Load millable items, then press Grind All to process the full batch on demand, like a larger rotary quern.
@@ -166,20 +166,20 @@ Water_Sawmill_GrindingMillPlaced_CardHelpSection,"<b>Requirements:</b> Requires 
 
 <b>上射式水车：</b>将上射式水车拖到研磨坊上安装（30分钟）：之后全部研磨只需15分钟。“收起（上射式水车）”会收起研磨坊并退还水车。"
 Water_Sawmill_GrindingMillPlaced_PickUp_ActionName,Pack Up,收起
-Water_Sawmill_GrindingMillPlaced_PickUp_ActionDescription,Pack up the grinding mill back into a transportable kit.,将磨坊收回为可携带套件。
+Water_Sawmill_GrindingMillPlaced_PickUp_ActionDescription,Pack up the grinding mill back into a transportable kit.,将研磨坊收回为可携带套件。
 Water_Sawmill_GrindingMillPlaced_GrindAll_ActionName,Grind All,全部研磨
 Water_Sawmill_GrindingMillPlaced_GrindAll_ActionDescription,Engage the mill wheel and process all millable contents in one batch.,启动磨轮，一次批量处理所有可磨内容物。
-Water_Sawmill_GrindingMillPlaced_Duty_DutyName,Operate the Grinding Mill,操作磨坊
-Water_Sawmill_Bp_GrindingMill_CardName,Water-Driven Grinding Mill,水力磨坊
-Water_Sawmill_Bp_GrindingMill_CardDescription,"Assemble a water-driven grinding mill. Requires a water mill, iron bearing, and iron axle as core subcomponents.",组装水力磨坊。需要水力磨坊、铁轴承和铁轴作为核心子组件。
+Water_Sawmill_GrindingMillPlaced_Duty_DutyName,Operate the Grinding Mill,操作研磨坊
+Water_Sawmill_Bp_GrindingMill_CardName,Water-Driven Grinding Mill,水力研磨坊
+Water_Sawmill_Bp_GrindingMill_CardDescription,"Assemble a water-driven grinding mill. Requires a water mill, iron bearing, and iron axle as core subcomponents.",组装水力研磨坊。需要水力磨坊、铁轴承和铁轴作为核心子组件。
 Water_Sawmill_Bp_GrindingMill_UnlockConditionsDesc,Water-Driven Mill,水力磨坊
 Water_Sawmill_Bp_WaterDrivenWorkshopKit_CardName,Water-Driven Workshop Kit,水力工坊套件
 Water_Sawmill_Bp_WaterDrivenWorkshopKit_CardDescription,"Upgrade a completed water-driven forge kit with a water mill, forge hammer, iron parts, iron bearings, an iron axle, an iron wrench, charcoal, and copper gears into a workshop kit.",将完成的水力锻炉套件与水力磨坊、锻锤、铁制零件、铁轴承、铁轴、铁扳手、木炭和铜齿轮升级为工坊套件。
 Water_Sawmill_Bp_WaterDrivenWorkshopKit_UnlockConditionsDesc,Water-Driven Forge Kit,水力锻炉套件
 Water_Sawmill_Perk_ForgeStart_PerkName,Forge Start,锻炉起步
 Water_Sawmill_Perk_ForgeStart_PerkDescription,"Start with the Water-Driven Forge blueprint already researched, a Mill Race section and a Large Copper Gear toward the Water Mill it needs. You still build the forge.",开局即已研究水力锻炉蓝图，并携带一段引水渠和一个大铜齿轮，用于建造它所需的水力磨坊。锻炉仍需你亲手建造。
-Water_Sawmill_Perk_GrindingMillStart_PerkName,Grinding Mill Start,磨坊起步
-Water_Sawmill_Perk_GrindingMillStart_PerkDescription,Start with a grinding mill kit and mill race component. Place near water or a connected mill race outlet to build a water-powered grain mill.,携带磨坊套件和引水渠组件开始游戏。放置在水源旁或引水渠出口附近以建造水力谷物磨。
+Water_Sawmill_Perk_GrindingMillStart_PerkName,Grinding Mill Start,研磨坊起步
+Water_Sawmill_Perk_GrindingMillStart_PerkDescription,Start with a grinding mill kit and mill race component. Place near water or a connected mill race outlet to build a water-powered grain mill.,携带研磨坊套件和引水渠组件开始游戏。放置在水源旁或引水渠出口附近以建造水力谷物磨。
 Water_Sawmill_OreSluiceKit_CardName,Ore Sluice Kit,矿石淘洗槽套件
 Water_Sawmill_OreSluiceKit_CardDescription,"A complete ore sluice kit: a planked sluice box weighted with heavy stones and fastened with metal nails, ready to be placed near water or a connected mill race outlet for mineral prospecting.",完整的矿石淘洗槽套件：以重石压稳、用金属钉固定的木板淘洗槽，可放置在水源旁或引水渠出口附近用于矿物勘探。
 Water_Sawmill_OreSluiceKit_CardHelpSection,"<b>Use:</b> Place near water or a connected mill race outlet to set up the ore sluice.
@@ -501,7 +501,7 @@ Water_Sawmill_Bp_MillRaceOutlet_CardName,Mill Race Outlet,引水渠出口
 Water_Sawmill_Bp_MillRaceOutlet_CardDescription,"Build a mill race outlet at any outdoor location in two stages (2 hours): a stone footing of 12 Stone and 4 Heavy Stones, then a Mill Race, 4 Planks and 4 Metal Nails. Once built, provides a steady source of unclean water. Freezes solid in winter.",在任意户外地点分两个阶段建造引水渠出口（2小时）：先用12块石头和4块重石打好石质基座，再用一段引水渠、4块木板和4枚金属钉完成。建成后持续提供不洁净水源。冬季完全结冰。
 Water_Sawmill_Bp_MillRaceOutlet_UnlockConditionsDesc,Requires Mill Race,需要引水渠
 Water_Sawmill_MillRaceOutletKit_CardName,Mill Race Outlet,引水渠出口
-Water_Sawmill_MillRaceOutletKit_CardDescription,A portable mill race outlet ready to be installed at any outdoor location.,可安装在任意户外地点的便携式引水渠出口。
+Water_Sawmill_MillRaceOutletKit_CardDescription,"A packed-up mill race outlet, from a start perk or from Pack Up on a placed one. Place it outdoors where a Mill Race reaches.",收起的引水渠出口，来自开局特长或对已放置的出口使用“收起”。将其放置在引水渠可达的户外地点。
 Water_Sawmill_MillRaceOutletKit_Place_ActionName,Place,放置
 Water_Sawmill_MillRaceOutletKit_Place_ActionDescription,Install the mill race outlet in the current outdoor location.,在当前户外地点安装引水渠出口。
 Water_Sawmill_MillRaceOutletKit_Dismantle_ActionName,Dismantle,拆除
@@ -591,14 +591,14 @@ Water_Sawmill_IronBearing_CardHelpSection,"<b>Purpose:</b> Rotating support comp
 
 <b>Used in:</b> Water-driven sawmill, forge, grinding mill, ore sluice, and workshop kits.","<b>用途：</b> 用于高级水力机械的旋转支撑组件。
 
-<b>用于：</b> 水力锯木厂、锻炉、磨坊、矿石淘洗槽和工坊套件。"
+<b>用于：</b> 水力锯木厂、锻炉、研磨坊、矿石淘洗槽和工坊套件。"
 Water_Sawmill_IronAxle_CardName,Iron Axle,铁轴
 Water_Sawmill_IronAxle_CardDescription,A wrought iron axle for transferring rotation through heavy water-driven machinery.,用于在重型水力机械中传递旋转的锻铁轴。
 Water_Sawmill_IronAxle_CardHelpSection,"<b>Purpose:</b> Drive-shaft component for advanced water-driven machinery.
 
 <b>Used in:</b> Water-driven sawmill, forge, grinding mill, ore sluice, and workshop kits.","<b>用途：</b> 用于高级水力机械的传动轴组件。
 
-<b>用于：</b> 水力锯木厂、锻炉、磨坊、矿石淘洗槽和工坊套件。"
+<b>用于：</b> 水力锯木厂、锻炉、研磨坊、矿石淘洗槽和工坊套件。"
 Water_Sawmill_Bp_IronParts_CardName,Forge Iron Parts,锻造铁制零件
 Water_Sawmill_Bp_IronParts_CardDescription,Forge two iron parts from one iron bar.,用一根锻铁条锻造成两组重型铁制零件。
 Water_Sawmill_Bp_IronParts_UnlockConditionsDesc,Wrought Iron Bar Needed,需要锻铁条
@@ -828,15 +828,15 @@ Water_Sawmill_StampMillPlaced_CardName,Water-Driven Stamp Mill,水力捣矿机
 Water_Sawmill_StampMillPlaced_CardDescription,"Water-driven stamps crush a whole hopper of ore at once, each piece as well as a hand hammer would.",水力驱动的重锤一次捣碎一整斗矿石，每块的品质与手锤捣碎相同。
 Water_Sawmill_StampMillPlaced_CardHelpSection,"<b>Requirements:</b> Water at this location (a river or lake, or a connected mill race outlet).
 
-<b>Hopper:</b> Takes only Greenstone, Greenstone Slag and Bog Iron (fresh, dried or roasted). Tin ore does not go in.
+<b>Hopper:</b> Takes only Greenstone, Silverstone, their slags and Bog Iron (fresh, dried or roasted). Tin ore does not go in.
 
-<b>Stamp All:</b> Crushes everything in the hopper (30 minutes) into Greenstone Powder, Greenstone Slag Powder or Crushed Bog Iron, each with the hand hammer's Quality bonus (Greenstone +7, Bog Iron +3, slag +0).
+<b>Stamp All:</b> Crushes everything in the hopper (30 minutes) into Greenstone Powder, Greenstone Slag Powder, Crushed Silverstone, Crushed Silverstone Slag or Crushed Bog Iron, each with the hand hammer's Quality bonus (Greenstone +7, Bog Iron +3, Silverstone +3, slag +0).
 
 <b>Partner:</b> A recruited Partner can be given an Operate the Stamp Mill duty.","<b>需求：</b>此地需有水（河流或湖泊，或已连通的引水渠出口）。
 
-<b>矿斗：</b>只接受绿石、绿石渣和沼铁（新鲜、干燥或焙烧）。锡矿石无法放入。
+<b>矿斗：</b>只接受绿石、银石、它们的矿渣和沼铁（新鲜、干燥或焙烧）。锡矿石无法放入。
 
-<b>全部捣碎：</b>将矿斗中的一切捣碎（30分钟），成为绿石粉、绿石渣粉或碎沼铁，每块都获得手锤的品质加成（绿石+7，沼铁+3，矿渣+0）。
+<b>全部捣碎：</b>将矿斗中的一切捣碎（30分钟），成为绿石粉、绿石渣粉、碎银石、碎银石渣或碎沼铁，每块都获得手锤的品质加成（绿石+7，沼铁+3，银石+3，矿渣+0）。
 
 <b>伙伴：</b>可为招募的伙伴指派“操作捣矿机”职责。"
 Water_Sawmill_StampMillPlaced_StampAll_ActionName,Stamp All,全部捣碎
@@ -845,7 +845,7 @@ Water_Sawmill_StampMillPlaced_PickUp_ActionName,Pack Up,收起
 Water_Sawmill_StampMillPlaced_PickUp_ActionDescription,Pack up the stamp mill back into a transportable kit.,将捣矿机收回为可携带套件。
 Water_Sawmill_StampMillPlaced_Duty_DutyName,Operate the Stamp Mill,操作捣矿机
 Water_Sawmill_Bp_StampMill_CardName,Water-Driven Stamp Mill,水力捣矿机
-Water_Sawmill_Bp_StampMill_CardDescription,"Assemble a water-driven stamp mill (2 hours): a Water Mill, 2 Iron Sheets (Metal Sheets of Metal Type 200) as the stamp heads, 20 Planks, 10 Stone, an Iron Bearing, an Iron Axle, 8 Metal Nails and a Tin Solder. It crushes greenstone, greenstone slag and bog iron a batch at a time.",组装一台水力捣矿机（2小时）：一台水磨、2块铁片（金属类型200的金属片）作锤头、20块木板、10块石头、1个铁轴承、1根铁轴、8枚金属钉和1份锡焊料。它可成批捣碎绿石、绿石渣和沼铁。
+Water_Sawmill_Bp_StampMill_CardDescription,"Assemble a water-driven stamp mill (2 hours): a Water Mill, 2 Iron Sheets (Metal Sheets of Metal Type 200) as the stamp heads, 20 Planks, 10 Stone, an Iron Bearing, an Iron Axle, 8 Metal Nails and a Tin Solder. It crushes greenstone, silverstone, their slags and bog iron a batch at a time.",组装一台水力捣矿机（2小时）：一台水磨、2块铁片（金属类型200的金属片）作锤头、20块木板、10块石头、1个铁轴承、1根铁轴、8枚金属钉和1份锡焊料。它可成批捣碎绿石、银石、它们的矿渣和沼铁。
 Water_Sawmill_Bp_StampMill_UnlockConditionsDesc,Water-Driven Mill,水力磨坊
 Water_Sawmill_BronzeGearLarge_CardName,Large Bronze Gear,大青铜齿轮
 Water_Sawmill_BronzeGearLarge_CardDescription,"A large cast bronze gear used in water-driven machinery, cast from tin, tin bronze or white bronze. Can be smelted back into nuggets of the same metal.",用于水驱机械的大型铸青铜齿轮，以锡、锡青铜或白青铜铸成。可熔炼回同种金属的金属块。

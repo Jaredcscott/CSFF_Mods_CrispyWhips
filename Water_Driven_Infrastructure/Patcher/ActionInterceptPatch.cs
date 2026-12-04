@@ -1379,7 +1379,7 @@ namespace WaterDrivenInfrastructure.Patcher
             var key = (type, name);
             if (!_fieldLookups.TryGetValue(key, out var field))
             {
-                field = type.GetField(name, Flags); // reflection-caller-reports: ReadField warns once on a miss; ReadOptionalField and GetCardCharges are the documented silent probes for a member absent by design
+                field = type.GetField(name, Flags); // reflection-caller-reports: ReadField warns once on a miss; ReadOptionalField is the documented silent probe for a member absent by design
                 _fieldLookups[key] = field;
             }
             return field;
@@ -3038,7 +3038,10 @@ namespace WaterDrivenInfrastructure.Patcher
                     Logger?.Log(LogLevel.Debug, $"[ActionIntercept] Sluice: item uid='{uid}', type={item.GetType().Name}");
                     if (!IsSluiceInputUid(uid))
                         continue;
-                    int count = Math.Max(1, GetCardCharges(item));
+                    // One roll: no game type declares a charges member (CurrentCharges/Charges/currentCharges,
+                    // EA 0.68b onward), and from EA 0.63 CardsInInventory is List<InventorySlot>, so this
+                    // direct-card branch is legacy.
+                    int count = 1;
                     Logger?.Log(LogLevel.Debug, $"[ActionIntercept] Sluice: direct card, count={count}");
                     totalRolls += count;
                     slotsToProcess.Add((item, null, uid));
@@ -3790,51 +3793,6 @@ namespace WaterDrivenInfrastructure.Patcher
                 refresh.Invoke(popup, null);
             }
             catch (Exception ex) { Logger?.LogDebug($"[ActionIntercept] RefreshOpenInventoryPopup: {ex.InnerException?.ToString() ?? ex.ToString()}"); }
-        }
-
-        // Resolved charges member per card type: a readable PropertyInfo, a FieldInfo, or null when the
-        // type declares none (cached too, so a miss is probed once per type, not once per pile).
-        private static readonly Dictionary<Type, MemberInfo> _chargesMembers = new Dictionary<Type, MemberInfo>();
-
-        private static int GetCardCharges(object card)
-        {
-            try
-            {
-                var cardType = card.GetType();
-                if (!_chargesMembers.TryGetValue(cardType, out var member))
-                {
-                    var prop = cardType.GetProperty("CurrentCharges", Flags) // reflection-optional: a charges member the current game does not declare, see the comment at the non-throwing exit below
-                            ?? cardType.GetProperty("Charges", Flags); // reflection-optional: a charges member the current game does not declare, see the comment at the non-throwing exit below
-                    if (prop != null && prop.CanRead)
-                        member = prop;
-                    else
-                        member = LookupField(cardType, "CurrentCharges")
-                              ?? LookupField(cardType, "currentCharges");
-                    _chargesMembers[cardType] = member;
-                    if (member == null)
-                        Logger?.LogDebug($"[ActionIntercept] GetCardCharges: {cardType.Name} declares no charges member, so a direct card counts as one roll");
-                }
-
-                if (member is PropertyInfo chargesProp)
-                    return Convert.ToInt32(chargesProp.GetValue(card));
-                if (member is FieldInfo chargesField)
-                    return Convert.ToInt32(chargesField.GetValue(card));
-
-                // Non-throwing exit: neither probe found a member, so the count is 1. This is not a
-                // reflection miss and is not reported as one: the game declares none of CurrentCharges/
-                // Charges/currentCharges on InGameCardBase (EA 0.68b onward, .decomp/InGameCardBase.cs),
-                // and only the legacy direct-card Sluice path ever gets here. A warning would fire for a
-                // rename that never happened, which is why the drag-state probe in ClearDragState stays
-                // silent too. The Debug line above records the answer once per card type (audit M1).
-            }
-            catch (Exception ex)
-            {
-                // Hot path (Sluice per-item quantity resolution) — defaulting to 1 on a
-                // swallowed reflection failure silently understates output count. Breadcrumb
-                // so a field/property rename shows up as a log line, not a quiet wrong count.
-                Logger?.Log(LogLevel.Debug, $"[ActionIntercept] GetCardCharges({card?.GetType().Name}) failed: {ex.InnerException?.Message ?? ex.Message}");
-            }
-            return 1;
         }
 
     }

@@ -224,7 +224,7 @@ namespace WaterDrivenInfrastructure.Patcher
             }
             catch (Exception ex)
             {
-                Logger?.Log(LogLevel.Debug, $"[FishpondPop] EnsureCardReflection({card.GetType().Name}): {ex.Message}");
+                Logger?.Log(LogLevel.Debug, $"[FishpondPop] EnsureCardReflection({card.GetType().Name}): {ex.InnerException?.Message ?? ex.Message}");
                 _cardModelCache[cardType] = null;
             }
         }
@@ -254,7 +254,7 @@ namespace WaterDrivenInfrastructure.Patcher
             {
                 // Hot path (called every ~2s per cached pond) — breadcrumb so a reflection break
                 // here (e.g. CardModel/UniqueID field rename) doesn't silently stop pond upkeep.
-                Logger?.Log(LogLevel.Debug, $"[FishpondPop] GetUID({card?.GetType().Name}) failed: {ex.Message}");
+                Logger?.Log(LogLevel.Debug, $"[FishpondPop] GetUID({card?.GetType().Name}) failed: {ex.InnerException?.Message ?? ex.Message}");
                 return null;
             }
         }

@@ -510,7 +510,7 @@ namespace WaterDrivenInfrastructure.Patcher
             foreach (var asm in AppDomain.CurrentDomain.GetAssemblies())
             {
                 try { cardDataType = asm.GetType("CardData"); if (cardDataType != null) break; }
-                catch (Exception ex) { logger?.LogDebug($"[MillRaceInject] GetType(\"CardData\") failed on {asm.GetName().Name}: {ex.Message}"); }
+                catch (Exception ex) { logger?.LogDebug($"[MillRaceInject] GetType(\"CardData\") failed on {asm.GetName().Name}: {ex.InnerException?.Message ?? ex.Message}"); }
             }
             if (cardDataType == null)
             { logger?.LogError("[MillRaceInject] CardData type not found"); return; }
@@ -968,7 +968,7 @@ namespace WaterDrivenInfrastructure.Patcher
             catch (Exception ex)
             {
                 // Silent false here would drop EVERY vanilla grindable from the mill filter.
-                Logger?.LogDebug($"[MillFilter] HasGrindingToolInteraction reflection failed: {ex.Message}");
+                Logger?.LogDebug($"[MillFilter] HasGrindingToolInteraction reflection failed: {ex.InnerException?.Message ?? ex.Message}");
                 return false;
             }
         }

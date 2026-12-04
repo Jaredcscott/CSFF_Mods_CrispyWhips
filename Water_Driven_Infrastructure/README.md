@@ -1,6 +1,6 @@
 # Water Driven Infrastructure
 
-**Version:** 1.13.2
+**Version:** 1.13.3
 **Author:** Jared (crispywhips)
 **For:** Card Survival: Fantasy Forest (EA 0.69c)
 **Requires:** CSFFModFramework 2.29.1 or later. Advanced Copper Tools is optional and adds extras, but nothing needs it.
@@ -141,6 +141,7 @@ A water-powered forge that smelts at 1,100 degrees and above.
 
 - **Smelt Ore:** drag Greenstone onto the hot forge. It gives one copper Metal Nugget at the ore's Quality, plus one Greenstone Slag.
 - **Smelt Greenstone:** Greenstone Powder becomes one copper Metal Nugget at the powder's Quality, plus one Greenstone Slag.
+- **Lead from Silverstone (EA 0.70):** Crushed Silverstone from the Stamp Mill smelts in the forge's inventory at 1,100 or more, by vanilla's own rule: each becomes one lead Metal Nugget (Metal Type 170) at the ore's Quality, plus one Silverstone Slag. Every slot smelts at once, so a full forge is a batch. The Workshops do the same.
 - **Iron parts** (Iron Parts, Bearing, Axle, Wrench) smelt at 1,100 or more. A Bearing, Axle or Wrench gives 6 iron nuggets and Iron Parts give 3, at the quality of the bar they came from.
 - The forge copies the vanilla kiln and smelting recipes, so clay fires and vanilla ores smelt in it.
 - **Blast with Advanced Copper Tools:** every ACT metal item inside melts into nuggets of its own Metal Type: Iron 200, White Bronze 140, Tin Bronze 130, Tin 120, Ghost Bronze 110, copper 100. Each item's nuggets take that item's own quality. Items with no quality of their own, such as armour and shields, give quality 0.
@@ -192,7 +193,7 @@ Water-driven stamps crush a whole hopper of ore at once.
 
 **Hopper** (18 slots, 8,000 weight): Greenstone, Greenstone Slag and Bog Iron (fresh, dried or roasted), and nothing else. Tin ore does not go in.
 
-**Stamp All** (30 minutes) crushes the hopper into Greenstone Powder, Greenstone Slag Powder or Crushed Bog Iron. Each comes out at the ore's Quality plus a hammer bonus: Greenstone +7, Bog Iron +3, slag +0.
+**Stamp All** (30 minutes) crushes the hopper into Greenstone Powder, Greenstone Slag Powder, Crushed Silverstone, Crushed Silverstone Slag or Crushed Bog Iron. Each comes out at the ore's Quality plus a hammer bonus: Greenstone +7, Bog Iron +3, Silverstone +3, slag +0. Crushed Silverstone goes on into vanilla's lead and silver smelting.
 
 The Grinding Mill also crushes these ores, with no bonus. A good quern still beats the stamp mill on Greenstone. The recipe and bonus may change.
 
@@ -424,7 +425,7 @@ A Partner works only the stations you mark. The Grinding Mill, Ore Sluice, Stamp
 2. Install CSFFModFramework to `BepInEx/plugins/CSFF_Mod_Framework/`.
 3. (Optional) Install Advanced Copper Tools to `BepInEx/plugins/Advanced_Copper_Tools/`.
 4. Extract this mod to `BepInEx/plugins/Water_Driven_Infrastructure/`.
-5. Launch the game and look for `WaterDrivenInfrastructure v1.13.2 loaded.` in `BepInEx/LogOutput.log`.
+5. Launch the game and look for `WaterDrivenInfrastructure v1.13.3 loaded.` in `BepInEx/LogOutput.log`.
 
 ---
 
@@ -460,7 +461,7 @@ Every card picture and animation, the 1.12.6 Sawmill, Grinding Mill, Forge, Work
 
 ## Troubleshooting
 
-- **Blueprints not appearing?** Check that CSFFModFramework is installed and the log shows `WaterDrivenInfrastructure v1.13.2 loaded.`
+- **Blueprints not appearing?** Check that CSFFModFramework is installed and the log shows `WaterDrivenInfrastructure v1.13.3 loaded.`
 - **Forge won't smelt?** It must reach 1,100. Feed it charcoal and Blast first.
 - **Outlet not producing water?** It must be outdoors with a Mill Race built first. In winter it freezes: wait for spring, or keep a heat source there. Stations keep working, but a Rain Cistern stays unfed.
 - **Rain Cistern not filling?** It must stand at the same location as a running outlet and be empty or hold River Water.
@@ -499,6 +500,7 @@ BepInEx/plugins/Water_Driven_Infrastructure/
 |-------|---------|
 | **GameLoadPatch** | Postfix on `GameLoad.LoadMainGameData`. Injects the Mill Race improvements into world-map locations, copies the vanilla kiln and smelting recipes into the forge and workshop, repairs the Greenstone powder smelt and fixes the iron smelting container tag. |
 | **MillRaceNetwork** | Two-way race connectivity. Gates outlet and station placement, water draws and station use to locations with direct water or a connected, unfrozen outlet. A heat source bypasses the winter freeze. Also runs the optional Winter Station Lock. |
+| **PlaceBlockedHintPatch** | Postfix on `CardAction.CollectActionModifiers`. For a Place on a WDI build source it writes `MillRaceNetwork.GetPlaceBlockedReason` into `ActionBlockedMessage`, so the button greys out with the reason. The MillRaceGate refusal is unchanged. |
 | **ActionInterceptPatch** | `ActionRouter` handlers for Grind All, Sluice All, Stamp All, Saw All (`AfterWrapped`, so its time is charged), pond stocking and catches, the Workshop crafts, Hammer All, Blast and Expand. Checks station inventory before consuming. |
 | **FishpondPopulationPatch** | Gates breeding per species (needs 2) and swaps the pond between its Filled and Stocked cards at 10. |
 | **BathtubPlumbingPatch** | With ACT, polls every 5 seconds and fills an empty Copper Bathtub at a running outlet. |

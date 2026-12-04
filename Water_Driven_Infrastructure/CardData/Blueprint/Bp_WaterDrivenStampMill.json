@@ -8,7 +8,7 @@
   "CardDescription": {
     "ParentObjectID": "water_sawmill_bp_stamp_mill",
     "LocalizationKey": "Water_Sawmill_Bp_StampMill_CardDescription",
-    "DefaultText": "Assemble a water-driven stamp mill (2 hours): a Water Mill, 2 Iron Sheets (Metal Sheets of Metal Type 200) as the stamp heads, 20 Planks, 10 Stone, an Iron Bearing, an Iron Axle, 8 Metal Nails and a Tin Solder. It crushes greenstone, greenstone slag and bog iron a batch at a time."
+    "DefaultText": "Assemble a water-driven stamp mill (2 hours): a Water Mill, 2 Iron Sheets (Metal Sheets of Metal Type 200) as the stamp heads, 20 Planks, 10 Stone, an Iron Bearing, an Iron Axle, 8 Metal Nails and a Tin Solder. It crushes greenstone, silverstone, their slags and bog iron a batch at a time."
   },
   "CardType": 7,
   "UnlockConditionsDesc": {

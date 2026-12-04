@@ -199,7 +199,7 @@ namespace WaterDrivenInfrastructure.Patcher
                 if (bytes.Length >= 2 && bytes[0] == 0xFE && bytes[1] == 0xFF)
                     return "utf16-be";
             }
-            catch (Exception ex) { logger?.LogDebug($"[MillRaceMap] DescribeEncoding({filePath}) failed: {ex.Message}"); }
+            catch (Exception ex) { logger?.LogDebug($"[MillRaceMap] DescribeEncoding({filePath}) failed: {ex.InnerException?.Message ?? ex.Message}"); }
             return "utf8";
         }
 

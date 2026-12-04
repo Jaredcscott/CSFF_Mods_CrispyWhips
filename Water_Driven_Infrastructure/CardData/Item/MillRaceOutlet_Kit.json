@@ -8,7 +8,7 @@
   "CardDescription": {
     "ParentObjectID": "water_sawmill_mill_race_outlet_kit",
     "LocalizationKey": "Water_Sawmill_MillRaceOutletKit_CardDescription",
-    "DefaultText": "A portable mill race outlet ready to be installed at any outdoor location."
+    "DefaultText": "A packed-up mill race outlet, from a start perk or from Pack Up on a placed one. Place it outdoors where a Mill Race reaches."
   },
   "CanBeRenamed": false,
   "CardHelpSection": {

@@ -2,6 +2,27 @@
 
 All notable changes to this mod are documented here.
 
+## [1.13.3] - 2026-12-03
+
+### Added
+- **The Stamp Mill crushes Silverstone (EA 0.70).** Its hopper takes Silverstone and Silverstone Slag, and Stamp All crushes them with vanilla's own hammer bonus (Silverstone +3, slag +0), ready for vanilla's lead and silver smelting. Text updated in English and Chinese. Gate: `Development_Tools/Tests/WaterDrivenInfrastructure.Tests.ps1`.
+- **The Water-Driven Forge smelts lead (EA 0.70).** Crushed Silverstone from the Stamp Mill smelts in the Forge and both Workshops at 1,100 or more, a whole forge at a time, into lead Metal Nuggets plus Silverstone Slag by vanilla's own smelt (the forge's Smelt High-Heat Ore recipe, the same one the vanilla Furnace runs). The forge's description says copper and lead smelting, in English and Chinese. Gate: `Development_Tools/Tests/WaterDrivenInfrastructure-SilverstoneSmelt.Tests.ps1`.
+
+### Fixed
+- **The Fishpond, the Water-Driven Forge and the Water-Driven Sawmill can be built again on EA 0.70.** The game renamed the shovel tool group `GpTag_Shovel` to `GpTag_StrongDiggingTool` at EA 0.70a, so the slot named a group that no longer exists and no shovel fitted it. The three blueprints now name the new group; harness row T2.1707 follows.
+- **The Cast Copper Saw Blade blueprint says what it takes.** Its description said two large crucibles in a clay mold; the recipe takes one large crucible of molten copper and a mud-brick and clay mold (10 Mud Brick, 10 Clay), and now says so in English and Chinese.
+- **The Water-Driven Mill blueprint names its parts.** Its description now lists the Water Wheel, Mill Race and Large Copper Gear it takes and the stations it goes into (sawmill, grinding mill, stamp mill, fulling mill, forge and workshop), in English and Chinese.
+- **The Water Mill says every station it goes into.** Its description and help named the sawmill, grinding mill and forge; six blueprints take it, so they now also name the stamp mill, fulling mill and workshop, in English and Chinese (and the item JSON `DefaultText`).
+- **Chinese: the grinding mill has its own name.** The Water-Driven Mill and the Water-Driven Grinding Mill were both 水力磨坊, so the grinding mill's blueprint read as a water mill that needs a water mill. The grinding mill, its kit, its blueprint, its start perk and its duty are now 水力研磨坊 (the word the Overshot Wheel text already used), and 水力磨坊 stays the Water Mill. Gate: `Development_Tools/Tests/WDI-MillNames.Tests.ps1`.
+- **The Mill Race Outlet kit no longer promises "any outdoor location".** Place is refused where no Mill Race reaches, so the description now says where it comes from (a start perk, or Pack Up on a placed outlet) and to place it outdoors where a Mill Race reaches, in English and Chinese.
+- Technical: the blueprint and kit JSON `DefaultText` match the CSV rows above (`Bp_CastCopperSawBlade.json`, `Bp_WaterMill.json`, whose name read "Water Mill" against the CSV's "Water-Driven Mill", and `MillRaceOutlet_Kit.json`). Gate: `Development_Tools/Tests/WDI-PathTo10-2026-11.Tests.ps1` (blueprint text).
+
+### Changed
+- Technical: the Irrigation Channel's per-tick floor hold now writes one warning per exception type, with the full exception, if it ever throws (it said nothing outside debug logging, so a systematic failure would have let channel-fed fields dip under 1920 Hydration silently).
+- Technical: seven catches that logged a bare `ex.Message` (`FishFunnelPatch.cs`, `FishpondPopulationPatch.cs` x2, `GameLoadPatch.cs` x2, `MillRaceMapEdgeProvider.cs`, `MillRaceNetwork.cs`) now log `ex.InnerException?.Message ?? ex.Message`, as the rest of the mod does. Gate: `Development_Tools/Tests/WDI-GapFill-2026-11-14.Tests.ps1` check (m2), now over every `Patcher/*.cs`.
+- Technical: the direct-card branch of Sluice All counts one roll outright; the `GetCardCharges` probe it called is deleted (it probed `CurrentCharges`, `Charges` and `currentCharges`, which no game type declares, so it always answered one). No behaviour change. `Development_Tools/Lts/ReflectedNames.json` rebuilt, the two triage entries removed.
+- Docs: README's Code map has a `PlaceBlockedHintPatch` row; `Features.json` evidence for ten groups now names the tracker rows that confirmed them (they still read PENDING or "never observed").
+
 ## [1.13.2] - 2026-11-18
 
 ### Added

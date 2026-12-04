@@ -13,7 +13,7 @@
   "CardHelpSection": {
     "ParentObjectID": "water_sawmill_stamp_mill_placed",
     "LocalizationKey": "Water_Sawmill_StampMillPlaced_CardHelpSection",
-    "DefaultText": "<b>Requirements:</b> Water at this location (a river or lake, or a connected mill race outlet).\n\n<b>Hopper:</b> Takes only Greenstone, Greenstone Slag and Bog Iron (fresh, dried or roasted). Tin ore does not go in.\n\n<b>Stamp All:</b> Crushes everything in the hopper (30 minutes) into Greenstone Powder, Greenstone Slag Powder or Crushed Bog Iron, each with the hand hammer's Quality bonus (Greenstone +7, Bog Iron +3, slag +0).\n\n<b>Partner:</b> A recruited Partner can be given an Operate the Stamp Mill duty."
+    "DefaultText": "<b>Requirements:</b> Water at this location (a river or lake, or a connected mill race outlet).\n\n<b>Hopper:</b> Takes only Greenstone, Silverstone, their slags and Bog Iron (fresh, dried or roasted). Tin ore does not go in.\n\n<b>Stamp All:</b> Crushes everything in the hopper (30 minutes) into Greenstone Powder, Greenstone Slag Powder, Crushed Silverstone, Crushed Silverstone Slag or Crushed Bog Iron, each with the hand hammer's Quality bonus (Greenstone +7, Bog Iron +3, Silverstone +3, slag +0).\n\n<b>Partner:</b> A recruited Partner can be given an Operate the Stamp Mill duty."
   },
   "CardType": 2,
   "ObjectWeight": 1100.0,
@@ -159,7 +159,9 @@
       "efde4db74f8cb194e9ad7cd014bfd7d6",
       "e14cee44bf956754aad485bb11f777ea",
       "b9845f4223861e44f96c7815f210f365",
-      "c61381754fe81ae49aa486249b52406d"
+      "c61381754fe81ae49aa486249b52406d",
+      "c3ba99265e2647a4acdfbd11468c81bc",
+      "780970e409624a85993aee4d2637e2b4"
     ],
     "AcceptedCardsWarpType": 3,
     "AcceptedTypes": [],

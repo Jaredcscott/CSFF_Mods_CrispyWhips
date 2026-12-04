@@ -1176,7 +1176,7 @@ namespace WaterDrivenInfrastructure.Patcher
             }
             catch (Exception ex)
             {
-                Logger?.LogDebug($"[MillRaceNetwork] IsWinter season read failed: {ex.Message}");
+                Logger?.LogDebug($"[MillRaceNetwork] IsWinter season read failed: {ex.InnerException?.Message ?? ex.Message}");
                 return false;
             }
         }

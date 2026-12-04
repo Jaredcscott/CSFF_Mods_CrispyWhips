@@ -132,7 +132,7 @@
                         "m_FileID": 0,
                         "m_PathID": 0
                     },
-                    "RequiredTabGroupWarpData": "GpTag_Shovel",
+                    "RequiredTabGroupWarpData": "GpTag_StrongDiggingTool",
                     "RequiredTabGroupWarpType": 3
                 }
             ],

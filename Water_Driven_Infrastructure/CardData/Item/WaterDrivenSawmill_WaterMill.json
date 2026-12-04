@@ -8,13 +8,13 @@
   "CardDescription": {
     "ParentObjectID": "water_sawmill_water_mill",
     "LocalizationKey": "Water_Sawmill_WaterMill_CardDescription",
-    "DefaultText": "A water-driven mill assembly - a subcomponent used to build water-powered sawmills, grinding mills, and forges."
+    "DefaultText": "A water-driven mill assembly - a subcomponent used to build the water-driven sawmill, grinding mill, stamp mill, fulling mill, forge and workshop."
   },
   "CanBeRenamed": false,
   "CardHelpSection": {
     "ParentObjectID": "water_sawmill_water_mill",
     "LocalizationKey": "Water_Sawmill_WaterMill_CardHelpSection",
-    "DefaultText": "<b>Subcomponent:</b> A crafting component used in the construction of water-powered mills, forges, and sawmills. Not a standalone structure."
+    "DefaultText": "<b>Subcomponent:</b> A crafting component used in the construction of the water-driven sawmill, grinding mill, stamp mill, fulling mill, forge and workshop. Not a standalone structure."
   },    "CardImage": {
         "m_FileID": 0,
         "m_PathID": 0

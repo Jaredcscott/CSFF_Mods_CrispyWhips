@@ -58,7 +58,7 @@ namespace WaterDrivenInfrastructure.Patcher
             }
             catch (Exception ex)
             {
-                Plugin.Logger?.LogDebug($"[FishFunnelPatch] guard skipped: {ex.Message}");
+                Plugin.Logger?.LogDebug($"[FishFunnelPatch] guard skipped: {ex.InnerException?.Message ?? ex.Message}");
             }
             return true;
         }

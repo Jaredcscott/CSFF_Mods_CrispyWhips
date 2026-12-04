@@ -37,6 +37,9 @@ namespace WaterDrivenInfrastructure.Patcher
         /// <summary>Where a channel-fed field settles: the first whole value clear of every Low band.</summary>
         internal const float SettleHydration = 1921f;
 
+        /// <summary>Exception types the per-tick prefix has already warned about this session.</summary>
+        private static readonly System.Collections.Generic.HashSet<string> _warnedCauses = new System.Collections.Generic.HashSet<string>();
+
         public static void ApplyPatch(Harmony harmony)
         {
             try
@@ -76,7 +79,11 @@ namespace WaterDrivenInfrastructure.Patcher
             }
             catch (Exception ex)
             {
-                Plugin.Logger?.LogDebug($"[IrrigationChannelPatch] floor hold skipped: {ex.Message}");
+                // Per tick, so latch per exception type: the first of each cause warns with the full exception,
+                // later ones stay silent. A systematic throw would otherwise stop the hold with nothing in the log.
+                string cause = ex.GetType().Name;
+                if (_warnedCauses.Add(cause))
+                    Plugin.Logger?.LogWarning($"[IrrigationChannelPatch] floor hold skipped ({cause}), so a channel-fed field can dip under 1920 Hydration and lose Health; later throws of this cause are not logged: {ex}");
             }
         }
 
