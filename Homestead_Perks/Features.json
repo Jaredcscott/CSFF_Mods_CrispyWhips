@@ -1,8 +1,8 @@
 {
   "_comment": "Edit 'status' to 'Tested' when verified in-game. Edit 'name' to rename a group. Add cards to 'cards' array to reassign them.",
   "mod": "HomesteadPerks",
-  "version": "1.3.7",
-  "generated": "2026-10-19",
+  "version": "1.3.10",
+  "generated": "2026-11-03",
   "groups": [
     {
       "name": "Homestead",
@@ -26,7 +26,7 @@
       "placeable": true,
       "csharpHandler": null,
       "confidence": "HIGH",
-      "evidence": "Place T1.53 PASS 2026-08-15; Not Indoors guard T1.142 and carry weight T1.139 confirmed 2026-10-12. The 1 Star price (1.3.5) awaits T2.1738 (pending)"
+      "evidence": "Place T1.53 PASS 2026-08-15; Not Indoors guard T1.142 and carry weight T1.139 confirmed 2026-10-12. The 1 Star price (1.3.5) T2.1738 PASS 2026-10-29"
     },
     {
       "name": "Mud Hut Kit",
@@ -38,7 +38,7 @@
       "placeable": true,
       "csharpHandler": null,
       "confidence": "HIGH",
-      "evidence": "Place T1.53 PASS 2026-08-15; Not Indoors guard T1.142 confirmed 2026-10-12. The 1 Moon price (1.3.5) awaits T2.1738 (pending)"
+      "evidence": "Place T1.53 PASS 2026-08-15; Not Indoors guard T1.142 confirmed 2026-10-12. The 1 Moon price (1.3.5) T2.1738 PASS 2026-10-29"
     },
     {
       "name": "Cellar Kit",
@@ -50,7 +50,7 @@
       "placeable": true,
       "csharpHandler": null,
       "confidence": "HIGH",
-      "evidence": "Place T1.54 PASS 2026-08-15; pen guard T1.140 confirmed 2026-10-10; river, indoor, bog and wetland guards T1.142 confirmed 2026-10-12. The 1 Moon price (1.3.5) awaits T2.1738 (pending)"
+      "evidence": "Place T1.54 PASS 2026-08-15; pen guard T1.140 confirmed 2026-10-10; river, indoor, bog and wetland guards T1.142 confirmed 2026-10-12. The 1 Moon price (1.3.5) T2.1738 PASS 2026-10-29"
     },
     {
       "name": "Well Kit",
@@ -254,7 +254,7 @@
       "placeable": false,
       "csharpHandler": "Patcher/PathKitPatch.cs (PathKitPatch.Initialize/ShouldCancel)",
       "confidence": "VERIFIED",
-      "evidence": "Indoor gate and spend guard T1.141 confirmed 2026-10-10; 3-kit grant (1.3.5) T2.1740 PASS 2026-10-18"
+      "evidence": "Indoor gate and spend guard T1.141 confirmed 2026-10-10; 3-kit grant (1.3.5) T2.1740 PASS 2026-10-18; fail-open spend guard (1.3.8) verified against PathKitPatch.cs on 2026-11-03 modwide audit"
     },
     {
       "name": "Stretching Frame Kit",
@@ -415,26 +415,26 @@
     {
       "name": "Mushroom Bed Kit",
       "status": "Implemented",
-      "cards": ["hspmushroombedkit"],
+      "cards": ["hspmushroombedkit", "hspmushroombedplaced"],
       "perk": "hsptraitsperkmushroombedkit",
       "hasBlueprint": false,
       "registeredInBlueprintTabs": "N/A",
       "placeable": true,
       "csharpHandler": null,
-      "confidence": "VERIFIED",
-      "evidence": "Grant, pen guard and Place T1.147 confirmed 2026-10-12; mushrooms grow in the bed (1.3.5 text) T2.1742 PASS 2026-10-18"
+      "confidence": "HIGH",
+      "evidence": "Grant, pen guard and Place T1.147 confirmed 2026-10-12 on the vanilla bed. 1.3.11: EA 0.70b removed vanilla NOT_USED_MushroomBed, so HSP ships its own copy (CardData/Location/HSP_MushroomBed.json, tags re-derived from 0.70b GardenPlot) and the perk is offered again; the new bed is not yet confirmed in game. Gate: HomesteadPerks-VanillaBalance check 4"
     },
     {
       "name": "Rustic Table Kit",
       "status": "Implemented",
-      "cards": ["ea2d9e20a65947d4faa6b54eb924fa68", "1506c64cde08f3f44b47c15f1ac24684", "3a9ca5994f8fbd943a522670218663e3"],
+      "cards": ["ea2d9e20a65947d4faa6b54eb924fa68"],
       "perk": "hsptraitsperkrustictablekit",
       "hasBlueprint": false,
       "registeredInBlueprintTabs": "N/A",
       "placeable": true,
       "csharpHandler": null,
       "confidence": "VERIFIED",
-      "evidence": "Grant T1.127 confirmed 2026-10-03. Stool and StoolPlaced get the HSP_RusticStool picture by GameSourceModify (1.3.3, art only)"
+      "evidence": "Grant T1.127 confirmed 2026-10-03. 1.3.11: EA 0.70b removed vanilla Stool and StoolPlaced, so the perk grants the table alone and the stool art patches are deleted"
     },
     {
       "name": "Bookshelf Kit",

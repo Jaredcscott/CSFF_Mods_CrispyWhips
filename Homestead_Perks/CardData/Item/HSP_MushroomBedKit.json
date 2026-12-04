@@ -8,7 +8,7 @@
   "CardDescription": {
     "ParentObjectID": "hspmushroombedkit",
     "LocalizationKey": "HSP_MushroomBedKit_CardDescription",
-    "DefaultText": "Planks and substrate for a mushroom bed, which vanilla gives no way to build. Use Place to lay it out where you want it; fresh mushrooms put in the bed take root and grow. Can only be placed once, and not inside an animal enclosure."
+    "DefaultText": "Planks and substrate for a mushroom bed. Use Place to lay it out where you want it; fresh mushrooms put in the bed take root and grow. Can only be placed once, and not inside an animal enclosure."
   },
   "CardType": 0,
   "ObjectWeight": 300.0,
@@ -118,7 +118,7 @@
           "m_FileID": 0,
           "m_PathID": 0
         },
-        "TransformIntoWarpData": "4953ff78ec1ddce439bdb902fa11b42d",
+        "TransformIntoWarpData": "hspmushroombedplaced",
         "TransformIntoWarpType": 3,
         "SpawnTransformAtSource": true
       },

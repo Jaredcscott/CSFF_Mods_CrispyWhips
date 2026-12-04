@@ -45,7 +45,7 @@
       "id": "farming",
       "name": "Farming and Livestock",
       "summary": "Garden Plot, Tilled Field, Compost Bin, Mushroom Bed and Enclosure kits, and the Smallholding perk, with their perks.",
-      "paths": ["**/*GardenPlotKit*", "**/*TilledFieldKit*", "**/*CompostBinKit*", "**/*MushroomBedKit*", "**/*EnclosureKit*", "**/*Smallholding*"]
+      "paths": ["**/*GardenPlotKit*", "**/*TilledFieldKit*", "**/*CompostBinKit*", "**/*MushroomBedKit*", "**/HSP_MushroomBed.json", "**/*EnclosureKit*", "**/*Smallholding*"]
     },
     {
       "id": "traps",
@@ -56,9 +56,8 @@
     {
       "id": "furnishings",
       "name": "Furnishings and Workstations",
-      "summary": "Wall Shelf, Rustic Table (and the vanilla Stool art patches), Bookshelf (and its vanilla art patches), Workbench, Sawhorses, Pottery Wheel and Chest kit perks.",
-      "paths": ["**/*WallShelfKit*", "**/*RusticTable*", "**/*RusticStool*", "**/*Bookshelf*", "**/*WorkbenchKit*", "**/*SawhorsesKit*", "**/*PotteryWheelKit*", "**/*ChestKit*",
-                "GameSourceModify/1506c64cde08f3f44b47c15f1ac24684.json", "GameSourceModify/3a9ca5994f8fbd943a522670218663e3.json",
+      "summary": "Wall Shelf, Rustic Table, Bookshelf (and its vanilla art patches), Workbench, Sawhorses, Pottery Wheel and Chest kit perks.",
+      "paths": ["**/*WallShelfKit*", "**/*RusticTable*", "**/*Bookshelf*", "**/*WorkbenchKit*", "**/*SawhorsesKit*", "**/*PotteryWheelKit*", "**/*ChestKit*",
                 "GameSourceModify/b20f8d758e211da47ad594a05765085a.json", "GameSourceModify/e3af25c394ce2464782a287c05a16be2.json"]
     },
     {

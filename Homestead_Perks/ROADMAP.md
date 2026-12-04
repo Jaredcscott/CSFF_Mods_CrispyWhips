@@ -1,47 +1,46 @@
 # Roadmap: Homestead Perks
-Version at time of writing: 1.3.7
-Date: 2026-10-20
-Audit score: 10/10
+Version at time of writing: 1.3.10
+Date: 2026-11-15
+Audit score: 9/10
 
 ## Current State
 
 **Theme**: Forty-five character-creation perks, most of them kits you carry and Place once to raise a vanilla structure or station with no research or building. Fills vanilla's gap of many structures (stool, bookshelf, chest, mines, stations) that have no buildable blueprint, and of the day-one base-building start.
 
-**Content**: 34 items / 0 blueprints / 0 structures / 45 perks / 4 custom images / 5 GameSourceModify files
+**Content**: 34 items / 0 blueprints / 0 structures / 45 perks / 4 custom images / 5 GameSourceModify files / 1 KitContents.json
 
-**Stability**: 10/10 - SOLID. 0 critical, 0 design gaps, 0 open warnings; 2 cosmetic MINOR items (stale JSON `DefaultText` fallbacks on Bookshelf/Rustic Table kits, players read the accurate CSV).
+**Stability**: 9/10 - PASS. 0 critical, 0 design gaps, 1 cosmetic WARNING, 0 open MINOR. The single open finding (items W1, surfaced in the 2026-11-15 items re-read) is `HSP_PathKit.json` missing the `CardTagsWarpData`/`CardTagsWarpType` pair every other item ships; its net runtime effect is identical either way (WarpResolver has nothing to walk whether the key is absent or present-but-empty), so it is an authoring-consistency repair, not a behavior defect. The prior-carried river-gate finding (W1 in earlier passes, `HSP_LeveeKit.json` gating "on a river" with `tag_Env_River`) was REFUTED 2026-11-04 - HSP's Levee, Log Boom and Cellar kits each mirror the base-game blueprint's own river gate (`tag_Env_River` env-card vs `tag_River` location-card, on purpose), pinned by `Development_Tools/Tests/HomesteadPerks-RiverGatesMatchVanilla.Tests.ps1`. The 2026-10-20 cosmetic `DefaultText` drifts (Bookshelf/Rustic Table) are resolved, re-confirmed in the 2026-11-15 perks pass.
 
-**Open work**: no open (red) retrospectives. `CMC-HSP-compat` is Graduated (closed 2026-10-19). Remaining work is release + pending in-game verification, not code.
+**Open work**: no open (red) retrospectives. `CMC-HSP-compat` is Graduated (closed 2026-10-19). Remaining work is pending in-game verification only (not a stability risk, not code work).
 
-**Framework compliance**: Tier 2, fully adopted. All runtime work goes through `ActionRouter` (AfterWrapped/Cancel), `SpawnService.Spawn`, `CardUtil`/`GameQuery` and `ContentModPlugin` - zero raw Harmony patches, so the A/B/E hazard surface is avoided by construction. No deprecated patterns (`DropCollectionGuardPatch` absent, no `ModLoaderVerison`/`ModEditorVersion`, perks/blueprints injected declaratively).
+**Framework compliance**: Tier 2, fully adopted. Since 1.3.10 the Homestead Kit unpacks through framework 2.29.0's `KitContentsService` reading `KitContents.json` (the mod's own `Patcher/HomesteadKitPatch.cs` was removed, commit bb6d278b5). The only remaining runtime C# is `Patcher/PathKitPatch.cs` (the Build Path spend guard), done through `ActionRouter` (Cancel) and `CardUtil`/`GameQuery`. Zero raw Harmony patches; the A/B/E hazard surface is avoided by construction. No deprecated patterns (`DropCollectionGuardPatch` absent, no `ModLoaderVerison`/`ModEditorVersion`, perks/blueprints injected declaratively). The mod requires framework 2.29.0 or later (stated honestly in ModInfo/README, and 1.3.10 is live on Nexus).
 
 ---
 
 ## Phase 0: Stabilize
 
-> Skipped - audit score is 10/10 and there are no open retrospectives. Nothing to stabilize.
+> Skipped - audit score is 9/10 and there are no open retrospectives. The one open finding (W1, Path Kit tag pair) is a cosmetic authoring-consistency item, not a stabilization risk; it is carried in Phase 1. The former river-gate W1 is refuted, not a stabilization item.
 
 ---
 
 ## Phase 1: Foundation
 
-> Table-stakes health. Almost all already satisfied; the one real item is shipping the built work to players.
+> Table-stakes health, nearly all met. Versions match (ModInfo = Plugin.cs = README = 1.3.10), build clean (0/0), bin/Release in sync, SimpCn.csv present at 288/288 parity, and 1.3.10 is on Nexus. Two optional cosmetic items remain.
 
 | Item | Type | Priority | Complexity |
 |------|------|----------|------------|
-| Release 1.3.7 to Nexus (Nexus holds 1.2.4) in the framework 2.28.0 batch | Release | P1 | Medium |
-| Realign stale `DefaultText` on `Pk_BookshelfKit.json` / `Pk_RusticTableKit.json` to their CSV rows (m1, m2) | Docs/localization | P2 | Quick |
-| Em-dash style pass on the ~13 CSV rows using U+2014 (fleet no-em-dash rule) | Localization polish | P3 | Quick |
+| W1: add `"CardTagsWarpData": [], "CardTagsWarpType": 3` to `HSP_PathKit.json` to match `HSP_HomesteadKit.json` (Path Kit is not a structure and must not carry `tag_Structure`) | Authoring consistency | P3 | Quick |
+| Em-dash style pass on the 11 CSV rows using U+2014, realigning SimpCn in the same commit (fleet no-em-dash rule) | Localization polish | P3 | Quick |
 
-Versions match (ModInfo = Plugin.cs = README = 1.3.7), build is clean (0/0), bin/Release in sync, SimpCn.csv present and 288/288 parity - all already done.
+Both are cosmetic with no runtime effect; do them on the next item-touching or text-touching commit rather than as standalone edits. Neither blocks shipping.
 
-Note: this mod's `lib/CSFFModFramework.dll` requires a framework newer than the Nexus-served 2.26.12, so HSP must be released in the same batch as framework 2.28.0 (CLAUDE.md §CSFFModFramework Scope; fleet measurement 2026-10-13).
+W1 (earlier sense: switch the Levee's river gate to `tag_River`) is NOT to be built: it is REFUTED. Vanilla `Bp_Levee` gates on `tag_Env_River`, vanilla `Bp_LogBoom` on `tag_River`, and vanilla `Bp_Cellar` refuses both, so HSP already matches the base game (pinned by `Development_Tools/Tests/HomesteadPerks-RiverGatesMatchVanilla.Tests.ps1`, 4f29aa4fa). Switching it would make HSP's Levee diverge from the game's own.
 
 ---
 
 ## Phase 2: Core Expansion
 
-> This mod is feature-complete against its own scope (its MASTER_PLAN drained and archived 2026-10-16). No new content is justified by current scope. Any future expansion would start a new plan under `Documentation/Plans/HomesteadPerks/`.
+> This mod is feature-complete against its own scope (its MASTER_PLAN drained and archived 2026-10-16). No new content is justified by current scope. There is no open CRITICAL/Design Gap finding, so `/audit-to-plan` has nothing to promote and no MASTER_PLAN was created this pass.
 
 None scheduled. The natural adjacencies have all been considered and either built or recorded in an archive's Considered table (see the Plan Reconciliation Log and `Documentation/Design/HomesteadPerks_*_As_Built.md`).
 
@@ -52,9 +51,9 @@ None scheduled. The natural adjacencies have all been considered and either buil
 > Cross-mod hooks. The existing couplings are deliberate and fail-open; no new integration is needed.
 
 ### Existing couplings (keep healthy, do not extend without cause)
-**What**: Homestead Kit grants `advanced_copper_tools_copper_nails` gated on the card existing (fails open if ACT absent); ACT and Forest Lore caves count as flint deposits for the Flint Mine Kit; CMC overlap (Founders Kit / Extra Rain Cistern Kit) documented and safe.
+**What**: the Homestead Kit delivery now depends on CSFF Mod Framework 2.29.0's `KitContentsService` (hard dependency, stated honestly); the Homestead Kit grants `advanced_copper_tools_copper_nails` gated on the card existing (fails open if ACT absent); ACT and Forest Lore caves count as flint deposits for the Flint Mine Kit; the CMC overlap (Founders Kit / Extra Rain Cistern Kit) is documented and safe.
 **Why**: these are already shipped and resolved (CMC renamed its colliding perk 1.68.20).
-**Requires**: nothing - monitor only when a partner mod's version changes.
+**Requires**: nothing - monitor only when the framework or a partner mod's version changes.
 **Complexity**: n/a (maintenance)
 
 ---
@@ -65,8 +64,9 @@ None scheduled. The natural adjacencies have all been considered and either buil
 
 | Item | What | Complexity |
 |------|------|------------|
-| Chest Kit / Wall Shelf Kit icons | Both currently ship vanilla `Shelf` as a placeholder; a generated distinct icon once OpenArt has credits (carried over as the one open non-code decision from the 2026-10-16 archive) | Medium |
-| `DefaultText` realignment (m1, m2) | Carried from Phase 1 - see perks-report W1/W2 | Quick |
+| Chest Kit / Wall Shelf Kit icons | Both currently ship vanilla `Shelf` as a placeholder; a generated distinct icon once OpenArt has credits (the one open non-code decision carried from the 2026-10-16 archive) | Medium |
+| Em-dash CSV pass | Carried from Phase 1 - convert the 11 U+2014 rows to hyphen/colon | Quick |
+| W1 tag-pair fix | Carried from Phase 1 - add the empty `CardTagsWarpData`/`CardTagsWarpType` pair to `HSP_PathKit.json` | Quick |
 
 ---
 
@@ -91,7 +91,7 @@ Any of these worth building belongs in a new plan under `Documentation/Plans/Hom
 | After any new content phase | Run `/audit-mod HomesteadPerks` and update this roadmap |
 | Game version update | Run `/update-mod-version`, check CLAUDE.md for EA version notes, re-run `/diagnose-log` |
 | After fixing a critical issue | Run `/critical-analysis HomesteadPerks` to verify the fix |
-| Framework 2.28.0 released to Nexus | Release HSP 1.3.7 in the same batch (`/nexus-publish upload HomesteadPerks`) |
+| Framework version bump | Confirm the mod's `lib/CSFFModFramework.dll` minimum still matches what Nexus serves before releasing |
 
 ---
 
@@ -232,3 +232,37 @@ Any of these worth building belongs in a new plan under `Documentation/Plans/Hom
 - **Pruned:** pack Prompts 1-4 and its Awaiting list, whose rows T2.1738-T2.1742 are in the tracker. Plan section 2's idea table was replaced by As-built, Awaiting and Considered subsections.
 - **Evidence:** this session's own build, not a separate /audit-plan pass. Prompt 1's files were started by session 460b276b (offline since 2026-10-15 18:30, mission hsp-plan-wave1) and checked here against `CSFFModFramework/Injection/BlueprintInjector.cs` (lookup from AllData), `CSFFModFramework/Data/WarpResolver.cs` (List append), `.decomp/TagOnBoardSubObjective.cs` and the EA 0.69c `Bp_Well.json` (all five unlock lists empty). Pester 63/63 across HomesteadPerks-Smallholding, -VanillaBalance, -WellBlueprint, -SnowShelterGate and -WeightLines, PerkUid-AliasAndNameCollision, Perk-StartingItemStats and Plans-Policy. The new gates' fixture breaks go red, and SnowShelterGate went red on the 1.3.5 bytes. `dotnet build -c Release` 0 warnings, 0 errors. Deployed: 45 perks, BlueprintTabs.json, 5 GameSourceModify files, zip `Homestead_Perks_1-3-6.zip`. Spike verdict FEASIBLE ONLY WITH C# (`Documentation/Research/HomesteadPerks/unfinished_kit_spike_2026-10-15.md`). **Not checked:** anything in a running game.
 - **Verification debt:** T1.148 (Well blueprint), T1.149 (Smallholding), T2.1820 (Snow Shelter needs snow), T2.1738-T2.1742 (1.3.5 balance), all `pending`. HSP 1.3.6 is not on Nexus (Nexus holds 1.3.5).
+
+
+### 2026-11-06 - Fleet_APE_Port
+Scope: Fleet
+- **Verdict:** Fully landed. Section 10 (W0.10) rows 11 and 14 - the plan's last two open code
+  rows - built, build-verified across every affected mod, and gate-verified in Prompts 45 and
+  46 (`Api.Npc.RegisterMoveGuard`/`MoveGuardPatch` for row 11; `GameQuery.IsInPlayerEnv` made
+  public plus 3 call-site migrations for row 14). Every other section (1, 2, 3, 4.1, 5.1, 5.7,
+  6.4, 6.5, 8, 9) was already reduced to as-built lines in earlier prompts. 0 open code rows
+  remain in the plan or its pack.
+- **Disposition:** ARCHIVE - plan doc moved to `Documentation/Design/Fleet_APE_Port_As_Built.md`
+  (full history preserved, nothing summarized away). Pack
+  (`MASTER_PLAN_Implementation_Prompts.md`) DELETED per policy (packs are always deleted, never
+  archived); its citations elsewhere were repointed to the landing commit of the row each one
+  names, since no archive exists for it.
+- **Pruned:** `Documentation/Plans/Fleet/MASTER_PLAN.md` and
+  `Documentation/Plans/Fleet/MASTER_PLAN_Implementation_Prompts.md`, both now removed from
+  `Documentation/Plans/Fleet/`.
+- **Evidence:** Row 11 commit `9a5305424` (Prompt 45, `Api.Npc.RegisterMoveGuard` +
+  `MoveGuardPatch`, collapsed into the pack by `a3c7ab227`); row 14 commit `5c28c03e4` (Prompt
+  46, `GameQuery.IsInPlayerEnv` public plus the 3 call-site migrations in one commit, collapsed
+  into the pack by `e01e911ef`); unrelated pre-existing gate fix found during verification,
+  commit `6f0a0bc91` (`CMC-SilentExits.Tests.ps1`, 3 stale rows from the earlier StatAccess
+  migration); citation sweep commits `6567bc510` (`.claude/playthrough-test-status.json`
+  private-index fix) and `e01776032` (gate comment + `AUTHORING.md`). `python3 -c` count against
+  `.claude/playthrough-test-status.json`'s `items` bucket for rows citing
+  `Fleet_APE_Port_As_Built.md`: 4 pending, 0 dropped; `confirmedItems` bucket: 25 already
+  confirmed. `git status --porcelain -- Documentation/Plans/Fleet/` empty after the move.
+- **Verification debt:** 4 rows still `pending` in `.claude/playthrough-test-status.json`
+  `items` as of this sweep: `cmc_homestead_kit_metal_nuggets`,
+  `fw_mod_action_sounds_resolve_smithing_heard`, `fw_heated_metal_art_look_person`,
+  `act_metal_gloves_art_look_person`. Per CLAUDE.md "code work never waits on a human
+  playthrough," these do not block this archival; they remain open tracker rows for a future
+  human playthrough pass to confirm.

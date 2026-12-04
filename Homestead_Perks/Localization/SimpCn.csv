@@ -83,7 +83,7 @@ HSP_PitTrapKit_CardDescription,"Stakes, cover, and digging tools for a big game 
 HSP_PitTrapKit_DA_Place,Place,放置
 HSP_PitTrapKit_DA_Place_Desc,Dig your pit trap on this spot.,在此处挖设你的陷坑。
 HSP_Perk_RusticTableKit_PerkName,Rustic Table Kit,简易桌子套件
-HSP_Perk_RusticTableKit_PerkDescription,"Start with a dismantled rustic table and a rustic stool, no research or building needed for the table, and vanilla gives you no way to build the stool at all. Use Build on the table and Place on the stool wherever you want them; both raise your Sanctuary, and the table stores your things. Heavy: the pair weighs 2250, so set them down before a long trip.",开局获得一张拆卸简易桌子和一张简易凳子，桌子无需研究或建造，原版也没有提供建造凳子的途径。在任意地点对桌子使用“组装”、对凳子使用“放置”即可；两者都能提升你的庇护度，桌子还能存放物品。很重：两件共重2250，长途跋涉前请先放下。
+HSP_Perk_RusticTableKit_PerkDescription,"Start with a dismantled rustic table, no research or building needed. Use Build on it wherever you want it; it raises your Sanctuary and stores your things. Heavy: it weighs 1500, so set it down before a long trip.",开局获得一张拆卸简易桌子，无需研究或建造。在任意地点对它使用“组装”即可；它能提升你的庇护度，还能存放物品。很重：重1500，长途跋涉前请先放下。
 HSP_Perk_BookshelfKit_PerkName,Bookshelf Kit,书架套件
 HSP_Perk_BookshelfKit_PerkDescription,"Start with a dismantled bookshelf, which vanilla gives you no way to build. Use Place to stand it up wherever you want it: it stores your things, keeps food fresh longer and raises your Sanctuary. Heavy: it weighs 1500, so set it down before a long trip.",开局获得一个拆卸书架，原版没有提供建造书架的途径。在任意地点使用“放置”将它立起：可以存放物品、让食物保鲜更久，并提升你的庇护度。很重：重1500，长途跋涉前请先放下。
 HSP_Perk_Sledge_PerkName,Sledge,雪橇
@@ -279,10 +279,11 @@ HSP_LeveeKit_DA_Place_Desc,Raise your levee on this spot.,在此处筑起你的�
 HSP_MushroomBedKit_DA_NoEnclosure,Not in a Pen,不能在围栏内
 HSP_MushroomBedKit_DA_NoEnclosure_Desc,The mushroom bed cannot be laid out inside an animal enclosure. Carry the kit outside to place it.,蘑菇床不能铺在动物围栏里。把套件带到外面再放置。
 HSP_Perk_MushroomBedKit_PerkName,Mushroom Bed Kit,蘑菇床套件
-HSP_Perk_MushroomBedKit_PerkDescription,"Start with a mushroom bed kit, a bed vanilla gives you no way to build. Use Place to lay it out wherever you want it. Put fresh Forest Caps, Fly Agaric or Spirit Mushrooms in its six slots and they take root and grow, twice as fast as in a Garden Plot. It can only be placed once and cannot be placed inside an animal enclosure.",开局获得一套蘑菇床套件，原版没有任何办法建造蘑菇床。使用“放置”在任意地点铺设。把新鲜的森林帽、毒蝇伞或灵魂菇放进它的六个格子，它们就会扎根生长，速度是菜园的两倍。只能放置一次，且不能放在动物围栏里。
+HSP_Perk_MushroomBedKit_PerkDescription,"Start with a mushroom bed kit. Use Place to lay it out wherever you want it. Put fresh Forest Caps, Fly Agaric and Spirit Mushrooms in the bed and they take root and grow, twice as fast as in a Garden Plot (faster still in autumn). It can only be placed once and cannot be placed inside an animal enclosure.",开局获得一套蘑菇床套件。使用“放置”在任意地点铺设。把新鲜的森林帽、毒蝇伞和灵魂菇放进床里，它们就会扎根生长，速度是菜圃的两倍（秋天更快）。只能放置一次，且不能放在动物围栏里。
 HSP_MushroomBedKit_CardName,Mushroom Bed Kit,蘑菇床套件
-HSP_MushroomBedKit_CardDescription,"Planks and substrate for a mushroom bed, which vanilla gives no way to build. Use Place to lay it out where you want it; fresh mushrooms put in the bed take root and grow. Can only be placed once, and not inside an animal enclosure.",做蘑菇床用的木板和培养基，原版没有任何办法建造它。使用“放置”在你想要的地方铺设；放进床里的新鲜蘑菇会扎根生长。只能放置一次，且不能放在动物围栏里。
+HSP_MushroomBedKit_CardDescription,"Planks and substrate for a mushroom bed. Use Place to lay it out where you want it; fresh mushrooms put in the bed take root and grow. Can only be placed once, and not inside an animal enclosure.",做蘑菇床用的木板和培养基。使用“放置”在你想要的地方铺设；放进床里的新鲜蘑菇会扎根生长。只能放置一次，且不能放在动物围栏里。
 HSP_MushroomBedKit_DA_Place,Place,放置
 HSP_MushroomBedKit_DA_Place_Desc,Lay out your mushroom bed on this spot.,在此处铺设你的蘑菇床。
+HSP_MushroomBed_CardDescription,"A bed of rich substrate for mushrooms. Put fresh Forest Caps, Fly Agaric or Spirit Mushrooms in it and they take root and grow, twice as fast as in a Garden Plot. Keep it watered, fertilised and free of mites and fungi.",一张铺满肥沃培养基的蘑菇床。把新鲜的森林帽、毒蝇伞或灵魂菇放进去，它们就会扎根生长，速度是菜圃的两倍。记得浇水、施肥，并防治螨虫和真菌。
 HSP_Perk_Smallholding_PerkName,Smallholding,小农庄
 HSP_Perk_Smallholding_PerkDescription,"Start with an enclosure kit and a nesting box, a home for vanilla's Starting Poultry or Starting Cattle animals. Use Place on each to set it up. Heavy: the enclosure kit weighs 800, so set it down before a long trip.",开局获得一套围栏套件和一个巢盒，让原版的“起始家禽”或“起始牲畜”特质带来的动物有处安置。对两者各使用“放置”即可搭好。很重：围栏套件重800，长途跋涉前请先放下。

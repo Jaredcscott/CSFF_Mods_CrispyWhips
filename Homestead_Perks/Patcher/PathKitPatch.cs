@@ -15,7 +15,9 @@ namespace HomesteadPerks.Patcher
     ///  - that direction's Imp_Path* card is already on the board AND complete.
     /// Registered once per process from Plugin.RegisterPatches (never from OnGMInitialized).
     /// Every non-throwing null exit logs once per cause and FAILS OPEN (the press proceeds), so a
-    /// game-version drift never locks the kit.
+    /// game-version drift never locks the kit: blueprintcomplete-unreadable (the repeat-press read),
+    /// no-location-card (also what an unreadable CardType or EnvironmentImprovements comes to),
+    /// unreadable-improvement (an entry's Card or UniqueID), and guard-threw for any exception.
     /// </summary>
     internal static class PathKitPatch
     {
@@ -88,7 +90,11 @@ namespace HomesteadPerks.Patcher
                     // An unbuilt model of the improvement is normal at a location with a route
                     // (measured 2026-10-09: BlueprintComplete false), and it is exactly what a press
                     // completes. Only a COMPLETED card means the road is already laid.
-                    if (CardUtil.ToBool(CardUtil.GetMemberValue(c, "BlueprintComplete")))
+                    // A renamed member reads null, and ToBool(null) is false: warn once, then fail open
+                    // (fall through to the route check) rather than skip the guard with no log line.
+                    var bc = CardUtil.GetMemberValue(c, "BlueprintComplete");
+                    if (bc == null) { WarnOnce("blueprintcomplete-unreadable", "InGameCardBase.BlueprintComplete did not resolve, so an already-built road cannot be told apart"); continue; }
+                    if (CardUtil.ToBool(bc))
                     {
                         Plugin.Logger.LogInfo($"[PathKitPatch] {ctx.ActionKey}: improvement already built here, press refused.");
                         return true;
@@ -137,7 +143,7 @@ namespace HomesteadPerks.Patcher
             }
             catch (Exception ex)
             {
-                WarnOnce("guard-threw", ex.GetType().Name + ": " + ex.Message);
+                WarnOnce("guard-threw", ex.ToString()); // once per session, so the full type and stack
                 return false;
             }
         }

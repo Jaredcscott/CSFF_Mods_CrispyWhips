@@ -1,6 +1,6 @@
 # Homestead Perks
 
-**Version:** 1.3.10
+**Version:** 1.3.11
 **Author:** Jared
 **Requires:** CSFFModFramework (soft dependency)
 **Language:** English, Simplified Chinese
@@ -58,9 +58,9 @@ Costs are in Suns unless a Moon or a Star is named. Weights are what the item we
 - **Garden Plot Kit**, **Deadfall Trap Kit**, **Log Boom Kit** (15 each), **Tilled Field Kit** (30), **Levee Kit** (40) and **Mushroom Bed Kit** (15). They weigh 300, 300, 700, 600, 500 and 300.
   - Garden Plot, Tilled Field and Mushroom Bed: "Not in a Pen" inside an animal enclosure. Deadfall Trap: "Not Indoors". Log Boom and Levee: "Needs a River".
   - Vanilla's Garden Plot and Tilled Field also check a tag no card in the game carries, so that check is not copied.
-  - Vanilla gives no way to build the Mushroom Bed, but the bed itself works: put fresh Forest Caps, Fly Agaric or Spirit Mushrooms in its six slots and they take root and grow, twice as fast as in a Garden Plot (faster still in autumn). Its kit uses the Garden Plot Kit's icon.
+  - The Mushroom Bed is Homestead Perks' own card since 1.3.11: a copy of the vanilla bed that game version EA 0.70b removed. Put fresh Forest Caps, Fly Agaric or Spirit Mushrooms in it and they take root and grow, twice as fast as in a Garden Plot (faster still in autumn). Insecticide takes Firewater or Firebrew and fungicide takes Garlic Water (the game removed its own Insecticide and Fungicide). Rain waters it only under the open sky, and the soil acidity of the place affects it, both as with the Garden Plot. Its kit uses the Garden Plot Kit's icon.
   - Not checked: light, stamina and research requirements.
-- **Rustic Table Kit** (25, weighs 2250). Vanilla's Dismantled Rustic Table and Rustic Stool. Build the table and Place the stool. Both raise your Sanctuary, and the table stores your things. Vanilla gives no way to build the stool.
+- **Rustic Table Kit** (15, weighs 1500). Vanilla's Dismantled Rustic Table. Build it to raise your Sanctuary and store your things. Until 1.3.11 it also gave a Rustic Stool; game version EA 0.70b removed the stool from the game.
 - **Bookshelf Kit** (15, weight 1500). Vanilla's Dismantled BookShelf, which vanilla gives no way to build. Placed, it stores your things, keeps food fresh longer and raises your Sanctuary.
 - **Chest Kit** (15, weight 3000). Vanilla's Storage Chest, which vanilla gives no way to build. Set it down before a long trip. It uses the Bookshelf Kit's shelf icon.
 - **Sledge** (20). A finished Sledge at full durability, for hauling over snow or riding downhill.
