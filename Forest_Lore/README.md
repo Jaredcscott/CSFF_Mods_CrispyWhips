@@ -1,6 +1,6 @@
 # Forest Lore
 
-**Version:** 0.1.10
+**Version:** 0.1.11
 **Author:** Jared
 **Requires:** CSFFModFramework 2.28.3 or later
 **Status:** pre-release, early development.

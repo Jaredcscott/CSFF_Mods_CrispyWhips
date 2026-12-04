@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.11] - 2026-12-03
+
+### Fixed
+
+- **The Carved Stairs can be built again on EA 0.70.** The game renamed the shovel tool group `GpTag_Shovel` to `GpTag_StrongDiggingTool` at EA 0.70a, so the slot named a group that no longer exists and no shovel fitted it. `CardData/EnvImprovement/Imp_CarvedStairs.json` now names the new group.
+- **A Grinding Slab that is ever destroyed now drops what it holds.** It holds up to 1200 weight of things to mill but, unlike the Homestead, was not marked to spill its contents, so anything that destroyed it would have taken them with it. Nothing in the mod destroys the slab today; this is a safeguard.
+
 ## [0.1.10] - 2026-11-11
 
 ### Changed

@@ -230,6 +230,7 @@
             }
         }
     ],
+    "SpillsInventoryOnDestroy": true,
     "CookingRecipes": [],
     "BlueprintStages": [],
     "BlueprintResult": [],

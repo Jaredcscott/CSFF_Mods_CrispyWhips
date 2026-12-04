@@ -1,7 +1,7 @@
 # Roadmap: Forest Lore
-Version at time of writing: 0.1.9
-Date: 2026-11-07
-Audit score: 10/10 (`.audit/summary.md` consolidated 2026-11-07 from the union of the 9 per-module reports; 7 real module audits at v0.1.9 each SOLID 10/10, 2 seed stubs over unchanged files)
+Version at time of writing: 0.1.10
+Date: 2026-11-12
+Audit score: 10/10 (`.audit/summary.md` consolidated 2026-11-12 from the union of the 9 per-module reports; 7 real module audits each SOLID 10/10, 2 seed stubs over unchanged files. v0.1.10 is a docs-only release cut over fully-audited v0.1.9 content.)
 
 ## Current State
 
@@ -9,17 +9,17 @@ Audit score: 10/10 (`.audit/summary.md` consolidated 2026-11-07 from the union o
 
 **Content**: 0 items / 0 blueprints / 24 structures (CT2 location cards, `CardData/Location/`) and 3 improvements (CT10, `CardData/EnvImprovement/`) / 0 perks / 29 custom images - every CT2/CT10 card now has its own picture after the 2026-11-05 AN1 art pass (27 card pictures), plus `FL_AxeRusty` and `FL_AxeRustyBlunt` for two artless vanilla axes. Also 9 map nodes, 13 improvement injections, 6 `GameSourceModify` patches, one `CardData/Motion` sway entry, and - since 0.1.9 - the mod's first C# (one Harmony patch, `HomesteadLoadKeep.cs` / `HomesteadLoadKeepPatch.cs`).
 
-**Stability**: 10/10, 0 CRITICAL, 0 design gaps, 0 open warnings. 7 modules carry full SOLID 10/10 audits (axes, barrow, caves, climbing, homestead, modwide, mudsprings) and 2 are seed stubs over unchanged files (battlefield, outlying); all are CURRENT per `module_map.py status` except the modwide mod-report, which is benignly self-stale (it fixed README's 0.1.9 version-history gap in the same commit that wrote it, so its stamp lags one self-made commit). The 4 pre-flight warnings are adjudicated not-a-defect (C8 host-only plugin, F26 x3 intentional map-hidden chambers) and the M11 x2 axe-art flags are a known false positive. The 0.1.9 Homestead over-capacity load-keep C# is verified correct and sits behind a watched egg gate (`ForestLore-HomesteadOverCapacityLoad.Tests.ps1`, red pre-fix, 12/12 green).
+**Stability**: 10/10, 0 CRITICAL, 0 design gaps, 0 open warnings. 7 modules carry full SOLID 10/10 audits (axes, barrow, caves, climbing, homestead, modwide, mudsprings) and 2 are seed stubs over unchanged files (battlefield, outlying); every module is CURRENT per `module_map.py status ForestLore` (the 2026-11-07 "modwide mod-report self-stale" note is resolved - modwide was re-audited over the 0.1.10 README version-history line, all three dimensions CURRENT). The 4 pre-flight warnings are adjudicated not-a-defect (C8 host-only plugin, F26 x3 intentional map-hidden chambers) and the M11 x2 axe-art flags are a known false positive. The 0.1.9 Homestead over-capacity load-keep C# is verified correct and sits behind a watched egg gate (`ForestLore-HomesteadOverCapacityLoad.Tests.ps1`, red pre-fix, 12/12 green). The 0.1.10 cut changed no data or code: the source diff since the last consolidation is docs/version only (CHANGELOG, ModInfo, Plugin.cs, README, ROADMAP).
 
-**Open work**: no open retrospectives (`Documentation/Retrospectives/INDEX.md` has no Forest Lore row). No open plan: all three plans are built and archived (`Documentation/Design/ForestLore_As_Built.md`, `ForestLore_Balance_And_Niche_As_Built.md`, `ForestLore_Card_Art_AN1_As_Built.md`). Open review/verification debt, all correctly routed and none blocking: the two new AN1 pictures await an owner gallery verdict (`/review-art`) and an in-game sighting (tracker `T2.850` Weeping Pine, `T2.851` Deer Lick, both `pending`); `fl_b13_clone_clay_and_peat` stays `pending` (needs a 0.1.6 old save that visited both the Homestead and Mud Springs clone sites, a fixture that exists on no rig); and two runtime-only module questions should become tracker rows: the Grinding Slab actually grinding its content to flour, and cave Enter/Leave landing on the right board.
+**Open work**: no open retrospectives (`Documentation/Retrospectives/INDEX.md` has no Forest Lore row). No open plan: all three plans are built and archived (`Documentation/Design/ForestLore_As_Built.md`, `ForestLore_Balance_And_Niche_As_Built.md`, `ForestLore_Card_Art_AN1_As_Built.md`). Open review/verification debt, all correctly routed and none blocking: the two new AN1 pictures await an owner gallery verdict (`/review-art`; re-confirmed 2026-11-12 that neither sha1 is in `.art/review/verdicts.json`) and an in-game sighting (tracker `T2.850` Weeping Pine, `T2.851` Deer Lick, both `pending`); `fl_b13_clone_clay_and_peat` (`T2.847`) stays `pending` (needs a 0.1.6 old save that visited both the Homestead and Mud Springs clone sites, a fixture that exists on no rig); and two runtime-only module questions should become tracker rows: the Grinding Slab actually grinding its content to flour, and cave Enter/Leave landing on the right board.
 
-**Framework compliance**: a `ContentModPlugin` host with the CSFFModFramework SoftDependency, floor raised to **2.28.3 or later** in 0.1.9 (the `CardData/Motion/CardMotion.json` Tree Hollow sway needs 2.28.3's CardMotionLoader; the stated floor was corrected from 2.28.0 during the 2026-10-31 module audit, commit `88343fc10`). It uses no Tier 2 C# services; its one Harmony patch targets `GameManager.LoadInventoryCard` / `InGameCardBase.GetIndexForInventory` behind a filtered guard (early-returns unless loading into the Homestead). No `DropCollectionGuardPatch`, no unfiltered hot-path prefix, no `ModLoaderVerison`.
+**Framework compliance**: a `ContentModPlugin` host with the CSFFModFramework SoftDependency, floor at **2.28.3 or later** (the `CardData/Motion/CardMotion.json` Tree Hollow sway needs 2.28.3's CardMotionLoader; the stated floor was corrected from 2.28.0 during the 2026-10-31 module audit, commit `88343fc10`, and shipped under the 0.1.10 CHANGELOG). It uses no Tier 2 C# services; its one Harmony patch targets `GameManager.LoadInventoryCard` / `InGameCardBase.GetIndexForInventory` behind a filtered guard (early-returns unless loading into the Homestead). No `DropCollectionGuardPatch`, no unfiltered hot-path prefix, no `ModLoaderVerison`.
 
 ---
 
 ## Phase 0: Stabilize
 
-Skipped: audit score 10/10, no open retrospectives, no open CRITICAL or warning. The 2026-10-31 to 2026-11-06 module audits are the current, fresh adversarial + health passes; the 2026-10-20/21 mod-level reports are superseded (they predate the 0.1.9 C# and describe a code-free mod).
+Skipped: audit score 10/10, no open retrospectives, no open CRITICAL or warning. The 2026-10-31 to 2026-11-11 module audits are the current, fresh adversarial + health passes; the 2026-10-20/21 mod-level reports are superseded (they predate the 0.1.9 C# and describe a code-free mod).
 
 ---
 
@@ -29,11 +29,11 @@ Skipped: audit score 10/10, no open retrospectives, no open CRITICAL or warning.
 
 | Item | Type | Priority | Complexity |
 |------|------|----------|------------|
-| Record owner gallery verdicts for the two new AN1 pictures (`FL_ResinPine`, `FL_DeerLick`) via `/review-art ForestLore` - neither has a `.art/review/verdicts.json` entry yet (the file's newest verdicts are 2026-10-21; both were generated 2026-11-05) - then keep the in-game sighting rows `T2.850`/`T2.851` on the playthrough tracker | Art review | P1 | Quick |
+| Record owner gallery verdicts for the two AN1 pictures (`FL_ResinPine`, `FL_DeerLick`) via `/review-art ForestLore` - neither has a `.art/review/verdicts.json` entry yet (re-confirmed 2026-11-12) - then keep the in-game sighting rows `T2.850`/`T2.851` on the playthrough tracker | Art review | P1 | Quick |
 | Route the two runtime-only module questions into `/playthrough-test-plan` rows: (a) Grinding Slab milling actually advances the content to flour (not just the slab's Quality); (b) cave Enter/Leave lands on the Painted Chamber / Rock Shelter with the right site cards | Verification debt | P1 | Quick |
-| Build the old-save fixture `fl_b13_clone_clay_and_peat` needs (a 0.1.6 save that already visited the Homestead and Mud Springs clone sites), then record it via `/playthrough-test-plan`; until it exists the row stays fixture-blocked | Verification debt | P1 | Complex |
+| Build the old-save fixture `fl_b13_clone_clay_and_peat` (`T2.847`) needs (a 0.1.6 save that already visited the Homestead and Mud Springs clone sites), then record it via `/playthrough-test-plan`; until it exists the row stays fixture-blocked | Verification debt | P1 | Complex |
 | Retire the stale 2026-10-20/21/27 mod-level `/critical-analysis`, `/code-quality` and `/audit-images` reports with a fresh run (the module reports already supersede them in substance, but the mod-level files still say "no C#" and the images report predates the AN1 art) | Audit hygiene | P1 | Quick |
-| Version hygiene: ModInfo.json, `Plugin.cs` and README are all 0.1.9; keep them in step on the next bump with `/update-mod-version` | Version hygiene | P1 | Quick |
+| Version hygiene: ModInfo.json, `Plugin.cs` and README are all 0.1.10; keep them in step on the next bump with `/update-mod-version` | Version hygiene | P1 | Quick |
 | Localization: SimpEn.csv and SimpCn.csv hold the same 243 keys, Chinese parity CLEAN; keep the same-commit parity on every new string | Localization | P1 | Quick |
 
 ---
