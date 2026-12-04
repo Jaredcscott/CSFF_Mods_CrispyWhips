@@ -5,6 +5,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [1.11.3] - 2026-12-03
+
+### Fixed
+
+- **Fantasy Forest EA 0.70: your staleness settings are re-applied at the end of the game's run setup again.** EA 0.70 made that setup finish over several frames, which would have re-applied them before it instead of after it.
+- Technical: `Patcher/GameLoadPatch.cs` registers its run-start postfix through `Patcher/InitStatsHook.cs` (new) patches the compiled `MoveNext` of `GameManager.InitializeStatsAndActions` (a `private IEnumerator` since EA 0.70b, `private void` through 0.69e) and runs each registered hook once, on the call that returns false, which is where the old postfix ran; a postfix on the method itself now runs before its body. It falls back to a plain postfix where the method is still void. Gate: `Development_Tools/Tests/Framework-IteratorBuilderPostfix.Tests.ps1` (watched red on the pre-fix files).
+
 ## [1.11.2] - 2026-10-22
 
 ### Fixed

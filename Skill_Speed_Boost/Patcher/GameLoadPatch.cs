@@ -194,10 +194,7 @@ namespace Skill_Speed_Boost.Patcher
                 }
                 else
                 {
-                    harmony.Patch(
-                        runStartMethod,
-                        postfix: new HarmonyMethod(typeof(GameLoadPatch), nameof(InitializeStatsAndActions_Postfix))
-                    );
+                    InitStatsHook.Register(harmony, runStartMethod, "GameLoadPatch", gm => InitializeStatsAndActions_Postfix(gm));
                 }
             }
             catch (Exception ex)

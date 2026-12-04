@@ -1,13 +1,13 @@
 # Roadmap: Skill Speed Boost
-Version at time of writing: 1.11.1 (Nexus carries 1.11.1, published 2026-10-14; a `[Unreleased]` inner-exception logging fix is in source only)
-Date: 2026-10-20
-Audit score: 10/10 - PASS (0 CRITICAL, 0 DESIGN GAP, 0 open counted WARNING; SSB-W7 is citation hygiene, E16 the SimpEn.csv false positive)
+Version at time of writing: 1.11.2 (Nexus carries 1.11.2, released 2026-10-22 in the six-mod suite release `0aa5a84d5`)
+Date: 2026-11-12
+Audit score: 10/10 - PASS (0 CRITICAL, 0 DESIGN GAP, 0 open counted WARNING; E16 the SimpEn.csv false positive; the former SSB-W7 citation-hygiene minor is now moot and dropped)
 
 ## Current State
 
 **Theme**: A pure-C# utility mod giving players fine-grained control over skill progression in CSFF -
 per-skill XP multipliers (0-10x), staleness decay (global or per-skill), and a large stack of optional
-situational bonuses (morning/night windows, area familiarity with floor and fade, synergy combos,
+situational bonuses (morning/night windows, area familiarity with floor AND fade, synergy combos,
 level scaling, first-use, well-rested, In-the-Flow, low-condition penalty, season/environment/tool/
 action/perk bonuses, day streak, rested-XP bank, milestone burst, XP overflow, on-screen readout,
 partner-skill follow, per-save progression) with one-key difficulty presets over the whole thing.
@@ -17,21 +17,30 @@ Pure-C# / Harmony. Player-facing text is entirely BepInEx `Config.Bind` descript
 preflight "missing SimpEn.csv" (E16) is a standing, documented false positive - do not create a dummy
 CSV to silence it.
 
-**Stability**: 10/10 - PASS. critical-analysis (2026-10-20, v1.11.1) verdict SOLID: 0 critical /
-0 mechanical / 0 design / 0 broken promises. code-quality (2026-10-20) 10/10, 0 crit / 0 warn. The
-2026-10-20 mod-report resolved SSB-W1 through W6 (CHANGELOG/README/FEATURES wording, InnerException
-logging, the EA 0.69 condition-cache-clear test block + tracker rows T1.316-T1.320, lib/bin untracked);
-only SSB-W7 (a stale header SHA in code-quality.md, citation hygiene) remains, uncounted. Every one of
-the README / FEATURES.md features is wired at the single `ChangeStatValue` composition point or a
-load/run-start postfix; all bonus flags appear in BOTH the composition body and the early-out guard
-(`SkillSpeedBoost-BonusComposition.Tests.ps1`: 113 passed; BonusLogic 699 passed; 819 combined).
+**Stability**: 10/10 - PASS. The whole-mod critical-analysis (2026-10-20, v1.11.1) verdict was SOLID:
+0 critical / 0 mechanical / 0 design / 0 broken promises; code-quality (2026-10-20) 10/10. The mod then
+bumped to 1.11.2 and shipped on Nexus (2026-10-22); the only non-`.audit` changes since the audit were
+version strings, `Modules.json`, and a `.gitignore` edit - no reviewed-behavior change. The module-scoped
+`modwide` reports were re-run on 2026-11-04 against 1.11.2 and are clean in all three dimensions
+(versions synced across ModInfo/Plugin/README/CHANGELOG, feature honesty pass, 10/10 code-quality). The
+**only** SSB change since that re-audit is this ROADMAP's own `## Plan Reconciliation Log` 2026-11-06
+Fleet_APE_Port entry (commit `be38aaf71`) - a docs edit that moved no code, so the SOLID / 10/10 verdicts
+stand unchanged. Every README / FEATURES.md feature is wired at the single `ChangeStatValue` composition
+point or a load/run-start postfix; all bonus flags appear in BOTH the composition body and the early-out
+guard (`SkillSpeedBoost-BonusComposition.Tests.ps1`: 113 passed; BonusLogic 699 passed; 819 combined).
 
 **Open work**: **Zero open retrospectives** - `Documentation/Retrospectives/INDEX.md` has no entry for
 SkillSpeedBoost, SSB, or `crispywhips.skill_speed_boost`. **Feature complete**: the round-2 content
 plan drained on 2026-10-04 (archived to `Documentation/Design/SkillSpeedBoost_Content_Update_Round_2_As_Built.md`),
 no plan remains under `Documentation/Plans/SkillSpeedBoost/`, and the mod is a candidate for `Stable/`
-per `Stable/README.md`. The only non-blocking items are the release step (publish 1.11.0), one human
-playthrough (T1.316), and a fleet-wide external tooling gap (nstrip regeneration).
+per `Stable/README.md`. The only non-blocking items are one human playthrough confirmation (T1.316 and
+the 1.11.x rows) and a fleet-wide external tooling gap (nstrip regeneration).
+
+**Module map**: `Modules.json` (added 2026-10-23) splits the mod into eight subsystem modules
+(pipeline, familiarity, scoped, synergy, progression, condition, partner, readout) plus `modwide`.
+Only `modwide` has been fully re-audited (2026-11-04); the eight subsystem modules are seed stubs whose
+findings defer to the whole-mod report. A targeted re-audit of any subsystem is `/audit-mod
+SkillSpeedBoost <module>`.
 
 **Framework compliance**: Tier 2, heavy and correct - uses `Reflect` / `StatAccess` / `CardUtil` across
 `GameLoadPatch`, `MorningBonusPatch`, `PlayerConditionService`, `AreaFamiliarityPatch` and the round-2
@@ -52,24 +61,22 @@ services. The card-facing Tier 2 services (`ActionRouter`, `SpawnService`, `Tick
 
 ---
 
-## Phase 1: Release & verification
+## Phase 1: Release close-out & verification
 
-> The mod is built and green; these close out the current version.
+> 1.11.2 is built, green and published; these close out the current version.
 
 | Item | Type | Priority | Complexity |
 |------|------|----------|------------|
-| Publish the `[Unreleased]` inner-exception logging fix as 1.11.2 to Nexus (Nexus holds 1.11.1, published 2026-10-14; the fix ships only in source) | Release | P1 | Quick (`/nexus-publish upload SkillSpeedBoost`) |
-| Repackage the suite + bump MUM so the embed carries the current SSB (the `EmbeddedZipCurrency.Tests.ps1` pin self-expires on the next `/package-mod-suite`) | Release | P2 | Quick |
+| Publish 1.11.2 to Nexus - **DONE** 2026-10-22 in the six-mod suite release (`0aa5a84d5`); `.claude/nexus-publish-status.json` reads 1.11.2 | Release | - | Done |
 | T1.316-T1.320 - human playthrough confirmation of the 1.11.x fixes (harness T1.316 already `pass`; the human runs are the only unmeasured confirmation) | Runtime verification | P2 | Medium (human, in-game) |
-| SSB-W7 - refresh code-quality.md's stale header SHA on the next standalone `/code-quality` run (citation hygiene only, uncounted) | Doc hygiene | P3 | Quick |
-| Move SkillSpeedBoost into `Stable/` (feature complete, drained plan, published) | Workspace hygiene | P2 | Quick (`Development_Tools/Move-ModFolder.ps1`) |
+| Move SkillSpeedBoost into `Stable/` (feature complete, drained plan, published at 1.11.2) | Workspace hygiene | P2 | Quick (`Development_Tools/Move-ModFolder.ps1`) |
 
 ---
 
 ## Phase 2: Deferred specs  *(decisions, not scheduled features)*
 
-> No plan doc exists; these are the carried-forward backlog from `.audit/ideas.md`. Each is a decision
-> owner Jared must make before any code, re-verified unbuilt this pass.
+> No plan doc exists; this is the carried-forward backlog from `.audit/ideas.md`. It is a decision
+> owner Jared must make before any code, re-verified this pass.
 
 ### Decision: `SkillXpModifierService` - one public extension point
 **What**: `SkillXpModifierService.Register(Func<string skillName, float multiplier>)`, each provider
@@ -81,14 +88,13 @@ edits, and supersedes the older informal "promote `SkillSynergies` to public".
 cost vs. caching at action start, and the API-stability commitment.
 **Complexity**: Medium.
 
-### Decision: Area Familiarity decay
-**What**: Fade familiarity after N unvisited in-game days, mirroring the mod's own staleness philosophy.
-The last-visit days already live in `AreaFamiliarityDays.tsv` (shipped with the round-2 fade), so the
-schema groundwork is done.
-**Why**: Familiarity is the only monotonic thing in a mod whose entire thesis is that unused things
-fade; `AreaFamiliarityMinBonus` set the floor but nothing yet lowers a learned location.
-**Requires**: a decision on decay rate and floor; mind the TSV rollback rule.
-**Complexity**: Medium.
+> **Resolved and removed this pass:** "Area Familiarity decay" was carried as a deferred spec through
+> the 2026-10-20 roadmap and the 2026-10-11 ideas file, but it is already SHIPPED: `AreaFamiliarityDecayEnabled`
+> / `AreaFamiliarityDecayAfterDays` / `AreaFamiliarityDecayPerDay` bind in `Plugin.cs`, the fade is applied
+> by `AreaFamiliarityService.DecayedVisits` and persisted in `AreaFamiliarityDays.tsv` (built in 1.11.0, per
+> the 2026-09-28 reconciliation entry below, and documented in the README's "Area familiarity" section). The
+> only piece that was ever open is tuning the default decay rate/floor, which is a config default, not new
+> work. The old "carried unbuilt" line was a prose-about-code error; it is corrected here and in `.audit/ideas.md`.
 
 ---
 
@@ -124,7 +130,7 @@ the first concrete consumer of `SkillXpModifierService`.
 | Item | What | Complexity |
 |------|------|------------|
 | Config-description pass | Re-read every `Config.Bind` description as a player would - it is the mod's ONLY player-facing text, with no CSV or card description to correct it | Quick |
-| Document the config-write side effect | Choosing a profile writes its toggles into the player's `.cfg`, so an individual key must be set AFTER picking a profile; README/FEATURES troubleshooting should say so, since "my setting reverted" is the shape of the support question it generates | Quick |
+| Document the config-write side effect | Choosing a profile writes its toggles into the player's `.cfg`, so an individual key must be set AFTER picking a profile; README/FEATURES troubleshooting already say so - keep this intact on any config-text edit, since "my setting reverted" is the shape of the support question it generates | Quick |
 | Area Familiarity UI feedback | Players cannot see their familiarity level without reading a TSV; a perk-card display is the likely approach - **needs an owner decision** on whether it clutters the perk list | Medium |
 
 ---
@@ -178,7 +184,6 @@ which keeps no backlog since 2026-10-01.
 ```
 
 *(`/repair-items` and `/repair-blueprints` are not applicable - this mod ships no JSON content.)*
-
 
 ## Plan Reconciliation Log
 
@@ -331,3 +336,37 @@ which keeps no backlog since 2026-10-01.
   scales a real partner gain in game (T1.316), and whether the round-2 default magnitudes feel right in play.
   **Not done, and why:** the E2 build is not deployed, T1.316 is not run, and the MUM repackage and deploy are
   not run, because the shared game lane was held by another session; Nexus publication is the owner's call.
+
+
+### 2026-11-06 - Fleet_APE_Port
+Scope: Fleet
+- **Verdict:** Fully landed. Section 10 (W0.10) rows 11 and 14 - the plan's last two open code
+  rows - built, build-verified across every affected mod, and gate-verified in Prompts 45 and
+  46 (`Api.Npc.RegisterMoveGuard`/`MoveGuardPatch` for row 11; `GameQuery.IsInPlayerEnv` made
+  public plus 3 call-site migrations for row 14). Every other section (1, 2, 3, 4.1, 5.1, 5.7,
+  6.4, 6.5, 8, 9) was already reduced to as-built lines in earlier prompts. 0 open code rows
+  remain in the plan or its pack.
+- **Disposition:** ARCHIVE - plan doc moved to `Documentation/Design/Fleet_APE_Port_As_Built.md`
+  (full history preserved, nothing summarized away). Pack
+  (`MASTER_PLAN_Implementation_Prompts.md`) DELETED per policy (packs are always deleted, never
+  archived); its citations elsewhere were repointed to the landing commit of the row each one
+  names, since no archive exists for it.
+- **Pruned:** `Documentation/Plans/Fleet/MASTER_PLAN.md` and
+  `Documentation/Plans/Fleet/MASTER_PLAN_Implementation_Prompts.md`, both now removed from
+  `Documentation/Plans/Fleet/`.
+- **Evidence:** Row 11 commit `9a5305424` (Prompt 45, `Api.Npc.RegisterMoveGuard` +
+  `MoveGuardPatch`, collapsed into the pack by `a3c7ab227`); row 14 commit `5c28c03e4` (Prompt
+  46, `GameQuery.IsInPlayerEnv` public plus the 3 call-site migrations in one commit, collapsed
+  into the pack by `e01e911ef`); unrelated pre-existing gate fix found during verification,
+  commit `6f0a0bc91` (`CMC-SilentExits.Tests.ps1`, 3 stale rows from the earlier StatAccess
+  migration); citation sweep commits `6567bc510` (`.claude/playthrough-test-status.json`
+  private-index fix) and `e01776032` (gate comment + `AUTHORING.md`). `python3 -c` count against
+  `.claude/playthrough-test-status.json`'s `items` bucket for rows citing
+  `Fleet_APE_Port_As_Built.md`: 4 pending, 0 dropped; `confirmedItems` bucket: 25 already
+  confirmed. `git status --porcelain -- Documentation/Plans/Fleet/` empty after the move.
+- **Verification debt:** 4 rows still `pending` in `.claude/playthrough-test-status.json`
+  `items` as of this sweep: `cmc_homestead_kit_metal_nuggets`,
+  `fw_mod_action_sounds_resolve_smithing_heard`, `fw_heated_metal_art_look_person`,
+  `act_metal_gloves_art_look_person`. Per CLAUDE.md "code work never waits on a human
+  playthrough," these do not block this archival; they remain open tracker rows for a future
+  human playthrough pass to confirm.

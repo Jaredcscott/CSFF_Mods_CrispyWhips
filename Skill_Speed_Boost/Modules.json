@@ -1,0 +1,61 @@
+{
+  "_comment": "Subsystem modules for module-scoped audits (Development_Tools/ModuleMap/module_map.py). Pure-C# mod with no card JSON, so modules follow the code's responsibilities: the XP pipeline and each family of bonuses that feeds it. `module_map.py check SkillSpeedBoost` must exit 0.",
+  "sharedTables": [],
+  "modules": [
+    {
+      "id": "pipeline",
+      "name": "XP Pipeline and Staleness",
+      "summary": "The single ChangeStatValue postfix applying every XP modifier (MorningBonusPatch), per-skill multipliers and staleness (SkillConfigManager, GameLoadPatch), morning and night skill lists, and difficulty presets.",
+      "paths": ["Patcher/MorningBonusPatch.cs", "Patcher/GameLoadPatch.cs", "SkillConfigManager.cs", "SkillListConfig.cs", "DifficultyProfiles.cs"]
+    },
+    {
+      "id": "familiarity",
+      "name": "Area Familiarity",
+      "summary": "The ActionRoutine context capture and per-location forage/work counts behind the familiarity multiplier.",
+      "paths": ["Patcher/AreaFamiliarity*"]
+    },
+    {
+      "id": "scoped",
+      "name": "Scoped Bonus Maps",
+      "summary": "Environment, season, perk and station bonus maps: their lookups and the scoped/station config parsers.",
+      "paths": ["Patcher/EnvironmentBonusService.cs", "Patcher/SeasonBonusService.cs", "Patcher/PerkBonusService.cs", "ScopedBonusConfig.cs", "StationBonusConfig.cs"]
+    },
+    {
+      "id": "synergy",
+      "name": "Synergies and Streaks",
+      "summary": "Skill combo synergy XP, synergy group overrides, and the daily skill-gain streak.",
+      "paths": ["SkillSynergies.cs", "SynergyGroupConfig.cs", "Patcher/SkillStreakService.cs"]
+    },
+    {
+      "id": "progression",
+      "name": "Progression Bonuses",
+      "summary": "Milestone bursts, the rested-XP bank, XP overflow past the clamp, and ProgressionStore, the files they persist to.",
+      "paths": ["Patcher/MilestoneService.cs", "Patcher/RestedBankService.cs", "Patcher/XpOverflowService.cs", "Patcher/ProgressionStore.cs"]
+    },
+    {
+      "id": "condition",
+      "name": "Player Condition",
+      "summary": "PlayerConditionService: the read-only view of the player condition stats the situational XP features depend on.",
+      "paths": ["Patcher/PlayerConditionService.cs"]
+    },
+    {
+      "id": "partner",
+      "name": "Partner Skills",
+      "summary": "PartnerSkillPatch: partner skills follow the player's XP settings.",
+      "paths": ["Patcher/PartnerSkillPatch.cs"]
+    },
+    {
+      "id": "readout",
+      "name": "XP Readout and Digest",
+      "summary": "The floating XP bonus toast and the daily per-skill XP log summary.",
+      "paths": ["Patcher/XpReadout.cs", "Patcher/XpDigest.cs"]
+    },
+    {
+      "id": "modwide",
+      "name": "Mod-wide",
+      "modWide": true,
+      "summary": "Plugin entry and its config bindings for every subsystem, project files and docs.",
+      "paths": ["Plugin.cs", "Patcher/InitStatsHook.cs", "GlobalUsing.cs", "ModInfo.json", "*.csproj", "*.sln", "README.md", "CHANGELOG.md", "FEATURES.md", "LICENSE", "ASSET_CREDITS.md", ".gitignore", "Modules.json"]
+    }
+  ]
+}
