@@ -70,7 +70,7 @@ namespace PartnerOverhaul.Patcher
                 Subscribe();
                 return;
             }
-            harmony.Patch(initStats, postfix: new HarmonyMethod(typeof(PartnerMemoryPatch), nameof(InitStats_Postfix)));
+            InitStatsHook.Register(harmony, initStats, "PartnerMemoryPatch", gm => InitStats_Postfix());
             Logger.LogDebug("PartnerMemoryPatch applied.");
         }
 

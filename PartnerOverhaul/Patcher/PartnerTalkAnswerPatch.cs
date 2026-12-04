@@ -62,7 +62,7 @@ namespace PartnerOverhaul.Patcher
             if (initStats == null)
                 Logger.LogWarning("[PartnerTalkAnswerPatch] GameManager.InitializeStatsAndActions not found; the Talk answer is added only when the Talk menu opens.");
             else
-                harmony.Patch(initStats, postfix: new HarmonyMethod(typeof(PartnerTalkAnswerPatch), nameof(InitStats_Postfix)));
+                InitStatsHook.Register(harmony, initStats, "PartnerTalkAnswerPatch", gm => InitStats_Postfix());
 
             harmony.Patch(
                 AccessTools.Method(typeof(DialogsPopup), nameof(DialogsPopup.Show)),

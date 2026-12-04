@@ -102,7 +102,7 @@ namespace PartnerOverhaul.Patcher
             if (initStats == null)
                 Logger.LogWarning("[PartnerExpressVoicePatch] GameManager.InitializeStatsAndActions not found; the Express follow-ups are wired only when an Express scene opens.");
             else
-                harmony.Patch(initStats, postfix: new HarmonyMethod(typeof(PartnerExpressVoicePatch), nameof(InitStats_Postfix)));
+                InitStatsHook.Register(harmony, initStats, "PartnerExpressVoicePatch", gm => InitStats_Postfix());
 
             var show = AccessTools.Method(typeof(DialogsPopup), nameof(DialogsPopup.Show));
             if (show == null)

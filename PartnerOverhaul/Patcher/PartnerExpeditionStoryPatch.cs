@@ -54,7 +54,7 @@ namespace PartnerOverhaul.Patcher
             if (initStats == null)
                 Logger.LogWarning("[PartnerExpeditionStoryPatch] GameManager.InitializeStatsAndActions not found; the follow-ups are wired only when a report opens.");
             else
-                harmony.Patch(initStats, postfix: new HarmonyMethod(typeof(PartnerExpeditionStoryPatch), nameof(InitStats_Postfix)));
+                InitStatsHook.Register(harmony, initStats, "PartnerExpeditionStoryPatch", gm => InitStats_Postfix());
 
             var show = AccessTools.Method(typeof(DialogsPopup), nameof(DialogsPopup.Show));
             if (show == null)

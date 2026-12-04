@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.1.9 (2026-12-03)
+
+### Fixed
+
+- **The Partner can butcher a goat kid or lamb carcass.** EA 0.70b added both, with the boar piglet's slip: the card is marked for skinning, which no action does, while its Butcher needs the butchering duty. They now take the butchering duty like the piglet. Technical: `Patcher/GameLoadPatch.cs` appends `PartnerDuty_ButcherMedium` to `Carcass_GoatKidCarcass` (`7583893971af92482ddaf221ab5ebf26`) and `Carcass_LambCarcass` (`dc7c79c5f73c4d61a6cb43d3124f9737`); `Development_Tools/Partner-DutyWiring-Allowlist.json` regenerated against the 0.70b export.
+- **Fantasy Forest EA 0.70: the Partner's talk answers, topics, memories, first-visit markers and story follow-ups are set up at the end of the game's run setup again.** EA 0.70 made that setup finish over several frames, which would have run them before it instead of after it.
+- Technical: `Patcher/PartnerCmcTopicPatch.cs`, `PartnerExpeditionStoryPatch.cs`, `PartnerExpressVoicePatch.cs`, `PartnerFirstVisitPatch.cs`, `PartnerMemoryPatch.cs` and `PartnerTalkAnswerPatch.cs` register through `Patcher/InitStatsHook.cs` (new) patches the compiled `MoveNext` of `GameManager.InitializeStatsAndActions` (a `private IEnumerator` since EA 0.70b, `private void` through 0.69e) and runs each registered hook once, on the call that returns false, which is where the old postfix ran; a postfix on the method itself now runs before its body. It falls back to a plain postfix where the method is still void. Gate: `Development_Tools/Tests/Framework-IteratorBuilderPostfix.Tests.ps1` (watched red on the pre-fix files).
+
+- **Fantasy Forest EA 0.70: no more "not resolvable" warnings for the Awakened Hearth.** EA 0.70 removed the Awakened Hearth and its burnt-out form, so the mod no longer tries to give them Fire Keeping and logs nothing about them. The plain Hearth's Fire Keeping, feeding and Warm Up wiring is unchanged: its actions sit at the same places in 0.70b.
+- Technical: `Patcher/GameLoadPatch.cs` drops `HearthAwakenedUid` (`760141d2251da2947b2d537c4b2eeacb`) and `HearthAwakenedExtinguishedUid` (`f6c8cbd6ffe2bbf40acd398ca3e911fd`), both absent from the EA 0.70b export, from `FixHearthDuties`. Hearth CI[2..5] and DA[2] read the same names in the 0.69e and 0.70b exports, and Hearth still turns into `NOT_USED_HearthExtinguished` (`9fa420dfadae9ef47bc2086ddd8d1717`). Mission csff-ea070-map-support-2026-12-02.
+
 ## 1.1.8 (2026-11-18)
 
 ### Added

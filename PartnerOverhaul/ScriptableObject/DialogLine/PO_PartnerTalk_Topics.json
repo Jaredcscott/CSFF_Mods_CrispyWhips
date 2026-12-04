@@ -387,9 +387,19 @@
         {
             "Conditions": {
                 "RequiredCardsOnBoardWarpData": [
-                    "ffb984b763c267d4fab15ed30e759254"
+                    "84f006ad879298142b4ec000288b919c"
                 ],
                 "RequiredCardsOnBoardWarpType": 3,
+                "RequiredStatValues": [
+                    {
+                        "StatWarpData": "d875c7e4eea52f54ca5076f256ccd16c",
+                        "StatWarpType": 3,
+                        "TriggerRange": {
+                            "x": -10000.0,
+                            "y": -8.0
+                        }
+                    }
+                ],
                 "RequiredNPCStatValues": [
                     {
                         "UseAssociatedAgent": true,
@@ -415,9 +425,19 @@
         {
             "Conditions": {
                 "RequiredCardsOnBoardWarpData": [
-                    "71e3cdf49de6e3d4dbfb135e6bd66a77"
+                    "b2089ab8162b6fd4d8f540c0be433478"
                 ],
                 "RequiredCardsOnBoardWarpType": 3,
+                "RequiredStatValues": [
+                    {
+                        "StatWarpData": "d875c7e4eea52f54ca5076f256ccd16c",
+                        "StatWarpType": 3,
+                        "TriggerRange": {
+                            "x": -10000.0,
+                            "y": -8.0
+                        }
+                    }
+                ],
                 "RequiredNPCStatValues": [
                     {
                         "UseAssociatedAgent": true,
@@ -443,9 +463,19 @@
         {
             "Conditions": {
                 "RequiredCardsOnBoardWarpData": [
-                    "98770b605d219a444a914de7d46458b2"
+                    "618fdae700e8b28469f76331c6140a82"
                 ],
                 "RequiredCardsOnBoardWarpType": 3,
+                "RequiredStatValues": [
+                    {
+                        "StatWarpData": "d875c7e4eea52f54ca5076f256ccd16c",
+                        "StatWarpType": 3,
+                        "TriggerRange": {
+                            "x": -10000.0,
+                            "y": -8.0
+                        }
+                    }
+                ],
                 "RequiredNPCStatValues": [
                     {
                         "UseAssociatedAgent": true,
@@ -471,9 +501,19 @@
         {
             "Conditions": {
                 "RequiredCardsOnBoardWarpData": [
-                    "d7483678feb08fb46ac00e871daaf17c"
+                    "212c18935ab0d914dadf665b32d5b3f2"
                 ],
                 "RequiredCardsOnBoardWarpType": 3,
+                "RequiredStatValues": [
+                    {
+                        "StatWarpData": "d875c7e4eea52f54ca5076f256ccd16c",
+                        "StatWarpType": 3,
+                        "TriggerRange": {
+                            "x": -10000.0,
+                            "y": -8.0
+                        }
+                    }
+                ],
                 "RequiredNPCStatValues": [
                     {
                         "UseAssociatedAgent": true,
@@ -499,9 +539,19 @@
         {
             "Conditions": {
                 "RequiredCardsOnBoardWarpData": [
-                    "30c49a756fe637542afc6941c42cbc79"
+                    "eb9b427002ee6d247bb21ec64d23e837"
                 ],
                 "RequiredCardsOnBoardWarpType": 3,
+                "RequiredStatValues": [
+                    {
+                        "StatWarpData": "d875c7e4eea52f54ca5076f256ccd16c",
+                        "StatWarpType": 3,
+                        "TriggerRange": {
+                            "x": -7.0,
+                            "y": 10000.0
+                        }
+                    }
+                ],
                 "RequiredNPCStatValues": [
                     {
                         "UseAssociatedAgent": true,
@@ -527,9 +577,19 @@
         {
             "Conditions": {
                 "RequiredCardsOnBoardWarpData": [
-                    "95baf593a469ff54c97b426526a09715"
+                    "84f006ad879298142b4ec000288b919c"
                 ],
                 "RequiredCardsOnBoardWarpType": 3,
+                "RequiredStatValues": [
+                    {
+                        "StatWarpData": "d875c7e4eea52f54ca5076f256ccd16c",
+                        "StatWarpType": 3,
+                        "TriggerRange": {
+                            "x": -7.0,
+                            "y": 10000.0
+                        }
+                    }
+                ],
                 "RequiredNPCStatValues": [
                     {
                         "UseAssociatedAgent": true,
@@ -555,9 +615,19 @@
         {
             "Conditions": {
                 "RequiredCardsOnBoardWarpData": [
-                    "d149e2ac01681a34da0d1bbb3a5b63f3"
+                    "b2089ab8162b6fd4d8f540c0be433478"
                 ],
                 "RequiredCardsOnBoardWarpType": 3,
+                "RequiredStatValues": [
+                    {
+                        "StatWarpData": "d875c7e4eea52f54ca5076f256ccd16c",
+                        "StatWarpType": 3,
+                        "TriggerRange": {
+                            "x": -7.0,
+                            "y": 10000.0
+                        }
+                    }
+                ],
                 "RequiredNPCStatValues": [
                     {
                         "UseAssociatedAgent": true,
@@ -583,9 +653,19 @@
         {
             "Conditions": {
                 "RequiredCardsOnBoardWarpData": [
-                    "46baf2cf3f0d77340979b7b46332e467"
+                    "618fdae700e8b28469f76331c6140a82"
                 ],
                 "RequiredCardsOnBoardWarpType": 3,
+                "RequiredStatValues": [
+                    {
+                        "StatWarpData": "d875c7e4eea52f54ca5076f256ccd16c",
+                        "StatWarpType": 3,
+                        "TriggerRange": {
+                            "x": -7.0,
+                            "y": 10000.0
+                        }
+                    }
+                ],
                 "RequiredNPCStatValues": [
                     {
                         "UseAssociatedAgent": true,
@@ -611,9 +691,19 @@
         {
             "Conditions": {
                 "RequiredCardsOnBoardWarpData": [
-                    "893164a371c87144eae67456aeffa8a9"
+                    "212c18935ab0d914dadf665b32d5b3f2"
                 ],
                 "RequiredCardsOnBoardWarpType": 3,
+                "RequiredStatValues": [
+                    {
+                        "StatWarpData": "d875c7e4eea52f54ca5076f256ccd16c",
+                        "StatWarpType": 3,
+                        "TriggerRange": {
+                            "x": -7.0,
+                            "y": 10000.0
+                        }
+                    }
+                ],
                 "RequiredNPCStatValues": [
                     {
                         "UseAssociatedAgent": true,

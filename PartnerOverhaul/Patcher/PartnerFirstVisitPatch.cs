@@ -67,7 +67,7 @@ namespace PartnerOverhaul.Patcher
                 WarnOnce("InitializeStatsAndActions-missing", "GameManager.InitializeStatsAndActions not found; first-visit markers are off");
                 return;
             }
-            harmony.Patch(initStats, postfix: new HarmonyMethod(typeof(PartnerFirstVisitPatch), nameof(InitStats_Postfix)));
+            InitStatsHook.Register(harmony, initStats, "PartnerFirstVisitPatch", gm => InitStats_Postfix(gm as GameManager));
             Logger.LogDebug("PartnerFirstVisitPatch applied.");
         }
 

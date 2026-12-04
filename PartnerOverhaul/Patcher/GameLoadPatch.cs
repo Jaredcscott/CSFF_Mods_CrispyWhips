@@ -31,15 +31,18 @@ namespace PartnerOverhaul.Patcher
         // (its wired Feed actions carry them); nothing on it is mutated here.
         private const string CampfireUid = "63e4efe772bf6f649b30c893a0257ef0";
         private const string HearthUid = "e6cc2a4d002a46745abc87aac39680b6";
-        private const string HearthAwakenedUid = "760141d2251da2947b2d537c4b2eeacb";
-        // The cards a Hearth and a Hearth (Awakened) become when their fuel runs out. The game's
-        // Transform carries a duty mark over only where the new card lists that duty in its
-        // CompatibleDuties (GameManager dutiesToTransfer, W0.3), so both need Fire Keeping or the
-        // mark is dropped at the moment the fire dies (T2.502 steps 97 and 103, MEASURED).
+        // EA 0.70 removed Hearth (Awakened) and its extinguished twin; only the plain Hearth remains.
+        // The card a Hearth becomes when its fuel runs out. The game's Transform carries a duty mark
+        // over only where the new card lists that duty in its CompatibleDuties (GameManager
+        // dutiesToTransfer, W0.3), so it needs Fire Keeping or the mark is dropped at the moment the
+        // fire dies (T2.502 steps 97 and 103, MEASURED).
         private const string HearthExtinguishedUid = "9fa420dfadae9ef47bc2086ddd8d1717";
-        private const string HearthAwakenedExtinguishedUid = "f6c8cbd6ffe2bbf40acd398ca3e911fd";
         private const string MudHutExpansionRightUid = "72ea743da5b1a1a4ea25297a2f71f8b5";
         private const string BoarPigletCarcassUid = "b770a77711ccb1246b20561781384d0b";
+        // EA 0.70b added two young carcasses with the piglet's exact slip: card marker SkinMedium, which no
+        // action carries, while their "Butcher" carries ButcherMedium (Partner duty wiring audit, 2026-12-03).
+        private const string GoatKidCarcassUid = "7583893971af92482ddaf221ab5ebf26";
+        private const string LambCarcassUid = "dc7c79c5f73c4d61a6cb43d3124f9737";
         private const string BlankArrowBroadheadUid = "2d4b3ba562fd1aa43858448ffafeb6b4";
         private const string BlankChiselBladeUid = "b34f3d5938e9f5a4dbae651248d1c1bc";
         private const string WheatBloodbreadUid = "4c9de778d3a4b884da84272757b2e781";
@@ -524,8 +527,9 @@ namespace PartnerOverhaul.Patcher
             Logger.LogInfo($"[GameLoadPatch] {label}: made {changed} status text(s) visible on the Partner card (were hidden).");
         }
 
-        // ── Feature 2: Hearth and Hearth (Awakened) ─────────────────────────────────────────
-        // Both cards ship 12 identical CardInteractions and no duty wiring (Wave 0 W0.2, MEASURED).
+        // ── Feature 2: Hearth ─────────────────────────────────────────
+        // The Hearth ships 12 CardInteractions and no duty wiring (Wave 0 W0.2, MEASURED; same in
+        // EA 0.70b, which dropped the Awakened variant).
         // By INDEX with a name check, never by name alone: indices 0 and 1 are NOT_USED_ firewood
         // cards, 6/8/10 are hand actions that must stay unwired. Each wired action mirrors the
         // Campfire's own matching action (duty ref plus its ActionTags), because a ref alone does
@@ -539,8 +543,8 @@ namespace PartnerOverhaul.Patcher
             if (campfire == null) { Logger.LogWarning("[GameLoadPatch] Campfire not resolvable - skipping Hearth duties."); return; }
             var partnerAction3 = FindPartnerActionTag("PartnerAction3");
 
-            // The extinguished twins: list Fire Keeping so a mark survives the fire dying.
-            foreach (var (twinUid, twinLabel) in new[] { (HearthExtinguishedUid, "HearthExtinguished"), (HearthAwakenedExtinguishedUid, "HearthAwakenedExtinguished") })
+            // The extinguished twin: list Fire Keeping so a mark survives the fire dying.
+            foreach (var (twinUid, twinLabel) in new[] { (HearthExtinguishedUid, "HearthExtinguished") })
             {
                 try
                 {
@@ -558,7 +562,7 @@ namespace PartnerOverhaul.Patcher
                 (4, "Feed Fuel", 5, false), (5, "Feed Charcoal", 6, true),
             };
 
-            foreach (var (uid, label, warmUpDa) in new[] { (HearthUid, "Hearth", 2), (HearthAwakenedUid, "HearthAwakened", 3) })
+            foreach (var (uid, label, warmUpDa) in new[] { (HearthUid, "Hearth", 2) })
             {
                 try
                 {
@@ -610,6 +614,12 @@ namespace PartnerOverhaul.Patcher
             // ButcherMedium (keeps any inert SkinMedium mark a save already holds; Open question 1).
             Slip("BoarPigletCarcass", BoarPigletCarcassUid, card =>
                 AppendCardDutyIfMissing(card, butcher, "PartnerDuty_ButcherMedium", "BoarPigletCarcass"));
+            // The EA 0.70b goat kid and lamb carcasses have the same slip; same append.
+            foreach (var (uid, label) in new[] { (GoatKidCarcassUid, "GoatKidCarcass"), (LambCarcassUid, "LambCarcass") })
+            {
+                var l = label;
+                Slip(l, uid, card => AppendCardDutyIfMissing(card, butcher, "PartnerDuty_ButcherMedium", l));
+            }
 
             // (b) Two blade blanks whose "Smith" lacks the ref the other 45 carry.
             foreach (var (uid, label) in new[] { (BlankArrowBroadheadUid, "Blank_MetalArrowBroadhead"), (BlankChiselBladeUid, "Blank_MetalChiselBlade") })

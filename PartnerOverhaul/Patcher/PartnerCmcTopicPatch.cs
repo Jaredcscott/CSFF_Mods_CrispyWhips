@@ -66,7 +66,7 @@ namespace PartnerOverhaul.Patcher
             if (initStats == null)
                 Logger.LogWarning("[PartnerCmcTopicPatch] GameManager.InitializeStatsAndActions not found; the village and Inn topics are added only when the Talk scene opens.");
             else
-                harmony.Patch(initStats, postfix: new HarmonyMethod(typeof(PartnerCmcTopicPatch), nameof(InitStats_Postfix)));
+                InitStatsHook.Register(harmony, initStats, "PartnerCmcTopicPatch", gm => InitStats_Postfix());
 
             harmony.Patch(
                 AccessTools.Method(typeof(DialogsPopup), nameof(DialogsPopup.Show)),
