@@ -12,7 +12,7 @@ public class Plugin : BaseUnityPlugin
 {
     private const string PluginGuid = "crispywhips.repeat_action";
     public const string PluginName = "Repeat_Action";
-    public const string PluginVersion = "2.2.5";
+    public const string PluginVersion = "2.2.6";
 
     internal new static ManualLogSource Logger;
     private static Harmony _harmony;
@@ -80,7 +80,7 @@ public class Plugin : BaseUnityPlugin
 
     /// <summary>Animals That Stop A Run's default: the vanilla wild animal agents' English names (Agent_*.json AgentName).</summary>
     public const string DefaultAnimalsThatStopARun =
-        "Badger, Bear, Beaver, Boar, Doe, Ducks, Fox, Hare, Partridge, Squirrel, Stag, White Stag, Wolf, Wolf Pack, Primeval Wolf";
+        "Badger, Bear, Beaver, Boar, Doe, Ducks, Fox, Goat Herd, Hare, Partridge, Reindeer Herd, Squirrel, Stag, White Stag, Wolf, Wolf Pack, Primeval Wolf";
 
     public const int UnlimitedCount = 0;
     public static bool IsUnlimited => CurrentRepeatCount <= UnlimitedCount;

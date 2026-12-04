@@ -1,5 +1,11 @@
 # Repeat Action: Changelog
 
+## [2.2.6] - 2026-12-03
+
+### Changed
+
+- **Goat Herd and Reindeer Herd now stop a run when they arrive.** Game version EA 0.70b added both as wild animals that roam the map, and `Animals That Stop A Run` meant to list every vanilla wild animal. The new default is Badger, Bear, Beaver, Boar, Doe, Ducks, Fox, Goat Herd, Hare, Partridge, Reindeer Herd, Squirrel, Stag, White Stag, Wolf, Wolf Pack, Primeval Wolf. BepInEx keeps the list you already have in your config file, so if you have run 2.2.5 add `Goat Herd, Reindeer Herd` to that setting yourself, or delete the line to take the new default.
+
 ## [2.2.5] - 2026-11-11
 
 ### Added

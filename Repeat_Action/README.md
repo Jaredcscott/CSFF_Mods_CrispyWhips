@@ -1,6 +1,6 @@
 # Repeat Action
 
-**Version:** 2.2.5
+**Version:** 2.2.6
 **Author:** Jared (crispywhips)
 **For:** Card Survival: Fantasy Forest (Early Access)
 
@@ -156,7 +156,7 @@ To find a card's UniqueID, open its `CardData/**/*.json` (for a modded card, in 
 `Animals That Stop A Run` takes comma-separated names, as the game shows them in English or in your game language (case does not matter), or agent UniqueIDs. The default is every vanilla wild animal:
 
 ```ini
-Animals That Stop A Run = Badger, Bear, Beaver, Boar, Doe, Ducks, Fox, Hare, Partridge, Squirrel, Stag, White Stag, Wolf, Wolf Pack, Primeval Wolf
+Animals That Stop A Run = Badger, Bear, Beaver, Boar, Doe, Ducks, Fox, Goat Herd, Hare, Partridge, Reindeer Herd, Squirrel, Stag, White Stag, Wolf, Wolf Pack, Primeval Wolf
 ```
 
 A name must match whole, so `Stag` does not include the White Stag. Add a modded animal by the name it shows (`Moose`, `Lynx`). Write `*` to stop for any creature that is not your ally and does not trade; that also includes the forest's monsters. An empty list never stops.

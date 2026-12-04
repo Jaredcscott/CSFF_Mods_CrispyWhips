@@ -1,9 +1,9 @@
 # Roadmap: RepeatAction
 Version at time of writing: 2.2.5
-Date: 2026-11-04
-Audit score: 10/10 - PASS (consolidated 2026-11-04 from the module union; replay SOLID 10/10 2026-11-03, modwide SOLID 10/10 2026-11-04 at the 2.2.5 state). 0 CRITICAL, 0 DESIGN GAP, 0 WARNING.
+Date: 2026-11-12
+Audit score: 10/10 - PASS (consolidated 2026-11-12 from the module union; replay SOLID 10/10 re-run 2026-11-09, modwide SOLID 10/10 2026-11-04 at the 2.2.5 state). 0 CRITICAL, 0 DESIGN GAP, 0 WARNING.
 
-> **2026-11-04 - consolidated audit refresh (module-scoped).** 10/10 PASS, 0 open findings. The prior pass's one open warning (W1: "2.2.4" named two different builds - the Nexus-published 2.2.4 had only the pour fix; "Stop When An Animal Arrives" was then added on top without a version bump, filed `[Unreleased]`) is RESOLVED in source at `6034450be` ("RepeatAction 2.2.5: one version per build"): all three version strings synced at 2.2.5, the `[Unreleased]` CHANGELOG block dated `## [2.2.5] - 2026-11-04`, the README "Recent versions" 2.2.5 line added. The modwide module was re-audited at the 2.2.5 state (`80ea48e58`/`814ac3a07`, SOLID / 10/10). v2.2.4 shipped the Utility-Belt locked-container pour fix (T2.734, harness PASS 2026-11-03) and 2.2.5 adds the new `AnimalStop.cs` animal-arrival stop (T2.2141, harness PASS 2026-11-03). What remains is release-only: deploy (framework -> content -> MUM repack), publish 2.2.5 to Nexus (2.2.4 is the live version), plus one person-lane in-game row (the text-field-Enter hotkey-stall question). Shipping waits on the owner's ask (owner, 2026-10-10: stop before shipping).
+> **2026-11-12 - consolidated audit refresh (module-scoped).** 10/10 PASS, 0 open findings. **RepeatAction 2.2.5 is now PUBLISHED to Nexus** (`publishedAt` 2026-11-11T17:02:21Z, `changelogPosted: true`, file `Repeat-Action-EA-0.69e`), so the release tail the prior passes tracked as "waits on the owner's ask" is DONE: the owner's 2026-11-11 suite ship ("publish all the CSFF mods") released it. The replay module was re-audited 2026-11-09 (`5ad5e9279`/`19a6eec96`/`7b7fd4dd3`, still SOLID 10/10 - only in-module change since the prior run is a comment-only citation repoint in `AnimalStop.cs`); it added one non-defect design note (`CheckAnimalArrival` names only the first of two animals arriving in one look-window). The prior pass's one open warning (W1: "2.2.4" named two different builds) was resolved in source at `6034450be` and is now live on Nexus. What remains is not code or release work: one person-lane in-game row (the text-field-Enter hotkey-stall question), already code-fixed.
 
 ## Current State
 
@@ -11,17 +11,17 @@ Audit score: 10/10 - PASS (consolidated 2026-11-04 from the module union; replay
 
 **Content**: 0 items / 0 blueprints / 0 structures / 0 perks / 0 custom images - a pure C# utility (`Plugin.cs`, `Messages.cs`, `Presets.cs`, `UtilityBeltLockBridge.cs`, `Patcher/ActionPatch.cs`, `Patcher/RunHooks.cs`, `Patcher/Sequences.cs`, `Patcher/AnimalStop.cs`). Four audit modules (`Modules.json`): replay, sequences, bridges, modwide.
 
-**Stability**: 10/10 - 0 CRITICAL, 0 DESIGN GAP, 0 WARNING. Clean Release build 0/0. The 2.0.0 native-dispatch architecture is soundly engineered: capture via non-mutating, try/catch-wrapped prefixes on the game's public dispatch funnels; timeScale-safe coroutines (hand-driven `yield return null` waits, not `WaitForSeconds`); re-entrancy-guarded with `isRepeating` reset in `finally`; Harmony targets resolved at compile time via `typeof(GameManager)`. Reflection read-paths (`CurrentSeasonId`, `IsNightNow`, `CurrentGlobalTick`, `TicksPerHour`, `ReadPlayerIsTyping`) fail open with one-shot per-cause breadcrumbs - the prior G5 and Messages.cs D17 gaps are both closed in committed source (`d2811f6ae`, `dcbc5b19d`). The new `AnimalStop.cs` is board-scoped by each agent's own `CurrentEnvironment.MatchesPlayerEnv` + `InBackground`, not a bare `AllCards`/`AllNPCs` scan. Per-run handler registration is subscribe-once / tear-down-in-OnDestroy with an unsubscribe-before-subscribe guard.
+**Stability**: 10/10 - 0 CRITICAL, 0 DESIGN GAP, 0 WARNING. Clean Release build 0/0. The 2.0.0 native-dispatch architecture is soundly engineered: capture via non-mutating, try/catch-wrapped prefixes on the game's public dispatch funnels (all `void`-returning, so a co-patcher landing on the same funnel cannot invalidate the verdict); timeScale-safe coroutines (hand-driven `yield return null` waits, not `WaitForSeconds`); re-entrancy-guarded with `isRepeating` reset in `finally`; Harmony targets resolved at compile time via `typeof(GameManager)`. Reflection read-paths (`CurrentSeasonId`, `IsNightNow`, `CurrentGlobalTick`, `TicksPerHour`, `ReadPlayerIsTyping`) fail open with one-shot per-cause breadcrumbs - the prior G5 and Messages.cs D17 gaps are both closed in committed source (`d2811f6ae`, `dcbc5b19d`). `AnimalStop.cs` is board-scoped by each agent's own `CurrentEnvironment.MatchesPlayerEnv` + `InBackground`, not a bare `AllCards`/`AllNPCs` scan. Per-run handler registration is subscribe-once / tear-down-in-OnDestroy with an unsubscribe-before-subscribe guard.
 
-**Open work**: None in code or audit. Release-only tail: deploy 2.2.5, repack MUM, publish to Nexus (2.2.4 is live) - waits on the owner's ask. One person-lane in-game verification remains (`ra_2_2_0_hotkeys_after_rename_enter`, the text-field-Enter hotkey-stall question), already code-fixed per "Code work never waits on a human playthrough". No open or pending retrospectives for RepeatAction (only a graduated `foraging-RA`).
+**Open work**: None in code or audit, and the release is shipped (2.2.5 live on Nexus). The only open item is one person-lane in-game verification (`ra_2_2_0_hotkeys_after_rename_enter`, T2.701, pending - the text-field-Enter hotkey-stall question), already code-fixed per "Code work never waits on a human playthrough". The mod stays at the repo root (not moved to `Stable/`) until that human-tested row clears. No open or pending retrospectives for RepeatAction (only a graduated `foraging-RA`).
 
-**Framework compliance**: N/A by design - RepeatAction 2.0.0+ is intentionally **standalone** (no `[BepInDependency]`, no CSFFModFramework reference). It drives the game's own public `GameManager` funnels directly rather than through framework Tier 2 services, and resolves Utility Belt lazily through `Chainloader.PluginInfos` + reflection (no dependency cycle). The animal-stop feature keeps its own hardcoded wild-animal list for the same reason (ruled against reading the framework's `Animals/*.json`, MASTER_PLAN section 2). This is correct for its architecture, not a compliance gap.
+**Framework compliance**: N/A by design - RepeatAction 2.0.0+ is intentionally **standalone** (no `[BepInDependency]`, no CSFFModFramework reference). It drives the game's own public `GameManager` funnels directly rather than through framework Tier 2 services, and resolves Utility Belt lazily through `Chainloader.PluginInfos` + reflection (no dependency cycle). The animal-stop feature keeps its own hardcoded wild-animal list for the same reason (ruled against reading the framework's `Animals/*.json`). This is correct for its architecture, not a compliance gap.
 
 ---
 
 ## Phase 0: Stabilize  *(skipped - 10/10, no open retrospectives, no CRITICAL)*
 
-Nothing to stabilize. The prior pass's one warning (W1, version/changelog drift) is resolved in source at `6034450be`.
+Nothing to stabilize. The prior pass's one warning (W1, version/changelog drift) is resolved in source at `6034450be` and shipped to Nexus at 2.2.5.
 
 ---
 
@@ -31,17 +31,17 @@ Version hygiene synced at 2.2.5 (W1 closed); BinSync clean; localization N/A (0 
 
 ---
 
-## Phase 2-E: Core & Run-Control Features  *(BUILT - release tail only)*
+## Phase 2-E: Core & Run-Control Features  *(BUILT and SHIPPED)*
 
-> Every advertised feature is built (count +/-/wheel, Unlimited + backstop, dual keybinds, bindable count keys, stat floors/ceilings, nightfall/season/encounter/in-game-hours/quantity stops, **animal-arrival stop**, pin/fire, refuel-from-pin, spare-tool-on-break, durability floor, pause/resume, presets, recorded sequences, per-card group mode, progress bar, count indicator, verbose diagnostics, completion sound, lock-to-target, iteration delay, Utility Belt lock bridge incl. locked-container pour, modder API events). What is left is the release.
+> Every advertised feature is built (count +/-/wheel, Unlimited + backstop, dual keybinds, bindable count keys, stat floors/ceilings, nightfall/season/encounter/in-game-hours/quantity stops, **animal-arrival stop**, pin/fire, refuel-from-pin, spare-tool-on-break, durability floor, pause/resume, presets, recorded sequences, per-card group mode, progress bar, count indicator, verbose diagnostics, completion sound, lock-to-target, iteration delay, Utility Belt lock bridge incl. locked-container pour, modder API events). The release is shipped: 2.2.5 is live on Nexus.
 
 | Item | Type | Status |
 |------|------|--------|
 | **W1 fix:** bump to 2.2.5, date the `[Unreleased]` block, add the README "Recent versions" line | Release hygiene | DONE (`6034450be`) - all three version strings 2.2.5, CHANGELOG `## [2.2.5] - 2026-11-04`, README line present |
-| Ship: deploy (framework -> content -> MUM repack), publish 2.2.5 to Nexus | Release | Open - waits on the owner's ask (owner 2026-10-10: stop before shipping). 2.2.4 is the live Nexus version; 2.2.5 is unpublished, so the next upload is a fresh version |
-| Closeout: audit refresh, roadmap, as-built record filed; move to `Stable/` once nothing is left | Release | Open - deps Ship |
+| Ship: deploy (framework -> content -> MUM repack), publish 2.2.5 to Nexus | Release | DONE - RepeatAction 2.2.5 published to Nexus 2026-11-11 (`publishedAt` 2026-11-11T17:02:21Z, `changelogPosted: true`, in the owner's suite ship) |
+| Closeout: audit refresh, roadmap, as-built record filed; move to `Stable/` once nothing is left | Release | In progress - this consolidation refreshes the audit + roadmap; the as-built history is in `Documentation/Design/RepeatAction_*_As_Built.md`; the `Stable/` move waits on the one person-lane row (mod stays at root until human-tested) |
 
-Person-lane in-game verification (no code work): the 2.2.0 text-field-Enter hotkey-stall question (`ra_2_2_0_hotkeys_after_rename_enter`, pending). Already code-fixed; the row only confirms behaviour a person must see. The animal-arrival stop (T2.2141) and the locked-container pour (T2.734) were confirmed by harness autoplay on 2026-11-03.
+Person-lane in-game verification (no code work): the 2.2.0 text-field-Enter hotkey-stall question (`ra_2_2_0_hotkeys_after_rename_enter`, T2.701, pending). Already code-fixed; the row only confirms behaviour a person must see. The animal-arrival stop (T2.2141) and the locked-container pour (T2.734) were confirmed by harness autoplay on 2026-11-03.
 
 ---
 
@@ -63,11 +63,12 @@ Progress bar, count indicator, verbose diagnostics and completion sound all ship
 
 > Where RepeatAction should be at v3.0.
 
-A small, reliable **action-automation layer** that never surprises the player: it repeats any single action honestly (with the game's own stop reason), scales from a fixed count to Unlimited-with-a-backstop, pins and fires deferred actions, records and replays short sequences, carries named presets, stops cleanly against every repetitive loop the sibling mods add, and bows out the moment a watched wild animal walks onto the board. The remaining design frontier is a **rest-and-retry-once on a recoverable stat block** (design pending - weighed against refuel-from-pin, which already covers the common Eat/Drink case) and continued breadth of recorded-sequence ergonomics. The feature scope has drained twice to `Documentation/Design/RepeatAction_*_As_Built.md`; `/audit-plan` (2026-11-05) verified and pruned the animal-arrival feature from `Documentation/Plans/RepeatAction/MASTER_PLAN.md` too (built, tested, harness row T2.2141 PASS), so that plan now holds only its `> Status:` history, pending the owner's call on the file itself. RA ships zero content by design.
+A small, reliable **action-automation layer** that never surprises the player: it repeats any single action honestly (with the game's own stop reason), scales from a fixed count to Unlimited-with-a-backstop, pins and fires deferred actions, records and replays short sequences, carries named presets, stops cleanly against every repetitive loop the sibling mods add, and bows out the moment a watched wild animal walks onto the board. The remaining design frontier is a **rest-and-retry-once on a recoverable stat block** (design pending - weighed against refuel-from-pin, which already covers the common Eat/Drink case) and continued breadth of recorded-sequence ergonomics (one concrete, owner-gated candidate: naming *every* animal that arrives in a single look-window, not just the first - a non-defect shape the 2026-11-09 replay audit named). The feature scope has drained to `Documentation/Design/RepeatAction_*_As_Built.md`; `Documentation/Plans/RepeatAction/` is empty (the last single-claim plan drained and was deleted 2026-11-05). RA ships zero content by design.
 
 **Potential major additions** (not yet justified - revisit only on owner request):
 - Rest-and-retry-once on a recoverable non-food stat floor - fits the "stop cleanly, recover honestly" theme, but overlaps refuel-from-pin; held in the archived Considered table with its reason. Any revival must re-read that reason first.
 - Deeper recorded-sequence ergonomics (naming, reordering, per-step counts) - fits the macro recorder already built, but open-ended; file a specific ask first.
+- Stop and name *every* arriving animal in one look-window - the 2026-11-09 design note; small, owner-gated, not a defect.
 
 ---
 
@@ -75,8 +76,8 @@ A small, reliable **action-automation layer** that never surprises the player: i
 
 | Trigger | Action |
 |---------|--------|
-| Owner asks to ship | Deploy (framework -> content -> repack -> MUM), repack the suite so the MUM embed matches source, publish 2.2.5 to Nexus (2.2.4 is live) |
-| After Ship | Run the closeout once the hotkey-stall row is filed; move to `Stable/` |
+| Owner asks for a new feature or fix | Build it, then run `/audit-mod RepeatAction` (module-scoped where it fits), `/update-mod-version`, re-pack the MUM suite so its embed matches source, and publish the new version to Nexus (2.2.5 is live) |
+| After Ship | Run the closeout once the hotkey-stall row (T2.701) is filed; move to `Stable/` only after it clears (mod stays at root until human-tested) |
 | Game version update | Refresh `lib/Assembly-CSharp.dll` (byte-copy from framework canonical - non-nstrip, plain copy), rebuild, watch the boot-time funnel signature log for drift, run `/diagnose-log` |
 | After any feature or fix | Run `/audit-mod RepeatAction` (module-scoped where it fits) and update this roadmap |
 | After a public release | Run `/export-to-repo RepeatAction`; record the build it compiled against in `CHANGELOG.md` |
