@@ -100,7 +100,7 @@
       "summary": "Herbal and mushroom teas (iced included), chicory, mushroom broths, elderflower cordial, honeycomb herbal ferment, hopped, gruit, needle and spiced ales and wines, grape and sloe musts, shaved ice, and the cooling stat.",
       "paths": ["CardData/Liquid/*Tea.json", "CardData/Blueprint/Bp_*Tea.json", "CardData/Liquid/*Broth.json", "CardData/Blueprint/Bp_*Broth.json", "CardData/Liquid/*Ale.json", "CardData/Liquid/*Wine.json",
                 "CardData/Liquid/*Must.json", "CardData/Liquid/HerbalFerment*", "CardData/Liquid/ElderflowerCordial.json", "**/*Chicory*", "**/*Gruit*", "**/*Needle*",
-                "SpiceTag/Spice_MulledHerbs.json", ".art/HF_*Tea.json", "CardData/**/*ShavedIce*", "GameStat/HF_Cooling.json", "GameSourceModify/33cf4067563dac649b026a87ba0766bd.json"]
+                "SpiceTag/Spice_MulledHerbs.json", ".art/HF_*Tea.json", "CardData/**/*ShavedIce*", "GameStat/HF_Cooling.json", "GameStat/HF_SleepAid.json", "GameSourceModify/33cf4067563dac649b026a87ba0766bd.json"]
     },
     {
       "id": "medicine",

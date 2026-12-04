@@ -8,7 +8,7 @@
     "CardDescription": {
         "ParentObjectID": "herbs_fungi_lions_mane_ground",
         "LocalizationKey": "Herbs_And_Fungi_LionsManeGround_CardDescription",
-        "DefaultText": "Finely ground dried lion's mane powder. Highly concentrated medicinal compounds make this a powerful immune system booster and brain tonic."
+        "DefaultText": "Finely ground dried lion's mane powder. Highly concentrated medicinal compounds make this a powerful immune system booster and brain tonic. To brew it, drag it onto a bowl of hot water, or the water onto it: it does not dissolve by sitting in the bowl."
     },
     "CanBeRenamed": false,
     "AlternateNames": [],

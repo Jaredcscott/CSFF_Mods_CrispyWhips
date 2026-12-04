@@ -9,7 +9,7 @@
     "CardDescription": {
         "ParentObjectID": "herbs_fungi_chamomile_dried",
         "LocalizationKey": "herbsfungichamomiledried_CardDescription",
-        "DefaultText": "Dried chamomile flowers. Soothing and slightly calming. Steep in hot water to brew herbal tea. Reduces stress when consumed."
+        "DefaultText": "Dried chamomile flowers. Soothing and slightly calming. Steep in hot water to brew herbal tea. Reduces stress when consumed. To brew it, drag it onto a bowl of hot water, or the water onto it: it does not dissolve by sitting in the bowl."
     },
     "CardType": 0,
     "CardTagsWarpData": [

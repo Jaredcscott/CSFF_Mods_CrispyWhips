@@ -149,7 +149,7 @@ Three more wild finds, foraged at a few vanilla woods and meadows. Sliced Horser
 
 Crafted from the **Support** tab. Holds 6 items simultaneously.
 
-1. Place fresh herbs, mushrooms, hemp flowers, cut ginger, or meat on the tray. It takes only what it can dry.
+1. Place fresh herbs, mushrooms, hemp flowers, cut ginger, or meat on the tray. It takes only what it can dry. Raw or cooked meat, fish, organs and sausages dry slowly; boiled ones cannot dry, so they spoil on the tray as anywhere else.
 2. The tray auto-ticks — each item dries over time.
 3. When an item reaches its dry threshold, it transforms into its dried form (Dried Yarrow, Dried Shiitake, etc.) and stays on the tray until you take it.
 
@@ -373,8 +373,8 @@ Brew ground medicinal powder in hot water.
 | **Reishi Tea** | Ground Reishi + hot water | Immune support, stress relief |
 | **Vigor Elixir** | Reishi Tea in a Clay or Copper Cauldron + Ground Ginseng (drag the powder onto the tea) | Strong Herbal Tonic dose (placeholder 72 of 96), long immune boost. Its picture is the clay bowl in its own colour |
 | **Lion's Mane Tea** | Ground Lion's Mane + hot water | Quenches thirst, gives Herbal Tonic and lifts wellbeing |
-| **Sleep Tea** | (combined herbs) | Lowers stress and fills you a little |
-| **Stimulant Tea** | (combined herbs) | Lowers stress a little |
+| **Sleep Tea** | (combined herbs) | Lowers stress, fills you a little and makes you Drowsy for about three hours: you grow sleepy faster, so sleep comes sooner |
+| **Stimulant Tea** | (combined herbs) | Lowers stress and gives Chicory Lift for about three hours: you tire more slowly |
 | **Anti-Nausea Tea** | (combined herbs) | Settles stomach |
 
 **Brewing:** Drag the ground herb powder onto a hot water container (must be heated on a fire — campfire, copper stove, tea kettle, etc.).
@@ -397,7 +397,7 @@ Brew ground medicinal powder in hot water.
 
 **Needle Ale** - Make a Needle Bundle from the Cooking tab (2 Dry Needles and Twine; it unlocks once you hold Dry Needles), then drag it onto a bowl of FINISHED rye ale. The ale becomes Needle Ale, a resinous spruce-beer style drink that drinks like rye ale and does not freeze or age in a barrel. The bundle shares the Gruit Bundle picture and the ale is the clay bowl in its own colour; it has not been checked in game.
 
-**Forager's Seasoning** - Make it from the Cooking tab (one Black Trumpet Powder, one Shiitake Powder, one King Oyster Powder and one Salt; it unlocks once you hold all three powders). Drag the pouch onto a plateable food such as cooked meat, fish or eggs: the food takes on all three mushrooms' flavours at once, lightly. Each drag uses one of the pouch's 3 pinches, then the empty pouch is gone. It does not spoil.
+**Forager's Seasoning** - Make it from the Cooking tab (one Black Trumpet Powder, one Shiitake Powder, one King Oyster Powder and one Salt; it unlocks once you hold all three powders). Drag the pouch onto a plateable food such as cooked meat, fish or eggs: the food takes on all three mushrooms' flavours at once, earthy and savoury at medium strength. Each drag uses one of the pouch's 3 pinches, then the empty pouch is gone. It does not spoil.
 
 **Fish Sauce** - Make Salted Fish Mash from the Cooking tab (two raw fish, lean or fatty, and one Salt; it unlocks once you hold the raw fish). Drag the mash onto a pot or bowl of water (at least 100): the water becomes Young Fish Sauce, and after about 5 days Fish Sauce. Drag the finished sauce onto a plateable food to season it (each splash uses a little), or drink a mouthful. Placeholder values and art.
 
@@ -417,7 +417,7 @@ Brew ground medicinal powder in hot water.
 
 **Pea Bread** - Make it from the Cooking tab (two Pea Dough; it unlocks once you hold Pea Dough). Cook the Raw Pea Bread near a fire and eat the bread. Placeholder values and art.
 
-**Pea Flour and Turnroot Flour** - Make Split Peas (two Dried Peas) or Turnroot Chips (one Dried Turnroot) from the Cooking tab; each unlocks once you hold its vanilla ingredient. Grind them with a stone mortar or any grinding tool (or Water Driven Infrastructure's Grinding Mill, if you have it) into flour. Drag the flour onto a bowl or pot holding at least 150 of cool fresh water to make dough. Bake Turnroot Dough near a fire into Turnroot Flatbread, a dense brick that nourishes like Dried Turnroot, a little less filling, and eat it. Turnroot Chips can also be eaten as they are, like Dried Turnroot. Shape two Pea Dough into Pea Bread (below). Pea Flour's values and art are placeholders.
+**Pea Flour and Turnroot Flour** - Make Split Peas (two Dried Peas) or Turnroot Chips (one Dried Turnroot, cut with a Sharpened Stone or any knife) from the Cooking tab; each unlocks once you hold its vanilla ingredient. The chips keep the turnroot's spoilage and the flour keeps the chips', so cutting and grinding never make old food fresh. Grind them with a stone mortar or any grinding tool (or Water Driven Infrastructure's Grinding Mill, if you have it) into flour. Drag the flour onto a bowl or pot holding at least 150 of cool fresh water to make dough. Bake Turnroot Dough near a fire into Turnroot Flatbread, a dense brick that nourishes like Dried Turnroot, a little less filling, and eat it. Turnroot Chips can also be eaten as they are, like Dried Turnroot. Shape two Pea Dough into Pea Bread (below). Pea Flour's values and art are placeholders.
 
 **Ful** - Make it from the Cooking tab (three Broad Beans and one Peanut Oil; it unlocks once you hold Broad Beans). Eat the bean mash; the oil's clay bowl comes back. Placeholder values and art.
 

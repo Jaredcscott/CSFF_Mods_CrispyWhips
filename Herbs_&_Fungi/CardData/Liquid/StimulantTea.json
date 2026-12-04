@@ -9,7 +9,7 @@
     "CardDescription": {
         "ParentObjectID": "herbs_fungi_stimulant_tea",
         "LocalizationKey": "herbsfungistimulanttea_CardDescription",
-        "DefaultText": "A bracing herbal tea blend. A cup eases stress a little."
+        "DefaultText": "A bracing herbal tea blend. A cup eases stress and keeps you awake for a few hours."
     },
     "CardType": 0,
     "CardTagsWarpData": [
@@ -72,7 +72,7 @@
             "ActionDescription": {
                 "ParentObjectID": "herbs_fungi_stimulant_tea",
                 "LocalizationKey": "herbsfungistimulanttea_Drink_Desc",
-                "DefaultText": "Drink the bracing tea to steady your nerves."
+                "DefaultText": "Drink the bracing tea to steady your nerves and stay awake for a while."
             },
             "DaytimeCost": 0,
             "UseMiniTicks": 1,
@@ -107,6 +107,30 @@
                         "y": 0.0
                     },
                     "StatWarpData": "3b79a4c6d7e151044a1c56fbbd401d78",
+                    "StatWarpType": 3
+                },
+                {
+                    "Stat": {
+                        "m_FileID": 0,
+                        "m_PathID": 0
+                    },
+                    "ValueModifier": {
+                        "x": 12.0,
+                        "y": 12.0
+                    },
+                    "RateModifier": {
+                        "x": 0.0,
+                        "y": 0.0
+                    },
+                    "MinValueModifier": {
+                        "x": 0.0,
+                        "y": 0.0
+                    },
+                    "MaxValueModifier": {
+                        "x": 0.0,
+                        "y": 0.0
+                    },
+                    "StatWarpData": "herbs_fungi_stat_chicory_lift",
                     "StatWarpType": 3
                 }
             ]

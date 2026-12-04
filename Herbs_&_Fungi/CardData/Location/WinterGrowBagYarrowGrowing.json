@@ -195,6 +195,16 @@
         {
             "EffectName": "Warmed by the fire (Health +0.5, Growth +1)",
             "Conditions": {
+                "RequiredStatValues": [
+                    {
+                        "StatWarpData": "20042dca062d34a4b8e2968f9dc11f9f",
+                        "StatWarpType": 3,
+                        "TriggerRange": {
+                            "x": 1.0,
+                            "y": 2880.0
+                        }
+                    }
+                ],
                 "RequiredTagsOnBoardWarpData": [
                     "tag_Fire"
                 ],

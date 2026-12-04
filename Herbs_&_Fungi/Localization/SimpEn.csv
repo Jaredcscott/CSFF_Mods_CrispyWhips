@@ -223,7 +223,7 @@ Herbs_And_Fungi_LionsManeCooked_SpoilageTime_OnFull_ActionDescription,Cooked Lio
 Herbs_And_Fungi_LionsManeCooked_DismantleActions_Eat_ActionName,Eat
 Herbs_And_Fungi_LionsManeCooked_DismantleActions_Eat_ActionDescription,Eat the cooked lion's mane. Delicious seafood-like flavor with excellent nutrition.
 Herbs_And_Fungi_LionsManeGround_CardName,Ground Lion's Mane
-Herbs_And_Fungi_LionsManeGround_CardDescription,Finely ground dried lion's mane powder. Highly concentrated medicinal compounds make this a powerful immune system booster and brain tonic.
+Herbs_And_Fungi_LionsManeGround_CardDescription,"Finely ground dried lion's mane powder. Highly concentrated medicinal compounds make this a powerful immune system booster and brain tonic. To brew it, drag it onto a bowl of hot water, or the water onto it: it does not dissolve by sitting in the bowl."
 Herbs_And_Fungi_LionsManeGround_CardHelpSection,"<b>Preparation:</b> Ground from dried lion's mane.
 
 <b>Medicinal:</b> Maximum concentration of nerve-regenerating compounds.
@@ -296,21 +296,21 @@ herbsfungiyarrowdried_CardDescription,Properly dried yarrow with preserved heali
 herbsfungiyarrowdried_Eat,Eat
 herbsfungiyarrowdried_Eat_Desc,Eat the dried yarrow leaves. Concentrated healing properties help stop bleeding and fight infection.
 herbsfungiyarrowground_CardName,Ground Yarrow
-herbsfungiyarrowground_CardDescription,"Finely ground dried yarrow powder. Can be mixed with hot water to make healing tea, or applied directly to wounds for potent hemostatic effects."
+herbsfungiyarrowground_CardDescription,"Finely ground dried yarrow powder. Can be mixed with hot water to make healing tea, or applied directly to wounds for potent hemostatic effects. To brew it, drag it onto a bowl of hot water, or the water onto it: it does not dissolve by sitting in the bowl."
 herbsfungiyarrowground_Eat,Eat
 herbsfungiyarrowground_Eat_Desc,Eat the concentrated yarrow powder. Very effective at stopping bleeding and fighting infection.
 herbsfungiyarrowground_MixTea,Mix into Hot Water
 herbsfungiyarrowground_MixTea_Desc,Mix yarrow powder into hot water to create healing tea.
 herbsfungiyarrowground_MixTea_FailMessage,Not hot enough.
 herbsfungiginsengground_CardName,Ground Ginseng
-herbsfungiginsengground_CardDescription,"Finely ground dried ginseng root powder. Can be consumed directly for potent energy and immune benefits, or mixed with hot water to make revitalizing tea."
+herbsfungiginsengground_CardDescription,"Finely ground dried ginseng root powder. Can be consumed directly for potent energy and immune benefits, or mixed with hot water to make revitalizing tea. To brew it, drag it onto a bowl of hot water, or the water onto it: it does not dissolve by sitting in the bowl."
 herbsfungiginsengground_Eat,Eat
 herbsfungiginsengground_Eat_Desc,"Eat the concentrated ginseng powder. Provides a powerful boost to energy, vitality and immune function."
 herbsfungiginsengground_MixTea,Mix into Hot Water
 herbsfungiginsengground_MixTea_Desc,Mix ginseng powder into hot water to create revitalizing tea.
 herbsfungiginsengground_MixTea_FailMessage,Not hot enough.
 herbsfungireishiground_CardName,Ground Reishi
-herbsfungireishiground_CardDescription,"Finely ground dried reishi mushroom powder. Can be consumed directly for potent medicinal benefits, or brewed into therapeutic tea."
+herbsfungireishiground_CardDescription,"Finely ground dried reishi mushroom powder. Can be consumed directly for potent medicinal benefits, or brewed into therapeutic tea. To brew it, drag it onto a bowl of hot water, or the water onto it: it does not dissolve by sitting in the bowl."
 herbsfungireishiground_Eat,Eat
 herbsfungireishiground_Eat_Desc,Eat the concentrated reishi powder. Provides powerful immune support and stress relief.
 herbsfungireishiground_MixTea,Mix into Hot Water
@@ -536,9 +536,9 @@ herbsfungiherbaltincture_CardDescription,A bitter extract pressed from dried yar
 herbsfungiherbaltincture_Drink,Drink
 herbsfungiherbaltincture_Drink_Desc,Drink the bitter tincture. It eases stress a little and takes the edge off hunger.
 herbsfungisleeptea_CardName,Sleep Tea
-herbsfungisleeptea_CardDescription,A soothing herbal tea blend. A cup eases stress and fills the stomach a little.
+herbsfungisleeptea_CardDescription,"A soothing herbal tea blend. A cup eases stress, fills the stomach a little and makes you drowsy for a few hours, so sleep comes sooner."
 herbsfungisleeptea_Drink,Drink
-herbsfungisleeptea_Drink_Desc,Drink the soothing tea to calm down before rest.
+herbsfungisleeptea_Drink_Desc,Drink the soothing tea to calm down and grow drowsy before rest.
 herbsfungipainreliefpowder_CardName,Pain Relief Powder
 herbsfungipainreliefpowder_CardDescription,"A finely ground herbal powder that dulls pain when ingested. The relief lasts longer than raw herbs, and fades as the dose wears off."
 herbsfungipainreliefpowder_Take,Take Powder
@@ -548,9 +548,9 @@ herbsfungiantinauseatea_CardDescription,A calming herbal tea that settles the st
 herbsfungiantinauseatea_Drink,Drink
 herbsfungiantinauseatea_Drink_Desc,Drink the soothing tea to settle your stomach.
 herbsfungistimulanttea_CardName,Stimulant Tea
-herbsfungistimulanttea_CardDescription,A bracing herbal tea blend. A cup eases stress a little.
+herbsfungistimulanttea_CardDescription,A bracing herbal tea blend. A cup eases stress and keeps you awake for a few hours.
 herbsfungistimulanttea_Drink,Drink
-herbsfungistimulanttea_Drink_Desc,Drink the bracing tea to steady your nerves.
+herbsfungistimulanttea_Drink_Desc,Drink the bracing tea to steady your nerves and stay awake for a while.
 herbsfungiginger_CardName,Ginger
 herbsfungiginger_CardDescription,"Fresh ginger root. Spicy and warming, with medicinal properties. Slice it with a knife before drying."
 herbsfungiginger_Eat,Eat
@@ -669,13 +669,13 @@ Herbs_And_Fungi_Bp_WoodenPantry_CardName,Wooden Pantry
 Herbs_And_Fungi_Bp_WoodenPantry_CardDescription,"A simple plank pantry with woven shelves. Slows food spoilage; with the framework's optional wildlife raids turned on, animals can raid it. Requires 6 planks, 3 rope, and a hammer."
 Herbs_And_Fungi_Bp_WoodenPantry_UnlockConditionsDesc,Unlocked after obtaining a Wooden Plank
 Herbs_And_Fungi_Bp_SleepTea_CardName,Sleep Tea
-Herbs_And_Fungi_Bp_SleepTea_CardDescription,Grind 2 reishi into a clay bowl to brew a soothing tea. Reduces stress.
+Herbs_And_Fungi_Bp_SleepTea_CardDescription,Grind 2 reishi into a clay bowl to brew a soothing tea. Reduces stress and makes you drowsy.
 Herbs_And_Fungi_Bp_SleepTea_UnlockConditionsDesc,Unlocked after obtaining Ground Reishi
 Herbs_And_Fungi_Bp_AntiNauseaTea_CardName,Anti-Nausea Tea
 Herbs_And_Fungi_Bp_AntiNauseaTea_CardDescription,Steep 2 dried ginger pieces in a clay bowl to brew a stomach-settling remedy. Reduces nausea quickly.
 Herbs_And_Fungi_Bp_AntiNauseaTea_UnlockConditionsDesc,Unlocked after obtaining Dried Ginger
 Herbs_And_Fungi_Bp_StimulantTea_CardName,Stimulant Tea
-Herbs_And_Fungi_Bp_StimulantTea_CardDescription,Combine ground ginseng with dried ginger in a clay bowl to brew a bracing blend. Reduces stress.
+Herbs_And_Fungi_Bp_StimulantTea_CardDescription,Combine ground ginseng with dried ginger in a clay bowl to brew a bracing blend. Reduces stress and keeps you awake for a while.
 Herbs_And_Fungi_Bp_StimulantTea_UnlockConditionsDesc,Unlocked after obtaining Ground Ginseng
 Herbs_And_Fungi_Bp_PainReliefPowder_CardName,Pain Relief Powder
 Herbs_And_Fungi_Bp_PainReliefPowder_CardDescription,Combine ground yarrow with frostleaf powder in a clay bowl for a powdered pain reliever. Frostleaf adds a mild numbing effect.
@@ -1325,7 +1325,7 @@ herbsfungidandelion_UsageDurability_OnFull,The dandelion has dried properly.
 herbsfungidandelion_Eat,Eat
 herbsfungidandelion_Eat_Desc,Eat the dandelion. Slightly bitter but nutritious.
 herbsfungidandeliondried_CardName,Dried Dandelion
-herbsfungidandeliondried_CardDescription,Dried dandelion flowers. Eat them directly or steep them in hot water for mild herbal tea.
+herbsfungidandeliondried_CardDescription,"Dried dandelion flowers. Eat them directly or steep them in hot water for mild herbal tea. To brew it, drag it onto a bowl of hot water, or the water onto it: it does not dissolve by sitting in the bowl."
 herbsfungidandeliondried_CardHelpSection,Dried Dandelion
 herbsfungidandeliondried_SpoilageTime_StatName,Spoilage
 herbsfungidandeliondried_SpoilageTime_OnFull,The dried dandelion has finally crumbled away.
@@ -1378,7 +1378,7 @@ herbsfungichamomile_UsageDurability_OnFull,The chamomile flowers have dried perf
 herbsfungichamomile_Eat,Eat
 herbsfungichamomile_Eat_Desc,Eat the fresh chamomile flowers. Pleasantly aromatic and mildly nutritious.
 herbsfungichamomiledried_CardName,Dried Chamomile
-herbsfungichamomiledried_CardDescription,Dried chamomile flowers. Soothing and slightly calming. Steep them in hot water to brew tea.
+herbsfungichamomiledried_CardDescription,"Dried chamomile flowers. Soothing and slightly calming. Steep them in hot water to brew tea. To brew it, drag it onto a bowl of hot water, or the water onto it: it does not dissolve by sitting in the bowl."
 herbsfungichamomiledried_CardHelpSection,Dried Chamomile
 herbsfungichamomiledried_SpoilageTime_StatName,Spoilage
 herbsfungichamomiledried_SpoilageTime_OnFull,The dried chamomile has finally crumbled away.
@@ -1728,7 +1728,7 @@ herbsfungichagadried_OnStatsChangeActions[0]_ActionName,Finish Rotary Quern Grin
 herbsfungichagadried_SpoilageTime_StatName,Spoilage
 herbsfungichagadried_SpoilageTime_Spoiled,The dried chaga has crumbled to dust.
 herbsfungichagaground_CardName,Ground Chaga
-herbsfungichagaground_CardDescription,Finely ground dried chaga. Mix it into hot water to brew Chaga Tea.
+herbsfungichagaground_CardDescription,"Finely ground dried chaga. Mix it into hot water to brew Chaga Tea. To brew it, drag it onto a bowl of hot water, or the water onto it: it does not dissolve by sitting in the bowl."
 herbsfungichagaground_MixTea,Mix into Hot Water
 herbsfungichagaground_MixTea_Desc,Mix chaga powder into hot water to brew Chaga Tea.
 herbsfungichagaground_MixTea_FailMessage,Not hot enough.
@@ -3169,7 +3169,7 @@ Herbs_And_Fungi_TurnrootChips_DismantleActions_Eat_ActionName,Eat
 Herbs_And_Fungi_TurnrootChips_DismantleActions_Eat_ActionDescription,Eat the turnroot chips.
 Herbs_And_Fungi_TurnrootChips_CardName,Turnroot Chips
 Herbs_And_Fungi_TurnrootChips_CardDescription,"Dried turnroot cut into thin, hard chips. Eat them as they are or grind them into starch."
-Herbs_And_Fungi_TurnrootChips_CardHelpSection,"<b>Made from:</b> Blueprint: Turnroot Chips (Cooking tab, 1 Dried Turnroot).
+Herbs_And_Fungi_TurnrootChips_CardHelpSection,"<b>Made from:</b> Blueprint: Turnroot Chips (Cooking tab, 1 Dried Turnroot and a cutting tool, such as a Sharpened Stone or any knife). The chips keep the turnroot's spoilage, and the flour keeps the chips'.
 
 <b>Uses:</b> Eat them (they nourish like Dried Turnroot), or grind with a stone mortar or any grinding tool (or a Grinding Mill or the Rotary Quern) into Turnroot Flour."
 Herbs_And_Fungi_TurnrootFlour_SpoilageTime_CardStatName,Spoilage
@@ -3202,7 +3202,7 @@ Herbs_And_Fungi_TurnrootFlatbread_CardHelpSection,"<b>Made from:</b> Turnroot Do
 
 <b>Uses:</b> Eat it. It nourishes like Dried Turnroot, a little less filling."
 Herbs_And_Fungi_Bp_TurnrootChips_CardName,Turnroot Chips
-Herbs_And_Fungi_Bp_TurnrootChips_CardDescription,Cut dried turnroot into chips so it can be ground into flour.
+Herbs_And_Fungi_Bp_TurnrootChips_CardDescription,"Cut dried turnroot into chips with a cutting tool so it can be ground into flour. The chips keep the turnroot's spoilage."
 Herbs_And_Fungi_Bp_TurnrootChips_UnlockConditionsDesc,Unlocked after obtaining Dried Turnroot
 Herbs_And_Fungi_Ful_SpoilageTime_CardStatName,Spoilage
 Herbs_And_Fungi_Ful_SpoilageTime_OnFull_ActionDescription,The ful has gone off.
@@ -3522,11 +3522,15 @@ herbsfungichicorytea_FuelCapacity_CardStatName,Liquid Temperature
 herbsfungichicorytea_SpecialDurability2_CardStatName,Quality
 herbsfungichicorytea_DismantleActions_Drink_ActionName,Drink
 Herbs_And_Fungi_ChicoryLift_StatName,Chicory Lift
-Herbs_And_Fungi_ChicoryLift_StatDescription,"A cup of chicory brew still working in you. You tire more slowly while it lasts, and it wears off over a few hours."
+Herbs_And_Fungi_ChicoryLift_StatDescription,"A cup of chicory brew or Stimulant Tea still working in you. You tire more slowly while it lasts, and it wears off over a few hours."
 Herbs_And_Fungi_ChicoryLift_Status_Mild_Name,Chicory Lift
-Herbs_And_Fungi_ChicoryLift_Status_Mild_Description,A cup of chicory brew is keeping you awake. You tire more slowly and feel a little on edge.
+Herbs_And_Fungi_ChicoryLift_Status_Mild_Description,A cup of chicory brew or Stimulant Tea is keeping you awake. You tire more slowly and feel a little on edge.
 Herbs_And_Fungi_ChicoryLift_Status_Strong_Name,Jittery
-Herbs_And_Fungi_ChicoryLift_Status_Strong_Description,"Two cups of chicory brew close together. You are wide awake and jittery, and stress builds faster until it wears off."
+Herbs_And_Fungi_ChicoryLift_Status_Strong_Description,"Two cups of chicory brew or Stimulant Tea close together. You are wide awake and jittery, and stress builds faster until it wears off."
+Herbs_And_Fungi_SleepAid_StatName,Drowsy
+Herbs_And_Fungi_SleepAid_StatDescription,"A cup of Sleep Tea still working in you. You grow sleepy faster and stay calmer while it lasts, and it wears off over a few hours."
+Herbs_And_Fungi_SleepAid_Status_Drowsy_Name,Drowsy
+Herbs_And_Fungi_SleepAid_Status_Drowsy_Description,Sleep Tea is making you drowsy and calm. Sleep comes sooner until it wears off.
 Herbs_And_Fungi_GoosefootPurge_StatName,Goosefoot Purge
 Herbs_And_Fungi_GoosefootPurge_StatDescription,"Goosefoot greens still working in your gut. Gut parasites are slowly driven out while it lasts, and it wears off over the next day."
 Herbs_And_Fungi_GoosefootPurge_Status_Mild_Name,Goosefoot Purge
@@ -3677,7 +3681,7 @@ herbsfungielderflower_UsageDurability_OnFull,The elderflowers have dried perfect
 herbsfungielderflower_Eat,Eat
 herbsfungielderflower_Eat_Desc,Eat the fresh elderflowers. Sweet-scented and mildly nutritious.
 herbsfungielderflowerdried_CardName,Dried Elderflowers
-herbsfungielderflowerdried_CardDescription,"Dried elderflower heads, sweet and faintly musky. Steep in hot water to brew an elderflower cordial."
+herbsfungielderflowerdried_CardDescription,"Dried elderflower heads, sweet and faintly musky. Steep in hot water to brew an elderflower cordial. To brew it, drag it onto a bowl of hot water, or the water onto it: it does not dissolve by sitting in the bowl."
 herbsfungielderflowerdried_SpoilageTime_StatName,Spoilage
 herbsfungielderflowerdried_SpoilageTime_OnFull,The dried elderflowers have crumbled away.
 herbsfungielderflowerdried_MixTea,Mix into Hot Water

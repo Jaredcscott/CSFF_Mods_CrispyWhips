@@ -1,0 +1,54 @@
+{
+  "target": "HF_StewMixRoot.png",
+  "sourceCard": "CardData/Item/StewMixRoot.json",
+  "subject": "a raw heap of chopped carrot and ginger, drawn bare (no bowl or plate)",
+  "model": "nano-banana-2",
+  "mode": "image2image",
+  "projectId": "RoH182lqmIleNXyuW1Rb",
+  "folderId": null,
+  "params": {
+    "imageCount": 1,
+    "aspectRatio": "2:3",
+    "resolution": "1K",
+    "autoEnhancePrompt": false,
+    "visualReferences": [
+      "vanilla Fireroot_Item (style) tRJFFwW2hh3XdGoSTEJK",
+      "vanilla Turnroot_Fresh (style) TXRpFzqq9IIQETeqJs5N"
+    ]
+  },
+  "prompt": "Use the attached reference images for one purpose only.\nReference images 1 and 2 are style references only: match their bold dark ink outline, flat posterized colour fills in a few tonal steps, small ink hatch marks, darker muted naturalistic palette; do not copy their subject or composition.\nDraw a game item illustration of a small loose raw heap of freshly chopped carrot and ginger, drawn bare with nothing under it: chunky rounds and short sticks of bright orange carrot showing their paler orange core rings, mixed with thin slices and small knobbly pieces of ginger root with pale tan skin and pale yellow fibrous flesh, all piled together in one low uneven mound. Raw and uncooked, no broth, no steam, no carrot tops. Single subject, slight three-quarter angle, light from the upper left, a continuous dark ink outline around the whole heap, the subject large and centred low with a white margin on every side, never touching an edge, isolated on a solid flat pure white background (#FFFFFF) that fills every edge of the frame, no ground shadow, no cast shadow, no scenery, no surface. No text, no watermark, no signature, no border, no frame.\nAvoid: footprints, tracks, prints in the ground, photo, photorealistic, 3D render, watercolor wash, soft gradients, anime, pixel art, neon colours, lens flare, cropped, blurry, text, watermark, signature, logo, border, frame, scenery behind the subject, grey background, off-white background, checkerboard, transparency grid, bowl, plate, pot, cutting board, knife, cloth, basket, whole uncut carrot, green carrot tops, leaves, red fireroot, cooked stew, broth, steam.",
+  "historyId": "DtJAlLQeoVVOlZbXGkEl",
+  "resource_url": "https://cdn.openart.ai/openart-ai/production/2026-12/create-image/XbhdRvvhTk0K7JCPQP3H/image_1796204417744_36cbc9d8_1796204417971_3d522c20.png",
+  "credits": 20,
+  "candidates": [
+    {
+      "n": 1,
+      "resource_url": "https://cdn.openart.ai/openart-ai/production/2026-12/create-image/XbhdRvvhTk0K7JCPQP3H/image_1796204417744_36cbc9d8_1796204417971_3d522c20.png",
+      "verdict": "one sample (owner rule 2026-10-11); checked against its subject phrase by phrase and applied as a new picture; awaiting the owner's gallery review"
+    }
+  ],
+  "finish": "keyed",
+  "processed": {
+    "tool": "Development_Tools/CardArt/process_card_art.py",
+    "source_size": [
+      848,
+      1264
+    ],
+    "size": [
+      512,
+      768
+    ],
+    "transparent_pct": 76.4,
+    "subject_box": [
+      41,
+      317,
+      471,
+      630
+    ],
+    "bytes": 38997,
+    "sha256": "f5cb682a0ae5c884b69538f626e5a854ecd5ddf5813da7154ac0cfa534d91694",
+    "enclosed_paper_keyed": "two enclosed white paper pockets between the pieces near the base (117 px, neutral ~253,252,252) keyed by a seeded flood fill on the finished PNG with the keyer's 200..250 ramp, then trim_card_art.py --apply; subject box unchanged [41, 317, 471, 630]"
+  },
+  "generated": "2026-12-02",
+  "review": "H&F MASTER_PLAN P10-10, owner call D9 'distinct sprites' (2026-12-02); one sample (owner rule 2026-10-11), checked phrase by phrase; awaits owner gallery review"
+}

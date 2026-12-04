@@ -72,7 +72,7 @@
                         "m_FileID": 0,
                         "m_PathID": 0
                     },
-                    "RequiredTabGroupWarpData": "GpTag_Hoe",
+                    "RequiredTabGroupWarpData": "GpTag_TillingTool",
                     "RequiredTabGroupWarpType": 3,
                     "RequiredQuantity": 1,
                     "DontSpend": true,

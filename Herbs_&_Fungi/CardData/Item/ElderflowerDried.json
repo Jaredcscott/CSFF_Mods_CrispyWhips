@@ -9,7 +9,7 @@
     "CardDescription": {
         "ParentObjectID": "herbs_fungi_elderflower_dried",
         "LocalizationKey": "herbsfungielderflowerdried_CardDescription",
-        "DefaultText": "Dried elderflower heads, sweet and faintly musky. Steep in hot water to brew an elderflower cordial."
+        "DefaultText": "Dried elderflower heads, sweet and faintly musky. Steep in hot water to brew an elderflower cordial. To brew it, drag it onto a bowl of hot water, or the water onto it: it does not dissolve by sitting in the bowl."
     },
     "CardType": 0,
     "CardTagsWarpData": [

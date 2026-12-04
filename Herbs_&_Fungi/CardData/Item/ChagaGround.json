@@ -9,7 +9,7 @@
     "CardDescription": {
         "ParentObjectID": "herbs_fungi_chaga_ground",
         "LocalizationKey": "herbsfungichagaground_CardDescription",
-        "DefaultText": "Finely ground dried chaga. Mix it into hot water to brew Chaga Tea."
+        "DefaultText": "Finely ground dried chaga. Mix it into hot water to brew Chaga Tea. To brew it, drag it onto a bowl of hot water, or the water onto it: it does not dissolve by sitting in the bowl."
     },
     "CardType": 0,
     "CardTagsWarpData": [

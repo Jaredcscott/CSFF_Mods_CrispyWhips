@@ -9,7 +9,7 @@
     "CardDescription": {
         "ParentObjectID": "herbs_fungi_yarrow_ground",
         "LocalizationKey": "herbsfungiyarrowground_CardDescription",
-        "DefaultText": "Finely ground dried yarrow powder. Can be mixed with hot water to make healing tea, or applied directly to wounds for potent hemostatic effects."
+        "DefaultText": "Finely ground dried yarrow powder. Can be mixed with hot water to make healing tea, or applied directly to wounds for potent hemostatic effects. To brew it, drag it onto a bowl of hot water, or the water onto it: it does not dissolve by sitting in the bowl."
     },
     "CardType": 0,
     "CardTagsWarpData": [

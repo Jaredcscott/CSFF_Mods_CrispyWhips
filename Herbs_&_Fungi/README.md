@@ -88,7 +88,7 @@ Everything above goes into a stew.
   - Holding one unlocks **Plant Kale**, **Plant Carrot** or **Plant Leek** (Farming > Agriculture): 2 of the vegetable and a hoe, which loses 1 use.
   - Kale grows in 15 days for 2 to 3, Carrot in 24 days for 2 to 3, Leek in 30 days for 2 to 3. **Harvest** uses the plant up.
   - Every planted crop and field needs care: **Tend** it (1 hour, a little stamina) once a day. Left untended it dies in about ten days, and in winter it stops growing and dies in about two days, leaving a Dead Crop to clear away.
-  - **Kale Grow Bag** (**Pack Kale Grow Bag**, 1 Wood Shavings and 2 Kale, no fertile ground, unlocked once you have Kale) is the paid winter option: set it down anywhere, indoors included, keep a lit fire on the same board, and it keeps growing and stays alive through winter. Let the fire go out in winter and it dies in about two days like any other crop. Tend it daily as usual.
+  - **Kale Grow Bag** (**Pack Kale Grow Bag**, 1 Wood Shavings and 2 Kale, no fertile ground, unlocked once you have Kale) is the paid winter option: set it down anywhere, indoors included, keep a lit fire on the same board, and it keeps growing and stays alive through winter. Let the fire go out in winter and it dies in about two days like any other crop. Tend it daily as usual. Outside winter the fire changes nothing: the bag grows at the normal pace and dies untended in about ten days, like any crop.
   - Six herbs have the same grow bag: **Pack Chamomile, Dandelion, Plantain, Yarrow, Rhubarb** or **Healer's Moss Grow Bag** (1 Wood Shavings and 2 of the herb, unlocked once you have it). Each turns into the herb's ordinary patch when ready. The field crops grow outdoors only.
 - **Hops, Grapes and Oats** are found foraging in summer and autumn (1.5 to 2.5%). Hops at the Alder Grove and Mossy Clearing, Grapes at the Mossy Clearing and Secret Grove, Oats at Pine Meadows and the Secret Grove.
   - **Hops** are not eaten. Drag them onto finished rye ale (**Steep in Ale**) for **Hopped Ale**: Bitter and Floral, drinks like rye ale, spoils half as fast. Fresh wort will not take them.
@@ -116,7 +116,7 @@ Everything above goes into a stew.
   - A bag can sit indoors, colonizes in about 2.5 days and gives 6 mushrooms and 1 to 2 shavings.
 
 ### Crafted Items and Structures
-- **Drying Tray**: a 6-slot tray for drying herbs, mushrooms, hemp flower or meat. Meat, fish, organs and sausages dry at a quarter of the speed (about a day for Bird Meat).
+- **Drying Tray**: a 6-slot tray for drying herbs, mushrooms, hemp flower or meat. Meat, fish, organs and sausages dry at a quarter of the speed (about a day for Bird Meat). Raw or cooked ones dry; boiled ones cannot, so the tray does not keep them fresh.
 - **Drying Stack**: furniture that holds up to 3 trays.
 - **Wooden Pantry**: cool storage that slows spoilage to 75% of normal. With the framework's optional wildlife raids turned on (`WildlifeRaidsEnabled` in the CSFF Mod Framework config, off by default), animals can break into it and spoil food.
 - **Apothecary Shelf**: filtered storage for herbs, fungi, powders and medicines, slowing spoilage as much as the pantry (to 75%) but safe from raiding animals. Wild Ginseng and Wild Flowers count as herbs. The Herbal Incense Bundle does not go on it.
@@ -141,7 +141,7 @@ Blueprints are in the Cooking tab unless noted. No vanilla card changes.
 - **Forager's Pasties**: drag a foraged mushroom or berry onto greased rye or wheat dough in daylight to make a raw pasty, then bake it in an oven into a **Mushroom Pasty** or **Wild Berry Pasty**.
   - Food values and flavours are copied from vanilla's rye bilberry and rye meat pasties.
 - **Breads**: 2 Rye Grist and 1 Rye Dough bake into **Sprouted Rye Bread**. 1 Dried Nettle Leaves and 1 rye or wheat dough bake into **Nettle Bread**. 2 Pea Dough bake into **Pea Bread**. Food values are copied from vanilla rye flatbread.
-- **Flours**: **Split Peas** (2 Dried Peas) and **Turnroot Chips** (1 Dried Turnroot, also edible as they are) **Grind** into Pea Flour and Turnroot Flour with a stone mortar, any grinding tool, the Rotary Quern or Water Driven Infrastructure's Grinding Mill.
+- **Flours**: **Split Peas** (2 Dried Peas) and **Turnroot Chips** (1 Dried Turnroot and a cutting tool; they keep the turnroot's spoilage, fit in a Clay Bowl, and can be eaten as they are) **Grind** into Pea Flour and Turnroot Flour with a stone mortar, any grinding tool, the Rotary Quern or Water Driven Infrastructure's Grinding Mill.
   - Drag a flour onto a bowl or pot holding at least 150 of cool fresh water to **Soak** it into dough. Turnroot Dough bakes into **Turnroot Flatbread**, a dense brick that nourishes like Dried Turnroot, a little less filling. Camas Flour makes Camas Dough and **Camas Flatbread** the same way.
 - **Ful**: 3 Broad Beans and 1 bowl of any oil make a bean mash you **Eat**. You get the clay bowl back.
 - **Nut Milk and Nut Tofu**: drag **Peanut Meal** (2 Roasted Peanuts) onto a bowl of cool fresh water to **Soak** it into **Nut Milk**, which sours in about three days. **Nut Tofu** takes 1 Salt and a bowl holding 150 Nut Milk.
@@ -174,9 +174,9 @@ Blueprints are in the Cooking tab unless noted. No vanilla card changes.
 | **Herbal Ferment** | Drag a honeycomb onto Chaga, Ginseng, Lion's Mane, Reishi or Yarrow Tea. It ferments in any container in about three days, quenches thirst and gives a mild immune tonic, but does not settle the gut |
 | **Lion's Mane Tea** | Gives Herbal Tonic and lifts wellbeing |
 | **Chamomile Tea** | Calming stress relief |
-| **Sleep Tea** | Lowers stress and fills you a little |
+| **Sleep Tea** | Lowers stress, fills you a little and makes you **Drowsy** (12 of 24, fading 1 every 15 minutes): you grow sleepy faster and stress falls a little faster, so sleep comes sooner |
 | **Dandelion Tea** | Mild hydration and stress relief |
-| **Stimulant Tea** | Lowers stress a little |
+| **Stimulant Tea** | Lowers stress and gives **Chicory Lift** (12 of 24), as a cup of Chicory Brew does: you stay awake longer for a few hours |
 | **Anti-Nausea Tea** | Settles the stomach |
 | **Chaga Tea** | The largest Herbal Tonic dose of any tea, about half a day, and some stress relief |
 | **Herbal Salve** | Eases pain. Made from Ground Yarrow and any oil |
@@ -416,7 +416,7 @@ The mod adds its herbs, mushrooms and berries to Forage at vanilla forest locati
 Other changes:
 - Primeval Woods' Clear can also turn up Hemp Seeds.
 - Digging up mud at a river rarely turns up a Truffle, spring to autumn.
-- The 51 vanilla oak and alder locations get **Dig for Truffles**, with a 25% chance of a Truffle all year.
+- The 52 vanilla oak and alder locations get **Dig for Truffles**, with a 25% chance of a Truffle all year.
 - The caves at Old Hollow, Shady Thicket and Still Hollow have no Forage action, so nothing is added inside them. The forest locations of those names do get forage.
 
 Berries follow their biomes: Blackcurrants and Redcurrants in oak and birch areas, Lingonberries in pine areas, and Cloudberries, rarely, in northern pine meadows.
@@ -469,7 +469,7 @@ Most vanilla locations are named by ID in `DropInjections.json` (river places ma
 The companion remedies carry `tag_x_AnimalRemedy`, every pressed oil carries `tag_Oil`, and the Herbal Bath Soak reads Advanced Copper Tools' `tag_x_Bathtub`.
 
 Patch classes in `Patcher/`:
-- **GameLoadPatch** adds Dig for Truffles at the 51 vanilla oak and alder locations (a `DropInjections.json` rule cannot create an action, and every forage drop is a rule). It also applies `ForageDropDensityScale`, tags Turnroot and Fireroot as fermentable, and fills the pickle-vat content tags.
+- **GameLoadPatch** adds Dig for Truffles at the 52 vanilla oak and alder locations (a `DropInjections.json` rule cannot create an action, and every forage drop is a rule). It also applies `ForageDropDensityScale`, tags Turnroot and Fireroot as fermentable, and fills the pickle-vat content tags.
 - **PickleVatRoutePatch** handles the in-place liquid swap for Spice Brine and the brine requirement on the pickle blueprints. Plain brine means any member of the framework group `GpTag_FW_Brine` (the framework Brine `APE_LQ_SaltWater`, or a card carrying `tag_x_Brine`), never one UID.
 - **ApothecaryQuestGatePatch** unlocks the Stimulant Tea and Anti-Nausea Tea blueprints separately, when you obtain Ground Ginseng or Dried Ginger, instead of through Community Mod Chest's Apothecary quest.
 - **GpTagContentPatch** fills the pickle-vat `GpTag` content, called from `GameLoadPatch`.

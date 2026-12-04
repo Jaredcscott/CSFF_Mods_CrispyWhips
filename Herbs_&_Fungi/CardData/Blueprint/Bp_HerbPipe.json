@@ -103,7 +103,7 @@
                             "y": -1.0
                         }
                     },
-                    "RequiredTabGroupWarpData": "GpTag_SharpKnife",
+                    "RequiredTabGroupWarpData": "GpTag_SharpCuttingTool",
                     "RequiredTabGroupWarpType": 3
                 }
             ],

@@ -231,7 +231,7 @@ Herbs_And_Fungi_LionsManeCooked_SpoilageTime_OnFull_ActionDescription,Cooked Lio
 Herbs_And_Fungi_LionsManeCooked_DismantleActions_Eat_ActionName,Eat,食用
 Herbs_And_Fungi_LionsManeCooked_DismantleActions_Eat_ActionDescription,Eat the cooked lion's mane. Delicious seafood-like flavor with excellent nutrition.,食用熟狮鬃菇。美味的海鲜风味和极佳营养。
 Herbs_And_Fungi_LionsManeGround_CardName,Ground Lion's Mane,狮鬃菇粉
-Herbs_And_Fungi_LionsManeGround_CardDescription,Finely ground dried lion's mane powder. Highly concentrated medicinal compounds make this a powerful immune system booster and brain tonic.,精细研磨的干狮鬃菇粉。高度浓缩的药用化合物使其成为强力免疫增强剂和健脑补品。
+Herbs_And_Fungi_LionsManeGround_CardDescription,"Finely ground dried lion's mane powder. Highly concentrated medicinal compounds make this a powerful immune system booster and brain tonic. To brew it, drag it onto a bowl of hot water, or the water onto it: it does not dissolve by sitting in the bowl.",精细研磨的干狮鬃菇粉。高度浓缩的药用化合物使其成为强力免疫增强剂和健脑补品。要冲泡，把它拖到一碗热水上，或把热水拖到它上面：仅放在碗里不会自行溶解。
 Herbs_And_Fungi_LionsManeGround_CardHelpSection,"<b>Preparation:</b> Ground from dried lion's mane.
 
 <b>Medicinal:</b> Maximum concentration of nerve-regenerating compounds.
@@ -304,21 +304,21 @@ herbsfungiyarrowdried_CardDescription,Properly dried yarrow with preserved heali
 herbsfungiyarrowdried_Eat,Eat,食用
 herbsfungiyarrowdried_Eat_Desc,Eat the dried yarrow leaves. Concentrated healing properties help stop bleeding and fight infection.,食用干蓍草叶。浓缩的愈合特性有助于止血和抗感染。
 herbsfungiyarrowground_CardName,Ground Yarrow,蓍草粉
-herbsfungiyarrowground_CardDescription,"Finely ground dried yarrow powder. Can be mixed with hot water to make healing tea, or applied directly to wounds for potent hemostatic effects.",细磨的蓍草粉。是伤口治疗和预防感染最有效的形式。
+herbsfungiyarrowground_CardDescription,"Finely ground dried yarrow powder. Can be mixed with hot water to make healing tea, or applied directly to wounds for potent hemostatic effects. To brew it, drag it onto a bowl of hot water, or the water onto it: it does not dissolve by sitting in the bowl.",细磨的蓍草粉。是伤口治疗和预防感染最有效的形式。要冲泡，把它拖到一碗热水上，或把热水拖到它上面：仅放在碗里不会自行溶解。
 herbsfungiyarrowground_Eat,Eat,食用
 herbsfungiyarrowground_Eat_Desc,Eat the concentrated yarrow powder. Very effective at stopping bleeding and fighting infection.,食用浓缩的蓍草粉。在止血和抗感染方面非常有效。
 herbsfungiyarrowground_MixTea,Mix into Hot Water,混入热水
 herbsfungiyarrowground_MixTea_Desc,Mix yarrow powder into hot water to create healing tea.,将蓍草粉混入热水中制作愈合茶。
 herbsfungiyarrowground_MixTea_FailMessage,Not hot enough.,水温不够热。
 herbsfungiginsengground_CardName,Ground Ginseng,人参粉
-herbsfungiginsengground_CardDescription,"Finely ground dried ginseng root powder. Can be consumed directly for potent energy and immune benefits, or mixed with hot water to make revitalizing tea.",浓缩的人参粉，具有最大的提神特性。一种强力补品。
+herbsfungiginsengground_CardDescription,"Finely ground dried ginseng root powder. Can be consumed directly for potent energy and immune benefits, or mixed with hot water to make revitalizing tea. To brew it, drag it onto a bowl of hot water, or the water onto it: it does not dissolve by sitting in the bowl.",浓缩的人参粉，具有最大的提神特性。一种强力补品。要冲泡，把它拖到一碗热水上，或把热水拖到它上面：仅放在碗里不会自行溶解。
 herbsfungiginsengground_Eat,Eat,食用
 herbsfungiginsengground_Eat_Desc,"Eat the concentrated ginseng powder. Provides a powerful boost to energy, vitality and immune function.",食用浓缩的人参粉。提供强大的能量活力和免疫功能提升。
 herbsfungiginsengground_MixTea,Mix into Hot Water,混入热水
 herbsfungiginsengground_MixTea_Desc,Mix ginseng powder into hot water to create revitalizing tea.,将人参粉混入热水中制作恢复活力茶。
 herbsfungiginsengground_MixTea_FailMessage,Not hot enough.,水温不够热。
 herbsfungireishiground_CardName,Ground Reishi,灵芝粉
-herbsfungireishiground_CardDescription,"Finely ground dried reishi mushroom powder. Can be consumed directly for potent medicinal benefits, or brewed into therapeutic tea.",细磨的灵芝粉。服用或泡茶时提供强大的免疫支持和压力缓解。
+herbsfungireishiground_CardDescription,"Finely ground dried reishi mushroom powder. Can be consumed directly for potent medicinal benefits, or brewed into therapeutic tea. To brew it, drag it onto a bowl of hot water, or the water onto it: it does not dissolve by sitting in the bowl.",细磨的灵芝粉。服用或泡茶时提供强大的免疫支持和压力缓解。要冲泡，把它拖到一碗热水上，或把热水拖到它上面：仅放在碗里不会自行溶解。
 herbsfungireishiground_Eat,Eat,食用
 herbsfungireishiground_Eat_Desc,Eat the concentrated reishi powder. Provides powerful immune support and stress relief.,食用浓缩的灵芝粉。提供强大的免疫支持和压力缓解。
 herbsfungireishiground_MixTea,Mix into Hot Water,混入热水
@@ -558,9 +558,9 @@ herbsfungiherbaltincture_CardDescription,A bitter extract pressed from dried yar
 herbsfungiherbaltincture_Drink,Drink,喝
 herbsfungiherbaltincture_Drink_Desc,Drink the bitter tincture. It eases stress a little and takes the edge off hunger.,喝下这种苦涩的酊剂。能稍稍缓解压力，略解饥饿。
 herbsfungisleeptea_CardName,Sleep Tea,睡眠茶
-herbsfungisleeptea_CardDescription,A soothing herbal tea blend. A cup eases stress and fills the stomach a little.,一种舒缓的草本混合茶。喝一杯能减轻压力，也能稍微填饱肚子。
+herbsfungisleeptea_CardDescription,"A soothing herbal tea blend. A cup eases stress, fills the stomach a little and makes you drowsy for a few hours, so sleep comes sooner.",一种舒缓的草本混合茶。喝一杯能减轻压力，稍微填饱肚子，并让你在几个小时内昏昏欲睡，更快入睡。
 herbsfungisleeptea_Drink,Drink,喝
-herbsfungisleeptea_Drink_Desc,Drink the soothing tea to calm down before rest.,在休息前喝下舒缓的茶，让自己平静下来。
+herbsfungisleeptea_Drink_Desc,Drink the soothing tea to calm down and grow drowsy before rest.,在休息前喝下舒缓的茶，让自己平静下来并渐生睡意。
 herbsfungipainreliefpowder_CardName,Pain Relief Powder,止痛粉
 herbsfungipainreliefpowder_CardDescription,"A finely ground herbal powder that dulls pain when ingested. The relief lasts longer than raw herbs, and fades as the dose wears off.",一种细碎的草药粉，摄入后可减轻疼痛。药效比生草药持续更久，并随药力消退而减弱。
 herbsfungipainreliefpowder_Take,Take Powder,服用粉末
@@ -570,9 +570,9 @@ herbsfungiantinauseatea_CardDescription,A calming herbal tea that settles the st
 herbsfungiantinauseatea_Drink,Drink,喝
 herbsfungiantinauseatea_Drink_Desc,Drink the soothing tea to settle your stomach.,喝舒缓的茶来安抚你的胃。
 herbsfungistimulanttea_CardName,Stimulant Tea,兴奋茶
-herbsfungistimulanttea_CardDescription,A bracing herbal tea blend. A cup eases stress a little.,一种提神的草本混合茶。喝一杯能稍微减轻压力。
+herbsfungistimulanttea_CardDescription,A bracing herbal tea blend. A cup eases stress and keeps you awake for a few hours.,一种提神的草本混合茶。喝一杯能减轻压力，并让你在几个小时内保持清醒。
 herbsfungistimulanttea_Drink,Drink,喝
-herbsfungistimulanttea_Drink_Desc,Drink the bracing tea to steady your nerves.,喝下提神茶，让紧绷的神经平静下来。
+herbsfungistimulanttea_Drink_Desc,Drink the bracing tea to steady your nerves and stay awake for a while.,喝下提神茶，平复紧绷的神经，并保持一段时间的清醒。
 herbsfungiginger_CardName,Ginger,生姜
 herbsfungiginger_CardDescription,"Fresh ginger root. Spicy and warming, with medicinal properties. Slice it with a knife before drying.",新鲜生姜根。辛辣温暖，具有药用特性。在干燥之前用刀切片。
 herbsfungiginger_Eat,Eat,吃
@@ -695,13 +695,13 @@ Herbs_And_Fungi_Bp_WoodenPantry_CardName,Wooden Pantry,木制储藏柜
 Herbs_And_Fungi_Bp_WoodenPantry_CardDescription,"A simple plank pantry with woven shelves. Slows food spoilage; with the framework's optional wildlife raids turned on, animals can raid it. Requires 6 planks, 3 rope, and a hammer.",一个用木板搭建的简易储藏柜，带有编织搭架。能减缓食物腐败；如果开启了框架的可选野生动物袭击，会被动物闯入。需要6块木板、3根绳子和一把锤子。
 Herbs_And_Fungi_Bp_WoodenPantry_UnlockConditionsDesc,Unlocked after obtaining a Wooden Plank,获得木板后解锁
 Herbs_And_Fungi_Bp_SleepTea_CardName,Sleep Tea,安眠茶
-Herbs_And_Fungi_Bp_SleepTea_CardDescription,Grind 2 reishi into a clay bowl to brew a soothing tea. Reduces stress.,将2个灵芝研磨入陶碗以酿制舒缓的茶。减少压力。
+Herbs_And_Fungi_Bp_SleepTea_CardDescription,Grind 2 reishi into a clay bowl to brew a soothing tea. Reduces stress and makes you drowsy.,将2个灵芝研磨入陶碗以酿制舒缓的茶。减少压力，并让你昏昏欲睡。
 Herbs_And_Fungi_Bp_SleepTea_UnlockConditionsDesc,Unlocked after obtaining Ground Reishi,获得磨碎的灵芝后解锁
 Herbs_And_Fungi_Bp_AntiNauseaTea_CardName,Anti-Nausea Tea,止吐茶
 Herbs_And_Fungi_Bp_AntiNauseaTea_CardDescription,Steep 2 dried ginger pieces in a clay bowl to brew a stomach-settling remedy. Reduces nausea quickly.,将2片干姜浸泡在陶碗中酿制一种快速安抚胃部的止吐茶。
 Herbs_And_Fungi_Bp_AntiNauseaTea_UnlockConditionsDesc,Unlocked after obtaining Dried Ginger,获得干姜后解锁
 Herbs_And_Fungi_Bp_StimulantTea_CardName,Stimulant Tea,兴奋茶
-Herbs_And_Fungi_Bp_StimulantTea_CardDescription,Combine ground ginseng with dried ginger in a clay bowl to brew a bracing blend. Reduces stress.,将磨碎的人参与干姜在陶碗中混合酿制提神混合茶。减少压力。
+Herbs_And_Fungi_Bp_StimulantTea_CardDescription,Combine ground ginseng with dried ginger in a clay bowl to brew a bracing blend. Reduces stress and keeps you awake for a while.,将磨碎的人参与干姜在陶碗中混合酿制提神混合茶。减少压力，并让你保持一段时间的清醒。
 Herbs_And_Fungi_Bp_StimulantTea_UnlockConditionsDesc,Unlocked after obtaining Ground Ginseng,获得人参粉后解锁
 Herbs_And_Fungi_Bp_PainReliefPowder_CardName,Pain Relief Powder,止痛粉
 Herbs_And_Fungi_Bp_PainReliefPowder_CardDescription,Combine ground yarrow with frostleaf powder in a clay bowl for a powdered pain reliever. Frostleaf adds a mild numbing effect.,将磨碎的蓍草与霜叶粉在陶碗中混合制成粉末止痛剂。霜叶添加轻微麻木效果。
@@ -1426,7 +1426,7 @@ herbsfungidandelion_UsageDurability_OnFull,The dandelion has dried properly.,蒲
 herbsfungidandelion_Eat,Eat,吃
 herbsfungidandelion_Eat_Desc,Eat the dandelion. Slightly bitter but nutritious.,吃新鲜蒲公英。略带苦味，但富含营养。
 herbsfungidandeliondried_CardName,Dried Dandelion,干蒲公英
-herbsfungidandeliondried_CardDescription,Dried dandelion flowers. Eat them directly or steep them in hot water for mild herbal tea.,晾干的蒲公英花。可直接食用或用热水泡制温和的草药茶。
+herbsfungidandeliondried_CardDescription,"Dried dandelion flowers. Eat them directly or steep them in hot water for mild herbal tea. To brew it, drag it onto a bowl of hot water, or the water onto it: it does not dissolve by sitting in the bowl.",晾干的蒲公英花。可直接食用或用热水泡制温和的草药茶。要冲泡，把它拖到一碗热水上，或把热水拖到它上面：仅放在碗里不会自行溶解。
 herbsfungidandeliondried_CardHelpSection,Dried Dandelion,<b>用途：</b>发酵原料，或用热水泡制草药茶。
 herbsfungidandeliondried_SpoilageTime_StatName,Spoilage,腐败
 herbsfungidandeliondried_SpoilageTime_OnFull,The dried dandelion has finally crumbled away.,干蒲公英终于碎裂消散。
@@ -1479,7 +1479,7 @@ herbsfungichamomile_UsageDurability_OnFull,The chamomile flowers have dried perf
 herbsfungichamomile_Eat,Eat,吃
 herbsfungichamomile_Eat_Desc,Eat the fresh chamomile flowers. Pleasantly aromatic and mildly nutritious.,吃新鲜洋甘菊花。清香宜人，略有营养。
 herbsfungichamomiledried_CardName,Dried Chamomile,干洋甘菊
-herbsfungichamomiledried_CardDescription,Dried chamomile flowers. Soothing and slightly calming. Steep them in hot water to brew tea.,晾干的洋甘菊花。舒缓镇静，可用热水泡茶。
+herbsfungichamomiledried_CardDescription,"Dried chamomile flowers. Soothing and slightly calming. Steep them in hot water to brew tea. To brew it, drag it onto a bowl of hot water, or the water onto it: it does not dissolve by sitting in the bowl.",晾干的洋甘菊花。舒缓镇静，可用热水泡茶。要冲泡，把它拖到一碗热水上，或把热水拖到它上面：仅放在碗里不会自行溶解。
 herbsfungichamomiledried_CardHelpSection,Dried Chamomile,<b>用途：</b>用热水泡制舒缓茶饮，减轻压力。
 herbsfungichamomiledried_SpoilageTime_StatName,Spoilage,腐败
 herbsfungichamomiledried_SpoilageTime_OnFull,The dried chamomile has finally crumbled away.,干洋甘菊终于碎裂消散。
@@ -1883,7 +1883,7 @@ herbsfungichagadried_OnStatsChangeActions[0]_ActionName,Finish Rotary Quern Grin
 herbsfungichagadried_SpoilageTime_StatName,Spoilage,腐败
 herbsfungichagadried_SpoilageTime_Spoiled,The dried chaga has crumbled to dust.,干白桦茸已碎成尘土。
 herbsfungichagaground_CardName,Ground Chaga,白桦茸粉
-herbsfungichagaground_CardDescription,Finely ground dried chaga. Mix it into hot water to brew Chaga Tea.,细磨的干白桦茸。混入热水即可冲泡白桦茸茶。
+herbsfungichagaground_CardDescription,"Finely ground dried chaga. Mix it into hot water to brew Chaga Tea. To brew it, drag it onto a bowl of hot water, or the water onto it: it does not dissolve by sitting in the bowl.",细磨的干白桦茸。混入热水即可冲泡白桦茸茶。要冲泡，把它拖到一碗热水上，或把热水拖到它上面：仅放在碗里不会自行溶解。
 herbsfungichagaground_MixTea,Mix into Hot Water,混入热水
 herbsfungichagaground_MixTea_Desc,Mix chaga powder into hot water to brew Chaga Tea.,将白桦茸粉混入热水中冲泡白桦茸茶。
 herbsfungichagaground_MixTea_FailMessage,Not hot enough.,水温不够热。
@@ -3627,9 +3627,9 @@ Herbs_And_Fungi_TurnrootChips_DismantleActions_Eat_ActionName,Eat,吃
 Herbs_And_Fungi_TurnrootChips_DismantleActions_Eat_ActionDescription,Eat the turnroot chips.,吃掉芜菁根薄片。
 Herbs_And_Fungi_TurnrootChips_CardName,Turnroot Chips,芜菁根薄片
 Herbs_And_Fungi_TurnrootChips_CardDescription,"Dried turnroot cut into thin, hard chips. Eat them as they are or grind them into starch.",切成硬薄片的干芜菁根，可以直接吃，也可以研磨成淀粉。
-Herbs_And_Fungi_TurnrootChips_CardHelpSection,"<b>Made from:</b> Blueprint: Turnroot Chips (Cooking tab, 1 Dried Turnroot).
+Herbs_And_Fungi_TurnrootChips_CardHelpSection,"<b>Made from:</b> Blueprint: Turnroot Chips (Cooking tab, 1 Dried Turnroot and a cutting tool, such as a Sharpened Stone or any knife). The chips keep the turnroot's spoilage, and the flour keeps the chips'.
 
-<b>Uses:</b> Eat them (they nourish like Dried Turnroot), or grind with a stone mortar or any grinding tool (or a Grinding Mill or the Rotary Quern) into Turnroot Flour.","<b>制作：</b>蓝图：芜菁根薄片（烹饪页，1份干芜菁根）。
+<b>Uses:</b> Eat them (they nourish like Dried Turnroot), or grind with a stone mortar or any grinding tool (or a Grinding Mill or the Rotary Quern) into Turnroot Flour.","<b>制作：</b>蓝图：芜菁根薄片（烹饪页，1份干芜菁根和一件切割工具，如磨利的石头或任意刀具）。薄片会保留芜菁根的腐坏程度，面粉也会保留薄片的。
 
 <b>用途：</b>直接食用（营养与干芜菁根相同），或用石臼或任何研磨工具（或磨坊、石磨）研磨成芜菁根粉。"
 Herbs_And_Fungi_TurnrootFlour_SpoilageTime_CardStatName,Spoilage,腐败
@@ -3668,7 +3668,7 @@ Herbs_And_Fungi_TurnrootFlatbread_CardHelpSection,"<b>Made from:</b> Turnroot Do
 
 <b>用途：</b>食用。营养与干芜菁根相同，饱腹感稍低。"
 Herbs_And_Fungi_Bp_TurnrootChips_CardName,Turnroot Chips,芜菁根薄片
-Herbs_And_Fungi_Bp_TurnrootChips_CardDescription,Cut dried turnroot into chips so it can be ground into flour.,把干芜菁根切成薄片，以便磨成面粉。
+Herbs_And_Fungi_Bp_TurnrootChips_CardDescription,"Cut dried turnroot into chips with a cutting tool so it can be ground into flour. The chips keep the turnroot's spoilage.",用切割工具把干芜菁根切成薄片，以便磨成面粉。薄片会保留芜菁根的腐坏程度。
 Herbs_And_Fungi_Bp_TurnrootChips_UnlockConditionsDesc,Unlocked after obtaining Dried Turnroot,获得干芜菁根后解锁
 Herbs_And_Fungi_Ful_SpoilageTime_CardStatName,Spoilage,腐败
 Herbs_And_Fungi_Ful_SpoilageTime_OnFull_ActionDescription,The ful has gone off.,蚕豆泥变质了。
@@ -4044,11 +4044,15 @@ herbsfungichicorytea_FuelCapacity_CardStatName,Liquid Temperature,液体温度
 herbsfungichicorytea_SpecialDurability2_CardStatName,Quality,品质
 herbsfungichicorytea_DismantleActions_Drink_ActionName,Drink,喝
 Herbs_And_Fungi_ChicoryLift_StatName,Chicory Lift,菊苣提神
-Herbs_And_Fungi_ChicoryLift_StatDescription,"A cup of chicory brew still working in you. You tire more slowly while it lasts, and it wears off over a few hours.",一杯菊苣饮仍在起作用。持续期间你疲劳得更慢，几个小时后逐渐消退。
+Herbs_And_Fungi_ChicoryLift_StatDescription,"A cup of chicory brew or Stimulant Tea still working in you. You tire more slowly while it lasts, and it wears off over a few hours.",一杯菊苣饮或兴奋茶仍在起作用。持续期间你疲劳得更慢，几个小时后逐渐消退。
 Herbs_And_Fungi_ChicoryLift_Status_Mild_Name,Chicory Lift,菊苣提神
-Herbs_And_Fungi_ChicoryLift_Status_Mild_Description,A cup of chicory brew is keeping you awake. You tire more slowly and feel a little on edge.,一杯菊苣饮让你保持清醒。你疲劳得更慢，但有点紧张。
+Herbs_And_Fungi_ChicoryLift_Status_Mild_Description,A cup of chicory brew or Stimulant Tea is keeping you awake. You tire more slowly and feel a little on edge.,一杯菊苣饮或兴奋茶让你保持清醒。你疲劳得更慢，但有点紧张。
 Herbs_And_Fungi_ChicoryLift_Status_Strong_Name,Jittery,心神不宁
-Herbs_And_Fungi_ChicoryLift_Status_Strong_Description,"Two cups of chicory brew close together. You are wide awake and jittery, and stress builds faster until it wears off.",短时间内喝了两杯菊苣饮。你完全清醒却心神不宁，压力积累得更快，直到效果消退。
+Herbs_And_Fungi_ChicoryLift_Status_Strong_Description,"Two cups of chicory brew or Stimulant Tea close together. You are wide awake and jittery, and stress builds faster until it wears off.",短时间内喝了两杯菊苣饮或兴奋茶。你完全清醒却心神不宁，压力积累得更快，直到效果消退。
+Herbs_And_Fungi_SleepAid_StatName,Drowsy,昏昏欲睡
+Herbs_And_Fungi_SleepAid_StatDescription,"A cup of Sleep Tea still working in you. You grow sleepy faster and stay calmer while it lasts, and it wears off over a few hours.",一杯睡眠茶仍在起作用。持续期间你更快犯困，也更平静，几个小时后逐渐消退。
+Herbs_And_Fungi_SleepAid_Status_Drowsy_Name,Drowsy,昏昏欲睡
+Herbs_And_Fungi_SleepAid_Status_Drowsy_Description,Sleep Tea is making you drowsy and calm. Sleep comes sooner until it wears off.,睡眠茶让你昏昏欲睡、心情平静。在效力消退前，你会更快入睡。
 Herbs_And_Fungi_GoosefootPurge_StatName,Goosefoot Purge,藜草驱虫
 Herbs_And_Fungi_GoosefootPurge_StatDescription,"Goosefoot greens still working in your gut. Gut parasites are slowly driven out while it lasts, and it wears off over the next day.",藜草叶仍在你的肠胃里起作用。持续期间会慢慢驱除肠道寄生虫，大约一天内逐渐消退。
 Herbs_And_Fungi_GoosefootPurge_Status_Mild_Name,Goosefoot Purge,藜草驱虫
@@ -4233,7 +4237,7 @@ herbsfungielderflower_UsageDurability_OnFull,The elderflowers have dried perfect
 herbsfungielderflower_Eat,Eat,吃
 herbsfungielderflower_Eat_Desc,Eat the fresh elderflowers. Sweet-scented and mildly nutritious.,吃新鲜的接骨木花。香气甜美，略有营养。
 herbsfungielderflowerdried_CardName,Dried Elderflowers,干接骨木花
-herbsfungielderflowerdried_CardDescription,"Dried elderflower heads, sweet and faintly musky. Steep in hot water to brew an elderflower cordial.",晒干的接骨木花序，甜香中带一丝麝香。泡进热水里可以冲成接骨木花露饮。
+herbsfungielderflowerdried_CardDescription,"Dried elderflower heads, sweet and faintly musky. Steep in hot water to brew an elderflower cordial. To brew it, drag it onto a bowl of hot water, or the water onto it: it does not dissolve by sitting in the bowl.",晒干的接骨木花序，甜香中带一丝麝香。泡进热水里可以冲成接骨木花露饮。要冲泡，把它拖到一碗热水上，或把热水拖到它上面：仅放在碗里不会自行溶解。
 herbsfungielderflowerdried_SpoilageTime_StatName,Spoilage,腐败
 herbsfungielderflowerdried_SpoilageTime_OnFull,The dried elderflowers have crumbled away.,干接骨木花已碎成粉末。
 herbsfungielderflowerdried_MixTea,Mix into Hot Water,混入热水

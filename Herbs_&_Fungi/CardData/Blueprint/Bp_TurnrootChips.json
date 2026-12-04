@@ -8,7 +8,7 @@
     "CardDescription": {
         "ParentObjectID": "herbs_fungi_bp_turnroot_chips",
         "LocalizationKey": "Herbs_And_Fungi_Bp_TurnrootChips_CardDescription",
-        "DefaultText": "Cut dried turnroot into chips so it can be ground into flour."
+        "DefaultText": "Cut dried turnroot into chips with a cutting tool so it can be ground into flour. The chips keep the turnroot's spoilage."
     },
     "CardType": 7,
     "UnlockConditionsDesc": {
@@ -61,8 +61,32 @@
                     },
                     "RequiredQuantity": 1,
                     "DontSpend": false,
+                    "AffectResultDurabilities": {
+                        "MaskValue": 1
+                    },
                     "RequiredCardWarpData": "4b6de524b0a09194ead5663e6ad04c1f",
                     "RequiredCardWarpType": 3
+                },
+                {
+                    "RequiredCard": {
+                        "m_FileID": 0,
+                        "m_PathID": 0
+                    },
+                    "RequiredTabGroup": {
+                        "m_FileID": 0,
+                        "m_PathID": 0
+                    },
+                    "RequiredQuantity": 1,
+                    "DontSpend": true,
+                    "EffectOnIngredient": {
+                        "ModType": 1,
+                        "UsageChange": {
+                            "x": -5.0,
+                            "y": -5.0
+                        }
+                    },
+                    "RequiredTabGroupWarpData": "GpTag_CuttingTool",
+                    "RequiredTabGroupWarpType": 3
                 }
             ],
             "StepActionTags": [],
@@ -73,7 +97,7 @@
             "StepActionTagsWarpType": 3
         }
     ],
-    "BuildingDaytimeCost": 1,
+    "BuildingDaytimeCost": 2,
     "DeconstructDaytimeCost": 0,
     "BlueprintResult": [
         {

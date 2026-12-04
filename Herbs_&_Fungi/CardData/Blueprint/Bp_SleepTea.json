@@ -8,7 +8,7 @@
     "CardDescription": {
         "ParentObjectID": "herbs_fungi_bp_sleep_tea",
         "LocalizationKey": "Herbs_And_Fungi_Bp_SleepTea_CardDescription",
-        "DefaultText": "Grind 2 reishi into a clay bowl to brew a soothing tea. Reduces stress."
+        "DefaultText": "Grind 2 reishi into a clay bowl to brew a soothing tea. Reduces stress and makes you drowsy."
     },
     "CardType": 7,
     "UnlockConditionsDesc": {

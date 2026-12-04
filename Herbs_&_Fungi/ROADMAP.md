@@ -1,102 +1,89 @@
 # Roadmap: Herbs and Fungi
-Version at time of writing: 1.14.24
-Date: 2026-12-01
-Audit score: 7/10 - PASS (0 crash-level CRITICAL, 0 design gaps, 0 broken loops; 15 mechanical/description-honesty contradictions, 1 drink design note, 7 warnings, all non-blocking. Holds at the 2026-12-01 82nd-pass re-audit of fungi/pickling/modwide: three new docs-honesty findings (MC14/MC15/MC16) plus W17 join a bucket already deducted, and W10/W11/PF2/A13 closed)
+Version at time of writing: 1.14.25
+Date: 2026-12-02
+Audit score: 5/10 - FAIL (1 CRITICAL: Oil Press build chain and Herb Pipe unbuildable at EA 0.70b; 1 Design Gap: Dried Death Cap unreachable yet advertised; 1 red repo gate: module_map ownership). No crash, no save corruption; the FAIL is driven by the EA 0.70b game-data transition plus one long-dormant dead recipe, and every fix is contained.
 
 ## Current State
 
 **Theme**: Foraging, farming, drying, pickling, oil-pressing and medicine for Card Survival: Fantasy Forest. A deep early-to-mid-game gathering-and-processing mod that rides entirely on the vanilla woods, groves, clearings and meadows and adds no map locations of its own.
 
-**Content**: 241 items / 133 blueprints / 80 structures / 64 liquids / 16 perks / 241 custom images / 11 GameStats / 16 flavour spices / 2 encounter guards. Organised into 15 content modules (forage, fungi, herbs, garden, cultivation, hemp, peanut, oilpress, pickling, kitchen, breads, drinks, medicine, storage, modwide). 1.14.23 added the Hemp Eggs sub-feature (four new CT0 cards + three GameSourceModify patches); 1.14.24 added the Ginger High Dose patch, true Ginger texts and the Camas Bulb's own picture (Banana Monk, Discord 2026-11-26).
+**Content**: 518 cards (259 items / 46 liquids / 80 structures / 133 blueprints) / 16 perks / 244 custom images / 11 GameStats / 16 flavour spices / 2 encounter guards. Organised into 15 content modules (forage, fungi, herbs, garden, cultivation, hemp, peanut, oilpress, pickling, kitchen, breads, drinks, medicine, storage, modwide). Recent cycles added Hemp Eggs (1.14.23), the Ginger High Dose patch and Camas Bulb art (1.14.24), the dried-goods spoilage fix, the cognition/sleep teas (Chicory Lift / Sleep Aid stats) and the honesty-and-balance fix batch (1.14.25).
 
-**Stability**: 7/10 PASS at v1.14.24. 0 crash-level CRITICAL, 0 design gaps, 0 broken gameplay loops, no save risk; Chinese parity clean 3238/3238, preflight (`-Deep -SkipBuild`) 0 CRITICAL / 0 WARNING. The 2026-11-29 re-runs of the herbs and breads modules (review queue rows 1741-1744) found the 1.14.24 Ginger High Dose patch and the Camas Bulb picture correct, and filed one new defect, MC13. The 2026-12-01 82nd-pass re-audits of the fungi, pickling and modwide modules (rows 1747-1752) confirmed W10/W11/PF2/A13 closed and filed three documentation-honesty findings (MC14/MC15/MC16) plus W17, none crash-level. The open findings are:
+**Stability**: 5/10 FAIL at v1.14.25, game version EA 0.70b. The large Dec-1/Dec-2 fix batch closed the entire prior mechanical/honesty cluster (MC1-MC9, MC11-MC16, W8/W12/W13/W16/W17, N7, DN1/DN2, MC10/MC13, PF2/W10/W11/A13), and nine of fifteen modules now read SOLID. But the EA 0.70b data switch (`59c78f2fa`) and the storage module's first full trace of the Drying-Tray recipe selection surfaced three new, worse problems:
 
-- **MC13** (herbs, plus five fungi/kitchen cards): seven dried cards (Dried Ginger, Yarrow Dried, Black Trumpet Dried, Shiitake Dried, Dried Truffle, Cut Dried Truffle, Fat-Coated Dried Truffle Slices) author their spoil action as `HasActionOnEmpty`/`OnEmpty`, keys `DurabilityStat` does not have, with `HasActionOnFull: false`, so they never spoil. Dried Ginger's 1.14.24 text "Keeps about five weeks" is false, and `HerbsAndFungi-GingerDose.Tests.ps1` enforces it.
+- **C1 (CRITICAL, oilpress + hemp)**: vanilla renamed the tool-tab-group `GpTag_SharpKnife` to `GpTag_SharpCuttingTool` at EA 0.70a. `Bp_OilPressLegs.json`, `Bp_PressBedFrame.json` and `Bp_HerbPipe.json` still require the dead name, so `WarpResolver` manufactures an empty stand-in group that no tool can satisfy. The Oil Press Legs and Press Bed Frame cannot be built, which blocks the whole Oil Press station chain (+12 pressing recipes) for any new player, and the Herb Pipe cannot be built either. Pure three-token rename to fix.
+- **DG1 (Design Gap, storage)**: `herbs_fungi_death_cap_dried` is unreachable (Death Cap has no own drying stat and the only tray recipe that would produce it never fires, MC-S1), yet README:39 and PLAYER_GUIDE:71 tell the player to make it. Advertised-but-unobtainable content; storage module verdict BROKEN.
+- **MC-S1 / MC-S2 (storage, mechanical)**: the 13 "Finish Drying" tray recipes use `ConditionsCard: 0` with a `{0.95, 1.0}` ratio checked against the tray's fixed Usage 100, so they never fire and the quality carry-over they model is lost (the 12 non-Death-Cap species still dry via their own OnFull); and the Botanical Field Guide's birch-place counts went stale when the 0.70b map update rewrote `DropInjections.json`.
+- **RG1 (red repo gate, drinks)**: the DN1/DN2 fix added `GameStat/HF_SleepAid.json`, which no module in `Modules.json` claims, so `python Development_Tools/ModuleMap/module_map.py check HerbsAndFungi` exits 1.
 
-- **MC4** (hemp): the Herb Pipe recipe consumes the player's metal spoon auger (`DontSpend: false`) instead of wearing it - a real tool loss, one-key data fix. Re-verified open at HEAD.
-- **MC6** (garden): the seven winter grow-bags' "Warmed by the fire" passive is gated on `tag_Fire` alone, so beside a lit fire out of winter they grow at 2x and an untended bag never dies - over-performs year-round and contradicts the README "untended dies" text.
-- **MC9** (storage): "Dry Meat Slowly" is a `CookingRecipe` with no terminal state, so it reapplies every tick and meat left in a Drying Tray is near-permanently preserved.
-- **MC1/MC2** (medicine): the Herbal Tincture is billed a "potent all-purpose remedy" but delivers no medicinal effect, and two blueprint descriptions (Healer's Moss Tincture, Herbal Salve) claim antiseptic/wound-healing functions their pain-relief-only products do not have.
-- **MC3** (fungi): fresh Lion's Mane "Chew" promises a weak immune boost its data never delivers (dried/ground forms do). The paired Dried Reishi "Eat" re-flag was adjudicated NOT a defect (generic "concentrated medicinal effect" text satisfied by its analgesic + Wellbeing).
-- **MC5** (hemp): the Hemp Field blueprint says "11 days" but matures in 30. Re-verified open at HEAD.
-- **MC7/MC8** (peanut): RoastedPeanuts help overstates shelf life (~a month vs 8 days) and omits the new Grinding Mill milling path (RoastedChestnut shares the omission).
-- **MC11** (breads): Camas Cake / Split Peas / Turnroot Chips now mill in the Rotary Quern, but their card help and README name only the Grinding Mill - a docs under-claim of the MC8 class.
-- **MC12** (forage): PLAYER_GUIDE marks several already-confirmed forage items as untested placeholders (W9-class doc drift).
-- **MC14** (pickling, NEW 2026-12-01): the 1.14.19 "a refused build no longer empties the vat's Brine" CHANGELOG line is stated as settled fact while its in-game row (T2.2214) is pending and filed under the wrong mod, and `Interop_Registry.md` R29 still reads "Open" - docs-honesty over-claim; the source fix is real and gate-pinned.
-- **MC15** (modwide, NEW 2026-12-01): README line 13's "500 cards (237 items, 50 liquids...)" is stale; the live CardType count is 518 (259 items, 46 liquids, 80 structures, 133 blueprints). Player-facing (the README is the Nexus description).
-- **MC16** (modwide, NEW 2026-12-01): README line 224's Smoke Kit row reads "4 each ... and fiber" but the perk grants 10 Fibers (player-facing under-claim).
+Carried smaller items: em-dash in player text (forage/fungi/peanut, fleet-rule E25), Trail Mix and Needle Bundle borrowed art (W14/W15), MC-H2 (the dried-card spoil fix made seven cards vanish vs five leaving Rotten Remains), W-REISHI (Dried Reishi text), plus housekeeping (MED3, PN4/PN5, FG1, stale tracker/Features.json notes).
 
-**MC10 (hemp) RESOLVED in 1.14.23** (and **W16 RESOLVED** in `b73aba601`, confirmed by the modwide re-run) (`1b4ba6812`): `HempFlower.json`'s `SpoilageTime.OnFull` now uses `ModType: 2`, so a spoiled fresh flower transforms to Rotten Remains like its eleven siblings instead of vanishing; gate `HerbsAndFungi-DestroyBesideTransform.Tests.ps1` (7/7). The hemp module's only ever Failed-CRITICAL is closed, and no module mod-report carries an open Failed-CRITICAL.
+**Open work**: none in the retrospective ledger. `Documentation/Retrospectives/INDEX.md` has one entry naming this mod, `sealablegates-portal-hardening-2026-07-02`, Graduated (closed). The LTS hardening plan `Documentation/Plans/HerbsAndFungi/MASTER_PLAN.md` schedules stability-only work; its Audit remediation section carries this pass's promoted fixes (C1, DG1, MC-S1, MC-S2, RG1, and the text/hygiene cluster) via `/audit-to-plan`.
 
-None of the open items is crash-level; every module remains PASS or SHIPS-WITH-CAVEATS. **A13 (reflection-signature coverage) stays CLOSED** - `reflect_guard.uncovered_sites: 0` (36 sites / 6 files pinned by `ReflectedNames.json`), modwide code-quality 10/10, A14 save-risk clean. The **drinks re-audit is SOLID**, reducing DN1 (Stimulant Tea) to a judgment note and not re-filing DN2 (Sleep Tea). The **J27/TruffleSalt preflight warning is no longer emitted** (preflight 0 WARNING at 1.14.24). Open warnings are art (W7 Wax Leather, W14 Trail Mix, W15 Needle Bundle), authoring (W8 ForagerSeasoning), tracking (W12 False Chanterelle notebook, W13 Features.json notebook gap, W17 Features.json Character Perks evidence stale-pending); plus a cosmetic minor FG1 (8 forage DurabilityStat stray keys) and N7, `ASSET_CREDITS.md` recording none of the generated pictures (widened by the breads re-run: 1.14.24's `HF_CamasBulb.png` shipped unrecorded).
-
-**Open work**: none in the retrospective ledger. `Documentation/Retrospectives/INDEX.md` has one entry naming this mod - `sealablegates-portal-hardening-2026-07-02`, status Graduated (closed). No open or pending-verification retro. The LTS hardening plan `Documentation/Plans/HerbsAndFungi/MASTER_PLAN.md` schedules stability-only work (rows 2.1/2.2/3.1/3.2/4.1 open; row 1.1 DONE), and its Audit remediation section carries the mechanical/honesty contradictions (MC1-MC9, MC11-MC16) as AF rows (AF10 BUILT in 1.14.23; MC14/MC15/MC16 promoted 2026-12-01).
-
-**Framework compliance**: Tier 2, current. Uses `ActionRouter` (PickleVatRoutePatch handlers), `SpawnService`, `TickEvents`, `ContentModPlugin` (`OnModAwake`/`RegisterPatches`), and declarative `EncounterGuards/*.json` (DeathCapWard). No deprecated patterns: no `DropCollectionGuardPatch`, no unfiltered hot-path prefixes, no `ModLoaderVerison`/`ModEditorVersion`, no manual perk/blueprint injection (all declarative; the Hemp Eggs feature is pure GameSourceModify + new-card JSON, no new C#). Every reflection path guards its nulls and warns once per cause, and every reflected member is pinned by the `ReflectedNames.json` signature manifest (A13 closed). Versions synced 1.14.24 across ModInfo.json / Plugin.cs / README.md; SimpCn.csv present, Chinese parity clean (3238/3238).
+**Framework compliance**: Tier 2, current. Uses `ActionRouter` (PickleVatRoutePatch handlers), `SpawnService`, `TickEvents`, `ContentModPlugin`, and declarative `EncounterGuards/*.json`. No deprecated patterns: no `DropCollectionGuardPatch`, no unfiltered hot-path prefixes, no `ModLoaderVerison`/`ModEditorVersion`, no manual perk/blueprint injection. Every reflection path guards its nulls and is pinned by `ReflectedNames.json` (A13). Versions synced 1.14.25 across ModInfo.json / Plugin.cs / README.md; SimpCn.csv present, Chinese parity clean. Note: one dormant reflection breadcrumb gap remains (W-CQ, `ForagersNotebookPatch.DisplayName`'s `CardName` read), and a `RequiredTabGroupWarpData` resolution gate is missing (would have caught C1).
 
 ---
 
-## Phase 0: Stabilize  *(audit score 7/10 < 8)*
+## Phase 0: Stabilize  *(audit score 5/10 FAIL)*
 
-> No CRITICAL, no broken loop, no save risk - but the 1.14.22 re-audit surfaced three real wrong-behaviour/balance defects and a description-honesty cluster, and the 2026-11-29 herbs re-run a fourth defect (MC13). Settle these before new content; none needs a playthrough to fix. (MC10 shipped fixed in 1.14.23.)
+> Fix before any new content lands. None needs a playthrough to fix; all are contained data/text edits plus a gate rewrite.
 
 | Item | Type | Priority | Complexity |
 |------|------|----------|------------|
-| MC13 - rename `HasActionOnEmpty`/`OnEmpty` to `HasActionOnFull`/`OnFull` on the `SpoilageTime` of `DriedGinger`, `YarrowDried`, `BlackTrumpetDried`, `ShiitakeDried`, `DriedTruffle`, `CutDriedTruffle` and `FatCoatedDriedTruffleSlices` (mirror `ChamomileDried.json`, with `_SpoilageTime_OnFull` rows in both CSVs), OR keep them immortal and restore "Keeps indefinitely" on Dried Ginger (owner call); in the same commit make `HerbsAndFungi-GingerDose.Tests.ps1` require an end action and add the two keys to `DurabilityStat-FieldNames.Tests.ps1`. Watch red first | Mechanical fix + gate | P0 | Medium |
-| MC4 - set `DontSpend: true` on `Bp_HerbPipe.json` `BlueprintStages[0].RequiredElements[1]` (the metal spoon auger) so crafting a pipe stops destroying the player's forged tool | Mechanical fix | P0 | Quick |
-| MC6 - add the winter `RequiredStatValues` gate (`20042dca062d34a4b8e2968f9dc11f9f`) to each of the 7 `WinterGrowBag*Growing.json` "Warmed by the fire" passives, OR document the year-round bonus and correct the README "untended dies / tend daily" text (owner call) | Balance fix / docs | P0 | Medium |
-| MC9 - add a `ReceivingRequiredDurabilityRanges` upper bound to the "Dry Meat Slowly" recipe so it stops re-firing once the meat caps "Dry", OR declare and document the indefinite preservation as intended | Balance fix / docs | P0 | Medium |
-| MC1/MC2/MC3/MC5/MC7/MC8/MC11/MC12/MC14/MC15/MC16 - one text/docs-honesty pass: align each card/blueprint description, the breads quern-milling help (MC11), the forage PLAYER_GUIDE disclaimer (MC12), README line 13's card count (MC15 -> 518) and line 224's Smoke Kit fiber (MC16 -> 10), and the 1.14.19 brine CHANGELOG caveat + the T2.2214 tracker `mod` field + Interop_Registry R29 (MC14) to the real effect/data (JSON `DefaultText` + SimpEn/SimpCn rows), or add the missing effect stat where that is the intent. Watch red on the mismatched text first | Description/docs honesty | P0 | Medium |
-| W12 - add `"herbs_fungi_false_chanterelle"` to `ForagersNotebookPatch.SpeciesUids` so the Notebook logs the look-alike | Mechanical fix | P0 | Quick |
-| MC10 - DONE 1.14.23 (`1b4ba6812`): `HempFlower.json` `SpoilageTime.OnFull` `ModType: 3 -> 2`; a spoiled fresh Hemp Flower now leaves Rotten Remains. Gate `HerbsAndFungi-DestroyBesideTransform.Tests.ps1` | Mechanical fix | DONE | - |
+| C1 - change `"GpTag_SharpKnife"` to `"GpTag_SharpCuttingTool"` in `Bp_OilPressLegs.json`, `Bp_PressBedFrame.json` and `Bp_HerbPipe.json` (pure rename, no save risk), then confirm in-game the tool slot fills (R-C1). Add a preflight rule resolving every `RequiredTabGroupWarpData` against the current `CardTabGroup` export | CRITICAL fix + gate | P0 | Quick (fix) + Medium (gate) |
+| DG1 / MC-S1 - give Death Cap an active drying `UsageDurability.OnFull -> herbs_fungi_death_cap_dried` and set `ConditionsCard: 1` + an absolute `UsageRange` on all 13 "Finish Drying" recipes in `DryingTray.json` (the MC9 `{0, 23.9}` fix is the shape), OR delete the 13 dead recipes and retire the Dried Death Cap claim from README:39 / PLAYER_GUIDE:71. Rewrite `HerbsAndFungi-DryingTrayRecipeOrder.Tests.ps1` to assert a recipe can fire. Watch red first | Design Gap + mechanical fix + gate | P0 | Medium |
+| RG1 - add `"GameStat/HF_SleepAid.json"` to the `drinks` paths in `HerbsAndFungi/Modules.json`; confirm `module_map.py check HerbsAndFungi` exits 0 | Repo-integrity fix | P0 | Quick |
+| MC-S2 - regenerate the Botanical Field Guide's Places / Herbs / Fruit location prose from the current `DropInjections.json` (0.70b birch=7, plus the new alpine tiles and the Sacred Glade truffle dig); consider a place-count gate paired with the ForageSeasons gate | Docs honesty + gate | P0 | Medium |
+| W-EM - replace every literal U+2014 em-dash in the named forage/fungi/peanut player text (JSON `DefaultText` + both CSVs), then `python Development_Tools/Count-EmDashes.py ratchet` | Fleet-rule hygiene | P0 | Quick |
 
 ---
 
 ## Phase 1: Foundation
 
-> Table-stakes maintenance. All satisfied; the one standing gate task is the drying-tray filter check.
+> Table-stakes maintenance. Most satisfied; the open items are tracking/consistency and the standing gate tasks.
 
 | Item | Type | Status | Complexity |
 |------|------|--------|------------|
-| Versions synced across ModInfo/Plugin.cs/README (1.14.24) | Version hygiene | DONE | - |
+| Versions synced across ModInfo/Plugin.cs/README (1.14.25) | Version hygiene | DONE | - |
 | Framework Tier 2 adoption (ActionRouter/SpawnService/TickEvents/EncounterGuards) | Framework | DONE | - |
-| Chinese localization (SimpCn.csv, parity 3238/3238) | Localization | DONE | - |
-| bin/Release in sync (BinSync 0 missing/0 stale/0 orphaned; structures 80/80 byte-identical) | Build hygiene | DONE | - |
-| A13 - all six patcher files' reflection sites pinned in the signature gate (`ReflectedNames.json`, 36 sites / 0 uncovered) | Gate hygiene | DONE | - |
-| W16 - `Features.json` Hemp Eggs `evidence` sentence names tracker row `T2.2236` (`b73aba601`, confirmed by the modwide re-run `2db527209`) | Docs honesty | DONE | - |
-| W13 - give the Forager's Notebook and Botanical Field Guide a `Features.json` group each (UNBOUND feature-evidence gap) | Gate hygiene | Open | Quick |
-| W17 - rewrite the `Features.json` Character Perks group `evidence` so T2.189/T4.41 read PASS (both confirmed), and reconsider confidence MEDIUM -> HIGH | Docs honesty | Open | Quick |
-| R3 - turn the Drying-Tray help-vs-filter question into a standing offline gate (MASTER_PLAN row 2.2) replaying `CardFilter.SupportsCard` OR-semantics against frostleaf/cut fireroot/appleweed's real tags | Gate hygiene | Open (scheduled, MASTER_PLAN 2.2) | Medium |
+| Chinese localization (SimpCn.csv, parity clean) | Localization | DONE | - |
+| A13 - reflection sites pinned in the signature gate (`ReflectedNames.json`) | Gate hygiene | DONE | - |
+| EA 0.70b data switch verified clean for non-tool-group content (builds 0/0, GUIDs resolve, new-map forage locations resolve) | Game-version | DONE | - |
+| MC14 residual - correct the `fw_brine_vat_build_refusal_keeps_brine` (T2.2214) tracker row's `mod` field to `HerbsAndFungi` | Docs honesty | Open | Quick |
+| W-DRK / W-PNF - name T2.2301/T2.2302 in the drinks pending section; fix the `Features.json` peanut evidence (30-day/2-4 pods) and the phantom T2.294 citation | Docs honesty | Open | Quick |
+| W-E23 - update the stale SimpCn col-2 anchor for `Herbs_And_Fungi_Chestnut_CardHelpSection` | Data hygiene | Open | Quick |
+| W-CQ - add a warn-once breadcrumb to `ForagersNotebookPatch.DisplayName`'s `CardName` read and add its five reflected members to the ReflectedNames manifest | Gate hygiene | Open | Quick |
+| R3 - turn the Drying-Tray help-vs-filter question into a standing offline gate (MASTER_PLAN row 2.2) | Gate hygiene | Open (scheduled) | Medium |
 
 ---
 
 ## Phase 2: Core Expansion
 
-> The mod is content-complete for its stated scope. These are the natural depth options the audit implies, not scheduled content work; the feature-shaped ones are parked in the MASTER_PLAN Considered table (C1-C8).
+> The mod is content-complete for its stated scope. These are the natural depth options the audit implies; the feature-shaped ones are parked in the MASTER_PLAN Considered table.
 
-### Medicinal / stimulant / sleep tea effects pass (DN1, MC1, MC3)
-**What**: the tea TEXT is honest, but three teas are thin. Stimulant Tea is strictly dominated by the simpler ChamomileTea and its name promises an alertness no stat delivers (DN1); the Herbal Tincture is billed an all-purpose remedy but delivers nothing medicinal (MC1); fresh Lion's Mane Chew promises an immune boost it omits (MC3). One small cognition/energy effect stat (a `Wakefulness`/`Energy` modifier or a short caffeine-style effect) would back Stimulant, Lion's Mane and Ginseng teas at once and give the Herbal Tincture a real all-purpose payoff; the alternative for the dominated recipes is to retire them.
-**Why**: turns dead-weight and dishonest-by-omission teas into a felt benefit that matches the name.
-**Requires**: none (new effect stat + StatModifications).
+### Finish the toxic-mushroom arc (DG1 follow-on)
+**What**: if DG1 is resolved by wiring rather than retiring, the Dried Death Cap + Taste-a-Sliver + Toxin Tolerance step completes a toxic-mushroom arc the mod already gestures at (Death Cap Ward deterrent + raw-cap lethality R9).
+**Why**: turns an advertised-but-broken feature into the mod's deepest content thread.
+**Requires**: DG1/MC-S1 fix (Phase 0).
+**Complexity**: Medium
+
+### Extend the cognition/energy-tea stats to Lion's Mane and Ginseng teas
+**What**: the mod now ships two cognition stats (`herbs_fungi_stat_chicory_lift`, `herbs_fungi_stat_sleep_aid`). Lion's Mane and Ginseng teas still gesture at focus/vitality but touch neither. A small reused write makes the whole tea line a coherent alertness/rest spectrum.
+**Why**: completes a subsystem now half-built (DN1/DN2).
+**Requires**: none.
 **Complexity**: Medium
 
 ### CMC-injected H&F forage biome review
-**What**: Community Mod Chest injects H&F's own forage cards into every outside-village node it owns (24 entries in the Foraging Forest alone). Review the injected entries for off-biome or redundant placements with the biome-fit lens the CMC outside-village survey used.
-**Why**: H&F content rides on CMC's injection, so forage-distribution fit is this mod's design call; it has not been examined.
+**What**: Community Mod Chest injects H&F forage cards into every outside-village node it owns; the 0.70b new-map expansion also widened where H&F's own forage appears. Review both for off-biome or redundant placements.
+**Why**: forage distribution is H&F's design call; unexamined.
 **Requires**: none (data review).
 **Complexity**: Medium
 
-### Hemp-burning smoke subsystem (the old C1 build option)
-**What**: a board-scoped smoke-% stat that accrues indoors and turns harmful past a threshold, plus an encounter-guard-style outdoor sneak-attack suppressor. The advertised-but-absent mechanics were already stripped and the card states its real Morale/Altered-Mindstate effect, so this is a purely optional deepening of the recreational-hemp theme.
-**Why**: completes a theme the mod only gestures at today.
-**Requires**: none (new C#/JSON).
-**Complexity**: Complex (bounded)
-
-### Richer Botanical Field Guide "Read" journal (the old D2 polish)
-**What**: D2 shipped as five `AlwaysShow` Read pages. A richer presentation (a `StartDialog` journal, or reusing `ForagersNotebookPatch`'s description-rewrite machinery for a formatted page) would read better.
-**Why**: pure polish on a resolved feature.
+### Hemp-burning smoke subsystem (Considered C5)
+**What**: a board-scoped smoke-% stat plus an outdoor sneak-attack suppressor, deepening the recreational-hemp theme beyond its current Morale/Altered-Mindstate effect.
+**Why**: completes a theme the mod only gestures at.
 **Requires**: none.
-**Complexity**: Medium
+**Complexity**: Complex (bounded)
 
 ---
 
@@ -104,57 +91,38 @@ None of the open items is crash-level; every module remains PASS or SHIPS-WITH-C
 
 > Cross-mod hooks (most already wired) and content for experienced players.
 
-### Advanced Copper Tools - oil fuel (wired; verify)
-**What**: every H&F pressed oil (incl. Hemp Seed Oil) fuels ACT's Metal Lantern, Copper Brazier and Copper Oil Flask via `tag_Oil`. Already shipped; the in-game refuel is tracker R2.
-**Why**: a natural producer/consumer link already in place; only needs a human to confirm in-game.
-**Requires**: ACT installed.
-**Complexity**: Quick (verification only)
+### Advanced Copper Tools - oil fuel (wired; blocked by C1 until fixed)
+**What**: every H&F pressed oil fuels ACT's Metal Lantern, Copper Brazier and Copper Oil Flask via `tag_Oil`. Note the Oil Press chain itself is unbuildable at 0.70b until C1 is fixed, so a new player cannot reach these oils through the press.
+**Why**: a producer/consumer link already in place; R2 confirms the refuel in-game.
+**Requires**: ACT installed; C1 fixed.
+**Complexity**: Quick (verification only, after C1)
 
-### Water Driven Infrastructure - the Grinding Mill (wired; verify, R6)
-**What**: the 1.14.22 Rotary Quern feature made Oats, Roasted Peanuts, Split Peas, Turnroot Chips and Roasted Chestnut `tag_Millable`, so WDI's Grinding Mill (and the vanilla Quern) can grind them. A vanilla mortar/grinding-tool fallback keeps every chain whole without WDI.
-**Why**: a producer/consumer link already wired; R6 confirms the quern `InventoryFilter` tag actually admits the millable cards (undecidable offline).
+### Water Driven Infrastructure - the Grinding Mill (wired; R6 confirmed)
+**What**: Oats, Roasted Peanuts, Split Peas, Turnroot Chips and Roasted Chestnut are `tag_Millable`; WDI's Grinding Mill and the vanilla Quern grind them (T2.2233 confirmed).
 **Requires**: WDI or a vanilla Quern.
 **Complexity**: Quick (verification only)
 
-### Sirus23 companion care (wired)
-**What**: Herbal Salve takes Sirus23 Lanolin via `TagGroups.json` `GpTag_HnF_SalveBase`; the companion Treat Wounds duty accepts H&F remedies.
-**Why**: already wired; a depth option is widening which remedies the companion accepts.
-**Requires**: Sirus23 installed.
-**Complexity**: Medium
-
-### Community Mod Chest Academy Herbalism (wired)
-**What**: the Academy Herbalism course identifies Unknown Chanterelles, bridged by `AcademyHerbalismBridgePatch` through `CardUtil.IsPerkHeld`.
-**Why**: already wired correctly for an in-run-granted perk.
-**Requires**: CMC installed.
-**Complexity**: Quick (verification only)
-
-### Vanilla hen keeping - Hemp Eggs (shipped 1.14.23)
-**What**: hens fed Hemp Seeds (+25) or Hemp Seed Cake (+35) build a Hemp Diet that at 50+ lays a richer Hemp Egg in place of a Chicken Egg; the egg boils, roasts and hatches. Already shipped and harness-walked (T2.2237); the human-play aspects (boil in real water, full hatch, a Partner eating a cooked egg, Chinese text on screen) are tracked by R10 / T2.2236.
-**Why**: a self-contained cross-feature link to the vanilla hen that only needs a human to confirm the four unplayed aspects.
-**Requires**: vanilla hens; no partner mod.
+### Sirus23 companion care / CMC Academy Herbalism / vanilla hen Hemp Eggs (wired)
+**What**: Herbal Salve takes Sirus23 Lanolin; the Academy Herbalism course identifies Unknown Chanterelles (`AcademyHerbalismBridgePatch`); hens on a Hemp Diet lay Hemp Eggs. All wired; the Hemp Egg human-play aspects are tracked by R10/T2.2236.
+**Requires**: the respective mod / vanilla hens.
 **Complexity**: Quick (verification only)
 
 ---
 
 ## Phase 4: Polish
 
-> Art, authoring and text that make the mod feel finished. These are the open warnings and carried minors.
+> Art, authoring and text that make the mod feel finished.
 
 | Item | What | Complexity |
 |------|------|------------|
-| W8 - ForagerSeasoning flavour blend | `Spice_ForagerSeasoning.json` repeats one flavour pair 3x at `Subtle`; collapse to 2 entries at the intended intensity, or confirm the diluted blend is deliberate and drop the duplicates (Considered C4) | Quick |
-| W10 - pickle-vat liquid capacity | DONE 2026-11-30 (`bf8599d16`): all 16 Sealed/Ready vats now declare `SpillsInventoryOnDestroy: true` (liquid transfer is live in source). Open residue: confirm in-game how brine above 500 settles at the 600->500 stage | DONE |
-| W11 - truffle stat icons | DONE 2026-11-30 (`4d397349b`): `CutDriedTruffle.json` and `FatCoatedDriedTruffleSlices.json` now point `OverrideIconWarpData` at the real vanilla sprite `Fat`; the H&F inert pins were removed from `Sprite-NameResolves.Tests.ps1` | DONE |
-| MC8 - RoastedPeanuts / RoastedChestnut milling help | add "(or a Grinding Mill)" to both cards' Grind help line + CSV, matching Oats/SplitPeas/TurnrootChips | Quick |
-| PF2 - perk WarpData-pair consistency | DONE 2026-11-30 (`4d397349b`): all 16 perks now write both the Added and Equipped card-list warp pairs (WarpType 3); `HerbsAndFungi-BalancePass.Tests.ps1` check PF2 enforces it | DONE |
-| MED3 - MandrakeRoot dead FlavourTags | remove the unused `FlavourTags` block from `MandrakeRoot.json` (nothing reads it) | Quick |
-| W7 - Wax Leather Dressing art | `WaxLeatherDressing.json` draws `HF_HerbalSalve` (green medicinal-salve art). Generate a dedicated pale-wax icon via `/create-image`, or record the reuse as intentional in the `.art` sidecar (Considered C3) | Medium (owner-gated, needs credits) |
-| W14 - Trail Mix art | `TrailMix.json`/`Bp_TrailMix.json` draw `RoastedPeanuts`, so Trail Mix looks identical to plain roasted peanuts; ship a distinct sprite depicting the dried berries | Medium (owner-gated, needs credits) |
-| W15 - Needle Bundle art | `NeedleBundle.json`/`Bp_NeedleBundle.json` draw `HF_GruitBundle`, so Needle Bundle is identical to Gruit Bundle; ship a distinct pine-needle-bundle sprite via `/create-image` (Considered C3 class) | Medium (owner-gated, needs credits) |
-| N6 - staged-stew mix art | Mushroom and Leek Mix / Carrot and Ginger Mix borrow Leek/Carrot pictures by design; ship distinct sprites to finish the stew feature visually | Medium |
-| PN5 / N7 - housekeeping | update the 3 stale peanut `.art` sidecar review notes (verdicts.json already approves them); record the OpenArt-generated pictures in `ASSET_CREDITS.md` (its own rule requires it before publishing; 1.14.24's `HF_CamasBulb.png`, `HF_Ful`, `HF_CamasCake`, `HF_BarkMeal` and the rest are absent) or reword that rule | Quick |
-| FG1 - forage DurabilityStat stray keys | strip four no-op keys (`MinValue`, `RateMultiplier`, a duplicated `ParentObjectID`/`LocalizationKey`) from 8 forage DurabilityStat blocks; cosmetic, the stats are active and correct | Quick |
-| R4 - new art review | route `HF_ForagersNotebook.png` and any new Wax Leather / Trail Mix / Needle Bundle icons through `/review-art` and an in-game look | Quick |
+| W14 - Trail Mix art | `TrailMix.json`/`Bp_TrailMix.json` draw `RoastedPeanuts`; ship a distinct sprite depicting the dried berries | Medium (owner-gated, credits) |
+| W15 - Needle Bundle art | `NeedleBundle.json`/`Bp_NeedleBundle.json` draw `HF_GruitBundle`; ship a distinct pine-needle-bundle sprite | Medium (owner-gated, credits) |
+| W7 / N6 - art review | the new Wax Leather Dressing icon (T2.2307) and the new stew-mix sprites are shipped; route through `/review-art` + an in-game look | Quick |
+| MC-H2 - dried-card spoil outcome | unify the 7 dried cards on Transform-to-RottenRemains (copy `ChamomileDried`), or keep the clean vanish and record it (owner call) | Quick |
+| W-REISHI - Dried Reishi text | add `herbs_fungi_stat_herbal_tonic` to its Eat for consistency with fresh/ground, or leave the generic text (owner call) | Quick |
+| MED3 - MandrakeRoot dead FlavourTags | remove the unused `FlavourTags` block (nothing reads it) | Quick |
+| PN4 / PN5 - peanut housekeeping | the redundant duplicate Grind CI (precedented, optional); update the 3 stale `.art` sidecar review notes | Quick |
+| FG1 - forage DurabilityStat stray keys | strip four no-op keys from 8 forage blocks; cosmetic, stats work | Quick |
 
 ---
 
@@ -162,12 +130,12 @@ None of the open items is crash-level; every module remains PASS or SHIPS-WITH-C
 
 > Where this mod should be at v1.15.0 / v2.0.
 
-Herbs and Fungi is the fleet's gold-standard DATA mod and is content-complete for its stated scope: a self-contained forage-grow-process-medicine loop that never touches the map. Its natural endpoint is "finished and maintained": every card has its own art, every player-facing number is tuned (not placeholder), every "medicinal" drink delivers a felt effect that matches its text, every recipe cost and shelf-life claim matches the data (MC7 and MC13 are the live shelf-life drifts), and every cross-mod producer/consumer link (ACT oils, WDI milling, Sirus23 remedies, CMC Academy, the Partner diet, the new vanilla-hen Hemp Eggs) is confirmed in a running game. The 1.14.22 re-audit's description-honesty cluster (MC1-MC8) is the clearest signal of what "finished" still needs: a single honesty pass that makes every card's text, effect and number agree. The one addition that becomes natural at a larger scale, and is not justified by today's scope, is the hemp-burning smoke subsystem - it would turn recreational hemp from a flavour item into a small managed-hazard mechanic with an outdoor stealth payoff.
+Herbs and Fungi is the fleet's gold-standard DATA mod and is content-complete for its stated scope: a self-contained forage-grow-process-medicine loop that never touches the map. Its natural endpoint is "finished and maintained": every advertised feature actually reachable, every player-facing number tuned, every cross-mod link confirmed in a running game, and every game-version transition caught by a gate rather than by a player report. The 0.70b transition is the clearest lesson of what "maintained" still needs: a standing `RequiredTabGroupWarpData` resolution check (C1), a Drying-Tray recipe-can-fire gate (MC-S1), and a Field-Guide place-count gate (MC-S2) would have caught all three of this pass's new defects before a player did. The one addition that becomes natural at a larger scale is the hemp-burning smoke subsystem - it would turn recreational hemp from a flavour item into a small managed-hazard mechanic with an outdoor stealth payoff.
 
 **Potential major additions** (not yet justified - revisit after Phase 2):
-- A medicinal-effect subsystem for the teas (cognition/energy/sleep effect stats) - backs the dominated and dishonest-by-omission teas (DN1/MC1/MC3) with a real felt benefit and retires the dominated recipe.
-- Hemp-burning smoke-and-stealth subsystem - deepens the recreational-hemp theme the mod only gestures at, using the framework's board-scoped effect-stat and encounter-guard patterns.
-- A tuning pass on all placeholder forage/yield/shelf-life numbers (the mod's own text marks many as untuned; MC5/MC7 are two concrete drifts) - turns scattered data/doc drift into a single sourced table.
+- A finished toxic-mushroom arc (Dried Death Cap tolerance step wired, DG1) - completes the mod's deepest content thread.
+- A full cognition/energy/sleep tea spectrum built on the new Chicory Lift / Sleep Aid stats.
+- A standing set of game-version contract gates (tool-tab-group names, recipe firability, Field-Guide counts) so the next EA update cannot silently break content.
 
 Any of these worth building belongs in the mod's plan under `Documentation/Plans/HerbsAndFungi/` (or its Considered table, with the reason, if it is not); never create a stub under `Documentation/Ideas/`, which keeps no backlog since 2026-10-01.
 
@@ -178,7 +146,7 @@ Any of these worth building belongs in the mod's plan under `Documentation/Plans
 | Trigger | Action |
 |---------|--------|
 | After any new content phase | Run `/audit-mod HerbsAndFungi` (or the per-module runs) and update this roadmap |
-| Game version update | Run `/update-mod-version`, refresh `lib/Assembly-CSharp.dll`, check CLAUDE.md for EA version notes, re-run `/diagnose-log` |
+| Game version update | Run `/update-mod-version`, refresh `lib/Assembly-CSharp.dll`, re-resolve every `RequiredTabGroupWarpData`/tag/sprite/audio name against the new export, re-run `/diagnose-log` |
 | After fixing a warning | Re-run the watched gate and `/consolidate-audit HerbsAndFungi` |
 | Before a Nexus release | `/export-to-repo HerbsAndFungi`, then `Development_Tools/Check-KnownReds.py check` for the pushed commit |
 

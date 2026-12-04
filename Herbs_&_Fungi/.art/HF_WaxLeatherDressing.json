@@ -1,0 +1,29 @@
+{
+  "target": "HF_WaxLeatherDressing.png",
+  "sourceCards": [
+    "WaxLeatherDressing"
+  ],
+  "kind": "bowl_item",
+  "subject": "a shallow clay bowl of pale yellow beeswax-and-linseed paste, nothing else (no leaves, no herbs, no green)",
+  "method": "HF_PeanutButter.png (vanilla Bowl_Clay_Water via liquid_bowl.make_bowl, smooth 16, flatten 0.6, on the H&F bowl-item box) with its paste pixels (saturation >= 0.18, the bowl is grey stoneware) retinted to #e8d48a keeping each pixel's lightness relative to the paste median; no generation, no credits",
+  "why_not_generated": "/create-image step 1: a smooth spread or paste is shown in vanilla's grey clay bowl recoloured, never generated (owner 2026-10-21 on Peanut Butter). make_bowl itself could not be rerun: the EA 0.70b export of Bowl_Clay_Water is a different 597x492 drawing whose surface flood fill leaks over the whole bowl, so the 0.68b bowl was taken from HF_PeanutButter.png",
+  "colour": "#e8d48a",
+  "looks": "pale beeswax yellow",
+  "processed": {
+    "size": [
+      512,
+      768
+    ],
+    "transparent_pct": 76.8,
+    "subject_box": [
+      41,
+      346,
+      471,
+      631
+    ],
+    "bytes": 33288,
+    "sha256": "2411eb30aa7261301c223d03a4e84d81c87cdbb9c5700b2247e65fe63c2b9602"
+  },
+  "generated": "2026-12-02",
+  "review": "H&F MASTER_PLAN P10-7, owner call D7 'new icon' (2026-12-02); replaces the borrowed HF_HerbalSalve; awaits owner gallery review"
+}

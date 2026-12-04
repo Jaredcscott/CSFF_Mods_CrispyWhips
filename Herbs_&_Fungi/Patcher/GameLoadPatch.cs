@@ -132,7 +132,7 @@ namespace Herbs_And_Fungi.Patcher
         }
 
         /// <summary>
-        /// The 51 vanilla oak and alder Forage locations (EA 0.68b) that get the "Dig for Truffles" action:
+        /// The 52 vanilla oak and alder Forage locations (EA 0.70b) that get the "Dig for Truffles" action:
         /// the same UIDs, in the same order, as the oak/alder rule of DropInjections.json (plan feature 29;
         /// Documentation/Research/HerbsAndFungi/forage_injection.md section 2.9, rule 5).
         /// HerbsAndFungi-ForageSeasons.Tests.ps1 fails if the two lists drift. Exact UIDs, never a
@@ -157,6 +157,7 @@ namespace Herbs_And_Fungi.Patcher
             "6f1df28efe418cd4caeb66c8228583f1", "392726f7792a24849b9f3af9148c0871", "5428355fcca1b464e9dfad18d69bf4f6",
             "e2fe83127f87959488d0bc35d65760a4", "30a11e1f41c65774fbdb291aadd64ccf", "b32c74532ed8c634d991a6028bb435e2",
             "5aba809c3bd15904d80260034b976c24", "7eb4ea3c101f2824686e53241133d0cc", "d64538c6aa0ac014e83221fda09ea8eb",
+            "b5fa47067b46da44da57c393a4327099", // ClearingOak_SacredGlade (EA 0.69+)
         };
 
         /// <summary>

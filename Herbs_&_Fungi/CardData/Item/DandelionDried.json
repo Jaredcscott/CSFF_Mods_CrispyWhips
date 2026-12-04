@@ -9,7 +9,7 @@
     "CardDescription": {
         "ParentObjectID": "herbs_fungi_dandelion_dried",
         "LocalizationKey": "herbsfungidandeliondried_CardDescription",
-        "DefaultText": "Dried dandelion flowers. Can be eaten directly or steeped in hot water for a mild herbal tea."
+        "DefaultText": "Dried dandelion flowers. Can be eaten directly or steeped in hot water for a mild herbal tea. To brew it, drag it onto a bowl of hot water, or the water onto it: it does not dissolve by sitting in the bowl."
     },
     "CardType": 0,
     "CardTagsWarpData": [

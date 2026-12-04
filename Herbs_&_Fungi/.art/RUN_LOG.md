@@ -180,3 +180,6 @@
 | 2026-10-22 | TurnrootChips (new: borrowed vanilla Turnroot_Fresh) | nano-banana-2 image2image | 1K | 20 | ZlYE1az7ChFM2RtKyBwr | OK |
 | 2026-11-13 | HF_ForagersNotebook (stand-in replacement, was HF_BotanicalFieldGuide; refs: vanilla Parchment (style), vanilla Journal (style)) | nano-banana-2 image2image | 1K | 20 | KiK14EGFWZNX0kmOSKVI | OK |
 | 2026-11-26 | HF_CamasBulb (new: Camas Bulb borrowed vanilla WildGarlic_Item, Banana Monk report; refs: vanilla Turnroot_Fresh (style), vanilla Cattail_Roots (style); enclosed paper pockets keyed by hand) | nano-banana-2 image2image | 1K | 20 | sVC6NhoUiVCl2KXFbOu0 | OK |
+| 2026-12-02 | HF_WaxLeatherDressing (new: Wax Leather Dressing borrowed HF_HerbalSalve, P10-7 owner D7; bowl-item recolour of HF_PeanutButter to #e8d48a) | bowl recolour | - | 0 | - | OK |
+| 2026-12-02 | HF_StewMixMushroom (new: Mushroom and Leek Mix borrowed HF_Leek, P10-10 owner D9; refs: vanilla ForestCaps_Item (style), vanilla Turnroot_Fresh (style)) | nano-banana-2 image2image | 1K | 20 | g0ZuEB7uXdwRhPII4O5P | OK |
+| 2026-12-02 | HF_StewMixRoot (new: Carrot and Ginger Mix borrowed HF_Carrot, P10-10 owner D9; refs: vanilla Fireroot_Item (style), vanilla Turnroot_Fresh (style); enclosed paper pockets keyed by hand) | nano-banana-2 image2image | 1K | 20 | DtJAlLQeoVVOlZbXGkEl | OK |

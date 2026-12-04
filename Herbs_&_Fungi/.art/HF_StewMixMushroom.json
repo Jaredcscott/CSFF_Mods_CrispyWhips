@@ -1,0 +1,53 @@
+{
+  "target": "HF_StewMixMushroom.png",
+  "sourceCard": "CardData/Item/StewMixMushroom.json",
+  "subject": "a raw heap of chopped mushroom and leek, drawn bare (no bowl or plate)",
+  "model": "nano-banana-2",
+  "mode": "image2image",
+  "projectId": "RoH182lqmIleNXyuW1Rb",
+  "folderId": null,
+  "params": {
+    "imageCount": 1,
+    "aspectRatio": "2:3",
+    "resolution": "1K",
+    "autoEnhancePrompt": false,
+    "visualReferences": [
+      "vanilla ForestCaps_Item (style) qvkp0ehg23gneSGCgPGq",
+      "vanilla Turnroot_Fresh (style) TXRpFzqq9IIQETeqJs5N"
+    ]
+  },
+  "prompt": "Use the attached reference images for one purpose only.\nReference images 1 and 2 are style references only: match their bold dark ink outline, flat posterized colour fills in a few tonal steps, small ink hatch marks, darker muted naturalistic palette; do not copy their subject or composition.\nDraw a game item illustration of a small loose raw heap of freshly chopped mushroom and leek, drawn bare with nothing under it: thick slices of a pale tan-brown forest mushroom showing their cream-white flesh and dark brown gills, mixed with rounds of sliced leek showing pale white and light green concentric rings, plus a few short pieces of darker green leek leaf, all piled together in one low uneven mound. Raw and uncooked, no broth, no steam. Single subject, slight three-quarter angle, light from the upper left, a continuous dark ink outline around the whole heap, the subject large and centred low with a white margin on every side, never touching an edge, isolated on a solid flat pure white background (#FFFFFF) that fills every edge of the frame, no ground shadow, no cast shadow, no scenery, no surface. No text, no watermark, no signature, no border, no frame.\nAvoid: footprints, tracks, prints in the ground, photo, photorealistic, 3D render, watercolor wash, soft gradients, anime, pixel art, neon colours, lens flare, cropped, blurry, text, watermark, signature, logo, border, frame, scenery behind the subject, grey background, off-white background, checkerboard, transparency grid, bowl, plate, pot, cutting board, knife, cloth, basket, whole uncut mushroom, whole uncut leek, red fly agaric cap, white spots, cooked stew, broth, steam.",
+  "historyId": "g0ZuEB7uXdwRhPII4O5P",
+  "resource_url": "https://cdn.openart.ai/openart-ai/production/2026-12/create-image/XbhdRvvhTk0K7JCPQP3H/image_1796204415246_09e96cca_1796204415378_fc1fce70.png",
+  "credits": 20,
+  "candidates": [
+    {
+      "n": 1,
+      "resource_url": "https://cdn.openart.ai/openart-ai/production/2026-12/create-image/XbhdRvvhTk0K7JCPQP3H/image_1796204415246_09e96cca_1796204415378_fc1fce70.png",
+      "verdict": "one sample (owner rule 2026-10-11); checked against its subject phrase by phrase and applied as a new picture; awaiting the owner's gallery review"
+    }
+  ],
+  "finish": "keyed",
+  "processed": {
+    "tool": "Development_Tools/CardArt/process_card_art.py",
+    "source_size": [
+      848,
+      1264
+    ],
+    "size": [
+      512,
+      768
+    ],
+    "transparent_pct": 78.1,
+    "subject_box": [
+      41,
+      340,
+      471,
+      630
+    ],
+    "bytes": 40540,
+    "sha256": "fadabaeb209fa10032710c0ad1d5523138c7ca52a6df92d2dee76dd67ac4a14d"
+  },
+  "generated": "2026-12-02",
+  "review": "H&F MASTER_PLAN P10-10, owner call D9 'distinct sprites' (2026-12-02); one sample (owner rule 2026-10-11), checked phrase by phrase; awaits owner gallery review"
+}
