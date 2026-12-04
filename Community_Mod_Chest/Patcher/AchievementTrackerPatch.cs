@@ -7,11 +7,11 @@ using CSFFModFramework.Util;
 namespace CommunityModChest.Patcher
 {
     /// <summary>
-    /// Town Achievement Board detection — Tier B poll (Village_Master_Plan.md §10.9.2.4 Tier B).
+    /// Town Achievement Board detection - Tier B poll (Village_Master_Plan.md §10.9.2.4 Tier B).
     /// One 5-second TickEvents.Interval covering nine of the eleven achievement detectors: Happy
     /// New Year, Forest Explorer, Spelunker (§10.9.4 Wave 1); Master Hunter's derived count/earned
     /// recompute (Wave 2); and Full Kit, Master Angler, Master Shaman, Stinky Jar, Spiritual
-    /// Overcrowding, and Finding a Friend (Wave 3 — this pass, the pack's final prompt). All
+    /// Overcrowding, and Finding a Friend (Wave 3 - this pass, the pack's final prompt). All
     /// eleven achievements now have a wired detector; see AchievementKillEffectsPatch for the two
     /// kill-driven ones below.
     ///
@@ -20,38 +20,38 @@ namespace CommunityModChest.Patcher
     /// (<see cref="AchievementKillEffectsPatch"/>), so there is nothing to derive.</para>
     ///
     /// Detectors:
-    ///   - Happy New Year — GameQuery.CurrentDay &gt;= GameQuery.DaysPerYear (live gamemode day
+    ///   - Happy New Year - GameQuery.CurrentDay &gt;= GameQuery.DaysPerYear (live gamemode day
     ///     length, not a hardcoded 120). Earned latch cmcStatAchYearSurvived.
-    ///   - Forest Explorer — GameManager.VisitedEnvironments (List&lt;CardData&gt;, save-persisted)
+    ///   - Forest Explorer - GameManager.VisitedEnvironments (List&lt;CardData&gt;, save-persisted)
     ///     intersected with 10 curated surface CT4 env UIDs (Wave 0 lookup, embedded below).
     ///     Member latches cmcStatAchEnv*, derived count cmcStatAchExplorerCount, earned latch
     ///     cmcStatAchExplorer.
-    ///   - Spelunker — same shape against 8 curated underground CT4 env UIDs (cmcStatAchCave*,
+    ///   - Spelunker - same shape against 8 curated underground CT4 env UIDs (cmcStatAchCave*,
     ///     cmcStatAchSpelunkerCount, cmcStatAchSpelunker).
-    ///   - Master Hunter — derives cmcStatAchHunterCount / cmcStatAchHunter from the 12
+    ///   - Master Hunter - derives cmcStatAchHunterCount / cmcStatAchHunter from the 12
     ///     cmcStatAchHunt* member latches. Those latches are set by the ENGINE, not here: see
     ///     <see cref="AchievementKillEffectsPatch"/>, which appends a +1 StatModifier onto each
     ///     huntable animal's vanilla Encounter at load.
-    ///   - Full Kit / Master Angler / Master Shaman — one SHARED GameManager.AllCards scan
+    ///   - Full Kit / Master Angler / Master Shaman - one SHARED GameManager.AllCards scan
     ///     (<see cref="CheckCollectionsAndStinkyJar"/>) intersected against three curated
     ///     vanilla item-UID lists (6 metal tools / 6 fish / 19 bound spirits, Wave 0 lookup). A
-    ///     card sighting latches "possessed at least once" — it cannot distinguish crafted from
+    ///     card sighting latches "possessed at least once" - it cannot distinguish crafted from
     ///     traded/found, so the board's own DA wording is deliberately possession-framed, not a
     ///     craft/catch claim (root CLAUDE.md § Feature Honesty).
-    ///   - Stinky Jar — rides the SAME AllCards scan: a storage-pot card (4 curated UIDs) whose
+    ///   - Stinky Jar - rides the SAME AllCards scan: a storage-pot card (4 curated UIDs) whose
     ///     ContainedLiquidModel is one of the 3 Urine aging stages, filled to the pot's own
     ///     CurrentMaxLiquidQuantity. Single boolean earned latch, no member/count stats.
-    ///   - Spiritual Overcrowding — a per-player stat read (vanilla Spiritual Noise GameStat),
+    ///   - Spiritual Overcrowding - a per-player stat read (vanilla Spiritual Noise GameStat),
     ///     NOT a card scan, so it is its own poll branch. Earns when the LIVE current value
-    ///     reaches the LIVE max (CurrentMinMaxValue.y via HiddenStat.GetMax — perks can shift this
+    ///     reaches the LIVE max (CurrentMinMaxValue.y via HiddenStat.GetMax - perks can shift this
     ///     at runtime, so the JSON default of 13 is never hardcoded).
-    ///   - Finding a Friend — has the player ever crossed paths with one of the 3 Trader
+    ///   - Finding a Friend - has the player ever crossed paths with one of the 3 Trader
     ///     NPCAgents (GameManager.FindNPC against the whole-game AllNPCs roster)? Also its own
     ///     poll branch, not a card scan.
     ///
-    /// Each detector reads its earned latch FIRST and short-circuits before doing any real work —
+    /// Each detector reads its earned latch FIRST and short-circuits before doing any real work -
     /// a settled save costs a handful of cheap stat reads per poll, no card/environment/NPC
-    /// scanning at all. Stat I/O goes through HiddenStat (Get/Set/GetMax) — the generic
+    /// scanning at all. Stat I/O goes through HiddenStat (Get/Set/GetMax) - the generic
     /// GetFromID+StatsDict wrapper already used by this feature's sibling
     /// AchievementBoardSeedPatch.cs, rather than reopening a third copy of the reflection dance
     /// VillageClock.ReadStat/WriteStat also implements (root CLAUDE.md § Verify Framework API
@@ -61,7 +61,7 @@ namespace CommunityModChest.Patcher
     {
         private const string YearSurvivedStatUid = "cmcStatAchYearSurvived";
 
-        // Wave 0 curated list (EA 0.66h, Documentation/GameData/CSFF-JsonData_Current/) — 10
+        // Wave 0 curated list (EA 0.66h, Documentation/GameData/CSFF-JsonData_Current/) - 10
         // surface CT4 environment UIDs for Forest Explorer. Index-aligned with
         // ExplorerMemberStatUids. Maintenance surface: re-verify both UID lists against current
         // vanilla data on game updates (root CLAUDE.md § Game-Update Reference Refresh).
@@ -96,7 +96,7 @@ namespace CommunityModChest.Patcher
         private const string ExplorerCountStatUid = "cmcStatAchExplorerCount";
         private const string ExplorerEarnedStatUid = "cmcStatAchExplorer";
 
-        // Wave 0 curated list (EA 0.66h) — 8 underground CT4 environment UIDs for Spelunker.
+        // Wave 0 curated list (EA 0.66h) - 8 underground CT4 environment UIDs for Spelunker.
         // Index-aligned with SpelunkerMemberStatUids.
         private static readonly string[] SpelunkerEnvUids =
         {
@@ -126,11 +126,11 @@ namespace CommunityModChest.Patcher
         private const string SpelunkerEarnedStatUid = "cmcStatAchSpelunker";
 
         // Master Hunter member latches. UNLIKE the two env sets above, this detector observes
-        // nothing itself — each latch is written by the ENGINE, from a +1 StatModifier that
+        // nothing itself - each latch is written by the ENGINE, from a +1 StatModifier that
         // AchievementKillEffectsPatch appends onto that animal's vanilla Encounter's
         // EnemyDefeatedEffects at load. All this branch does is derive the count and the earned
         // latch from the 12 members. Order is cosmetic (nothing here is index-aligned), but kept
-        // alphabetical to mirror that patch's table — the two lists MUST stay in sync: an animal
+        // alphabetical to mirror that patch's table - the two lists MUST stay in sync: an animal
         // missing here can never be counted, so Master Hunter would be permanently unearnable.
         private static readonly string[] HunterMemberStatUids =
         {
@@ -157,7 +157,7 @@ namespace CommunityModChest.Patcher
         private const string QuarryCountStatUid = "cmcStatAchQuarryCount";
         private const string QuarryEarnedStatUid = "cmcStatAchQuarry";
 
-        // ── Full Kit (6 metal tools) — Wave 0 curated list (EA 0.66h). Index-aligned with
+        // ── Full Kit (6 metal tools) - Wave 0 curated list (EA 0.66h). Index-aligned with
         // ToolMemberStatUids.
         private static readonly string[] ToolItemUids =
         {
@@ -182,7 +182,7 @@ namespace CommunityModChest.Patcher
         private const string FullKitCountStatUid = "cmcStatAchFullKitCount";
         private const string FullKitEarnedStatUid = "cmcStatAchFullKit";
 
-        // ── Master Angler (6 fish) — Wave 0 curated list. Index-aligned with FishMemberStatUids.
+        // ── Master Angler (6 fish) - Wave 0 curated list. Index-aligned with FishMemberStatUids.
         private static readonly string[] FishItemUids =
         {
             "a966c94277465f741857b994202791f3", // Char
@@ -206,7 +206,7 @@ namespace CommunityModChest.Patcher
         private const string AnglerCountStatUid = "cmcStatAchAnglerCount";
         private const string AnglerEarnedStatUid = "cmcStatAchAngler";
 
-        // ── Master Shaman (19 bound spirits) — Wave 0 curated list. Index-aligned with
+        // ── Master Shaman (19 bound spirits) - Wave 0 curated list. Index-aligned with
         // ShamanMemberStatUids. Order is cosmetic (animals then fish), kept alphabetical-ish to
         // mirror the plan's own table.
         private static readonly string[] ShamanItemUids =
@@ -258,7 +258,7 @@ namespace CommunityModChest.Patcher
         private const string ShamanCountStatUid = "cmcStatAchShamanCount";
         private const string ShamanEarnedStatUid = "cmcStatAchShaman";
 
-        // ── Stinky Jar — no member/count stats, single boolean earned latch. Rides the same
+        // ── Stinky Jar - no member/count stats, single boolean earned latch. Rides the same
         // AllCards scan as the three collection achievements above.
         private static readonly HashSet<string> StinkyJarPotUids = new(StringComparer.Ordinal)
         {
@@ -277,11 +277,11 @@ namespace CommunityModChest.Patcher
 
         private const string StinkyJarEarnedStatUid = "cmcStatAchStinkyJar";
 
-        // ── Spiritual Overcrowding — per-player stat read, own poll branch (not a card scan).
+        // ── Spiritual Overcrowding - per-player stat read, own poll branch (not a card scan).
         private const string SpiritualNoiseGameStatUid = "30e940eb00405d94b94822377313fb1b"; // vanilla
         private const string NoiseMaxEarnedStatUid = "cmcStatAchNoiseMax";
 
-        // ── Finding a Friend — NPCAgent roster check, own poll branch (not a card scan).
+        // ── Finding a Friend - NPCAgent roster check, own poll branch (not a card scan).
         private static readonly (string NpcAgentUid, string Label)[] TraderNpcAgents =
         {
             ("56f116608ec0e6241903cb25b7901ba7", "TraderGeneral"),
@@ -353,7 +353,7 @@ namespace CommunityModChest.Patcher
 
         private static void CheckHappyNewYear()
         {
-            if (HiddenStat.Get(YearSurvivedStatUid) >= 0.5f) return; // already earned — skip the day read
+            if (HiddenStat.Get(YearSurvivedStatUid) >= 0.5f) return; // already earned - skip the day read
 
             if (GameQuery.CurrentDay < GameQuery.DaysPerYear) return;
 
@@ -367,7 +367,7 @@ namespace CommunityModChest.Patcher
         /// <see cref="CheckEnvSet"/>: that method can short-circuit on "nothing newly latched"
         /// because it latches the members itself, whereas here the engine writes them behind our
         /// back, so the 12 must actually be re-read each poll. That is 12 dictionary lookups on
-        /// already-cached stat models, and only while the achievement is still unearned — the
+        /// already-cached stat models, and only while the achievement is still unearned - the
         /// first line makes a completed save cost one read per poll forever after.
         ///
         /// <para>An unreadable stat reads -1 and simply fails the <c>&gt;= 0.5f</c> test, so a
@@ -376,14 +376,14 @@ namespace CommunityModChest.Patcher
         /// </summary>
         private static void CheckMasterHunter()
         {
-            if (HiddenStat.Get(HunterEarnedStatUid) >= 0.5f) return; // already earned — skip the 12 reads
+            if (HiddenStat.Get(HunterEarnedStatUid) >= 0.5f) return; // already earned - skip the 12 reads
 
             int count = 0;
             for (int i = 0; i < HunterMemberStatUids.Length; i++)
                 if (HiddenStat.Get(HunterMemberStatUids[i]) >= 0.5f) count++;
 
             float stored = HiddenStat.Get(HunterCountStatUid);
-            if (stored < 0f) return; // stats not readable yet — don't write a bogus 0 over saved progress
+            if (stored < 0f) return; // stats not readable yet - don't write a bogus 0 over saved progress
 
             // Write only on an actual change: this poll runs every 5s for the whole run, and
             // re-writing an unchanged value would churn the stat-change path for nothing.
@@ -427,7 +427,7 @@ namespace CommunityModChest.Patcher
         /// flip the earned latch when every member is latched.</summary>
         private static void CheckEnvSet(string[] envUids, string[] memberStatUids, string countStatUid, string earnedStatUid, string achievementName)
         {
-            if (HiddenStat.Get(earnedStatUid) >= 0.5f) return; // already earned — skip the scan entirely
+            if (HiddenStat.Get(earnedStatUid) >= 0.5f) return; // already earned - skip the scan entirely
 
             var gm = CardUtil.GetGameManagerInstance();
             if (gm == null) return;
@@ -450,7 +450,7 @@ namespace CommunityModChest.Patcher
                 HiddenStat.Set(memberStatUids[i], 1f);
                 anyNewlyLatched = true;
             }
-            if (!anyNewlyLatched) return; // nothing changed this poll — count/earned already reflect prior state
+            if (!anyNewlyLatched) return; // nothing changed this poll - count/earned already reflect prior state
 
             int count = 0;
             for (int i = 0; i < memberStatUids.Length; i++)
@@ -467,8 +467,8 @@ namespace CommunityModChest.Patcher
         /// <summary>
         /// ONE shared <c>GameManager.AllCards</c> scan (Wave 3) covering four detectors: Full Kit,
         /// Master Angler, Master Shaman, and Stinky Jar. Reuses the reflect-and-walk idiom
-        /// <c>LostCatPatch.CatExistsAnywhere</c> established — object gm -&gt; IEnumerable
-        /// AllCards -&gt; per-card CardModel -&gt; UniqueID — rather than opening a second copy of
+        /// <c>LostCatPatch.CatExistsAnywhere</c> established - object gm -&gt; IEnumerable
+        /// AllCards -&gt; per-card CardModel -&gt; UniqueID - rather than opening a second copy of
         /// that loop; the three collection achievements and Stinky Jar's pot check all ride the
         /// SAME per-card iteration instead of four separate scans. A save with all four already
         /// earned skips the scan entirely (root CLAUDE.md's "read the earned latch first" idiom
@@ -520,7 +520,7 @@ namespace CommunityModChest.Patcher
 
         /// <summary>If <paramref name="uid"/> matches an entry in <paramref name="itemUids"/> whose
         /// member latch isn't set yet, latches it and returns true (newly latched this call).
-        /// Linear scan over a small (6–19 entry) array per card is cheap at this scale — a combined
+        /// Linear scan over a small (6–19 entry) array per card is cheap at this scale - a combined
         /// UID-&gt;stat dictionary would save little here and cost readability.</summary>
         private static bool LatchIfMember(string uid, string[] itemUids, string[] memberStatUids)
         {
@@ -537,7 +537,7 @@ namespace CommunityModChest.Patcher
         /// <summary>
         /// Stinky Jar's fullness check (Wave 0 field-shape finding, confirmed via decompile): the
         /// pot's <c>ContainedLiquidModel</c> must be one of the 3 Urine aging stages, and the
-        /// CONTAINER's OWN <c>CurrentMaxLiquidQuantity</c> — not the liquid card's — is the
+        /// CONTAINER's OWN <c>CurrentMaxLiquidQuantity</c> - not the liquid card's - is the
         /// capacity <c>ContainedLiquid.CurrentLiquidQuantity</c> is compared against.
         /// </summary>
         private static bool IsJarFullOfAgedUrine(object potCard)
@@ -584,8 +584,8 @@ namespace CommunityModChest.Patcher
 
         /// <summary>
         /// Spiritual Overcrowding: a per-player stat read (vanilla Spiritual Noise GameStat), NOT
-        /// an AllCards scan — deliberately its own poll branch, not folded into the shared scan
-        /// above. Reads the LIVE max via <see cref="HiddenStat.GetMax"/> (CurrentMinMaxValue.y —
+        /// an AllCards scan - deliberately its own poll branch, not folded into the shared scan
+        /// above. Reads the LIVE max via <see cref="HiddenStat.GetMax"/> (CurrentMinMaxValue.y -
         /// perks can shift this at runtime) rather than hardcoding the JSON default of 13.
         /// </summary>
         private static void CheckSpiritualOvercrowding()
@@ -616,7 +616,7 @@ namespace CommunityModChest.Patcher
 
         /// <summary>
         /// Finding a Friend: has the player ever crossed paths with one of the 3 Trader NPCAgents?
-        /// Its own poll branch — an NPCAgent roster check, not a card scan.
+        /// Its own poll branch - an NPCAgent roster check, not a card scan.
         ///
         /// <para>Uses the SAME compile-time idiom <see cref="AchievementKillEffectsPatch"/>
         /// established (direct <c>UniqueIDScriptable.GetFromID&lt;T&gt;</c>, and here
@@ -626,20 +626,20 @@ namespace CommunityModChest.Patcher
         /// exact type in the referenced Assembly-CSharp.dll (the csproj references exactly one).
         /// The ModCore-shadowing risk root CLAUDE.md warns about is specific to broad RUNTIME
         /// type-NAME scans (<c>AccessTools.TypeByName</c> / a reflection <c>FindType</c> across
-        /// every loaded assembly), which a statically-bound reference never performs — the same
+        /// every loaded assembly), which a statically-bound reference never performs - the same
         /// reasoning that already lets <c>GuardOutcomePatch</c> subscribe to
         /// <c>GameManager.OnEncounterEnemyDefeated</c> directly.</para>
         ///
         /// <para><b>Confirmed bug, fixed 2026-08-22 (reported: achievement showed earned on Day
         /// 2 of a fresh save):</b> <c>GameManager.FindNPC(NPCAgent)</c>
         /// (.decomp/GameManager.cs:1895) scans the whole-game <c>AllNPCs</c> roster and returns
-        /// non-null as soon as ANY InGameNPC for that model exists — but per
+        /// non-null as soon as ANY InGameNPC for that model exists - but per
         /// [[reference_npc_vs_card_env_divergence]], NPCAgents (Traders included) are instantiated
         /// into <c>AllNPCs</c> during the normal boot sequence
         /// (<c>GameManager.InitializeStatsAndActions</c> / <c>AssignOrCreateNPCCards</c>),
-        /// independent of the player ever having been near them — existence in the roster is NOT
+        /// independent of the player ever having been near them - existence in the roster is NOT
         /// evidence of an actual encounter. The fix: additionally require
-        /// <c>npc.CurrentEnvironment.MatchesPlayerEnv</c> — a live per-poll check
+        /// <c>npc.CurrentEnvironment.MatchesPlayerEnv</c> - a live per-poll check
         /// (<c>EnvID.MatchesPlayerEnv</c>, .decomp/EnvID.cs:89) that the trader's board is the
         /// SAME board the player is standing on right now. At a 5s poll cadence this reliably
         /// catches an actual co-location without needing to hook the Approach/Talk interaction
@@ -671,7 +671,7 @@ namespace CommunityModChest.Patcher
                 if (npc == null) continue;
 
                 // Existing in GameManager.AllNPCs only proves the trader has been instantiated by
-                // the boot sequence — NOT that the player has ever seen them. Require actual
+                // the boot sequence - NOT that the player has ever seen them. Require actual
                 // co-location on the player's current board.
                 if (!npc.CurrentEnvironment.MatchesPlayerEnv) continue;
 

@@ -6,7 +6,7 @@
     },
     "Description": {
         "LocalizationKey": "CMC_MillerAcademyToday_StatDescription",
-        "DefaultText": "Hidden tracker for whether today is the Miller's weekly Academy visit — 1 all day, 0 otherwise. Keeps his workplace duty from fighting his Academy commute."
+        "DefaultText": "Hidden tracker for whether today is the Miller's weekly Academy visit: 1 all day, 0 otherwise. Keeps his workplace duty from fighting his Academy commute."
     },
     "IsRuntimeOnly": false,
     "BaseValue": 0.0,

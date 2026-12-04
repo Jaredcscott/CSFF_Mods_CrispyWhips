@@ -31,7 +31,7 @@
     },
     "Line": {
         "LocalizationKey": "CMC_ProfessorGreeting_GiftTrust_Line",
-        "DefaultText": "Come here a moment — I've meant to give you this for a while now. Not every visitor to this valley earns a scholar's confidence, but you have, time and again. A crate of the Academy's own fired stone tiles, out of the old teaching kilns. Better used underfoot than gathering dust in a storeroom."
+        "DefaultText": "Come here a moment - I've meant to give you this for a while now. Not every visitor to this valley earns a scholar's confidence, but you have, time and again. A crate of the Academy's own fired stone tiles, out of the old teaching kilns. Better used underfoot than gathering dust in a storeroom."
     },
     "ActionToPerform": {
         "NPCStatModifications": [

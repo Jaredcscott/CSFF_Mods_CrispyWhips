@@ -124,7 +124,7 @@
       "name": "Mod-wide",
       "modWide": true,
       "summary": "Plugin entry, project files, player docs, card motion, shared helpers serving every subsystem (hidden stats, blocked-button reasons, card visuals refresh, NPC tile walker, rotten-remains cleanup, luck readers, interior save data, UID index fallback, env-improvement twin guard, stat tab injection, comfort fixup) and art tooling state.",
-      "paths": ["Plugin.cs", "ModInfo.json", "*.csproj", "*.sln", "README.md", "CHANGELOG.md", "PLAYER_GUIDE.md", "CLAUDE.md", "LICENSE", "ASSET_CREDITS.md", ".gitignore", "Features.json", "Modules.json",
+      "paths": ["Plugin.cs", "Patcher/InitStatsHook.cs", "Patcher/OptionalTailMethod.cs", "ModInfo.json", "*.csproj", "*.sln", "README.md", "CHANGELOG.md", "PLAYER_GUIDE.md", "CLAUDE.md", "LICENSE", "ASSET_CREDITS.md", ".gitignore", "Features.json", "Modules.json",
                 "CardData/Motion/**", "GameStat/CMC_ComfortFixupDone.json",
                 "Patcher/HiddenStat.cs", "Patcher/BlockedMessage.cs", "Patcher/CardVisualsRefresh.cs", "Patcher/NpcTileWalker.cs", "Patcher/NpcRottenRemainsCleanupPatch.cs", "Patcher/LuckBonus.cs", "EnvPreCreate.json",
                 "Patcher/UniqueIdIndexFallbackPatch.cs", "Patcher/EnvImprovementTwinGuard.cs", "Patcher/StatTabInjectionPatch.cs", "StatResets.json",

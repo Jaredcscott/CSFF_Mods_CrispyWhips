@@ -97,7 +97,7 @@ namespace CommunityModChest.Patcher
             "cmcBoardApothecary",
         };
 
-        // Earned-latch stats (§10.9.2.3) — summary line counts these >= 0.5. Fixed order/labels
+        // Earned-latch stats (§10.9.2.3) - summary line counts these >= 0.5. Fixed order/labels
         // for readability only; the board's own DA text is the source of truth for wording.
         private static readonly string[] AchievementEarnedStatUids =
         {
@@ -186,7 +186,7 @@ namespace CommunityModChest.Patcher
             // Setup(SpecialActionSet) is the 5th writer of the shared DescriptionText object
             // (vanilla Time Options screen). It sets TitleSectionCard = null before returning,
             // so IsVillageBoard(null) is false and ApplyDescriptionSizing correctly takes the
-            // restore branch here — same postfix, no new logic needed. Missing this patch left
+            // restore branch here - same postfix, no new logic needed. Missing this patch left
             // Time Options' description permanently truncated/undersized after inspecting a
             // village board (critical-analysis 2026-08-03).
             harmony.Patch(
@@ -365,7 +365,7 @@ namespace CommunityModChest.Patcher
                     // VillageReputationPatch.CurrentReputation() returns NaN (not the -1
                     // "unreadable" sentinel VillageClock.ReadStat uses elsewhere in this method)
                     // because 0 is now a legitimate, meaningful Reputation value in its own
-                    // right (crime-net-of-civic-standing can legitimately sit at or near 0) —
+                    // right (crime-net-of-civic-standing can legitimately sit at or near 0) -
                     // a `>= 0f` read-succeeded check would silently swallow this entire status
                     // line for any village with net-negative reputation.
                     float reputation = VillageReputationPatch.CurrentReputation();
@@ -557,7 +557,7 @@ namespace CommunityModChest.Patcher
                 // Unified against ReputationMax (100) the same way the positive branch below is,
                 // rather than VillageCrimePatch's own separate 0-100 crime scale, since a net
                 // reputation of -30 isn't necessarily "30 crime" (it could be 30 crime against 0
-                // civic total, or 80 crime against 50 civic total) — the tier describes the NET
+                // civic total, or 80 crime against 50 civic total) - the tier describes the NET
                 // standing, not the raw crime ledger.
                 float negF = -reputation / ReputationMax;
                 if (negF < 0.25f) return "Rumors of trouble are starting to follow the village's name.";
@@ -566,7 +566,7 @@ namespace CommunityModChest.Patcher
             }
             if (reputation <= 0f) return "The village is barely known beyond its own fences.";
             // Cutoffs unified to 25/50/75 to match CMC_BoardTown.json's own renown_low/mid/high/top
-            // DA bands (0.8 previously disagreed with the JSON's 0.75 — pre-existing bug, fixed
+            // DA bands (0.8 previously disagreed with the JSON's 0.75 - pre-existing bug, fixed
             // here as part of touching this method for the merge).
             float f = reputation / ReputationMax;
             if (f < 0.25f) return "Word of the village is beginning to spread.";
@@ -741,7 +741,7 @@ namespace CommunityModChest.Patcher
                         $"[VillageHallBoardsPatch] Captured vanilla DescriptionText state: autoSizing={vanilla.AutoSizing} fontSize={vanilla.FontSize} min={vanilla.FontSizeMin} max={vanilla.FontSizeMax} overflow={vanilla.OverflowMode}");
                 }
 
-                // When vanilla auto-sizes, fontSize holds a computed value — the
+                // When vanilla auto-sizes, fontSize holds a computed value - the
                 // prefab's intended ceiling is fontSizeMax, not fontSize.
                 float baseSize = vanilla.AutoSizing ? vanilla.FontSizeMax : vanilla.FontSize;
                 text.enableAutoSizing = true;

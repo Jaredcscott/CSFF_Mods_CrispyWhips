@@ -1,6 +1,10 @@
 {
   "UniqueID": "cmcWeaverCottageInteriorLocation",
   "CardType": 8,
+  "CardTagsWarpData": [
+    "tag_EnvIndoors"
+  ],
+  "CardTagsWarpType": 3,
   "InstancedEnvironment": false,
   "UniqueOnBoard": true,
   "AlwaysUpdate": false,

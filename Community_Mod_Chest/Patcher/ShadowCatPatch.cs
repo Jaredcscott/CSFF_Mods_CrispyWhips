@@ -160,7 +160,7 @@ namespace CommunityModChest.Patcher
                 // version) - verify by re-querying the board, not the return value.
                 SpawnService.Spawn(UntamedUid);
                 if (!ShadowExistsAnywhere(gm, out _))
-                    Plugin.Logger.LogWarning("[ShadowCatPatch] Shadow cat did not appear after spawn — is cmcShadowCat loaded?");
+                    Plugin.Logger.LogWarning("[ShadowCatPatch] Shadow cat did not appear after spawn - is cmcShadowCat loaded?");
                 else if (SetLatch(1f, "spawn"))
                     Plugin.Logger.LogInfo("[ShadowCatPatch] Shadow slips out from between the pines.");
                 // else: SetLatch warned once; the next tick's board scan sees him and retries the write.

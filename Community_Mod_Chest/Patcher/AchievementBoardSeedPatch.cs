@@ -12,7 +12,7 @@ namespace CommunityModChest.Patcher
     /// <c>DefaultEnvCardDrops</c> (evaluated only the first time an environment's board is ever
     /// generated). A save that had already visited the Inn before this feature shipped never
     /// re-evaluates that list, so this patch spawns the board the next time the player steps
-    /// back into the Inn — the same deferred-spawn shape CopperChestPatch/LostCatPatch/
+    /// back into the Inn - the same deferred-spawn shape CopperChestPatch/LostCatPatch/
     /// VillageFounderPerkPatch all use: gate on the player's CURRENT environment, because
     /// <c>SpawnService.Spawn</c> places on the current board only and <c>GameManager.AllCards</c>
     /// (the duplicate guard) is likewise current-env-scoped (root CLAUDE.md § Runtime Card
@@ -22,7 +22,7 @@ namespace CommunityModChest.Patcher
     /// the fresh-save drop or a prior run of this same check) never gets a second one. The board
     /// is <c>UniqueOnBoard</c>; <see cref="CountBoards"/> deliberately scans every card on the
     /// board rather than returning at the first match (root CLAUDE.md's reconcile-ALL-instances
-    /// rule) so a genuine duplicate is logged rather than silently ignored — there is nothing
+    /// rule) so a genuine duplicate is logged rather than silently ignored - there is nothing
     /// instance-local to "fix" on a second copy (its DA visibility reads global GameStats, not
     /// anything stored on the card itself), so the only corrective action needed is "stop
     /// spawning and say so".
@@ -60,13 +60,13 @@ namespace CommunityModChest.Patcher
                 if (existing > 0)
                 {
                     if (existing > 1)
-                        Plugin.Logger.LogWarning($"[AchievementBoardSeedPatch] Found {existing} copies of '{BoardUid}' on the board — latching cmcStatAchBoardPlaced without spawning another. No per-instance state to reconcile (DA visibility reads global GameStats only).");
+                        Plugin.Logger.LogWarning($"[AchievementBoardSeedPatch] Found {existing} copies of '{BoardUid}' on the board - latching cmcStatAchBoardPlaced without spawning another. No per-instance state to reconcile (DA visibility reads global GameStats only).");
                     HiddenStat.Set(PlacedStatUid, 1f);
                     return;
                 }
 
                 // SpawnService.Spawn returns null on success (GiveCard is void this game
-                // version) — verify by re-querying the board, not the return value.
+                // version) - verify by re-querying the board, not the return value.
                 SpawnService.Spawn(BoardUid);
                 if (CountBoards(gm) > 0)
                 {
@@ -75,7 +75,7 @@ namespace CommunityModChest.Patcher
                 }
                 else
                 {
-                    Plugin.Logger.LogWarning("[AchievementBoardSeedPatch] Town Achievement Board did not appear after spawn — is cmcBoardAchievements loaded?");
+                    Plugin.Logger.LogWarning("[AchievementBoardSeedPatch] Town Achievement Board did not appear after spawn - is cmcBoardAchievements loaded?");
                 }
             }
             catch (Exception ex)
@@ -86,7 +86,7 @@ namespace CommunityModChest.Patcher
 
         private static bool _allCardsWarned;
 
-        /// <summary>Counts every current-board card matching <see cref="BoardUid"/> — never stops
+        /// <summary>Counts every current-board card matching <see cref="BoardUid"/> - never stops
         /// at the first match, so a genuine duplicate is detected and logged rather than masked.</summary>
         private static int CountBoards(object gm)
         {

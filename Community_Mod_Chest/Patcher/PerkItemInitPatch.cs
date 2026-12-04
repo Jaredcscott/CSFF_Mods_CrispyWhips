@@ -21,7 +21,7 @@ namespace CommunityModChest.Patcher
         {
             try
             {
-                // Iron Fishing Rod — starts at 100 / 600 durability when granted by the Angler perk.
+                // Iron Fishing Rod - starts at 100 / 600 durability when granted by the Angler perk.
                 SetUsageDurability("CMCIronFishingRod", 600f);
             }
             catch (Exception ex)
@@ -37,11 +37,11 @@ namespace CommunityModChest.Patcher
             var card = CardUtil.GetCardDataById(uid);
             if (card == null)
             {
-                Plugin.Logger.LogWarning($"[PerkItemInit] CardData '{uid}' not found — skipping.");
+                Plugin.Logger.LogWarning($"[PerkItemInit] CardData '{uid}' not found - skipping.");
                 return;
             }
 
-            // DurabilitySystem is a struct — get the boxed copy, mutate FloatValue, write back.
+            // DurabilitySystem is a struct - get the boxed copy, mutate FloatValue, write back.
             var durBox = Reflect.GetMember(card, "UsageDurability");
             if (durBox == null)
             {

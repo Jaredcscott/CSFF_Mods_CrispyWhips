@@ -8,13 +8,13 @@ namespace CommunityModChest.Patcher
     /// Shared tile-by-tile outdoor movement for CMC's scheduled NPCs (Professor, Apothecary,
     /// Miller, Weaver). Every one of those schedulers used to call GameManager.MoveNPC straight
     /// to its final destination, which relocates the NPC across however many map tiles separate
-    /// them from it in a single call — a "teleport" regardless of the distance. This walks the
-    /// WorldMap graph (built from Api.WorldMap.InjectedEdges — the same edge set CMC's own
+    /// them from it in a single call - a "teleport" regardless of the distance. This walks the
+    /// WorldMap graph (built from Api.WorldMap.InjectedEdges - the same edge set CMC's own
     /// WorldMap/MapNodes.json produced) one tile per call, paced by a caller-supplied tick
     /// budget, so a multi-tile trip is modeled as a sequence of hops through each intermediate
     /// tile instead of one long-distance jump.
     ///
-    /// Building interiors (Academy/Inn/cabins/cottages) are NOT part of this graph — they sit on
+    /// Building interiors (Academy/Inn/cabins/cottages) are NOT part of this graph - they sit on
     /// a single outdoor "front door" tile and are entered/exited in one instantaneous hop, same
     /// as the player's own Enter/Exit DAs. Callers resolve interior-to-front-door mapping
     /// themselves (they already track which interior EnvID they own) and only ask this class to
@@ -22,7 +22,7 @@ namespace CommunityModChest.Patcher
     /// </summary>
     internal static class NpcTileWalker
     {
-        /// <summary>Default pacing shared by every CMC commute — 45 in-game minutes/tile (1 DTP = 15 min).</summary>
+        /// <summary>Default pacing shared by every CMC commute - 45 in-game minutes/tile (1 DTP = 15 min).</summary>
         public const int DefaultTicksPerTile = 3;
 
         private sealed class WalkState
@@ -57,7 +57,7 @@ namespace CommunityModChest.Patcher
             list.Add(b);
         }
 
-        // Plain BFS — every injected edge uses the vanilla-standard cost of 10, so shortest hop
+        // Plain BFS - every injected edge uses the vanilla-standard cost of 10, so shortest hop
         // count is always the shortest-cost path too; no need to reflect into the game's own
         // weighted A* (WorldMapData.Pathfinding) for this.
         private static List<string> FindPath(string fromUid, string toUid)
@@ -103,9 +103,9 @@ namespace CommunityModChest.Patcher
         /// scheduler tick with the NPC's CURRENT outdoor env uid; returns the uid to MoveNPC to
         /// this call, or null when no step is due yet, the NPC has already arrived, or no path
         /// exists (the last case means the caller should fall back to a direct hop rather than
-        /// stall forever — e.g. the two tiles aren't connected in the injected-edge graph).
+        /// stall forever - e.g. the two tiles aren't connected in the injected-edge graph).
         /// <paramref name="npcKey"/> is any object stable for the NPC's lifetime this session
-        /// (the InGameNPC instance itself works — state is session-scoped, cleared on reload
+        /// (the InGameNPC instance itself works - state is session-scoped, cleared on reload
         /// same as every other cache these schedulers keep).
         /// </summary>
         public static string AdvanceStep(object npcKey, string currentUid, string destUid, int ticksPerTile, int currentTotalTick)
@@ -125,12 +125,12 @@ namespace CommunityModChest.Patcher
                 || !string.Equals(state.Path[state.NextIndex - 1], currentUid, StringComparison.OrdinalIgnoreCase))
             {
                 // New destination, or the NPC isn't where our in-flight plan expected (moved by
-                // other means — e.g. a night override sent it straight home) — (re)plan from here.
+                // other means - e.g. a night override sent it straight home) - (re)plan from here.
                 var path = FindPath(currentUid, destUid);
                 if (path == null || path.Count < 2)
                 {
                     _states.Remove(npcKey);
-                    return null; // unreachable in the injected-edge graph — caller falls back to a direct hop
+                    return null; // unreachable in the injected-edge graph - caller falls back to a direct hop
                 }
                 // A re-plan keeps the step timer the previous plan was running. The Apothecary's schedule changes her
                 // destination every 3 ticks (45 minutes), the same as the 3-tick pace, so resetting the timer to
@@ -155,7 +155,7 @@ namespace CommunityModChest.Patcher
         /// <summary>Drops any in-flight walk for one NPC (e.g. it was moved by other means).</summary>
         public static void ResetState(object npcKey) => _states.Remove(npcKey);
 
-        /// <summary>Session boundary (reload) — every InGameNPC instance is recreated, so any
+        /// <summary>Session boundary (reload) - every InGameNPC instance is recreated, so any
         /// in-flight plan keyed on the old instances is stale. Callers wire this into the same
         /// InitializeStatsAndActions postfix they already use to drop their other session caches.</summary>
         public static void ResetAll() => _states.Clear();

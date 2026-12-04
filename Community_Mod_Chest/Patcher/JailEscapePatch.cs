@@ -15,10 +15,10 @@ namespace CommunityModChest.Patcher
     /// <item><b>The bed/tunnel concealment toggle.</b> Every other use of
     /// <see cref="CardUtil.TransformCardInPlace"/> in this codebase (AshBoarHuntPatch) is a
     /// one-shot life-cycle transform triggered by game state. This is the first use where the
-    /// PLAYER repeatedly toggles the same pair back and forth by clicking a button — R10,
+    /// PLAYER repeatedly toggles the same pair back and forth by clicking a button - R10,
     /// §10.8.9. The primitive itself (<c>SetModel</c> + <c>ReinitCard</c>) has no direction bias,
     /// but this is new enough usage that it needs its own in-game verification (repeated toggle
-    /// across a save/reload) before the rest of the escape arc can be trusted — see the build
+    /// across a save/reload) before the rest of the escape arc can be trusted - see the build
     /// report for this chunk for whether that verification has actually been run. Progress is kept
     /// entirely off both cards' own durability fields (a hidden GameStat instead) specifically to
     /// avoid needing to reason about durability surviving the swap at all
@@ -42,7 +42,7 @@ namespace CommunityModChest.Patcher
         private const string MoveBedActionKey = "CMC_JailCellBed_DA_MoveBed";
         private const string MoveBedBackActionKey = "CMC_JailCellTunnel_DA_MoveBedBack";
 
-        /// <summary>§10.8.8.3 penalty, open question 12 (unconfirmed by the owner) — picked to
+        /// <summary>§10.8.8.3 penalty, open question 12 (unconfirmed by the owner) - picked to
         /// read clearly worse than a first-arrest theft detection (+10, CopperChestPatch) without
         /// being large enough to strand a low-crime player at the Banished floor by itself.
         /// Tunable.</summary>
@@ -133,7 +133,7 @@ namespace CommunityModChest.Patcher
         /// Edge-detects <c>cmcStatJailUnguarded</c> 1-&gt;0 (a guard has returned) and, only on
         /// that transition, checks whether the Tunnel card is still on the board. If the bed was
         /// already moved back in time, the Tunnel card is gone (transformed back to Bed by the
-        /// player) and this is a silent no-op — no penalty, progress untouched.
+        /// player) and this is a silent no-op - no penalty, progress untouched.
         /// </summary>
         private static void CheckForCatch()
         {
@@ -147,7 +147,7 @@ namespace CommunityModChest.Patcher
                 {
                     _unguardedKnown = true;
                     _lastUnguarded = unguarded;
-                    return; // first read after load — establish baseline, not an edge
+                    return; // first read after load - establish baseline, not an edge
                 }
                 if (unguarded == _lastUnguarded) return;
                 bool windowJustClosed = _lastUnguarded && !unguarded;
@@ -167,7 +167,7 @@ namespace CommunityModChest.Patcher
                 var gm = CardUtil.GetGameManagerInstance();
                 if (gm == null) return;
                 var tunnelCard = FindCardByUid(gm, TunnelUid);
-                if (tunnelCard == null) return; // bed already moved back — nothing to catch
+                if (tunnelCard == null) return; // bed already moved back - nothing to catch
 
                 HiddenStat.Set(ProgressStatUid, 0f);
                 if (!CardUtil.TransformCardInPlace(tunnelCard, BedUid))

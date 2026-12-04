@@ -7,7 +7,7 @@
     },
     "CardDescription": {
         "LocalizationKey": "CMC_ShadowCat_CardDescription",
-        "DefaultText": "A cat black as pitch, all but invisible until he moves — you almost step on him before he melts back into the dark. He doesn't flinch from you, doesn't beg either. He just watches, ears turning toward the sound of your pack. Something about him seems to be waiting for a particular kind of quiet."
+        "DefaultText": "A cat black as pitch, all but invisible until he moves - you almost step on him before he melts back into the dark. He doesn't flinch from you, doesn't beg either. He just watches, ears turning toward the sound of your pack. Something about him seems to be waiting for a particular kind of quiet."
     },
     "CardImageWarpData": "CMC_ShadowCat",
     "CardImageWarpType": 3,

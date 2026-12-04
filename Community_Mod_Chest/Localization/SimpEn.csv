@@ -324,7 +324,7 @@ CharacterTraits_Perk_VillagePath_PerkDescription,"You know of an old path across
 CharacterTraits_Perk_VillageInn_PerkName,Village Inn
 CharacterTraits_Perk_VillageInn_PerkDescription,"The innkeeper across the river already counts you among friends. You start with a head start on his friendship, and he skips the formal introductions: the village's construction projects, trade, and Academy study are open to you from your first day."
 CharacterTraits_Perk_VillageFounder_PerkName,Village Founder
-CharacterTraits_Perk_VillageFounder_PerkDescription,"You've been here before — long before today. The Miller's Cottage, the Weaver's Cottage, the Village Hall, and the Apothecary's Cabin are already standing, their residents already moved in, and the Inn Keeper, Professor, Miller, Weaver, and Apothecary all treat you like an old friend. All four of their first errands are already settled. Because all of that is already true when you arrive, every tracker that follows village progress — the Inn Keeper's and Professor's news about each building, the notice board, and any other building-complete marker — already reads as finished from day one too. That's this trait doing its job, not a bug."
+CharacterTraits_Perk_VillageFounder_PerkDescription,"You've been here before - long before today. The Miller's Cottage, the Weaver's Cottage, the Village Hall, and the Apothecary's Cabin are already standing, their residents already moved in, and the Inn Keeper, Professor, Miller, Weaver, and Apothecary all treat you like an old friend. All four of their first errands are already settled. Because all of that is already true when you arrive, every tracker that follows village progress - the Inn Keeper's and Professor's news about each building, the notice board, and any other building-complete marker - already reads as finished from day one too. That's this trait doing its job, not a bug."
 CharacterTraits_Perk_QuietVillage_PerkName,Quiet Village
 CharacterTraits_Perk_QuietVillage_PerkDescription,"The village keeps to itself. The Miller, Weaver, Apothecary, and Professor stay at home, the Academy, or the Inn instead of travelling or foraging, and the Town Watch has stood down entirely -- none of the four guards take up their posts. Reduces simulation overhead, at the cost of the Watch's crime-and-pursuit content and the villagers' wandering and forage behavior. Recommended on lower-end systems."
 CharacterTraits_Perk_Graduate_PerkName,Graduate
@@ -508,7 +508,7 @@ CharacterTraits_Perk_Bleeder_PerkDescription,"Your blood does not clot well. Wou
 CharacterTraits_Perk_WeakCourage_PerkName,Weak Courage
 CharacterTraits_Perk_WeakCourage_PerkDescription,"You have a bit more nerve than most. A modest, permanent boost to your Courage makes scary actions somewhat easier without erasing your fear entirely."
 CharacterTraits_Perk_WeakCowardice_PerkName,Cowardice
-CharacterTraits_Perk_WeakCowardice_PerkDescription,"Your nerve falters more easily than most. A modest, permanent reduction to your Courage makes scary actions a little harder to push through — but you still have enough grit to act when it truly matters."
+CharacterTraits_Perk_WeakCowardice_PerkDescription,"Your nerve falters more easily than most. A modest, permanent reduction to your Courage makes scary actions a little harder to push through, but you still have enough grit to act when it truly matters."
 CharacterTraits_Perk_SpirituallyTroubled_PerkName,Spiritually Troubled
 CharacterTraits_Perk_SpirituallyTroubled_PerkDescription,"The spirits do not look kindly upon you. A hollowness hangs about you that never lifts, as though a life had been taken and never released, so the spirits stay colder to you for as long as you live, and every life you take without release drives you deeper."
 CharacterTraits_Perk_WeakenedGrowth_PerkName,Weakened Growth
@@ -826,12 +826,12 @@ CMC_InnKeeperTalk_AshCheckIn_Answer_Lazy,Sleeps most of the day. Spoiled rotten.
 CMC_InnKeeperTalk_AshCheckIn_Answer_Pack,He's decided he owns my pack now.
 CMC_InnKeeperTalk_AshCheckIn_Answer_Company,Keeps me company on the cold nights.
 CMC_InnKeeperTalk_AshCheckIn_Answer_Gone,Truth is… he wandered off. Haven't seen him in days.
-CMC_InnKeeperTalk_AshLostAgain_Line,"Gone off again, has he? That's Ash for you — slips his collar the moment your back's turned. Same as before: try the Foraging Forest off the Village Path, at dusk when he prowls the ferns. Bring a bit of meat or fish and keep still, and he'll pick you a second time. He always does."
+CMC_InnKeeperTalk_AshLostAgain_Line,"Gone off again, has he? That's Ash for you: slips his collar the moment your back's turned. Same as before: try the Foraging Forest off the Village Path, at dusk when he prowls the ferns. Bring a bit of meat or fish and keep still, and he'll pick you a second time. He always does."
 CMC_InnKeeperTalk_AshLostAgain_Answer_Ok,I'll bring him home.
-CMC_InnKeeperTalk_AshHuntHint_Line,"Haven't seen that cat of yours since yesterday's dusk. He had the look — ears up, tail low, nose testing the wind — then slipped off toward Hunter's Crossing when the light went. When Ash moves like that, there's quarry involved and he means to see it through. You need to get to Hunter's Crossing soon; he'll have tracked something dangerous into the thicket and he won't want to face a boar alone."
+CMC_InnKeeperTalk_AshHuntHint_Line,"Haven't seen that cat of yours since yesterday's dusk. He had the look - ears up, tail low, nose testing the wind - then slipped off toward Hunter's Crossing when the light went. When Ash moves like that, there's quarry involved and he means to see it through. You need to get to Hunter's Crossing soon; he'll have tracked something dangerous into the thicket and he won't want to face a boar alone."
 CMC_InnKeeperTalk_AshHuntHint_Answer_Go,I'll go find him.
 CMC_InnKeeperTalk_AshHuntHint_Answer_Manage,He can hold his own.
-CMC_InnKeeperTalk_AshHuntHint2_Line,He can — but a boar doesn't play fair. Follow the game trail east past the old standing stones and you'll reach the Crossing soon enough. Go on.
+CMC_InnKeeperTalk_AshHuntHint2_Line,"He can, but a boar doesn't play fair. Follow the game trail east past the old standing stones and you'll reach the Crossing soon enough. Go on."
 CMC_InnKeeperTalk_AshHuntHint2_Answer_OnMyWay,On my way.
 CMC_AshTakeover_StatName,The Inn Keeper's Worry
 CMC_AshTakeover_StatDescription,"Hidden tracker for the Ash reveal, armed at village week 6 once the Well is built."
@@ -1172,11 +1172,11 @@ Hunters_Cache_Bp_HuntingStand_CardDescription,Build an elevated tree platform th
 CMC_InnCat_BoarHunt_OnZero,Goes Hunting
 CMC_InnCat_BoarHunt_OnZero_Desc,"Ash slips out after dusk, hot on the scent of something in the underbrush."
 CMC_AshTrackingBoar_CardName,"Ash, On the Hunt"
-CMC_AshTrackingBoar_CardDescription,Ash didn't come home. He's gone to Hunter's Crossing — head there to find him. Once you do he'll have a boar cornered in the thicket.
+CMC_AshTrackingBoar_CardDescription,Ash didn't come home. He's gone to Hunter's Crossing: head there to find him. Once you do he'll have a boar cornered in the thicket.
 CMC_AshTrackingBoar_DA_CornerBoar,Corner the Boar
 CMC_AshTrackingBoar_DA_CornerBoar_Desc,Ash has the boar pinned in the thicket. Move in together and force the fight.
 CMC_AshBoarTrail_CardName,Ash's Trail
-CMC_AshBoarTrail_CardDescription,A tuft of grey fur and a scuff of paw prints in the mud. Ash slipped out after dark — the tracks lead toward Hunter's Crossing.
+CMC_AshBoarTrail_CardDescription,A tuft of grey fur and a scuff of paw prints in the mud. Ash slipped out after dark: the tracks lead toward Hunter's Crossing.
 Bp_CMC_ApothecaryCabin_CardName,Apothecary's Cabin
 Bp_CMC_ApothecaryCabin_CardDescription,"Raise a small herbalist's cabin among the pines of the Foraging Forest, with drying-racks under the eaves and a lean-to for the roots. Learned only by graduating the Academy's Herbalism course. Can only be built in the Foraging Forest."
 Bp_CMC_ApothecaryCabin_UnlockConditionsDesc,Graduate the Academy's Herbalism course
@@ -1566,31 +1566,31 @@ CMC_BoardInnKeeper_DA_Status5_Desc,The Inn Keeper could use your help: news of t
 CMC_BoardInnKeeper_DA_Hint5_Name,A hint: see what the forest has been keeping from him
 CMC_BoardInnKeeper_DA_Hint5_Desc,A hint: see what the forest has been keeping from him.
 CMC_BoardInnKeeper_DA_Teaser1_Name,Word around the village: something warm from the kitchen
-CMC_BoardInnKeeper_DA_Teaser1_Desc,"The Inn Keeper may have another small errand in mind before long — something to do with something warm from the kitchen, if the timing's right."
+CMC_BoardInnKeeper_DA_Teaser1_Desc,"The Inn Keeper may have another small errand in mind before long: something to do with something warm from the kitchen, if the timing's right."
 CMC_BoardInnKeeper_DA_Teaser2_Name,Word around the village: a drink for brew night
-CMC_BoardInnKeeper_DA_Teaser2_Desc,"The Inn Keeper may have another small errand in mind before long — something to do with a drink for brew night, if the timing's right."
+CMC_BoardInnKeeper_DA_Teaser2_Desc,"The Inn Keeper may have another small errand in mind before long: something to do with a drink for brew night, if the timing's right."
 CMC_BoardInnKeeper_DA_Teaser3_Name,Word around the village: something worth setting aside
-CMC_BoardInnKeeper_DA_Teaser3_Desc,"The Inn Keeper may have another small errand in mind before long — something to do with something worth setting aside, if the timing's right."
+CMC_BoardInnKeeper_DA_Teaser3_Desc,"The Inn Keeper may have another small errand in mind before long: something to do with something worth setting aside, if the timing's right."
 CMC_BoardInnKeeper_DA_Teaser4_Name,Word around the village: provisions for the pantry
-CMC_BoardInnKeeper_DA_Teaser4_Desc,"The Inn Keeper may have another small errand in mind before long — something to do with provisions for the pantry, if the timing's right."
+CMC_BoardInnKeeper_DA_Teaser4_Desc,"The Inn Keeper may have another small errand in mind before long: something to do with provisions for the pantry, if the timing's right."
 CMC_BoardInnKeeper_DA_Teaser5_Name,Word around the village: a story worth telling
-CMC_BoardInnKeeper_DA_Teaser5_Desc,"The Inn Keeper may have another small errand in mind before long — something to do with a story worth telling, if the timing's right."
+CMC_BoardInnKeeper_DA_Teaser5_Desc,"The Inn Keeper may have another small errand in mind before long: something to do with a story worth telling, if the timing's right."
 CMC_BoardInnKeeper_DA_trust_low_Name,Standing in the village: trust low
 CMC_BoardInnKeeper_DA_trust_low_Desc,"The Inn Keeper is friendly enough, but this is still mostly business."
 CMC_BoardInnKeeper_DA_trust_mid_Name,Standing in the village: trust mid
 CMC_BoardInnKeeper_DA_trust_mid_Desc,"The Inn Keeper treats you like a regular now, not just another traveler passing through."
 CMC_BoardInnKeeper_DA_trust_high_Name,Standing in the village: trust high
-CMC_BoardInnKeeper_DA_trust_high_Desc,The Inn Keeper counts you among the village's own — you're family at the Inn.
+CMC_BoardInnKeeper_DA_trust_high_Desc,The Inn Keeper counts you among the village's own: you're family at the Inn.
 CMC_BoardInnKeeper_DA_Log1_Name,A past errand: a hot meal
-CMC_BoardInnKeeper_DA_Log1_Desc,You once helped the inn keeper with a hot meal — and were thanked for it.
+CMC_BoardInnKeeper_DA_Log1_Desc,"You once helped the inn keeper with a hot meal, and were thanked for it."
 CMC_BoardInnKeeper_DA_Log2_Name,A past errand: ale or beer
-CMC_BoardInnKeeper_DA_Log2_Desc,You once helped the inn keeper with ale or beer — and were thanked for it.
+CMC_BoardInnKeeper_DA_Log2_Desc,"You once helped the inn keeper with ale or beer, and were thanked for it."
 CMC_BoardInnKeeper_DA_Log3_Name,A past errand: a fine wine or a second ale
-CMC_BoardInnKeeper_DA_Log3_Desc,You once helped the inn keeper with a fine wine or a second ale — and were thanked for it.
+CMC_BoardInnKeeper_DA_Log3_Desc,"You once helped the inn keeper with a fine wine or a second ale, and were thanked for it."
 CMC_BoardInnKeeper_DA_Log4_Name,A past errand: dried mushrooms or berries
-CMC_BoardInnKeeper_DA_Log4_Desc,You once helped the inn keeper with dried mushrooms or berries — and were thanked for it.
+CMC_BoardInnKeeper_DA_Log4_Desc,"You once helped the inn keeper with dried mushrooms or berries, and were thanked for it."
 CMC_BoardInnKeeper_DA_Log5_Name,A past errand: news of the woods
-CMC_BoardInnKeeper_DA_Log5_Desc,You once helped the inn keeper with news of the woods — and were thanked for it.
+CMC_BoardInnKeeper_DA_Log5_Desc,"You once helped the inn keeper with news of the woods, and were thanked for it."
 CMC_BoardMiller_DA_Status1_Name,Active errand: a wheat grain
 CMC_BoardMiller_DA_Status1_Desc,The Miller could use your help: a wheat grain.
 CMC_BoardMiller_DA_Hint1_Name,A hint: bring grain before the stones sit idle
@@ -1604,23 +1604,23 @@ CMC_BoardMiller_DA_Status3_Desc,The Miller could use your help: spare planks.
 CMC_BoardMiller_DA_Hint3_Name,A hint: spare a few planks from the sawmill
 CMC_BoardMiller_DA_Hint3_Desc,A hint: spare a few planks from the sawmill.
 CMC_BoardMiller_DA_Teaser1_Name,Word around the village: grain for the stones
-CMC_BoardMiller_DA_Teaser1_Desc,"The Miller may have another small errand in mind before long — something to do with grain for the stones, if the timing's right."
+CMC_BoardMiller_DA_Teaser1_Desc,"The Miller may have another small errand in mind before long: something to do with grain for the stones, if the timing's right."
 CMC_BoardMiller_DA_Teaser2_Name,Word around the village: leather for the grindstone belts
-CMC_BoardMiller_DA_Teaser2_Desc,"The Miller may have another small errand in mind before long — something to do with leather for the grindstone belts, if the timing's right."
+CMC_BoardMiller_DA_Teaser2_Desc,"The Miller may have another small errand in mind before long: something to do with leather for the grindstone belts, if the timing's right."
 CMC_BoardMiller_DA_Teaser3_Name,Word around the village: planks for the workbench
-CMC_BoardMiller_DA_Teaser3_Desc,"The Miller may have another small errand in mind before long — something to do with planks for the workbench, if the timing's right."
+CMC_BoardMiller_DA_Teaser3_Desc,"The Miller may have another small errand in mind before long: something to do with planks for the workbench, if the timing's right."
 CMC_BoardMiller_DA_trust_low_Name,Standing in the village: trust low
-CMC_BoardMiller_DA_trust_low_Desc,The Miller is polite but reserved with you still — there's more trust to earn.
+CMC_BoardMiller_DA_trust_low_Desc,The Miller is polite but reserved with you still - there's more trust to earn.
 CMC_BoardMiller_DA_trust_mid_Name,Standing in the village: trust mid
 CMC_BoardMiller_DA_trust_mid_Desc,The Miller has warmed to you; you're more than a passing face around here now.
 CMC_BoardMiller_DA_trust_high_Name,Standing in the village: trust high
-CMC_BoardMiller_DA_trust_high_Desc,The Miller trusts you as much as anyone in the village — you've more than proven yourself.
+CMC_BoardMiller_DA_trust_high_Desc,The Miller trusts you as much as anyone in the village: you've more than proven yourself.
 CMC_BoardMiller_DA_Log1_Name,A past errand: a wheat grain
-CMC_BoardMiller_DA_Log1_Desc,You once helped the miller with a wheat grain — and were thanked for it.
+CMC_BoardMiller_DA_Log1_Desc,"You once helped the miller with a wheat grain, and were thanked for it."
 CMC_BoardMiller_DA_Log2_Name,A past errand: hides or small leather
-CMC_BoardMiller_DA_Log2_Desc,You once helped the miller with hides or small leather — and were thanked for it.
+CMC_BoardMiller_DA_Log2_Desc,"You once helped the miller with hides or small leather, and were thanked for it."
 CMC_BoardMiller_DA_Log3_Name,A past errand: spare planks
-CMC_BoardMiller_DA_Log3_Desc,You once helped the miller with spare planks — and were thanked for it.
+CMC_BoardMiller_DA_Log3_Desc,"You once helped the miller with spare planks, and were thanked for it."
 CMC_BoardWeaver_DA_Status1_Name,Active errand: dried flax stems
 CMC_BoardWeaver_DA_Status1_Desc,The Weaver could use your help: dried flax stems.
 CMC_BoardWeaver_DA_Hint1_Name,A hint: bring a bundle of dried flax
@@ -1650,39 +1650,39 @@ CMC_BoardWeaver_DA_Status7_Desc,The Weaver could use your help: a small piece of
 CMC_BoardWeaver_DA_Hint7_Name,A hint: bring a small piece of leather
 CMC_BoardWeaver_DA_Hint7_Desc,A hint: bring a small piece of leather.
 CMC_BoardWeaver_DA_Teaser1_Name,Word around the village: flax for a pattern she's dying to try
-CMC_BoardWeaver_DA_Teaser1_Desc,"The Weaver may have another small errand in mind before long — something to do with flax for a pattern she's dying to try, if the timing's right."
+CMC_BoardWeaver_DA_Teaser1_Desc,"The Weaver may have another small errand in mind before long: something to do with flax for a pattern she's dying to try, if the timing's right."
 CMC_BoardWeaver_DA_Teaser2_Name,Word around the village: cloth made by your own hands
-CMC_BoardWeaver_DA_Teaser2_Desc,"The Weaver may have another small errand in mind before long — something to do with cloth made by your own hands, if the timing's right."
+CMC_BoardWeaver_DA_Teaser2_Desc,"The Weaver may have another small errand in mind before long: something to do with cloth made by your own hands, if the timing's right."
 CMC_BoardWeaver_DA_Teaser3_Name,Word around the village: a scarf sewn by your own hand
-CMC_BoardWeaver_DA_Teaser3_Desc,"The Weaver may have another small errand in mind before long — something to do with a scarf sewn by your own hand, if the timing's right."
+CMC_BoardWeaver_DA_Teaser3_Desc,"The Weaver may have another small errand in mind before long: something to do with a scarf sewn by your own hand, if the timing's right."
 CMC_BoardWeaver_DA_Teaser4_Name,Word around the village: something warm for underneath
-CMC_BoardWeaver_DA_Teaser4_Desc,"The Weaver may have another small errand in mind before long — something to do with something warm for underneath, if the timing's right."
+CMC_BoardWeaver_DA_Teaser4_Desc,"The Weaver may have another small errand in mind before long: something to do with something warm for underneath, if the timing's right."
 CMC_BoardWeaver_DA_Teaser5_Name,Word around the village: cloth enough for a full coat pattern
-CMC_BoardWeaver_DA_Teaser5_Desc,"The Weaver may have another small errand in mind before long — something to do with cloth enough for a full coat pattern, if the timing's right."
+CMC_BoardWeaver_DA_Teaser5_Desc,"The Weaver may have another small errand in mind before long: something to do with cloth enough for a full coat pattern, if the timing's right."
 CMC_BoardWeaver_DA_Teaser6_Name,Word around the village: leather for an apron
-CMC_BoardWeaver_DA_Teaser6_Desc,"The Weaver may have another small errand in mind before long — something to do with leather for an apron, if the timing's right."
+CMC_BoardWeaver_DA_Teaser6_Desc,"The Weaver may have another small errand in mind before long: something to do with leather for an apron, if the timing's right."
 CMC_BoardWeaver_DA_Teaser7_Name,Word around the village: leather for river-crossing sandals
-CMC_BoardWeaver_DA_Teaser7_Desc,"The Weaver may have another small errand in mind before long — something to do with leather for river-crossing sandals, if the timing's right."
+CMC_BoardWeaver_DA_Teaser7_Desc,"The Weaver may have another small errand in mind before long: something to do with leather for river-crossing sandals, if the timing's right."
 CMC_BoardWeaver_DA_trust_low_Name,Standing in the village: trust low
-CMC_BoardWeaver_DA_trust_low_Desc,The Weaver is polite but reserved with you still — there's more trust to earn.
+CMC_BoardWeaver_DA_trust_low_Desc,The Weaver is polite but reserved with you still - there's more trust to earn.
 CMC_BoardWeaver_DA_trust_mid_Name,Standing in the village: trust mid
 CMC_BoardWeaver_DA_trust_mid_Desc,The Weaver has warmed to you; you're more than a passing face around here now.
 CMC_BoardWeaver_DA_trust_high_Name,Standing in the village: trust high
-CMC_BoardWeaver_DA_trust_high_Desc,The Weaver trusts you as much as anyone in the village — you've more than proven yourself.
+CMC_BoardWeaver_DA_trust_high_Desc,The Weaver trusts you as much as anyone in the village: you've more than proven yourself.
 CMC_BoardWeaver_DA_Log1_Name,A past errand: dried flax stems
-CMC_BoardWeaver_DA_Log1_Desc,You once helped the weaver with dried flax stems — and were thanked for it.
+CMC_BoardWeaver_DA_Log1_Desc,"You once helped the weaver with dried flax stems, and were thanked for it."
 CMC_BoardWeaver_DA_Log2_Name,A past errand: a length of hand-woven cloth
-CMC_BoardWeaver_DA_Log2_Desc,You once helped the weaver with a length of hand-woven cloth — and were thanked for it.
+CMC_BoardWeaver_DA_Log2_Desc,"You once helped the weaver with a length of hand-woven cloth, and were thanked for it."
 CMC_BoardWeaver_DA_Log3_Name,A past errand: a cloth scarf you've sewn
-CMC_BoardWeaver_DA_Log3_Desc,You once helped the weaver with a cloth scarf you've sewn — and were thanked for it.
+CMC_BoardWeaver_DA_Log3_Desc,"You once helped the weaver with a cloth scarf you've sewn, and were thanked for it."
 CMC_BoardWeaver_DA_Log4_Name,A past errand: wool or fiber
-CMC_BoardWeaver_DA_Log4_Desc,You once helped the weaver with wool or fiber — and were thanked for it.
+CMC_BoardWeaver_DA_Log4_Desc,"You once helped the weaver with wool or fiber, and were thanked for it."
 CMC_BoardWeaver_DA_Log5_Name,A past errand: a large piece of cloth
-CMC_BoardWeaver_DA_Log5_Desc,You once helped the weaver with a large piece of cloth — and were thanked for it.
+CMC_BoardWeaver_DA_Log5_Desc,"You once helped the weaver with a large piece of cloth, and were thanked for it."
 CMC_BoardWeaver_DA_Log6_Name,A past errand: a large piece of leather
-CMC_BoardWeaver_DA_Log6_Desc,You once helped the weaver with a large piece of leather — and were thanked for it.
+CMC_BoardWeaver_DA_Log6_Desc,"You once helped the weaver with a large piece of leather, and were thanked for it."
 CMC_BoardWeaver_DA_Log7_Name,A past errand: a small piece of leather
-CMC_BoardWeaver_DA_Log7_Desc,You once helped the weaver with a small piece of leather — and were thanked for it.
+CMC_BoardWeaver_DA_Log7_Desc,"You once helped the weaver with a small piece of leather, and were thanked for it."
 CMC_BoardApothecary_DA_Status1_Name,"Active errand: fresh billberries, springberries, and spirit mushrooms"
 CMC_BoardApothecary_DA_Status1_Desc,"The Apothecary could use your help: fresh billberries, springberries, and spirit mushrooms."
 CMC_BoardApothecary_DA_Hint1_Name,"A hint: bring billberries, springberries, and spirit mushrooms fresh, not dried"
@@ -1692,13 +1692,13 @@ CMC_BoardApothecary_DA_Status2_Desc,The Apothecary could use your help: charcoal
 CMC_BoardApothecary_DA_Hint2_Name,A hint: bring charcoal and dried heather flowers
 CMC_BoardApothecary_DA_Hint2_Desc,A hint: bring charcoal and dried heather flowers.
 CMC_BoardApothecary_DA_Teaser1_Name,"Word around the village: fresh forage, all three together"
-CMC_BoardApothecary_DA_Teaser1_Desc,"The Apothecary may have another small errand in mind before long — something to do with fresh forage, all three together, if the timing's right."
+CMC_BoardApothecary_DA_Teaser1_Desc,"The Apothecary may have another small errand in mind before long: something to do with fresh forage, all three together, if the timing's right."
 CMC_BoardApothecary_DA_Teaser2_Name,Word around the village: the makings of a pigment
-CMC_BoardApothecary_DA_Teaser2_Desc,"The Apothecary may have another small errand in mind before long — something to do with the makings of a pigment, if the timing's right."
+CMC_BoardApothecary_DA_Teaser2_Desc,"The Apothecary may have another small errand in mind before long: something to do with the makings of a pigment, if the timing's right."
 CMC_BoardApothecary_DA_Log1_Name,"A past errand: fresh billberries, springberries, and spirit mushrooms"
-CMC_BoardApothecary_DA_Log1_Desc,"You once helped the apothecary with fresh billberries, springberries, and spirit mushrooms — and were thanked for it."
+CMC_BoardApothecary_DA_Log1_Desc,"You once helped the apothecary with fresh billberries, springberries, and spirit mushrooms, and were thanked for it."
 CMC_BoardApothecary_DA_Log2_Name,A past errand: charcoal and dried heather flowers
-CMC_BoardApothecary_DA_Log2_Desc,You once helped the apothecary with charcoal and dried heather flowers — and were thanked for it.
+CMC_BoardApothecary_DA_Log2_Desc,"You once helped the apothecary with charcoal and dried heather flowers, and were thanked for it."
 CMC_BoardProfessor_DA_Status1_Name,Active errand: a specimen for his weekly commission
 CMC_BoardProfessor_DA_Status1_Desc,The Professor could use your help: a specimen for his weekly commission.
 CMC_BoardProfessor_DA_Hint1_Name,A hint: bring him whatever specimen he's asked for this week
@@ -1716,47 +1716,47 @@ CMC_BoardProfessor_DA_Status4_Desc,The Professor could use your help: bones or a
 CMC_BoardProfessor_DA_Hint4_Name,A hint: bring bones or antler
 CMC_BoardProfessor_DA_Hint4_Desc,A hint: bring bones or antler.
 CMC_BoardProfessor_DA_Teaser1_Name,Word around the village: his standing commission
-CMC_BoardProfessor_DA_Teaser1_Desc,"The Professor may have another small errand in mind before long — something to do with his standing commission, if the timing's right."
+CMC_BoardProfessor_DA_Teaser1_Desc,"The Professor may have another small errand in mind before long: something to do with his standing commission, if the timing's right."
 CMC_BoardProfessor_DA_Teaser2_Name,Word around the village: material for a miniature reconstruction
-CMC_BoardProfessor_DA_Teaser2_Desc,"The Professor may have another small errand in mind before long — something to do with material for a miniature reconstruction, if the timing's right."
+CMC_BoardProfessor_DA_Teaser2_Desc,"The Professor may have another small errand in mind before long: something to do with material for a miniature reconstruction, if the timing's right."
 CMC_BoardProfessor_DA_Teaser3_Name,Word around the village: material for a cast figure
-CMC_BoardProfessor_DA_Teaser3_Desc,"The Professor may have another small errand in mind before long — something to do with material for a cast figure, if the timing's right."
+CMC_BoardProfessor_DA_Teaser3_Desc,"The Professor may have another small errand in mind before long: something to do with material for a cast figure, if the timing's right."
 CMC_BoardProfessor_DA_Teaser4_Name,Word around the village: material for old lamellar work
-CMC_BoardProfessor_DA_Teaser4_Desc,"The Professor may have another small errand in mind before long — something to do with material for old lamellar work, if the timing's right."
+CMC_BoardProfessor_DA_Teaser4_Desc,"The Professor may have another small errand in mind before long: something to do with material for old lamellar work, if the timing's right."
 CMC_BoardProfessor_DA_trust_low_Name,Standing in the village: trust low
-CMC_BoardProfessor_DA_trust_low_Desc,The Professor is polite but reserved with you still — there's more trust to earn.
+CMC_BoardProfessor_DA_trust_low_Desc,The Professor is polite but reserved with you still - there's more trust to earn.
 CMC_BoardProfessor_DA_trust_mid_Name,Standing in the village: trust mid
 CMC_BoardProfessor_DA_trust_mid_Desc,The Professor has warmed to you; you're more than a passing face around here now.
 CMC_BoardProfessor_DA_trust_high_Name,Standing in the village: trust high
-CMC_BoardProfessor_DA_trust_high_Desc,The Professor trusts you as much as anyone in the village — you've more than proven yourself.
+CMC_BoardProfessor_DA_trust_high_Desc,The Professor trusts you as much as anyone in the village: you've more than proven yourself.
 CMC_BoardProfessor_DA_Log1_Name,A past errand: a specimen for his weekly commission
-CMC_BoardProfessor_DA_Log1_Desc,You once helped the professor with a specimen for his weekly commission — and were thanked for it.
+CMC_BoardProfessor_DA_Log1_Desc,"You once helped the professor with a specimen for his weekly commission, and were thanked for it."
 CMC_BoardProfessor_DA_Log2_Name,A past errand: clay
-CMC_BoardProfessor_DA_Log2_Desc,You once helped the professor with clay — and were thanked for it.
+CMC_BoardProfessor_DA_Log2_Desc,"You once helped the professor with clay, and were thanked for it."
 CMC_BoardProfessor_DA_Log3_Name,A past errand: metal nuggets
-CMC_BoardProfessor_DA_Log3_Desc,You once helped the professor with metal nuggets — and were thanked for it.
+CMC_BoardProfessor_DA_Log3_Desc,"You once helped the professor with metal nuggets, and were thanked for it."
 CMC_BoardProfessor_DA_Log4_Name,A past errand: bones or antler
-CMC_BoardProfessor_DA_Log4_Desc,You once helped the professor with bones or antler — and were thanked for it.
+CMC_BoardProfessor_DA_Log4_Desc,"You once helped the professor with bones or antler, and were thanked for it."
 CMC_BoardApothecary_DA_InterlockS1_Name,Word around the village: some dye-work the Apothecary and the Weaver could do together
-CMC_BoardApothecary_DA_InterlockS1_Desc,"You've heard whispers of some dye-work the Apothecary and the Weaver could do together — worth asking both of them about, once the time seems right."
+CMC_BoardApothecary_DA_InterlockS1_Desc,"You've heard whispers of some dye-work the Apothecary and the Weaver could do together - worth asking both of them about, once the time seems right."
 CMC_BoardWeaver_DA_InterlockS1_Name,Word around the village: some dye-work the Apothecary and the Weaver could do together
-CMC_BoardWeaver_DA_InterlockS1_Desc,"You've heard whispers of some dye-work the Apothecary and the Weaver could do together — worth asking both of them about, once the time seems right."
+CMC_BoardWeaver_DA_InterlockS1_Desc,"You've heard whispers of some dye-work the Apothecary and the Weaver could do together - worth asking both of them about, once the time seems right."
 CMC_BoardWeaver_DA_InterlockS2_Name,Word around the village: a bit of protective gear the Weaver and the Apothecary have been discussing
-CMC_BoardWeaver_DA_InterlockS2_Desc,"You've heard whispers of a bit of protective gear the Weaver and the Apothecary have been discussing — worth asking both of them about, once the time seems right."
+CMC_BoardWeaver_DA_InterlockS2_Desc,"You've heard whispers of a bit of protective gear the Weaver and the Apothecary have been discussing - worth asking both of them about, once the time seems right."
 CMC_BoardApothecary_DA_InterlockS2_Name,Word around the village: a bit of protective gear the Weaver and the Apothecary have been discussing
-CMC_BoardApothecary_DA_InterlockS2_Desc,"You've heard whispers of a bit of protective gear the Weaver and the Apothecary have been discussing — worth asking both of them about, once the time seems right."
+CMC_BoardApothecary_DA_InterlockS2_Desc,"You've heard whispers of a bit of protective gear the Weaver and the Apothecary have been discussing - worth asking both of them about, once the time seems right."
 CMC_BoardMiller_DA_InterlockS3_Name,Word around the village: something baking-related that would need both the Miller's grain and the Inn Keeper's oven
-CMC_BoardMiller_DA_InterlockS3_Desc,"You've heard whispers of something baking-related that would need both the Miller's grain and the Inn Keeper's oven — worth asking both of them about, once the time seems right."
+CMC_BoardMiller_DA_InterlockS3_Desc,"You've heard whispers of something baking-related that would need both the Miller's grain and the Inn Keeper's oven - worth asking both of them about, once the time seems right."
 CMC_BoardInnKeeper_DA_InterlockS3_Name,Word around the village: something baking-related that would need both the Miller's grain and the Inn Keeper's oven
-CMC_BoardInnKeeper_DA_InterlockS3_Desc,"You've heard whispers of something baking-related that would need both the Miller's grain and the Inn Keeper's oven — worth asking both of them about, once the time seems right."
+CMC_BoardInnKeeper_DA_InterlockS3_Desc,"You've heard whispers of something baking-related that would need both the Miller's grain and the Inn Keeper's oven - worth asking both of them about, once the time seems right."
 CMC_BoardWeaver_DA_InterlockS4_Name,Word around the village: a cold-weather favor the Professor's hoping the Weaver can help with
-CMC_BoardWeaver_DA_InterlockS4_Desc,"You've heard whispers of a cold-weather favor the Professor's hoping the Weaver can help with — worth asking both of them about, once the time seems right."
+CMC_BoardWeaver_DA_InterlockS4_Desc,"You've heard whispers of a cold-weather favor the Professor's hoping the Weaver can help with - worth asking both of them about, once the time seems right."
 CMC_BoardProfessor_DA_InterlockS4_Name,Word around the village: a cold-weather favor the Professor's hoping the Weaver can help with
-CMC_BoardProfessor_DA_InterlockS4_Desc,"You've heard whispers of a cold-weather favor the Professor's hoping the Weaver can help with — worth asking both of them about, once the time seems right."
+CMC_BoardProfessor_DA_InterlockS4_Desc,"You've heard whispers of a cold-weather favor the Professor's hoping the Weaver can help with - worth asking both of them about, once the time seems right."
 CMC_BoardApothecary_DA_InterlockS5_Name,Word around the village: a remedy the Inn Keeper's been asking the Apothecary about
-CMC_BoardApothecary_DA_InterlockS5_Desc,"You've heard whispers of a remedy the Inn Keeper's been asking the Apothecary about — worth asking both of them about, once the time seems right."
+CMC_BoardApothecary_DA_InterlockS5_Desc,"You've heard whispers of a remedy the Inn Keeper's been asking the Apothecary about - worth asking both of them about, once the time seems right."
 CMC_BoardInnKeeper_DA_InterlockS5_Name,Word around the village: a remedy the Inn Keeper's been asking the Apothecary about
-CMC_BoardInnKeeper_DA_InterlockS5_Desc,"You've heard whispers of a remedy the Inn Keeper's been asking the Apothecary about — worth asking both of them about, once the time seems right."
+CMC_BoardInnKeeper_DA_InterlockS5_Desc,"You've heard whispers of a remedy the Inn Keeper's been asking the Apothecary about - worth asking both of them about, once the time seems right."
 CMC_BoardTown_DA_renown_low_Name,Village standing: renown low
 CMC_BoardTown_DA_renown_low_Desc,The village is barely known beyond its own fields.
 CMC_BoardTown_DA_renown_mid_Name,Village standing: renown mid
@@ -1808,24 +1808,24 @@ CMC_BoardTownConstruction_DA_struct_stall_NotBegun_Desc,the Market Stall: not ye
 CMC_BoardTownConstruction_DA_struct_stall_Complete_Name,Construction status: Market Stall - complete
 CMC_BoardTownConstruction_DA_struct_stall_Complete_Desc,the Market Stall: complete.
 CMC_Professor_Menu_Work,Any work for me?
-CMC_ProfessorGreeting_FieldSamplesPointer_Line,"Since you've been at this a while now, I've put in a standing request on the board — five fresh billberries, whole and undamaged, for the Academy's field collection."
+CMC_ProfessorGreeting_FieldSamplesPointer_Line,"Since you've been at this a while now, I've put in a standing request on the board: five fresh billberries, whole and undamaged, for the Academy's field collection."
 CMC_ProfessorGreeting_FieldSamplesPointer_Answer_Close,I'll bring some by.
-CMC_ProfessorGreeting_AppliedHerbalismPointer_Line,"Now that you've graduated Herbalism, put the diploma to use — bring me four properly dried nettle leaves, and I'll show the class what real fieldwork looks like."
+CMC_ProfessorGreeting_AppliedHerbalismPointer_Line,"Now that you've graduated Herbalism, put the diploma to use: bring me four properly dried nettle leaves, and I'll show the class what real fieldwork looks like."
 CMC_ProfessorGreeting_AppliedHerbalismPointer_Answer_Close,Consider it done.
 CMC_ProfFieldSamples_CardName,Field Samples: 5 Billberries
-CMC_ProfFieldSamples_CardDescription,"The Professor wants a proper set of field samples for the Academy's collection — five fresh billberries, undamaged, will do nicely."
-CMC_ProfFieldSamplesThanks_Line,"Undamaged, every one — this is exactly the kind of specimen work I hoped a student of the outskirts could manage. The Academy's collection is better for it."
+CMC_ProfFieldSamples_CardDescription,"The Professor wants a proper set of field samples for the Academy's collection: five fresh billberries, undamaged, will do nicely."
+CMC_ProfFieldSamplesThanks_Line,"Undamaged, every one - this is exactly the kind of specimen work I hoped a student of the outskirts could manage. The Academy's collection is better for it."
 CMC_ProfAppliedHerbalism_CardName,Applied Herbalism: 4 Dried Nettle Leaves
-CMC_ProfAppliedHerbalism_CardDescription,"Now that you've graduated Herbalism, the Professor wants to see it put to use — four properly dried nettle leaves, processed by your own hand, for a follow-up lecture."
-CMC_ProfAppliedHerbalismThanks_Line,"Properly dried, properly cured — a diploma means something when the hands behind it can prove the theory. I'll use these in the next lecture, with your name attached."
-CMC_ProfessorGreeting_GiftTrust_Line,"Come here a moment — I've meant to give you this for a while now. Not every visitor to this valley earns a scholar's confidence, but you have, time and again. A crate of the Academy's own fired stone tiles, out of the old teaching kilns. Better used underfoot than gathering dust in a storeroom."
+CMC_ProfAppliedHerbalism_CardDescription,"Now that you've graduated Herbalism, the Professor wants to see it put to use: four properly dried nettle leaves, processed by your own hand, for a follow-up lecture."
+CMC_ProfAppliedHerbalismThanks_Line,"Properly dried, properly cured: a diploma means something when the hands behind it can prove the theory. I'll use these in the next lecture, with your name attached."
+CMC_ProfessorGreeting_GiftTrust_Line,"Come here a moment - I've meant to give you this for a while now. Not every visitor to this valley earns a scholar's confidence, but you have, time and again. A crate of the Academy's own fired stone tiles, out of the old teaching kilns. Better used underfoot than gathering dust in a storeroom."
 CMC_ProfessorGreeting_GiftTrust_Answer,"I'm honored, Professor."
 CMC_QuestRenownProfFieldSamples_StatName,Renown: Professor's Field Samples
 CMC_QuestRenownProfFieldSamples_StatDescription,Hidden one-shot flag: 1 once the Professor's Field Samples task is completed. Contributes to Village Renown.
 CMC_QuestRenownProfAppliedHerbalism_StatName,Renown: Professor's Applied Herbalism
 CMC_QuestRenownProfAppliedHerbalism_StatDescription,Hidden one-shot flag: 1 once the Professor's Applied Herbalism task is completed. Contributes to Village Renown.
 CMC_ShadowCat_CardName,Shadow the Cat
-CMC_ShadowCat_CardDescription,"A cat black as pitch, all but invisible until he moves — you almost step on him before he melts back into the dark. He doesn't flinch from you, doesn't beg either. He just watches, ears turning toward the sound of your pack. Something about him seems to be waiting for a particular kind of quiet."
+CMC_ShadowCat_CardDescription,"A cat black as pitch, all but invisible until he moves - you almost step on him before he melts back into the dark. He doesn't flinch from you, doesn't beg either. He just watches, ears turning toward the sound of your pack. Something about him seems to be waiting for a particular kind of quiet."
 CMC_ShadowCat_CI_PlayInstrument,Play Music
 CMC_ShadowCat_CI_PlayInstrument_Desc,"A few soft notes, and he stops mid-step to listen."
 CMC_ShadowCatTamed_CardName,Shadow
@@ -1844,19 +1844,19 @@ CMC_ShadowCatTamed_CI_GiveWater_Fail,Not thirsty yet.
 CMC_QuestRenownMarketStallSales_StatName,Renown: Market Stall Sales Milestone
 CMC_QuestRenownMarketStallSales_StatDescription,"Hidden one-shot flag: 1 once the Market Stall's Sales Revenue has ever been observed at or above its Renown threshold. Contributes to Village Renown. Latched permanently the first time it's observed (the stall's revenue can only be read while the player is standing at the Village), so the Renown contribution survives being away from the Village afterward."
 CMC_SnowDriftNorth_CardName,Snow Drift
-CMC_SnowDriftNorth_CardDescription,"Deep winter snow has drifted across the northern road to Stillwater Meadow, burying the path. Dig through it with a shovel to clear the way quickly, or claw through it with your bare hands if you have no tool — slower, but it works. Once cleared, it stays open for the rest of the winter."
+CMC_SnowDriftNorth_CardDescription,"Deep winter snow has drifted across the northern road to Stillwater Meadow, burying the path. Dig through it with a shovel to clear the way quickly, or claw through it with your bare hands if you have no tool - slower, but it works. Once cleared, it stays open for the rest of the winter."
 CMC_SnowDriftNorth_CI_Dig_ByHand_ActionName,Dig Through the Snow Drift by Hand
 CMC_SnowDriftNorth_CI_Dig_ByHand_ActionDescription,"Claw through the drift with your bare hands for 2 hours. Six goes clear the road to Stillwater Meadow, slower than a shovel but just as sure."
 CMC_SnowDriftNorth_CI_Dig_ActionName,Dig Through the Snow Drift
 CMC_SnowDriftNorth_CI_Dig_ActionDescription,Shovel at the drift for 1 hour. Six goes clear the road to Stillwater Meadow.
 CMC_SnowDriftSouth_CardName,Snow Drift
-CMC_SnowDriftSouth_CardDescription,"Deep winter snow has drifted across the southern road to Pine Trail, burying the path. Dig through it with a shovel to clear the way quickly, or claw through it with your bare hands if you have no tool — slower, but it works. Once cleared, it stays open for the rest of the winter."
+CMC_SnowDriftSouth_CardDescription,"Deep winter snow has drifted across the southern road to Pine Trail, burying the path. Dig through it with a shovel to clear the way quickly, or claw through it with your bare hands if you have no tool - slower, but it works. Once cleared, it stays open for the rest of the winter."
 CMC_SnowDriftSouth_CI_Dig_ByHand_ActionName,Dig Through the Snow Drift by Hand
 CMC_SnowDriftSouth_CI_Dig_ByHand_ActionDescription,"Claw through the drift with your bare hands for 2 hours. Six goes clear the road to Pine Trail, slower than a shovel but just as sure."
 CMC_SnowDriftSouth_CI_Dig_ActionName,Dig Through the Snow Drift
 CMC_SnowDriftSouth_CI_Dig_ActionDescription,Shovel at the drift for 1 hour. Six goes clear the road to Pine Trail.
 CMC_SnowDriftEast_CardName,Snow Drift
-CMC_SnowDriftEast_CardDescription,"Deep winter snow has drifted across the eastern road to the Village Farm, burying the path. Dig through it with a shovel to clear the way quickly, or claw through it with your bare hands if you have no tool — slower, but it works. Once cleared, it stays open for the rest of the winter."
+CMC_SnowDriftEast_CardDescription,"Deep winter snow has drifted across the eastern road to the Village Farm, burying the path. Dig through it with a shovel to clear the way quickly, or claw through it with your bare hands if you have no tool - slower, but it works. Once cleared, it stays open for the rest of the winter."
 CMC_SnowDriftEast_CI_Dig_ByHand_ActionName,Dig Through the Snow Drift by Hand
 CMC_SnowDriftEast_CI_Dig_ByHand_ActionDescription,"Claw through the drift with your bare hands for 2 hours. Six goes clear the road to the Village Farm, slower than a shovel but just as sure."
 CMC_SnowDriftEast_CI_Dig_ActionName,Dig Through the Snow Drift
@@ -1927,7 +1927,7 @@ CMC_GuardVane_AgentName,Guard Iris Vane
 CMC_GuardVane_AgentDescription,"Night Watch. Sleeps through the day and walks the village after dark, which is when she does her best noticing."
 CMC_GuardTell_Wound1,Barely marked.
 CMC_GuardTell_Wound2,"Cut and bleeding, but still sure on their feet."
-CMC_GuardTell_Wound3,Bleeding badly — the wounds are starting to tell.
+CMC_GuardTell_Wound3,Bleeding badly - the wounds are starting to tell.
 CMC_GuardTell_Wound4,Barely standing; the next solid blow could be the last.
 CMC_GuardTell_Nerve1,Nerve steady.
 CMC_GuardTell_Nerve2,"Rattled, but holding the line."
@@ -2148,7 +2148,7 @@ CMC_SterlingConv_Desc,"The captain is not alone this time. The Watch has closed 
 CMC_SterlingConv_Fight,Fight your way out
 CMC_SterlingArr_Action,Sterling closes the distance and takes hold of you.
 CMC_SterlingArr_Success,"You are held fast. It is over, and he never drew the blade."
-CMC_SterlingArr_Failure,You wrench free for a heartbeat — and his hand closes on you again.
+CMC_SterlingArr_Failure,"You wrench free for a heartbeat, and his hand closes on you again."
 CMC_SterlingArr_Result,The captain walks you to the jail without another word. You are not hurt. You are simply no longer free.
 CMC_SterlingArr_Title,Captain Sterling is done waiting.
 CMC_SterlingArr_Desc,"""I have given you every chance I have to give,"" the captain says, and this time he does not stop to argue. He takes hold of you and does not let go."
@@ -2156,7 +2156,7 @@ CMC_SterlingArr_Fight,Let him take you
 CMC_SterlingEscapeCount_StatName,Chances Given
 CMC_SterlingEscapeCount_StatDescription,Hidden counter: how many times you have backed down from a fight with Captain Sterling.
 CharacterTraits_Perk_RainCisternKit_PerkName,Extra Rain Cistern Kit
-CharacterTraits_Perk_RainCisternKit_PerkDescription,Start with a rain cistern kit. Use Place to set up your cistern wherever you want it — it can only be placed once.
+CharacterTraits_Perk_RainCisternKit_PerkDescription,Start with a rain cistern kit. Use Place to set up your cistern wherever you want it - it can only be placed once.
 CMC_InnKeeperTalk_GuardsConfession_Line,"So it's done. All four of the Watch, down, and word of it reached my door before you did. I've heard how it went -- some of them got back up. Not all of them did. Blood on the village floor doesn't wash out just because the fighting's over, and I'll not pour you a drink and pretend otherwise. Before we go on as we always have, I want you to sit with it a moment -- what you did out there, and whether you can carry it."
 CMC_InnKeeperTalk_GuardsConfession_Answer_Contrite,I know what I did. I'll carry it.
 CMC_InnKeeperTalk_GuardsConfession_Answer_Defiant,They came at me first. I did what I had to.
@@ -2252,25 +2252,25 @@ CMC_Bp_CatBowl_CardDescription,"Set a clay bowl aside for the cats, to be filled
 CMC_Bp_CatBowl_UnlockConditionsDesc,Clay Bowl Needed
 Bp_CMC_BoneDice_CardName,Bone Dice
 Bp_CMC_BoneDice_CardDescription,Carve a matched pair of dice from bone and bind them with a length of twine.
-Bp_CMC_BoneDice_UnlockConditionsDesc,Basic bonecraft — no special training required
+Bp_CMC_BoneDice_UnlockConditionsDesc,Basic bonecraft: no special training required
 Bp_CMC_BurglarsKit_CardName,Burglar's Kit
 Bp_CMC_BurglarsKit_CardDescription,File a scrap nugget into a pick and lash it to a stick pry bar.
 Bp_CMC_BurglarsKit_UnlockConditionsDesc,Metal Nugget Needed
 Bp_CMC_ClayOcarina_CardName,Clay Ocarina
 Bp_CMC_ClayOcarina_CardDescription,"Shape a small ocarina from clay using a knife, then let it dry hard in the sun."
-Bp_CMC_ClayOcarina_UnlockConditionsDesc,Basic pottery — no special training required
+Bp_CMC_ClayOcarina_UnlockConditionsDesc,Basic pottery: no special training required
 CMC_Bp_HerbPoultice_CardName,Herb Poultice
 CMC_Bp_HerbPoultice_CardDescription,Mash healer's moss and wild garlic together with a hammering tool until they bind into a wound dressing.
 CMC_Bp_HerbPoultice_UnlockConditionsDesc,Graduate the Academy's Medicine course
 Bp_CMC_SpinningTop_CardName,Spinning Top
 Bp_CMC_SpinningTop_CardDescription,Whittle a block of wood into a top and wind it with rope to give it spin.
-Bp_CMC_SpinningTop_UnlockConditionsDesc,Basic woodworking — no special training required
+Bp_CMC_SpinningTop_UnlockConditionsDesc,Basic woodworking: no special training required
 CMC_Bp_Tincture_CardName,Herb Tincture
 CMC_Bp_Tincture_CardDescription,"Crush dried willow bark and frostleaf down into a concentrated dose, a remedy the Academy's medicine course teaches by heart."
 CMC_Bp_Tincture_UnlockConditionsDesc,Graduate the Academy's Medicine course
 Bp_CMC_WheeledHorse_CardName,Wheeled Horse
 Bp_CMC_WheeledHorse_CardDescription,"Carve a horse's body and wheels from wood, fit them to a stick axle, and tie on a pull cord."
-Bp_CMC_WheeledHorse_UnlockConditionsDesc,Basic woodworking — no special training required
+Bp_CMC_WheeledHorse_UnlockConditionsDesc,Basic woodworking: no special training required
 ScentedCandle_Bp_CardName,Scented Candle
 ScentedCandle_Bp_CardDescription,"Wind a rope wick and dip it in soft beeswax to shape a slow-burning, sweetly scented candle."
 ScentedCandle_Bp_UnlockConditionsDesc,Wax Needed
@@ -2309,17 +2309,17 @@ CMC_SpinningTop_CardDescription,"A small wooden top whittled to a point and woun
 CMC_WheeledHorse_CardName,Wheeled Horse
 CMC_WheeledHorse_CardDescription,"A pull-toy horse whittled from wood, its wheels turning on a stick axle and a cord tied at its neck for towing. A cheerful little companion for a quiet homestead. A tamed cat will chase it, too."
 apparel_chaperon_dyed_CardName,Soot-Black Chaperon
-apparel_chaperon_dyed_CardDescription,"A cloth hood with a short cape, rubbed through with charcoal pigment until it darkens to a deep soot-black. More coverage than a simple coif. The dye is purely cosmetic — it hides ash and grime well, but offers nothing the plain cloth doesn't.
+apparel_chaperon_dyed_CardDescription,"A cloth hood with a short cape, rubbed through with charcoal pigment until it darkens to a deep soot-black. More coverage than a simple coif. The dye is purely cosmetic: it hides ash and grime well, but offers nothing the plain cloth doesn't.
 
 <b>MUST BE EQUIPPED TO WORK</b>"
 apparel_chaperon_dyed_DA_RipUp,Rip up
 apparel_cloth_coat_dyed_CardName,Charcoal-Grey Cloth Coat
-apparel_cloth_coat_dyed_CardDescription,"A full-length coat of woven cloth, worked over with fine charcoal pigment until it takes on a deep charcoal-grey hue. Lighter than fur but provides decent protection from wind and light rain. The dye is purely for show — it hides dirt better than plain cloth, but it won't keep you any warmer.
+apparel_cloth_coat_dyed_CardDescription,"A full-length coat of woven cloth, worked over with fine charcoal pigment until it takes on a deep charcoal-grey hue. Lighter than fur but provides decent protection from wind and light rain. The dye is purely for show: it hides dirt better than plain cloth, but it won't keep you any warmer.
 
 <b>MUST BE EQUIPPED TO WORK</b>"
 apparel_cloth_coat_dyed_DA_RipUp,Rip up
 apparel_cloth_scarf_dyed_CardName,Ash-Grey Cloth Scarf
-apparel_cloth_scarf_dyed_CardDescription,"A cloth scarf worked over with fine charcoal pigment, settling to a soft ash-grey. Offers light protection from wind and cold. The dye is purely for looks — it won't keep you any warmer than the plain scarf.
+apparel_cloth_scarf_dyed_CardDescription,"A cloth scarf worked over with fine charcoal pigment, settling to a soft ash-grey. Offers light protection from wind and cold. The dye is purely for looks: it won't keep you any warmer than the plain scarf.
 
 <b>MUST BE EQUIPPED TO WORK</b>"
 apparel_cloth_scarf_dyed_DA_RipUp,Rip up
@@ -2339,7 +2339,7 @@ ScentedCandleLit_FuelOut_ActionDescription,The wax has finished burning.
 ScentedCandleLit_Extinguish_ActionName,Extinguish
 ScentedCandleLit_Extinguish_ActionDescription,Snuff out the candle's flame.
 CMC_DeadfallSouth_CardName,Fallen Pine
-CMC_DeadfallSouth_CardDescription,"An autumn storm has toppled a huge pine across the trail between Pine Trail and Highland Pines, blocking the way. Chop through it with an axe to clear the path — once cleared, it stays open for the rest of autumn."
+CMC_DeadfallSouth_CardDescription,"An autumn storm has toppled a huge pine across the trail between Pine Trail and Highland Pines, blocking the way. Chop through it with an axe to clear the path - once cleared, it stays open for the rest of autumn."
 CMC_DeadfallSouth_CI_Chop_ActionName,Chop Through the Fallen Pine
 CMC_DeadfallSouth_CI_Chop_ActionDescription,Chop through the fallen trunk blocking the trail. Clears the road between Pine Trail and Highland Pines once fully chopped through.
 CMC_MarketStallDressed_CardName,Market Stall
@@ -2426,11 +2426,11 @@ CMC_BoardAchievements_DA_quarry_locked_Desc,"Bring down a lynx, a wisent and a m
 CMC_BoardAchievements_DA_quarry_earned_Name,Northern Quarry - earned
 CMC_BoardAchievements_DA_quarry_earned_Desc,"Lynx, wisent and musk ox: the Harsh Wilds have given up all three."
 CMC_Bp_OutfitWardrobe_CardName,Outfit Wardrobe
-CMC_Bp_OutfitWardrobe_CardDescription,"A tall wardrobe built with three separate hanging sections, each one big enough for a full outfit — store three complete sets of gear and step into any of them in a moment."
+CMC_Bp_OutfitWardrobe_CardDescription,"A tall wardrobe built with three separate hanging sections, each one big enough for a full outfit: store three complete sets of gear and step into any of them in a moment."
 CMC_Bp_OutfitWardrobe_UnlockConditionsDesc,Graduate the Academy's Carpentry course
 CMC_OutfitWardrobe_Placed_CardName,Outfit Wardrobe
-CMC_OutfitWardrobe_Placed_CardDescription,"A tall wardrobe built with three separate hanging sections, each one big enough for a full outfit — store three complete sets of gear and step into any of them in a moment."
-CMC_OutfitWardrobe_Placed_CardHelpSection,"<b>Usage:</b> The wardrobe's storage is split into three 18-slot sections, one per outfit, each labeled right on the grid ('Outfit 1/2/3') so you can see where to drop things. Drag equippable gear into a section, then use that section's Equip button to put on everything hanging there in one motion — clicking Equip or Unequip also scrolls straight to that section. Use the matching Unequip button to hang your entire current outfit back in that same section, freeing your equipment slots.
+CMC_OutfitWardrobe_Placed_CardDescription,"A tall wardrobe built with three separate hanging sections, each one big enough for a full outfit: store three complete sets of gear and step into any of them in a moment."
+CMC_OutfitWardrobe_Placed_CardHelpSection,"<b>Usage:</b> The wardrobe's storage is split into three 18-slot sections, one per outfit, each labeled right on the grid ('Outfit 1/2/3') so you can see where to drop things. Drag equippable gear into a section, then use that section's Equip button to put on everything hanging there in one motion - clicking Equip or Unequip also scrolls straight to that section. Use the matching Unequip button to hang your entire current outfit back in that same section, freeing your equipment slots.
 
 <b>Take Apart:</b> Splits the wardrobe back into its Plank and Rope."
 CMC_OutfitWardrobe_Placed_DA_Equip1,Equip Outfit 1
@@ -2450,21 +2450,21 @@ CMC_OutfitWardrobe_Section1,Outfit 1
 CMC_OutfitWardrobe_Section2,Outfit 2
 CMC_OutfitWardrobe_Section3,Outfit 3
 CMC_MillerAcademyToday_StatName,Miller Academy Day
-CMC_MillerAcademyToday_StatDescription,"Hidden tracker for whether today is the Miller's weekly Academy visit — 1 all day, 0 otherwise. Keeps his workplace duty from fighting his Academy commute."
+CMC_MillerAcademyToday_StatDescription,"Hidden tracker for whether today is the Miller's weekly Academy visit: 1 all day, 0 otherwise. Keeps his workplace duty from fighting his Academy commute."
 CMC_WeaverAcademyToday_StatName,Weaver Academy Day
-CMC_WeaverAcademyToday_StatDescription,"Hidden tracker for whether today is the Weaver's weekly Academy visit — 1 all day, 0 otherwise. Keeps her workplace duty from fighting her Academy commute."
+CMC_WeaverAcademyToday_StatDescription,"Hidden tracker for whether today is the Weaver's weekly Academy visit: 1 all day, 0 otherwise. Keeps her workplace duty from fighting her Academy commute."
 CMC_SilverwortBlossom_CardName,Silverwort Blossom
 CMC_SilverwortBlossom_CardDescription,"A pale, silver-petaled flower found only in the deepest, undisturbed corners of the Foraging Forest and the Highland Pines. Apothecaries prize it for its potency."
 CMC_HollowSage_CardName,Hollow Sage
 CMC_HollowSage_CardDescription,"A hardy, silver-leafed sage that grows near old hollows and root-shadowed ground. Its bitter scent lingers on the hands long after picking."
 CMC_ClayShoalFlood_CardName,Flooded Ford
-CMC_ClayShoalFlood_CardDescription,"The spring thaw has swollen the river over the shoal, drowning the ford between Clay Shoal and Sodden Hollow under fast brown water. Camp at the bank and wait for the floodwaters to fall, or lay a Plank Causeway across it and cross dry. Once the ford is open it stays open for the rest of the spring — but the next thaw scours it out again."
+CMC_ClayShoalFlood_CardDescription,"The spring thaw has swollen the river over the shoal, drowning the ford between Clay Shoal and Sodden Hollow under fast brown water. Camp at the bank and wait for the floodwaters to fall, or lay a Plank Causeway across it and cross dry. Once the ford is open it stays open for the rest of the spring, but the next thaw scours it out again."
 CMC_ClayShoalFlood_CI_Ford_Causeway_ActionName,Lay the Plank Causeway
 CMC_ClayShoalFlood_CI_Ford_Causeway_ActionDescription,Drop the lashed plank sections across the flooded ford and pin them into the clay. Opens the road between Clay Shoal and Sodden Hollow at once. The causeway is used up doing it.
 CMC_ClayShoalFlood_CI_Ford_Wait_ActionName,Wait for the Floodwaters to Fall
-CMC_ClayShoalFlood_CI_Ford_Wait_ActionDescription,"Sit out the worst of the meltwater on the bank and watch the level drop. Slow — a full day of waiting in all — but it needs no planks, and it opens the road between Clay Shoal and Sodden Hollow all the same."
+CMC_ClayShoalFlood_CI_Ford_Wait_ActionDescription,"Sit out the worst of the meltwater on the bank and watch the level drop. Slow: a full day of waiting in all, but it needs no planks, and it opens the road between Clay Shoal and Sodden Hollow all the same."
 CMC_CausewayKit_CardName,Plank Causeway
-CMC_CausewayKit_CardDescription,"Heavy plank sections lashed into a roll, cut and drilled to span the ford at Clay Shoal. Drag it onto a Flooded Ford to lay it across and open the road at once. It can only be built at Clay Shoal, but it keeps indefinitely — build one in summer and have it ready for the next thaw."
+CMC_CausewayKit_CardDescription,"Heavy plank sections lashed into a roll, cut and drilled to span the ford at Clay Shoal. Drag it onto a Flooded Ford to lay it across and open the road at once. It can only be built at Clay Shoal, but it keeps indefinitely - build one in summer and have it ready for the next thaw."
 CMC_CausewayKit_Help,Plank Causeway
 CMC_PlankCauseway_BP_Name,Plank Causeway
 CMC_PlankCauseway_BP_Desc,"Cut and lash plank sections over a stone footing, sized to the ford at Clay Shoal. Can only be built at Clay Shoal. Drag the finished causeway onto a Flooded Ford to bridge the spring thaw and open the road to Sodden Hollow."
@@ -2472,10 +2472,10 @@ CMC_PlankCauseway_BP_UnlockDesc,Be at the Clay Shoal
 CMC_VillageHomeSign_BP_Name,Village Home Sign
 CMC_VillageHomeSign_BP_Desc,"Hang a planked nameboard between two posts to mark a home as yours. It starts as a plain rustic board; once it is up, it can be carved with a decorative face and planed smooth again at any time."
 CMC_VillageHomeSignRustic_CardName,Village Home Sign
-CMC_VillageHomeSignRustic_CardDescription,"A plain planked nameboard slung between two posts. The wood is sound but the face is bare and unworked — honest, and a little anonymous. It can be carved with a decorative face whenever there is an afternoon to spare."
+CMC_VillageHomeSignRustic_CardDescription,"A plain planked nameboard slung between two posts. The wood is sound but the face is bare and unworked: honest, and a little anonymous. It can be carved with a decorative face whenever there is an afternoon to spare."
 CMC_VillageHomeSignRustic_CardHelpSection,Village Home Sign
 CMC_VillageHomeSignRustic_DA_Carve_ActionName,Carve the Face
-CMC_VillageHomeSignRustic_DA_Carve_ActionDescription,Cut a decorative face into the bare board — a bordered panel and a little relief work along the crossbar.
+CMC_VillageHomeSignRustic_DA_Carve_ActionDescription,Cut a decorative face into the bare board: a bordered panel and a little relief work along the crossbar.
 CMC_VillageHomeSignRustic_DA_Dismantle,Take Down Sign
 CMC_VillageHomeSignCarved_CardName,Village Home Sign
 CMC_VillageHomeSignCarved_CardDescription,"The same planked nameboard, its face cut with a bordered panel and a run of relief work along the crossbar. It reads as a home someone is proud of rather than a plot someone happens to hold. The carving can be planed off again if the plain board is preferred."
@@ -3355,7 +3355,7 @@ CMC_FishingNet_NoLuck,No luck...
 CMC_FishingNet_IceNoLuck,Nothing under the ice...
 CMC_FishingNet_DA_CastIce,Cast Net Through the Ice
 CMC_FishingNet_DA_CastIce_Description,"Lower the net through the ice hole. In a hard frost the twine stiffens and the net wears twice as fast."
-CMC_FishingNet_DA_CastIceThaw,Cast Net Through the Ice
+CMC_FishingNet_DA_CastIceThaw,Cast Net Through the Thawing Ice
 CMC_FishingNet_DA_CastIceThaw_Description,Lower the net through the ice hole and haul it back.
 CMC_InnCounter_DA_Work_Desc,"Four hours of chores around the Inn (Energy -20, Stamina -15) for 4 to 8 Salt. One paid shift a day."
 CMC_InnCounter_DA_Service,Community Service

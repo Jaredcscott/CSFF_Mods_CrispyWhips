@@ -7,19 +7,19 @@ using CSFFModFramework.Util;
 namespace CommunityModChest.Patcher
 {
     /// <summary>
-    /// Read/write access to CMC's hidden persistent GameStats by UniqueID — the
+    /// Read/write access to CMC's hidden persistent GameStats by UniqueID - the
     /// GetFromID + GameManager.StatsDict + StatAccess idiom already proven in
     /// VillageReputationPatch / VillageCrimePatch / CottageResidentSpawnPatch, lifted here so
     /// a third and fourth copy of the reflection dance don't accumulate
     /// (memory: reference_gamestat_direct_csharp_write).
     ///
     /// <para>C# writes a hidden GameStat only where the value is something JSON
-    /// StatModifications cannot compute — an absolute calendar day, a season index, a
+    /// StatModifications cannot compute - an absolute calendar day, a season index, a
     /// roll outcome. Authored StatModifications remain the default for everything else.</para>
     ///
     /// <para>Graceful degradation: an unresolvable stat reads as <c>-1</c> (distinct from a
     /// legitimate 0) and writes are dropped with a Debug breadcrumb rather than throwing.
-    /// Callers treat -1 as "not readable yet" — pre-GameManager-init ticks hit this path
+    /// Callers treat -1 as "not readable yet" - pre-GameManager-init ticks hit this path
     /// on every fresh load.</para>
     /// </summary>
     internal static class HiddenStat
@@ -33,7 +33,7 @@ namespace CommunityModChest.Patcher
             return float.IsNaN(value) ? -1f : value;
         }
 
-        /// <summary>Current live maximum (<c>CurrentMinMaxValue.y</c> — perks can shift this at
+        /// <summary>Current live maximum (<c>CurrentMinMaxValue.y</c> - perks can shift this at
         /// runtime, unlike the JSON <c>MinMaxValue</c> default) of the stat, or -1 when it is not
         /// readable yet. Added for the Town Achievement Board's Spiritual Overcrowding detector,
         /// which needs the LIVE ceiling of the vanilla Spiritual Noise stat, not a hardcoded
@@ -52,7 +52,7 @@ namespace CommunityModChest.Patcher
             var instance = ResolveInstance(statUid);
             if (instance == null)
             {
-                Plugin.Logger.LogDebug($"[HiddenStat] '{statUid}' not resolvable — write of {value:0.##} dropped.");
+                Plugin.Logger.LogDebug($"[HiddenStat] '{statUid}' not resolvable - write of {value:0.##} dropped.");
                 return false;
             }
             return StatAccess.SetCurrentValue(instance, value);

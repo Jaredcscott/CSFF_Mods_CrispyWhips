@@ -7,7 +7,7 @@
     },
     "CardDescription": {
         "LocalizationKey": "CMC_AshBoarTrail_CardDescription",
-        "DefaultText": "A tuft of grey fur and a scuff of paw prints in the mud. Ash slipped out after dark — the tracks lead toward Hunter's Crossing."
+        "DefaultText": "A tuft of grey fur and a scuff of paw prints in the mud. Ash slipped out after dark: the tracks lead toward Hunter's Crossing."
     },
     "CardImageWarpData": "Tracks_ForestBeast",
     "CardImageWarpType": 3,

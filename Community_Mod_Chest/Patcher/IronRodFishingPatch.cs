@@ -25,7 +25,7 @@ namespace CommunityModChest.Patcher
     /// file already fixes for vanilla-vs-Iron-Rod), each water card's Iron Rod CI shares
     /// ONE drop-table array instance; an ActionRouter Before-hook mutates that shared
     /// table's weights in place, immediately before each roll, based on whether the
-    /// degree is held — lower tiers (Nothing/Minnow) are suppressed and higher tiers
+    /// degree is held - lower tiers (Nothing/Minnow) are suppressed and higher tiers
     /// (Perch/Eel/Crayfish) are boosted and their population gate is lowered.
     ///
     /// Luck (round 2, B4): each rare collection (Crayfish, Perch, Eel) carries a SECOND
@@ -67,7 +67,7 @@ namespace CommunityModChest.Patcher
             "476b7ac3916a37447a26e76b5758d4ee", // RiverSwamp
         };
 
-        // NOTCompatibleCards is public in the game DLL but absent from the NStrip stub — use reflection.
+        // NOTCompatibleCards is public in the game DLL but absent from the NStrip stub - use reflection.
         private static FieldInfo _notCompatField;
 
         // Every water card's injected Iron Rod CI, so the graduate-boost hook can
@@ -83,7 +83,7 @@ namespace CommunityModChest.Patcher
                     BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
 
                 if (_notCompatField == null)
-                    Plugin.Logger.LogError("[CMCFishing] NOTCompatibleCards not found on CardOnCardAction — players may see two 'Fish' buttons with the Iron Rod.");
+                    Plugin.Logger.LogError("[CMCFishing] NOTCompatibleCards not found on CardOnCardAction - players may see two 'Fish' buttons with the Iron Rod.");
 
                 FrameworkEvents.GameDataReady += OnGameDataReady;
                 RegisterGraduateBoostHook();
@@ -112,7 +112,7 @@ namespace CommunityModChest.Patcher
         /// <summary>Runs immediately before every Iron Rod "Fish" roll. Mutates the
         /// shared drop-table collections in place (all water cards' Iron Rod CIs point
         /// at the same array instances) so the boost applies everywhere at once, the
-        /// moment the degree is earned — no separate CI/button needed.</summary>
+        /// moment the degree is earned - no separate CI/button needed.</summary>
         private static bool ApplyGraduateTierWeights(ActionContext ctx)
         {
             bool graduated = AcademyCourseService.HasCourse(AcademyCourseService.GradFishing);
@@ -175,13 +175,13 @@ namespace CommunityModChest.Patcher
                 var popEel       = UniqueIDScriptable.GetFromID<GameStat>(PopEelGuid);
                 var luckStat     = UniqueIDScriptable.GetFromID<GameStat>(LuckBonus.LuckStatUid);
 
-                if (minnowCard == null)   Plugin.Logger.LogWarning($"[CMCFishing] Minnow ({MinnowGuid}) not found — dropped from the Iron Rod catch table.");
-                if (crayfishCard == null) Plugin.Logger.LogWarning($"[CMCFishing] Crayfish ({CrayfishGuid}) not found — dropped from the Iron Rod catch table.");
-                if (perchCard == null)    Plugin.Logger.LogWarning($"[CMCFishing] Perch ({PerchGuid}) not found — dropped from the Iron Rod catch table.");
-                if (eelCard == null)      Plugin.Logger.LogWarning($"[CMCFishing] Eel ({EelGuid}) not found — dropped from the Iron Rod catch table.");
-                if (popCrayfish == null)  Plugin.Logger.LogWarning($"[CMCFishing] Pop_Crayfish stat ({PopCrayfishGuid}) not found — Crayfish population gate disabled.");
-                if (popPerch == null)     Plugin.Logger.LogWarning($"[CMCFishing] Pop_Perch stat ({PopPerchGuid}) not found — Perch population gate disabled.");
-                if (popEel == null)       Plugin.Logger.LogWarning($"[CMCFishing] Pop_Eel stat ({PopEelGuid}) not found — Eel population gate disabled.");
+                if (minnowCard == null)   Plugin.Logger.LogWarning($"[CMCFishing] Minnow ({MinnowGuid}) not found - dropped from the Iron Rod catch table.");
+                if (crayfishCard == null) Plugin.Logger.LogWarning($"[CMCFishing] Crayfish ({CrayfishGuid}) not found - dropped from the Iron Rod catch table.");
+                if (perchCard == null)    Plugin.Logger.LogWarning($"[CMCFishing] Perch ({PerchGuid}) not found - dropped from the Iron Rod catch table.");
+                if (eelCard == null)      Plugin.Logger.LogWarning($"[CMCFishing] Eel ({EelGuid}) not found - dropped from the Iron Rod catch table.");
+                if (popCrayfish == null)  Plugin.Logger.LogWarning($"[CMCFishing] Pop_Crayfish stat ({PopCrayfishGuid}) not found - Crayfish population gate disabled.");
+                if (popPerch == null)     Plugin.Logger.LogWarning($"[CMCFishing] Pop_Perch stat ({PopPerchGuid}) not found - Perch population gate disabled.");
+                if (popEel == null)       Plugin.Logger.LogWarning($"[CMCFishing] Pop_Eel stat ({PopEelGuid}) not found - Eel population gate disabled.");
                 if (luckStat == null)     Plugin.Logger.LogWarning($"[CMCFishing] Luck stat ({LuckBonus.LuckStatUid}) not found - Luck adds nothing to the Iron Rod's rare catches.");
 
                 int injected = 0;
@@ -239,7 +239,7 @@ namespace CommunityModChest.Patcher
                     // GivenCardChanges: vanilla's Fish CI self-transforms the dragged tool
                     // (ModType Transform, TransformInto -> FishingRod) to reset it after each catch.
                     // The clone above nulled TransformInto (SO ref) while ModType (a plain enum)
-                    // survived — left as-is, GameManager.ApplyCardStateChange's Transform case
+                    // survived - left as-is, GameManager.ApplyCardStateChange's Transform case
                     // destroys the given card unconditionally, then finds TransformInto null and
                     // never spawns a replacement, deleting the player's Iron Rod on first use.
                     // Copy the struct and retarget the self-transform at the Iron Rod itself.
@@ -247,7 +247,7 @@ namespace CommunityModChest.Patcher
                     givenChanges.TransformInto = ironRodCard;
                     ironCI.GivenCardChanges = givenChanges;
 
-                    // Drop table: built from scratch — no Copy() needed.
+                    // Drop table: built from scratch - no Copy() needed.
                     ironCI.ProducedCards = BuildDropTable(
                         minnowCard, crayfishCard, perchCard, eelCard,
                         popCrayfish, popPerch, popEel, luckStat);
@@ -284,7 +284,7 @@ namespace CommunityModChest.Patcher
             return false;
         }
 
-        // LocalizedString is a struct — access .DefaultText directly, no null-conditional.
+        // LocalizedString is a struct - access .DefaultText directly, no null-conditional.
         private static CardOnCardAction FindCIByName(CardData card, string actionName)
         {
             if (card.CardInteractions == null) return null;
@@ -303,7 +303,7 @@ namespace CommunityModChest.Patcher
         {
             var result = new List<CardsDropCollection>();
 
-            // Nothing: flat 4000 weight (no skill mods — the rod is simply better overall).
+            // Nothing: flat 4000 weight (no skill mods - the rod is simply better overall).
             result.Add(new CardsDropCollection
             {
                 CollectionName   = "Nothing",

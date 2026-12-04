@@ -5,12 +5,12 @@ using UnityEngine;
 namespace CommunityModChest.Patcher
 {
     /// <summary>
-    /// Town Achievement Board detection — Tier A (Village_Master_Plan.md §10.9.2.4), the two
+    /// Town Achievement Board detection - Tier A (Village_Master_Plan.md §10.9.2.4), the two
     /// kill-driven achievements: <b>Master Hunter</b> (slay all 12 huntable animals) and
     /// <b>Right to Bear Arms</b> (slay a Bear).
     ///
     /// <para><b>Why this is a C# postfix and not a <c>GameSourceModify/</c> JSON patch.</b> A GSM
-    /// patch on a vanilla <c>Encounter</c> would resolve its target fine — vanilla Encounters ARE
+    /// patch on a vanilla <c>Encounter</c> would resolve its target fine - vanilla Encounters ARE
     /// in <c>DataBase.AllData</c> at menu-load, unlike the scene-scoped <c>StatListTab</c> assets
     /// that defeated <see cref="StatTabInjectionPatch"/>'s original GSM approach. GSM is
     /// nevertheless unusable here for two independent reasons, both confirmed by reading the
@@ -23,18 +23,18 @@ namespace CommunityModChest.Patcher
     /// level down.</item>
     /// <item>Even if it could, <c>StatChanges</c> is a fixed-size <c>StatModifier[]</c>, not a
     /// <c>List&lt;T&gt;</c>. <c>ApplyAppendArrays</c> appends via <c>list.Add()</c>, which throws
-    /// <c>NotSupportedException</c> on an array — caught and logged, net effect zero.</item>
+    /// <c>NotSupportedException</c> on an array - caught and logged, net effect zero.</item>
     /// </list>
     /// <para>So this is a firm technical conclusion, not a fallback of convenience. As far as this
     /// repo knows, this is the first place a CMC patch appends to a nested array field on a
-    /// <em>vanilla</em> Encounter — the Guards system's own <c>EnemyDefeatedEffects.StatChanges</c>
+    /// <em>vanilla</em> Encounter - the Guards system's own <c>EnemyDefeatedEffects.StatChanges</c>
     /// entries are authored declaratively in CMC-OWNED Encounter JSON
     /// (<c>Encounter/cmcEncounterGuardThorne.json</c>), which the WarpResolver handles normally and
     /// which is not the same problem.</para>
     ///
     /// <para><b>Append, never replace.</b> Every one of the 12 target encounters already ships 2–5
     /// vanilla <c>StatChanges</c> entries (Gratification, BloodSpilled, ViolenceTracker, FoxUrge,
-    /// Pop_Squirrel, BadgerDefeated — verified against
+    /// Pop_Squirrel, BadgerDefeated - verified against
     /// <c>Documentation/GameData/CSFF-JsonData_Current/</c>, EA 0.66h). Assigning a fresh
     /// one-element array would silently delete the player's kill rewards on every animal in the
     /// game. <see cref="AppendLatch"/> copies the existing array and grows it by one.</para>
@@ -42,7 +42,7 @@ namespace CommunityModChest.Patcher
     /// <para><b>Why <c>GameDataReady</c> rather than a local Harmony postfix on
     /// <c>GameLoad.LoadMainGameData</c>.</b> The framework raises
     /// <see cref="FrameworkEvents.GameDataReady"/> from the tail of its OWN LoadMainGameData
-    /// postfix, after <c>LoadOrchestrator.Execute()</c> — i.e. after WarpResolver
+    /// postfix, after <c>LoadOrchestrator.Execute()</c> - i.e. after WarpResolver
     /// (CSFFModFramework/Patching/GameLoadPatch.cs:32-36). Subscribing gets that ordering by
     /// construction instead of relying on Harmony patch order between two mods on one method. It
     /// also matters for correctness here: because WarpResolver has already run, a
@@ -60,7 +60,7 @@ namespace CommunityModChest.Patcher
     /// all 79 <c>cmcStatAch*</c> stats ship <c>UsesNovelty: false</c>, so the staleness multiplier
     /// at .decomp/GameManager.cs:6372 (<c>_Stat.Stat.UsesNovelty &amp;&amp; !_Stat.IgnoreNovelty</c>)
     /// can never shrink the +1 below the 0.5 threshold the poll tests. <c>IgnoreNovelty</c> is set
-    /// anyway — it is a provable no-op today and cheap insurance if one of those stats is ever
+    /// anyway - it is a provable no-op today and cheap insurance if one of those stats is ever
     /// given a novelty curve; vanilla's own Wolf ViolenceTracker entry uses the same flag.</para>
     ///
     /// <para>Every other field is left at vanilla's shape (all-false booleans, zero rate/min/max),
@@ -68,12 +68,12 @@ namespace CommunityModChest.Patcher
     /// encounters. That entry is a proven-working path: the engine bundles
     /// <c>EnemyDefeatedEffects.StatChanges</c> into a one-tick end-of-encounter
     /// <c>DismantleCardAction</c> (.decomp/EncounterPopup.cs:2761/2777/2784), and non-instant
-    /// modifiers are applied from .decomp/GameManager.cs:5670-5680 — outside the
+    /// modifiers are applied from .decomp/GameManager.cs:5670-5680 - outside the
     /// <c>if (_Amt &gt; 0)</c> guard, so they land even when that action carries no time cost.</para>
     ///
     /// <para><b>Wildlife applies here, not just NPCs.</b> Vanilla resolves
     /// <c>EnemyDefeatedEffects</c> unconditionally on an <c>EnemyDefeated</c> result
-    /// (.decomp/EncounterPopup.cs:2293-2310); <c>AssociatedNPC</c> — null for ordinary wildlife —
+    /// (.decomp/EncounterPopup.cs:2293-2310); <c>AssociatedNPC</c> - null for ordinary wildlife -
     /// is never consulted on that path.</para>
     ///
     /// <para>This class only WRITES the member latches. <see cref="AchievementTrackerPatch"/> owns
@@ -87,7 +87,7 @@ namespace CommunityModChest.Patcher
         /// Bear carries two: its Master Hunter member latch AND the standalone Right to Bear Arms
         /// earned latch, so one Bear kill resolves both achievements in a single encounter.
         /// Maintenance surface: re-verify these UIDs against current vanilla data on game updates
-        /// (root CLAUDE.md § Game-Update Reference Refresh) — a renumbered GUID degrades to a
+        /// (root CLAUDE.md § Game-Update Reference Refresh) - a renumbered GUID degrades to a
         /// startup warning and a silently unearnable achievement, not a crash.
         /// </summary>
         private static readonly (string EncounterUid, string Label, string[] StatUids)[] KillLatches =
@@ -164,7 +164,7 @@ namespace CommunityModChest.Patcher
                     if (encounter == null)
                     {
                         Plugin.Logger.LogWarning(
-                            $"[AchievementKillEffectsPatch] vanilla Encounter '{row.EncounterUid}' ({row.Label}) not found — " +
+                            $"[AchievementKillEffectsPatch] vanilla Encounter '{row.EncounterUid}' ({row.Label}) not found - " +
                             "killing one will not count toward Master Hunter.");
                         continue;
                     }
@@ -173,7 +173,7 @@ namespace CommunityModChest.Patcher
                     if (effects == null)
                     {
                         Plugin.Logger.LogWarning(
-                            $"[AchievementKillEffectsPatch] {row.Label}'s Encounter has no EnemyDefeatedEffects block — " +
+                            $"[AchievementKillEffectsPatch] {row.Label}'s Encounter has no EnemyDefeatedEffects block - " +
                             "killing one will not count toward Master Hunter.");
                         continue;
                     }
@@ -185,7 +185,7 @@ namespace CommunityModChest.Patcher
                         if (stat == null)
                         {
                             Plugin.Logger.LogWarning(
-                                $"[AchievementKillEffectsPatch] GameStat '{statUid}' not found — {row.Label} kills will not latch it.");
+                                $"[AchievementKillEffectsPatch] GameStat '{statUid}' not found - {row.Label} kills will not latch it.");
                             continue;
                         }
 
@@ -201,7 +201,7 @@ namespace CommunityModChest.Patcher
                 WireQuarry();
                 WireOrderUp();
 
-                // One Info line for the whole pass (root CLAUDE.md § Mod Logging Norms — per-item
+                // One Info line for the whole pass (root CLAUDE.md § Mod Logging Norms - per-item
                 // loops stay at Debug). A 0/0 pass is the normal steady state on a second
                 // LoadMainGameData in the same process, not a failure.
                 Plugin.Logger.LogInfo(
@@ -271,7 +271,7 @@ namespace CommunityModChest.Patcher
         /// <summary>
         /// Appends a clamped <c>+1</c> StatModifier targeting <paramref name="stat"/> onto
         /// <paramref name="effects"/>, preserving every entry already there. Returns false when an
-        /// entry for that stat is already present (idempotent re-run) — see the class doc.
+        /// entry for that stat is already present (idempotent re-run) - see the class doc.
         /// </summary>
         private static bool AppendLatch(EncounterResultEffect effects, GameStat stat)
         {
@@ -298,9 +298,9 @@ namespace CommunityModChest.Patcher
                 // Resolved SO reference, NOT StatWarpData: WarpResolver has already run by the
                 // time GameDataReady fires, so a string here would never be resolved.
                 Stat = stat,
-                // (1,1) — a fixed +1 rather than a range; the stat's own 0..1 clamp absorbs repeats.
+                // (1,1) - a fixed +1 rather than a range; the stat's own 0..1 clamp absorbs repeats.
                 ValueModifier = Vector2.one,
-                // Provable no-op today (all cmcStatAch* ship UsesNovelty:false) — insurance only.
+                // Provable no-op today (all cmcStatAch* ship UsesNovelty:false) - insurance only.
                 IgnoreNovelty = true,
                 // RateModifier / MinValueModifier / MaxValueModifier / CannotModifyBeyond /
                 // ApplyEachTick / InstantModifier / IsInverse are deliberately left at default,

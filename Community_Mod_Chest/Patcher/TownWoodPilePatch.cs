@@ -8,18 +8,18 @@ using UnityEngine;
 namespace CommunityModChest.Patcher
 {
     /// <summary>
-    /// Town Wood Pile — the village's communal fuel stack and the shared pool the six automatic
+    /// Town Wood Pile - the village's communal fuel stack and the shared pool the six automatic
     /// village hearths draw on (Documentation/Plans/Community_Mod_Chest/Village_Master_Plan.md
     /// §10.11 Chunk G).
     ///
     /// The pile carries TWO independent counters:
-    ///   - Wood Stockpile (SpecialDurability1 / <see cref="FuelStatUid"/>) — the Fuel pool the six
+    ///   - Wood Stockpile (SpecialDurability1 / <see cref="FuelStatUid"/>) - the Fuel pool the six
     ///     hearths actually burn. Canonical value lives in a hidden GameStat (see the class comment
     ///     below on why) and the card's SD1 bar is a display mirror.
-    ///   - Player's Pay (SpecialDurability2) — a running balance of the same fuel value, credited
+    ///   - Player's Pay (SpecialDurability2) - a running balance of the same fuel value, credited
     ///     alongside the Fuel pool every time wood is stocked, but spent independently. Lives
     ///     directly on the card (SD2), never a hidden stat: unlike Fuel, nothing needs to read it
-    ///     from another environment — it is only ever touched from a CI/DA fired on the pile card
+    ///     from another environment - it is only ever touched from a CI/DA fired on the pile card
     ///     itself, so the card IS the canonical copy (same idiom as <see cref="MarketStallPatch"/>'s
     ///     Sales Revenue).
     ///
@@ -27,13 +27,13 @@ namespace CommunityModChest.Patcher
     ///   - Stocking: the "Stock the Wood Pile" CardInteraction accepts Twigs / Long Stick / Wood
     ///     (all three species UIDs) / Firewood. The CI's own GivenCardChanges.ModType 3 destroys the
     ///     dragged card; this class reads its UID in Before (see below) and credits BOTH counters by
-    ///     the same fuel value — Fuel pool via <see cref="ReadPool"/>/<see cref="WritePool"/>, Pay
+    ///     the same fuel value - Fuel pool via <see cref="ReadPool"/>/<see cref="WritePool"/>, Pay
     ///     directly on <c>ctx.Card</c>'s SD2.
     ///   - Withdrawing: "Collect as Copper"/"Collect as Salt" DismantleActions (modelled on
     ///     <see cref="MarketStallPatch"/>'s drop-resource -> accrue-meter -> collect-as-currency
     ///     loop) drain Player's Pay ONLY, at <see cref="CostPerNugget"/>/<see cref="CostPerSalt"/>
     ///     pay per unit, paying out every affordable unit in one click. This is the fix for the
-    ///     ORIGINAL version of this feature, which pointed the same two actions at the Fuel pool —
+    ///     ORIGINAL version of this feature, which pointed the same two actions at the Fuel pool -
     ///     every nugget cashed out was fuel the six hearths no longer had. Player's Pay is a
     ///     completely separate balance, so cashing out can never put a hearth out.
     ///   - Spending (RETIRED 2026-10-31, plan 1.5): the pool now burns down at a fixed 1 a tick through
@@ -50,7 +50,7 @@ namespace CommunityModChest.Patcher
     /// Card Spawning" / memory reference_allcards_env_scoped), so while the player is standing in
     /// the Inn the pile card is simply not on the board and its SpecialDurability1 cannot be read
     /// at all. The pool therefore lives in the persistent hidden stat cmcStatTownWoodPileFuel
-    /// (GameStat/CMC_TownWoodPileFuel.json) — readable and writable from any environment — and the
+    /// (GameStat/CMC_TownWoodPileFuel.json) - readable and writable from any environment - and the
     /// card's "Wood Stockpile" bar is a DISPLAY MIRROR resynced from the stat whenever the player
     /// is in the village. This is the same migration VillageReputationPatch.cs already made away
     /// from scene-scoped live-card scans, and for the same reason.
@@ -67,18 +67,18 @@ namespace CommunityModChest.Patcher
         private const string NuggetGuid = "4b0f4937a5ecb90499428c8c10288afc";
         private const string SaltGuid   = "f91b5676fc26c0e48a4ee6fd9dfc2ffa";
 
-        /// <summary>Pay-value cost of one payout — same exchange rate Market Stall's Sales Revenue
+        /// <summary>Pay-value cost of one payout - same exchange rate Market Stall's Sales Revenue
         /// uses.</summary>
         // Vanilla balance pass (1.69.17): priced at vanilla trade value (Metal Nugget 250, Salt 15).
         private const float CostPerNugget = 250f;
         private const float CostPerSalt   = 15f;
 
-        /// <summary>Player's Pay ceiling. Mirrors the card's SpecialDurability2.MaxValue — same
+        /// <summary>Player's Pay ceiling. Mirrors the card's SpecialDurability2.MaxValue - same
         /// ceiling Market Stall uses for its own Sales Revenue bar.</summary>
         private const float PayMax = 480f;
 
         /// <summary>Pool ceiling. Mirrors the card's SpecialDurability1.MaxValue AND the stat's own
-        /// MinMaxValue.y — all three must stay in step.
+        /// MinMaxValue.y - all three must stay in step.
         ///
         /// <para>672 == 7 × 96, deliberately ABOVE the 576 (6 × 96) it costs to re-light all six
         /// hearths from cold at once. A 480 ceiling (MarketStall's SD1 ceiling, the original
@@ -86,12 +86,12 @@ namespace CommunityModChest.Patcher
         /// recover them even from a completely full pile.</para></summary>
         internal const float PoolMax = 672f;
 
-        /// <summary>The cards the pile accepts. Deliberately WOOD only — twigs, long sticks, wood
+        /// <summary>The cards the pile accepts. Deliberately WOOD only - twigs, long sticks, wood
         /// (all three species UIDs) and firewood. Peat and Charcoal are real vanilla fireplace
         /// fuels and are deliberately NOT accepted: this is a wood pile, and "it takes wood" is a
         /// cleaner line for a player to hold than an arbitrary subset of everything that burns.
         /// All three Wood species are listed because they all display in-game as a card literally
-        /// named "Wood" — accepting only the base UID would leave a player holding pine wood
+        /// named "Wood" - accepting only the base UID would leave a player holding pine wood
         /// staring at a "Wood" card the pile silently refuses.</summary>
         private static readonly HashSet<string> AcceptedFuelUids = new HashSet<string>
         {
@@ -106,31 +106,31 @@ namespace CommunityModChest.Patcher
         /// <summary>
         /// Fallback credit for accepted cards that carry NO live <c>FuelCapacity</c> of their own,
         /// so <see cref="FuelValueOf"/> has nothing to read. Values verified against vanilla
-        /// `CardData/Fireplace.json` this pass — an earlier version of this file claimed Wood 7 /
+        /// `CardData/Fireplace.json` this pass - an earlier version of this file claimed Wood 7 /
         /// Long Stick 4 were "lifted verbatim" from it and that was simply WRONG, so the real
         /// mapping is spelled out here:
         ///
         /// <list type="bullet">
         /// <item>Vanilla feeds Wood and Firewood through the "Feed Firewood" CI with
-        /// <c>GetFuelFromOtherCard: true</c> — i.e. the card donates its OWN FuelCapacity, which is
+        /// <c>GetFuelFromOtherCard: true</c> - i.e. the card donates its OWN FuelCapacity, which is
         /// 35 for Wood and 21 for WoodPine/WoodAlder. That path is handled live in
         /// <see cref="FuelValueOf"/>; these entries are only the floor for a card whose stat reads
         /// zero.</item>
         /// <item>The FuelChange 7 / 4 "Feed Fuel" CIs are TAG-gated (`Image_7721` / `Image_7723`),
-        /// not card-gated. **Twigs carries `Image_7721`, so Twigs is the 7** — not Wood.</item>
+        /// not card-gated. **Twigs carries `Image_7721`, so Twigs is the 7** - not Wood.</item>
         /// <item>**Long Stick is not a vanilla fireplace fuel at all** (its only tag is
         /// `Slider_7627`; the only Fireplace CI naming it is "Make Rustic Spear"). Crediting it 4
-        /// is a deliberate CMC choice — a wood pile plausibly takes sticks even though a hearth
-        /// won't — NOT a vanilla-derived number.</item>
+        /// is a deliberate CMC choice - a wood pile plausibly takes sticks even though a hearth
+        /// won't - NOT a vanilla-derived number.</item>
         /// </list></summary>
         private static readonly Dictionary<string, float> FallbackFuelValues = new Dictionary<string, float>
         {
-            { "fa8834c3111a71f47bdd23d66b33cf61",  7f }, // Twigs      — vanilla "Feed Fuel" (Image_7721)
-            { "3db4c94184af274409f0d3eb16870f64",  4f }, // StickLong  — CMC choice, not vanilla fuel
-            { "692afc638c39e32428629da58f56136a", 35f }, // Wood       — vanilla FuelCapacity floor
-            { "3b98f1dd27ae5634db3f3aa04cad7ebb", 21f }, // WoodPine   — vanilla FuelCapacity floor
-            { "42ea6fec87c332849bf5863b6e1fc8df", 21f }, // WoodAlder  — vanilla FuelCapacity floor
-            { "758be01db25eb4649a288d64b7600b9b", 21f }, // Firewood   — base JSON value is 0; real
+            { "fa8834c3111a71f47bdd23d66b33cf61",  7f }, // Twigs      - vanilla "Feed Fuel" (Image_7721)
+            { "3db4c94184af274409f0d3eb16870f64",  4f }, // StickLong  - CMC choice, not vanilla fuel
+            { "692afc638c39e32428629da58f56136a", 35f }, // Wood       - vanilla FuelCapacity floor
+            { "3b98f1dd27ae5634db3f3aa04cad7ebb", 21f }, // WoodPine   - vanilla FuelCapacity floor
+            { "42ea6fec87c332849bf5863b6e1fc8df", 21f }, // WoodAlder  - vanilla FuelCapacity floor
+            { "758be01db25eb4649a288d64b7600b9b", 21f }, // Firewood   - base JSON value is 0; real
                                                         //   cards get theirs from the action that
                                                         //   split them, read live above. 21 is a
                                                         //   floor so a zero-fuel Firewood is not
@@ -161,7 +161,7 @@ namespace CommunityModChest.Patcher
 
             if (CardUtil.FindGameType("InGameCardBase") == null)
             {
-                Plugin.Logger.LogWarning("[TownWoodPilePatch] InGameCardBase type not found — town wood pile mechanics inactive.");
+                Plugin.Logger.LogWarning("[TownWoodPilePatch] InGameCardBase type not found - town wood pile mechanics inactive.");
                 return;
             }
 
@@ -170,13 +170,13 @@ namespace CommunityModChest.Patcher
             // ctx.GivenCard's CardModel may already be gone and the UID lookup would silently miss.
             // Same shape as CopperChestPatch's CopperChestMillerRestitution handler.
             // GUARD (runs first, and is the authoritative one): cancel the stock action outright
-            // when it would destroy the dragged card for nothing — either the pool is already full,
+            // when it would destroy the dragged card for nothing - either the pool is already full,
             // or the card carries no fuel at all. The CI's own GivenCardChanges.ModType 3 destroys
             // the dragged card unconditionally once the action fires, so refusing to let it fire is
             // the ONLY place this can be prevented; clamping the credit afterwards (as the first
             // version did) still eats the card. The CardData carries a matching
             // RequiredReceivingDurabilities gate so the action also hides in the UI, but that gate
-            // reads the card's display-mirror bar, which can lag the real pool by up to one tick —
+            // reads the card's display-mirror bar, which can lag the real pool by up to one tick -
             // this check reads the canonical stat, so it is the one that must be correct.
             ActionRouter.Register(new ActionHandler
             {
@@ -235,13 +235,13 @@ namespace CommunityModChest.Patcher
         }
 
         /// <summary>
-        /// Debit <paramref name="amount"/> from the shared pool, all-or-nothing. Returns false —
-        /// having changed nothing — when the pool cannot cover the full amount, which is what makes
+        /// Debit <paramref name="amount"/> from the shared pool, all-or-nothing. Returns false -
+        /// having changed nothing - when the pool cannot cover the full amount, which is what makes
         /// a hearth go cold instead of being held at a trickle (§10.11 Chunk G item 6).
         ///
         /// <para>Fails OPEN on an unreadable stat: if the pool cannot be read at all (-1) the
         /// caller is allowed to proceed. A broken stat must not silently freeze a player out of
-        /// every village hearth — the same graceful-degradation stance VillageCrimePatch takes.</para>
+        /// every village hearth - the same graceful-degradation stance VillageCrimePatch takes.</para>
         /// </summary>
         internal static bool TryConsume(float amount, string reason)
         {
@@ -263,7 +263,7 @@ namespace CommunityModChest.Patcher
 
                 if (pool < amount)
                 {
-                    Plugin.Logger.LogDebug($"[TownWoodPilePatch] Pool {pool:0} cannot cover {amount:0} for '{reason}' — skipped, hearth left to burn down.");
+                    Plugin.Logger.LogDebug($"[TownWoodPilePatch] Pool {pool:0} cannot cover {amount:0} for '{reason}' - skipped, hearth left to burn down.");
                     return false;
                 }
 
@@ -284,7 +284,7 @@ namespace CommunityModChest.Patcher
             catch (Exception ex)
             {
                 Plugin.Logger.LogWarning($"[TownWoodPilePatch] TryConsume('{reason}') failed: {ex.InnerException?.ToString() ?? ex.ToString()}");
-                return true; // fail open — never brick the hearths on an exception
+                return true; // fail open - never brick the hearths on an exception
             }
         }
 
@@ -298,19 +298,19 @@ namespace CommunityModChest.Patcher
                 float value = FuelValueOf(ctx.GivenCard);
                 if (value <= 0f)
                 {
-                    Plugin.Logger.LogDebug("[TownWoodPilePatch] Stock cancelled — dragged card carries no usable fuel; not consuming it.");
+                    Plugin.Logger.LogDebug("[TownWoodPilePatch] Stock cancelled - dragged card carries no usable fuel; not consuming it.");
                     return true;
                 }
 
                 var gm = CardUtil.GetGameManagerInstance();
-                if (gm == null) return false; // fail open — never block on a missing GameManager
+                if (gm == null) return false; // fail open - never block on a missing GameManager
 
                 float pool = ReadPool(gm);
-                if (pool < 0f) return false;   // fail open — unreadable stat, let vanilla proceed
+                if (pool < 0f) return false;   // fail open - unreadable stat, let vanilla proceed
 
                 if (pool >= PoolMax)
                 {
-                    Plugin.Logger.LogDebug($"[TownWoodPilePatch] Stock cancelled — pile already full ({pool:0}/{PoolMax:0}); dragged fuel left intact.");
+                    Plugin.Logger.LogDebug($"[TownWoodPilePatch] Stock cancelled - pile already full ({pool:0}/{PoolMax:0}); dragged fuel left intact.");
                     return true;
                 }
                 return false;
@@ -327,7 +327,7 @@ namespace CommunityModChest.Patcher
             try
             {
                 float value = ctx.Tag is float captured ? captured : 0f;
-                if (value <= 0f) return; // not a recognized fuel card — nothing credited
+                if (value <= 0f) return; // not a recognized fuel card - nothing credited
 
                 var gm = CardUtil.GetGameManagerInstance();
                 if (gm == null) return;
@@ -335,7 +335,7 @@ namespace CommunityModChest.Patcher
                 float pool = ReadPool(gm);
                 if (pool < 0f)
                 {
-                    Plugin.Logger.LogWarning("[TownWoodPilePatch] Fuel stat not readable — stocked fuel was NOT credited.");
+                    Plugin.Logger.LogWarning("[TownWoodPilePatch] Fuel stat not readable - stocked fuel was NOT credited.");
                     return;
                 }
 
@@ -381,10 +381,10 @@ namespace CommunityModChest.Patcher
 
         /// <summary>
         /// Withdraws Player's Pay (SpecialDurability2) as currency, paying out every affordable
-        /// unit in one click — same idiom as <see cref="MarketStallPatch"/>'s Sales Revenue collect
+        /// unit in one click - same idiom as <see cref="MarketStallPatch"/>'s Sales Revenue collect
         /// actions. Reads/writes <c>ctx.Card</c> directly: Player's Pay is never mirrored through a
         /// hidden stat (see class comment), so the card the player clicked IS the canonical value.
-        /// Deliberately never touches the Fuel pool — the whole point of splitting Pay out from it.
+        /// Deliberately never touches the Fuel pool - the whole point of splitting Pay out from it.
         /// </summary>
         private static void CollectAfter(ActionContext ctx, float costEach, string payoutGuid, string label)
         {
@@ -450,7 +450,7 @@ namespace CommunityModChest.Patcher
 
         private static void SyncCardBar(object gm, float pool)
         {
-            // Reconcile EVERY matching instance, never the first match only — a UniqueOnBoard card
+            // Reconcile EVERY matching instance, never the first match only - a UniqueOnBoard card
             // can still end up with two live instances on one board (memory
             // reference_uniqueonboard_duplicate_instance_desync), and a first-match resolver can
             // silently update the orphan while the player stares at the stale one.

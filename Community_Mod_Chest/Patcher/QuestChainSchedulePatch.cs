@@ -9,19 +9,19 @@ using CSFFModFramework.Util;
 namespace CommunityModChest.Patcher
 {
     /// <summary>
-    /// Quest-chain chassis (Documentation/Plans/Community_Mod_Chest/Village_Master_Plan.md §3.4/§10.5 §5.1) — the
+    /// Quest-chain chassis (Documentation/Plans/Community_Mod_Chest/Village_Master_Plan.md §3.4/§10.5 §5.1) - the
     /// single mechanism reused across all 5 villagers' 26 main-chain reveals. Each NPC gets three
     /// hidden player GameStats: cmcStat&lt;NPC&gt;QuestChain (how many quests thanked so far),
-    /// cmcStat&lt;NPC&gt;QuestArmed (0/1 — gates the next Offer DialogLine), and
+    /// cmcStat&lt;NPC&gt;QuestArmed (0/1 - gates the next Offer DialogLine), and
     /// cmcStat&lt;NPC&gt;LastQuestWeek (the Village Clock week the last quest was thanked).
     ///
     /// This patch owns exactly the one thing JSON cannot express: "one village-week has passed
-    /// since the last completion, so arm the next offer." Everything else — the offer/delivery/
-    /// thanks flow itself, the chain +1, the blueprint FullUnlock — is authored JSON (DialogLine
+    /// since the last completion, so arm the next offer." Everything else - the offer/delivery/
+    /// thanks flow itself, the chain +1, the blueprint FullUnlock - is authored JSON (DialogLine
     /// ActionToPerform.StatModifications + NPCAgent DragAndDropActions), same idiom as the
     /// already-shipped Miller grain / Weaver flax / Apothecary herb quests.
     ///
-    /// Piggybacks a single new TickEvents.Interval (CLAUDE.md allows this — the existing polls
+    /// Piggybacks a single new TickEvents.Interval (CLAUDE.md allows this - the existing polls
     /// belong to unrelated subsystems (Inn dialog scheduling, Professor wander, Apothecary
     /// commute) and folding 5 NPCs' arming logic into any one of them would be a layering
     /// violation, not a poll-count savings); still only ONE new poll total for all 5 NPCs, not 5.
@@ -29,12 +29,12 @@ namespace CommunityModChest.Patcher
     /// Also stamps cmcStat&lt;NPC&gt;LastQuestWeek the moment it observes the chain counter
     /// increase (Thanks lines bump the chain declaratively in JSON; DialogLine StatModifications
     /// can only apply a fixed ValueModifier, so it cannot copy the live Village Clock week itself
-    /// — this poll does that half of the job by diffing against the last-seen chain value).
+    /// - this poll does that half of the job by diffing against the last-seen chain value).
     ///
     /// Also mirrors Miller/Weaver/Professor/Apothecary's trust NPCStat into a player-side GameStat
-    /// each poll (GameManager.FindNPC(NPCAgent) → InGameNPC.GetStatValue(NPCStat)) — blueprint
+    /// each poll (GameManager.FindNPC(NPCAgent) → InGameNPC.GetStatValue(NPCStat)) - blueprint
     /// StatValues gates can only read player GameStats, never NPCStats, so the T3/T4 trust-threshold
-    /// reveals gate on the mirror instead of the raw NPCStat. (Inn Keeper is excluded — his trust
+    /// reveals gate on the mirror instead of the raw NPCStat. (Inn Keeper is excluded - his trust
     /// equivalent, cmcStatInnFriendship, is already a plain player GameStat with no mirror needed.)
     /// </summary>
     internal static class QuestChainSchedulePatch
@@ -60,14 +60,14 @@ namespace CommunityModChest.Patcher
             new ChainNpc { Name = "Professor", ChainStatUid = "cmcStatProfQuestChain", ArmedStatUid = "cmcStatProfQuestArmed", LastWeekStatUid = "cmcStatProfLastQuestWeek", MaxChain = 4 },
         };
 
-        // NPC trust NPCStats (Miller/Weaver/Professor/Apothecary — Inn Keeper's trust equivalent
+        // NPC trust NPCStats (Miller/Weaver/Professor/Apothecary - Inn Keeper's trust equivalent
         // is already a player GameStat, cmcStatInnFriendship) mirrored into player GameStats so
-        // blueprint StatValues gates (T3/T4, which key on trust) can read them — StatValues only
+        // blueprint StatValues gates (T3/T4, which key on trust) can read them - StatValues only
         // reads player GameStats, never NPCStats (Village_Master_Plan.md §3.4 "NPC trust values
         // must be mirrored into player GameStats for blueprint gates").
         //
         // Apothecary added 2026-08 alongside CopperChestPatch's N19 (selling into a chest bumps
-        // the seller's trust) — she previously had no Trust NPCStat at all; CopperChestPatch.cs
+        // the seller's trust) - she previously had no Trust NPCStat at all; CopperChestPatch.cs
         // (NPCStat/CMC_ApothecaryTrust.json, GameStat/CMC_ApothecaryTrustMirror.json) is the
         // ONLY writer of cmcStatApothecaryTrust today, same as the other three were before her.
         private sealed class TrustMirror
@@ -189,16 +189,16 @@ namespace CommunityModChest.Patcher
             float chain = ReadStat(gm, npc.ChainStatUid);
             if (chain < 0f) return; // stat not found yet
 
-            // Chain just advanced (a Thanks line fired since we last polled) — stamp the week the
+            // Chain just advanced (a Thanks line fired since we last polled) - stamp the week the
             // JSON side can't write itself, so the NEXT offer arms exactly one week from now.
             if (npc.LastSeenChain >= 0f && chain > npc.LastSeenChain)
             {
                 WriteStat(gm, npc.LastWeekStatUid, currentWeek);
-                Plugin.Logger.LogInfo($"[QuestChainSchedulePatch] {npc.Name}'s quest chain advanced to {chain} — last-quest week stamped at {currentWeek}.");
+                Plugin.Logger.LogInfo($"[QuestChainSchedulePatch] {npc.Name}'s quest chain advanced to {chain} - last-quest week stamped at {currentWeek}.");
             }
             npc.LastSeenChain = chain;
 
-            if (chain >= npc.MaxChain) return; // whole main chain thanked — nothing left to arm
+            if (chain >= npc.MaxChain) return; // whole main chain thanked - nothing left to arm
 
             float armed = ReadStat(gm, npc.ArmedStatUid);
             if (armed < 0f) return;       // stat not found yet
@@ -207,8 +207,8 @@ namespace CommunityModChest.Patcher
             if (lastWeek < 0f) return;
 
             // Offer already live (armed = 1) or item already delivered (armed = 0.5). Pin the
-            // last-quest week to now so that when the player accepts the offer — which drops armed
-            // to 0, the "accepted, awaiting delivery" state the drag/hand-over action requires — the
+            // last-quest week to now so that when the player accepts the offer - which drops armed
+            // to 0, the "accepted, awaiting delivery" state the drag/hand-over action requires - the
             // re-arm gate below does NOT overwrite that 0 back to 1 on the very next 5 s poll and
             // hide the hand-over action. Without this pin the accepted state loses an unwinnable
             // race against the poller (root cause of the "can't hand the item over" reports).
@@ -230,7 +230,7 @@ namespace CommunityModChest.Patcher
             }
         }
 
-        // ── NPC trust mirror — InGameNPC.GetStatValue via GameManager.FindNPC(NPCAgent) ──
+        // ── NPC trust mirror - InGameNPC.GetStatValue via GameManager.FindNPC(NPCAgent) ──
 
         private static void MirrorTrust(object gm, TrustMirror mirror)
         {
@@ -272,7 +272,7 @@ namespace CommunityModChest.Patcher
             if (!hasStat) return;
 
             float value;
-            try { value = (float)_getStatValueMethod.Invoke(inGameNpc, new object[] { npcStatSo }); }
+            try { value = (float)_getStatValueMethod.Invoke(inGameNpc, OptionalTailMethod.Args(_getStatValueMethod, npcStatSo)); }
             catch (Exception ex)
             {
                 Plugin.Logger.LogDebug($"[QuestChainSchedulePatch] GetStatValue invoke failed for npcStat={mirror.NpcStatUid}: {ex.InnerException?.ToString() ?? ex.ToString()}");
@@ -296,13 +296,13 @@ namespace CommunityModChest.Patcher
                 .FirstOrDefault(m => m.Name == "FindNPC" && m.GetParameters().Length == 1);
             _hasStatMethod ??= inGameNpcType.GetMethods(BindingFlags.Public | BindingFlags.Instance)
                 .FirstOrDefault(m => m.Name == "HasStat" && m.GetParameters().Length == 1);
-            _getStatValueMethod ??= inGameNpcType.GetMethods(BindingFlags.Public | BindingFlags.Instance)
-                .FirstOrDefault(m => m.Name == "GetStatValue" && m.GetParameters().Length == 1);
+            // EA 0.70b appended bool? _NotInBase = null, so a one-parameter filter found nothing.
+            _getStatValueMethod ??= OptionalTailMethod.Find(inGameNpcType, "GetStatValue", BindingFlags.Instance | BindingFlags.Public, CardUtil.FindGameType("NPCStat"));
 
             return _findNpcMethod != null && _hasStatMethod != null && _getStatValueMethod != null;
         }
 
-        // ── GameStat access — identical idiom to VillageClock/VillageFounderPerkPatch ──
+        // ── GameStat access - identical idiom to VillageClock/VillageFounderPerkPatch ──
 
         private static bool ResolveGetFromId()
         {

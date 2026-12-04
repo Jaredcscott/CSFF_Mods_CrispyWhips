@@ -8,7 +8,7 @@
     "CardDescription": {
         "ParentObjectID": "cmcbpoutfitwardrobe",
         "LocalizationKey": "CMC_Bp_OutfitWardrobe_CardDescription",
-        "DefaultText": "A tall wardrobe built with three separate hanging sections, each one big enough for a full outfit — store three complete sets of gear and step into any of them in a moment."
+        "DefaultText": "A tall wardrobe built with three separate hanging sections, each one big enough for a full outfit: store three complete sets of gear and step into any of them in a moment."
     },
     "CardType": 7,
     "UnlockConditionsDesc": {

@@ -37,9 +37,7 @@
                 "DefaultText": "The basket has come apart and the stuffing has scattered."
             },
             "ReceivingCardChanges": { "ModType": 3 }
-        },
-        "OverrideIconWarpData": "Durability",
-        "OverrideIconWarpType": 3
+        }
     },
     "FuelCapacity": { "Active": false },
     "Progress": { "Active": false },

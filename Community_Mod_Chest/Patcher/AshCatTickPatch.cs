@@ -30,7 +30,7 @@ namespace CommunityModChest.Patcher
         // Care (SpecialDurability3, 0-100) lost per auto-drink. At the 20% thirst threshold,
         // full-reliance drink interval is 3*(1-0.20) = 2.4 in-game days (Thirst MaxValue 288,
         // RatePerDaytimePoint -1, 96 DTP/day); 25 Care/drink zeroes a fresh 100 Care cat in 4
-        // drinks (~9.6 days) — matching CHANGELOG's "runs dry after roughly 9 in-game days."
+        // drinks (~9.6 days) - matching CHANGELOG's "runs dry after roughly 9 in-game days."
         internal const float CareLossPerDrink = 25f;
         private const string CareStatName     = "SpecialDurability3";
 
@@ -48,7 +48,7 @@ namespace CommunityModChest.Patcher
         private static HashSet<string> _waterIds;
         private static Type   _cardBaseType;
 
-        // Board-change cache — mirrors WolfTickPatch to avoid redundant FindObjectsOfType calls.
+        // Board-change cache - mirrors WolfTickPatch to avoid redundant FindObjectsOfType calls.
         private static List<object> _cachedCats;
         private static List<object> _cachedWaters;
         private static int _lastAllCardsCount = int.MinValue;
@@ -144,7 +144,7 @@ namespace CommunityModChest.Patcher
             Plugin.Logger.LogDebug($"[AshCatTickPatch] {CardUtil.GetCardUniqueId(cat)} auto-drank (thirst {cur:F0}->{max:F0})");
         }
 
-        // Self-serve drinking costs a chunk of Care (SpecialDurability3) — the "cost of your
+        // Self-serve drinking costs a chunk of Care (SpecialDurability3) - the "cost of your
         // bond" the auto-drink convenience trades against. Left entirely to the cistern, Care
         // reaches 0 and the cat's own HasActionOnZero wander-off fires, same as vanilla-style
         // relationship stats elsewhere in this mod.

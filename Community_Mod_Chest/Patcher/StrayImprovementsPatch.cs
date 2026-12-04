@@ -16,10 +16,10 @@ namespace CommunityModChest.Patcher
     /// <c>ClearingOak_GreenGlade</c>, CMC 1.65.2) and re-audited across all 12 nodes 2026-08-21
     /// (script cross-referenced each node's <c>CloneOfEnvironmentUID</c> CT4 against the CT8 its
     /// own <c>DefaultEnvCardDrops</c> resolves, per <c>CardCloneService.FindLocationCard</c>'s real
-    /// pairing rule — first drop entry whose target is CardType 8 — rather than filename
+    /// pairing rule - first drop entry whose target is CardType 8 - rather than filename
     /// guesswork): 11 of the 12 templates carry a subset of the SAME 8 vanilla improvements CMC
-    /// never intended to inherit — <c>Imp_PathNorth/East/South/West</c> and
-    /// <c>Imp_HuntingFencesNorth/East/South/West</c> — unlocked, freely buildable, with zero CMC
+    /// never intended to inherit - <c>Imp_PathNorth/East/South/West</c> and
+    /// <c>Imp_HuntingFencesNorth/East/South/West</c> - unlocked, freely buildable, with zero CMC
     /// localization or tab awareness. Only cmcLocClayFlats' template
     /// (<c>River_ClearingAlder_BoggyMeadows</c>) carries none today; it is still covered below
     /// (a no-op) so a future template swap can't silently reopen the gap.
@@ -31,34 +31,34 @@ namespace CommunityModChest.Patcher
     /// SealableGates strip and restore travel DAs on these same CT8 cards every year, so that cache
     /// can diverge from the live DA state by the time a player actually finishes building one of
     /// these stray roads. Reported first on the Village ("built a road and could no longer travel
-    /// south — it looped back to the Village instead", fixed 1.65.2 for cmcLocVillage only), then
-    /// again on Pine Trail (arriving from the south auto-continues straight into the Village) —
+    /// south - it looped back to the Village instead", fixed 1.65.2 for cmcLocVillage only), then
+    /// again on Pine Trail (arriving from the south auto-continues straight into the Village) -
     /// same root cause, un-fixed node.</para>
     ///
     /// <para><strong>Fix, part 1</strong> (<see cref="InitStats_Postfix"/>): strip the 8 stray GUIDs
     /// from every clone location's buildable <c>EnvironmentImprovements</c> list every boot, before
     /// a player can ever see or build them. Runs on the <c>GameManager.InitializeStatsAndActions</c>
-    /// postfix — CardData SOs need no save-data dependency, so this can run as early as possible.</para>
+    /// postfix - CardData SOs need no save-data dependency, so this can run as early as possible.</para>
     ///
     /// <para><strong>Fix, part 2</strong> (<see cref="OnRunStart_UnmarkBuiltStrays"/>): a save where a
     /// player already completed one of these 8 stray improvements before this fix shipped has its
     /// UID recorded in that environment's persisted <c>CurrentlyBuiltImprovements</c>
-    /// (<c>GameManager.EnvironmentsData</c>, a <c>List&lt;string&gt;</c> — .decomp/EnvironmentSaveData.cs:29).
+    /// (<c>GameManager.EnvironmentsData</c>, a <c>List&lt;string&gt;</c> - .decomp/EnvironmentSaveData.cs:29).
     /// That list is populated for real by <c>GameManager.LoadCards()</c> (.decomp/GameManager.cs:3542,
     /// reading <c>CurrentGameData.EnvironmentsData</c>), which runs INSIDE <c>Awake()</c> AFTER
-    /// <c>InitializeStatsAndActions()</c> (.decomp/GameManager.cs: line 2385 vs. 2433) — so reading it
+    /// <c>InitializeStatsAndActions()</c> (.decomp/GameManager.cs: line 2385 vs. 2433) - so reading it
     /// from the part-1 postfix would always see it empty. This half instead hooks
     /// <c>GameManager.OnGMInitialized</c> (fires after <c>Awake</c> completes; same load-order
     /// reasoning as <c>InteriorEnvSaveDataPatch</c>) and removes only the 8 known stray GUIDs from
     /// each affected env's list, by exact string match. <c>CurrentlyBuiltImprovements</c> is also
     /// where CMC's OWN <c>SealableGateService</c> Marker gates persist their "cleared" state (e.g.
-    /// <c>cmc_village_snow_north_cleared</c>) — those strings never collide with a stray GUID, so
+    /// <c>cmc_village_snow_north_cleared</c>) - those strings never collide with a stray GUID, so
     /// they are never touched. There is no vanilla API to remove a placed CT10 improvement card
     /// itself; un-marking + de-listing is the same scope as the original Village fix.</para>
     /// </summary>
     internal static class StrayImprovementsPatch
     {
-        // (EnvironmentUID, LocationUID) pairs for every WorldMap/MapNodes.json clone node — same
+        // (EnvironmentUID, LocationUID) pairs for every WorldMap/MapNodes.json clone node - same
         // 12-entry idiom as TreeRespawnPatch.EnvTrees. Hardcoded rather than parsed from
         // MapNodes.json at runtime: this list only changes when a new clone node is authored, and
         // every other per-node correction patch in this mod (TreeRespawnPatch, InteriorEnvSaveDataPatch)
@@ -70,7 +70,7 @@ namespace CommunityModChest.Patcher
             ("cmcEnvPineTrail",       "cmcLocPineTrail"),
             ("cmcEnvVillage",         "cmcLocVillage"),
             ("cmcEnvVillageFarm",     "cmcLocVillageFarm"),
-            ("cmcEnvClayFlats",       "cmcLocClayFlats"),      // template carries 0 improvements today — kept for future-proofing
+            ("cmcEnvClayFlats",       "cmcLocClayFlats"),      // template carries 0 improvements today - kept for future-proofing
             ("cmcEnvMarshHollow",     "cmcLocMarshHollow"),
             ("cmcEnvMossyClearing",   "cmcLocMossyClearing"),
             ("cmcEnvForagingForest",  "cmcLocForagingForest"),
@@ -101,18 +101,18 @@ namespace CommunityModChest.Patcher
             var gmType = CardUtil.FindGameType("GameManager");
             if (gmType == null)
             {
-                Plugin.Logger.LogWarning("[StrayImprovementsPatch] GameManager type not found — stray vanilla road/fence improvements will not be handled.");
+                Plugin.Logger.LogWarning("[StrayImprovementsPatch] GameManager type not found - stray vanilla road/fence improvements will not be handled.");
                 return;
             }
 
             var initStatsMethod = AccessTools.Method(gmType, "InitializeStatsAndActions");
             if (initStatsMethod != null)
             {
-                harmony.Patch(initStatsMethod, postfix: new HarmonyMethod(typeof(StrayImprovementsPatch), nameof(InitStats_Postfix)));
+                InitStatsHook.Register(harmony, initStatsMethod, "StrayImprovementsPatch", gm => InitStats_Postfix());
             }
             else
             {
-                Plugin.Logger.LogWarning("[StrayImprovementsPatch] GameManager.InitializeStatsAndActions not found — stray improvements will remain buildable.");
+                Plugin.Logger.LogWarning("[StrayImprovementsPatch] GameManager.InitializeStatsAndActions not found - stray improvements will remain buildable.");
             }
 
             // FrameworkEvents.RunStarted fires at the same point GameManager.OnGMInitialized does
@@ -165,7 +165,7 @@ namespace CommunityModChest.Patcher
             var location = CardUtil.GetCardDataById(locUid);
             if (location == null)
             {
-                Plugin.Logger.LogDebug($"[StrayImprovementsPatch] '{locUid}' not found — skipped.");
+                Plugin.Logger.LogDebug($"[StrayImprovementsPatch] '{locUid}' not found - skipped.");
                 return 0;
             }
 
@@ -237,7 +237,7 @@ namespace CommunityModChest.Patcher
         /// Clears any of the 8 stray GUIDs from <paramref name="envUid"/>'s persisted
         /// <c>CurrentlyBuiltImprovements</c> (<c>GameManager.EnvironmentsData</c>), so a save where a
         /// player already completed one of these before this fix shipped is un-stuck without a fresh
-        /// save. Exact-string-match removal only — matches an env-save entry the same way
+        /// save. Exact-string-match removal only - matches an env-save entry the same way
         /// <c>CardUtil.IsImprovementBuilt</c>/<c>MarkImprovementBuilt</c> do (by <c>EnvironmentID</c>,
         /// <c>DictionaryKey</c> via <see cref="CardUtil.EnvKeyMatchesUid"/>, or raw dictionary key),
         /// since an env can carry more than one matching entry shape across a save's lifetime.

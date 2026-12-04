@@ -41,9 +41,7 @@
             "ReceivingCardChanges": {
                 "ModType": 3
             }
-        },
-        "OverrideIconWarpData": "Durability",
-        "OverrideIconWarpType": 3
+        }
     },
     "FuelCapacity": {
         "Active": false

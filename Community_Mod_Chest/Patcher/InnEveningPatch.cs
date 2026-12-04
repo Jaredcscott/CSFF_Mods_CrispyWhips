@@ -222,8 +222,7 @@ namespace CommunityModChest.Patcher
                 return false;
             }
 
-            var getStatValue = npc.GetType().GetMethod("GetStatValue",
-                BindingFlags.Instance | BindingFlags.Public, null, new[] { stat.GetType() }, null);
+            var getStatValue = OptionalTailMethod.Find(npc.GetType(), "GetStatValue", BindingFlags.Instance | BindingFlags.Public, stat.GetType());
             if (getStatValue == null)
             {
                 WarnOnce("getstatvalue-null", "[InnEveningPatch] InGameNPC.GetStatValue not found - no Inn trust.");
@@ -237,7 +236,7 @@ namespace CommunityModChest.Patcher
                 return false;
             }
 
-            float current = getStatValue.Invoke(npc, new[] { stat }) is float f ? f : 0f;
+            float current = getStatValue.Invoke(npc, OptionalTailMethod.Args(getStatValue, stat)) is float f ? f : 0f;
             float next = Math.Min(TrustMax, current + amount);
             setter.Invoke(inGameStat, new object[] { next });
             Plugin.Logger.LogDebug($"[InnEveningPatch] {resident.Name} trust {current:0.0} -> {next:0.0}.");

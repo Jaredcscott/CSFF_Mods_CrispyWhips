@@ -17,7 +17,7 @@ namespace CommunityModChest.Patcher
     ///     Banished) added to SD1
     ///   - "Collect as Copper": drains SD1, spawns copper MetalNuggets (250 revenue each)
     ///   - "Collect as Salt":   drains SD1, spawns Salt       (15 revenue each)
-    ///   - Robbery: 5% chance every 7 days — one item stolen from inventory
+    ///   - Robbery: 5% chance every 7 days - one item stolen from inventory
     ///   - D6 report: the stolen card is remembered as a 24-bit hash of its UniqueID in a hidden GameStat
     ///     (a GameStat holds a number, not text); any guard's Talk line moves the marker to "reported", a
     ///     few days later a 50% roll decides, and a recovered item is respawned on the Village board
@@ -160,7 +160,7 @@ namespace CommunityModChest.Patcher
 
             if (CardUtil.FindGameType("InGameCardBase") == null)
             {
-                Plugin.Logger.LogWarning("[MarketStallPatch] InGameCardBase type not found — market stall mechanics inactive.");
+                Plugin.Logger.LogWarning("[MarketStallPatch] InGameCardBase type not found - market stall mechanics inactive.");
                 return;
             }
 
@@ -222,7 +222,7 @@ namespace CommunityModChest.Patcher
         {
             bool inVillage = GameQuery.CurrentEnvironmentUniqueId == VillageEnvUid;
             if (!inVillage)
-                Plugin.Logger.LogDebug("[MarketStallPatch] Set Up Stall blocked — not in village.");
+                Plugin.Logger.LogDebug("[MarketStallPatch] Set Up Stall blocked - not in village.");
             return !inVillage;
         }
 

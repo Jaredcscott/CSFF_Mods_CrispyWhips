@@ -7,7 +7,7 @@ namespace CommunityModChest.Patcher
     /// <summary>
     /// Rerolls Ash the Inn Cat's hidden <c>SpecialDurability1</c> pose counter once per in-game
     /// day. The value itself just drives <c>CMC_InnCat.json</c>'s native <c>AlternateNames</c>
-    /// conditions (0 = no override, seasonal art shows; 1/2/3 = Hunting/Swimming/Lounging) — no
+    /// conditions (0 = no override, seasonal art shows; 1/2/3 = Hunting/Swimming/Lounging) - no
     /// C# touches card art directly. Values 4/5 (Gift/Greeting) are set purely by JSON
     /// <c>Special1Change</c> on the existing Feed/Pet actions and are never rolled here.
     /// </summary>
@@ -23,7 +23,7 @@ namespace CommunityModChest.Patcher
         }
 
         // Retries every poll until Ash is actually found (CardFinder is scoped to the player's
-        // current environment — see reference_allcards_env_scoped) so a day that finds her
+        // current environment - see reference_allcards_env_scoped) so a day that finds her
         // off-screen is never permanently skipped, just deferred to the next successful poll.
         private static void TryRoll()
         {

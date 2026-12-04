@@ -120,7 +120,7 @@ namespace CommunityModChest.Patcher
             if (initStatsMethod == null)
                 Plugin.Logger.LogWarning("[PotterSchedulePatch] GameManager.InitializeStatsAndActions not found, so the Potter is not restored on a reload.");
             else
-                harmony.Patch(initStatsMethod, postfix: new HarmonyMethod(typeof(PotterSchedulePatch), nameof(RestoreOnLoad_Postfix)));
+                InitStatsHook.Register(harmony, initStatsMethod, "PotterSchedulePatch", gm => RestoreOnLoad_Postfix(gm));
 
             TickEvents.Interval(1f, CheckAndSpawnOnArrival, "PotterArrivalCheck");
             TickEvents.Interval(1f, RunScheduler, "PotterSchedule");

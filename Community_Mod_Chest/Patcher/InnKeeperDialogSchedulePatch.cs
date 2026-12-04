@@ -8,20 +8,20 @@ using CSFFModFramework.Util;
 namespace CommunityModChest.Patcher
 {
     /// <summary>
-    /// Village Inn Keeper — dialog scheduling for the weekly onboarding arc, the seasonal random
+    /// Village Inn Keeper - dialog scheduling for the weekly onboarding arc, the seasonal random
     /// story pool, and the Ash takeover event (Documentation/Design/Village_InnKeeper_Plan.md).
     ///
     /// Everything this patch writes feeds hidden GameStats that JSON `DialogLine.StartingConditions`
-    /// gate on — the same declarative state-machine idiom as cmcStatLostCat
+    /// gate on - the same declarative state-machine idiom as cmcStatLostCat
     /// (see reference_hidden_stat_quest_state_machine). This patch owns exactly the things JSON
-    /// cannot express: the Village Clock bookkeeping (VillageClock.Tick — phase backfill, epoch
+    /// cannot express: the Village Clock bookkeeping (VillageClock.Tick - phase backfill, epoch
     /// stamp, week recompute), "has village-week 6 arrived AND is the well built" (arms
     /// cmcStatAshTakeover), and "has the season changed" (rerolls the active story). Every other
-    /// transition — self-advancing story steps, the Ash reveal, the lost-cat arming — is authored
+    /// transition - self-advancing story steps, the Ash reveal, the lost-cat arming - is authored
     /// JSON, same as the rest of the Inn Keeper's dialog.
     ///
     /// PR-1 (village rework): both C# beats here are anchored to the Village Clock, never the
-    /// absolute world clock, and both additionally require village phase >= 1 — a player who has
+    /// absolute world clock, and both additionally require village phase >= 1 - a player who has
     /// never done the Inn Keeper's intro sees no story rerolls and no Ash arming, ever.
     /// </summary>
     internal static class InnKeeperDialogSchedulePatch
@@ -140,7 +140,7 @@ namespace CommunityModChest.Patcher
             if (!CardExistsAnywhere(gm, WellImprovementUid)) return;
 
             if (!SetStat(gm, ref _ashStat, AshTakeoverStatUid, 1f)) return; // SetStat warned, once per stat
-            Plugin.Logger.LogInfo("[InnKeeperDialogSchedulePatch] Ash takeover armed — village week 6 reached and the Village Well is built.");
+            Plugin.Logger.LogInfo("[InnKeeperDialogSchedulePatch] Ash takeover armed - village week 6 reached and the Village Well is built.");
         }
 
         private static void CheckSeasonStory(object gm)
@@ -181,10 +181,10 @@ namespace CommunityModChest.Patcher
             SetStat(gm, ref _storyStepStat, StoryStepStatUid, 0f);
 
             // The odd-jobs errand (Village_InnKeeper_Plan.md § Phase 7) is capped at once per
-            // season rather than infinitely repeatable — a season change clears whatever state
+            // season rather than infinitely repeatable - a season change clears whatever state
             // it was in (offered, accepted, or delivered) so a fresh errand can be offered again.
             SetStat(gm, ref _errandStateStat, ErrandStateStatUid, 0f);
-            Plugin.Logger.LogInfo($"[InnKeeperDialogSchedulePatch] New season ({season}) — Inn Keeper story #{newStory} begins.");
+            Plugin.Logger.LogInfo($"[InnKeeperDialogSchedulePatch] New season ({season}) - Inn Keeper story #{newStory} begins.");
         }
 
         private static int SeasonToIndex(string season)

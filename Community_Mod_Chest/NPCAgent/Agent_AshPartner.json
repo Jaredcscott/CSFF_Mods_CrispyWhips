@@ -6,7 +6,7 @@
     },
     "AgentDescription": {
         "LocalizationKey": "CMC_AshPartner_AgentDescription",
-        "DefaultText": "No longer content to wait at the Inn — Ash goes where you go."
+        "DefaultText": "No longer content to wait at the Inn: Ash goes where you go."
     },
     "AgentImageWarpData": "CMC_InnCat_Lounging",
     "AgentImageWarpType": 3,
@@ -23,7 +23,7 @@
             },
             "ActionDescription": {
                 "LocalizationKey": "CMC_AshPartner_DebugWander_ActionDescription",
-                "DefaultText": "Phase 0 spike only — forces Ash into his Wander duty to confirm duty-switching works. Remove before shipping."
+                "DefaultText": "Phase 0 spike only: forces Ash into his Wander duty to confirm duty-switching works. Remove before shipping."
             },
             "DaytimeCost": 0,
             "UseMiniTicks": 0,
@@ -45,7 +45,7 @@
             },
             "ActionDescription": {
                 "LocalizationKey": "CMC_AshPartner_DebugFollow_ActionDescription",
-                "DefaultText": "Phase 0 spike only — forces Ash back into his Follow duty. Remove before shipping."
+                "DefaultText": "Phase 0 spike only: forces Ash back into his Follow duty. Remove before shipping."
             },
             "DaytimeCost": 0,
             "UseMiniTicks": 0,

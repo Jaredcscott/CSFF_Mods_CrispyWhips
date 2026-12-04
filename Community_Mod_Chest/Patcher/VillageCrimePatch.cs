@@ -5,33 +5,33 @@ using CSFFModFramework.Util;
 namespace CommunityModChest.Patcher
 {
     /// <summary>
-    /// Village Crime — owns cmcStatVillageCrime, a hidden 0-100 notoriety counter that rises as
+    /// Village Crime - owns cmcStatVillageCrime, a hidden 0-100 notoriety counter that rises as
     /// the village Watch detects thefts and attacks (Documentation/Plans/Community_Mod_Chest/Village_Master_Plan.md
     /// §10.8.2).
     ///
     /// As of the 2026-08-12 Reputation merge, this stat feeds ONE-WAY into the derived, signed
-    /// `cmcStatVillageReputation` (VillageReputationPatch.cs — net civic score minus this class's
+    /// `cmcStatVillageReputation` (VillageReputationPatch.cs - net civic score minus this class's
     /// CurrentCrime(), read once per 5s tick): Reputation knows about Crime, but Crime knows
     /// nothing about Reputation. This class, `cmcStatVillageCrime` itself, and every Guards/Jail/
-    /// Banishment consumer of it are otherwise UNCHANGED by that merge — Crime is still an
+    /// Banishment consumer of it are otherwise UNCHANGED by that merge - Crime is still an
     /// independent, accumulating incident record, not recomputed from scratch like the old
     /// Renown/new civic-total half of Reputation is.
     ///
     /// This class defines the stat's band structure and its passive decay. Every increase is an
     /// authored JSON StatModifications addition per §10.8.2, and every C# write to the stat lives
     /// in this file: the daily decay, the stuck-tester override, and the three entry points other
-    /// patches call rather than reimplementing the StatsDict dance — AddCrime (theft detection,
+    /// patches call rather than reimplementing the StatsDict dance - AddCrime (theft detection,
     /// §10.8.3.6), ReduceCrime (a day served in the jail, §10.8.7.2) and ClearCrime (the guard
     /// gauntlet, §10.8.6, and release from the jail).
     ///
     /// The 100 ceiling lives on the stat's own MinMaxValue and is load-bearing, not cosmetic.
-    /// StatModifier has no set-to-value operation (.decomp/StatModifier.cs — additive
+    /// StatModifier has no set-to-value operation (.decomp/StatModifier.cs - additive
     /// ValueModifier only), so the planned "killing a villager = instant Banished" penalty is
     /// authored as a +100 additive that relies on the stat clamping itself at 100.
     ///
     /// As of 2026-08-15, Crime no longer locks travel: the Village Path connection in
     /// WorldMap/MapNodes.json is gated solely by GateConditions (River Bridge built, or the
-    /// Village Pathfinder trait) — the ConnectionGates.LockConditions StatThreshold that used to
+    /// Village Pathfinder trait) - the ConnectionGates.LockConditions StatThreshold that used to
     /// force-lock that crossing at the Banished band (60+) regardless of the bridge has been
     /// removed (Documentation/Retrospectives/river-bridge.md). Crime still drives every other
     /// consequence below (guard pursuit, Watch reactions, arrest, jail).
@@ -46,7 +46,7 @@ namespace CommunityModChest.Patcher
 
         /// <summary>Lowest crime score in each band (§10.8.2): 0 Clean, 1-24 Suspected,
         /// 25-59 Wanted, 60+ Enemy/Banished. No longer mirrored by a MapNodes.json travel gate
-        /// (removed 2026-08-15) — the Banished band affects guard pursuit/Watch reactions, and
+        /// (removed 2026-08-15) - the Banished band affects guard pursuit/Watch reactions, and
         /// since 1.69.0 the five residents' trade too: their NPCAgent TradingConditions require
         /// crime [0, 59] (Floor rounding, so 59.9 still trades and 60 does not, matching BandOf),
         /// and their TradingModifiers mark prices up across the Wanted band 25-59.</summary>
@@ -115,13 +115,13 @@ namespace CommunityModChest.Patcher
 
         /// <summary>
         /// Adds <paramref name="amount"/> crime points (§10.8.2 point table) and returns the new
-        /// score, or -1 when the stat is not readable (graceful degradation — a broken stat must
+        /// score, or -1 when the stat is not readable (graceful degradation - a broken stat must
         /// never brand the player a criminal, so an unwritable stat is a no-op, not a retry).
         ///
         /// <para>This is the ONLY C# write path that RAISES the stat; the class doc's "C# writes
         /// the stat in exactly two places" refers to the two places that LOWER or reset it (daily
         /// decay + stuck-tester override). Detected incidents call in here rather than
-        /// reimplementing the StatsDict/reflection dance — the first caller is the Copper Chest
+        /// reimplementing the StatsDict/reflection dance - the first caller is the Copper Chest
         /// theft roll (CopperChestPatch, §10.8.3.6, +10 on detection).</para>
         /// </summary>
         public static float AddCrime(float amount)
@@ -135,7 +135,7 @@ namespace CommunityModChest.Patcher
                 float crime = ReadCrime(gm);
                 if (crime < 0f)
                 {
-                    Plugin.Logger.LogWarning("[VillageCrimePatch] AddCrime: crime stat not readable — incident not recorded.");
+                    Plugin.Logger.LogWarning("[VillageCrimePatch] AddCrime: crime stat not readable - incident not recorded.");
                     return -1f;
                 }
 
@@ -155,7 +155,7 @@ namespace CommunityModChest.Patcher
         /// <summary>
         /// Pays down <paramref name="amount"/> crime points and returns the new score, or -1 when
         /// the stat is not readable. Unlike the daily decay this deliberately DOES work inside the
-        /// Banished band — it is the "serving the sentence is what clears the record" path
+        /// Banished band - it is the "serving the sentence is what clears the record" path
         /// (§10.8.7.2), and gating it the way decay is gated would make a jailed player's days
         /// count for nothing until the very last one.
         /// </summary>
@@ -171,7 +171,7 @@ namespace CommunityModChest.Patcher
                 float crime = ReadCrime(gm);
                 if (crime < 0f)
                 {
-                    Plugin.Logger.LogWarning($"[VillageCrimePatch] ReduceCrime({reason}): crime stat not readable — not reduced.");
+                    Plugin.Logger.LogWarning($"[VillageCrimePatch] ReduceCrime({reason}): crime stat not readable - not reduced.");
                     return -1f;
                 }
 
@@ -190,7 +190,7 @@ namespace CommunityModChest.Patcher
 
         /// <summary>
         /// Resets the score to Clean and returns true if anything changed. The only sanctioned
-        /// way back down from Banished (§10.8.6/§10.8.7) — passive decay deliberately refuses to
+        /// way back down from Banished (§10.8.6/§10.8.7) - passive decay deliberately refuses to
         /// touch that band, so a caller that reimplemented the StatsDict write here would be
         /// bypassing the design, not just duplicating code.
         /// </summary>
@@ -205,7 +205,7 @@ namespace CommunityModChest.Patcher
                 float crime = ReadCrime(gm);
                 if (crime < 0f)
                 {
-                    Plugin.Logger.LogWarning($"[VillageCrimePatch] ClearCrime({reason}): crime stat not readable — not cleared.");
+                    Plugin.Logger.LogWarning($"[VillageCrimePatch] ClearCrime({reason}): crime stat not readable - not cleared.");
                     return false;
                 }
                 if (crime <= 0f) return false;
@@ -231,7 +231,7 @@ namespace CommunityModChest.Patcher
                 if (gm == null) return;
 
                 float crime = ReadCrime(gm);
-                if (crime < 0f) return;                    // unreadable — nothing to decay
+                if (crime < 0f) return;                    // unreadable - nothing to decay
                 if (crime <= 0f) return;                   // already Clean
                 if (crime >= BanishedFloor) return;        // Banished clears only via §10.8.6/§10.8.7
 
@@ -265,10 +265,10 @@ namespace CommunityModChest.Patcher
 
         // ── Stuck-tester override (§10.8.9 R3) ────────────────────────────────────
 
-        // Set ForceClearVillageCrime in the CMC config to zero the stat without a save edit —
+        // Set ForceClearVillageCrime in the CMC config to zero the stat without a save edit -
         // useful to call off an active Watch pursuit/chase during testing without waiting out the
         // decay. Village Path travel is no longer gated by Crime (see class doc, 2026-08-15), so
-        // this no longer recovers a stuck traveler — only guard pursuit/reactions. Held at 0 while
+        // this no longer recovers a stuck traveler - only guard pursuit/reactions. Held at 0 while
         // the flag is on, so remember to turn it back off before testing crime itself.
         private static void OnDtpTick()
         {
@@ -284,7 +284,7 @@ namespace CommunityModChest.Patcher
                 if (!_loggedOverride)
                 {
                     _loggedOverride = true;
-                    Plugin.Logger.LogInfo($"[VillageCrimePatch] ForceClearVillageCrime is on — crime cleared ({crime:0} -> 0) and held at 0.");
+                    Plugin.Logger.LogInfo($"[VillageCrimePatch] ForceClearVillageCrime is on - crime cleared ({crime:0} -> 0) and held at 0.");
                 }
             }
             catch (Exception ex)

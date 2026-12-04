@@ -8,7 +8,7 @@
   "CardDescription": {
     "ParentObjectID": "cmcSnowDriftEast",
     "LocalizationKey": "CMC_SnowDriftEast_CardDescription",
-    "DefaultText": "Deep winter snow has drifted across the eastern road to the Village Farm, burying the path. Dig through it with a shovel to clear the way quickly, or claw through it with your bare hands if you have no tool — slower, but it works. Once cleared, it stays open for the rest of the winter."
+    "DefaultText": "Deep winter snow has drifted across the eastern road to the Village Farm, burying the path. Dig through it with a shovel to clear the way quickly, or claw through it with your bare hands if you have no tool - slower, but it works. Once cleared, it stays open for the rest of the winter."
   },
   "CanBeRenamed": false,
   "AlternateNames": [],

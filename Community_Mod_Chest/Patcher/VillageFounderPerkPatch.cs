@@ -10,24 +10,24 @@ using HarmonyLib;
 namespace CommunityModChest.Patcher
 {
     /// <summary>
-    /// "Village Founder" perk (cmcperkvillagefounder) — instantly completes every CURRENTLY
+    /// "Village Founder" perk (cmcperkvillagefounder) - instantly completes every CURRENTLY
     /// SHIPPED village beat: Inn Keeper/Professor intro, all 4 village structures placed
     /// pre-built on their HOME boards (the three Village buildings on first visit to the
-    /// Village, the Apothecary's Cabin on first visit to the Foraging Forest — deferred
+    /// Village, the Apothecary's Cabin on first visit to the Foraging Forest - deferred
     /// because spawning targets the current board only), all 4 single-shot NPC quests marked
     /// thanked (with their blueprint reveals), and all 3 cottage residents moved in
     /// immediately. Deliberately does NOT touch anything from the unbuilt layer (Town Hall
-    /// Boards, Shadow the Cat, the 37-item reveal sweep, Trust/Renown-gated items — see
+    /// Boards, Shadow the Cat, the 37-item reveal sweep, Trust/Renown-gated items - see
     /// Documentation/Plans/Community_Mod_Chest/Village_Master_Plan.md) since none of that exists as spawnable
     /// content yet. The Academy graduate-perk grant previously bundled here has moved to the
-    /// standalone "Graduate" perk (<see cref="GraduatePerkPatch"/>, split 2026-07-23) —
+    /// standalone "Graduate" perk (<see cref="GraduatePerkPatch"/>, split 2026-07-23) -
     /// Village Founder and Graduate are independent traits now.
     ///
     /// Mechanism: gated on the perk being equipped, runs once per save via a one-shot
     /// "already applied" GameStat latch (cmcStatVillageFounderApplied). Uses the SAME proven
-    /// idioms already shipped elsewhere in this mod — VillageClock's StatsDict
+    /// idioms already shipped elsewhere in this mod - VillageClock's StatsDict
     /// SimpleCurrentValue/CurrentBaseValue read/write (reference_gamestat_direct_csharp_write)
-    /// and CottageResidentSpawnPatch's CardExistsAnywhere/SpawnService chassis — rather than
+    /// and CottageResidentSpawnPatch's CardExistsAnywhere/SpawnService chassis - rather than
     /// inventing any new mechanism.
     /// </summary>
     internal static class VillageFounderPerkPatch
@@ -48,11 +48,11 @@ namespace CommunityModChest.Patcher
             public string EnvUid;
         }
 
-        // Each structure belongs on the board of its HOME env — the three Village buildings
+        // Each structure belongs on the board of its HOME env - the three Village buildings
         // at cmcEnvVillage, the Apothecary's Cabin at cmcEnvForagingForest. SpawnService.Spawn
         // only targets the CURRENT board, so placement is deferred until the player first
         // stands in each home env (spawning at apply time dropped all four on the run's
-        // starting board — confirmed in-game 2026-07-22), latched per env by a hidden
+        // starting board - confirmed in-game 2026-07-22), latched per env by a hidden
         // GameStat so a deliberately deconstructed building is not force-respawned later.
         private static readonly FounderStructure[] Structures =
         {
@@ -70,7 +70,7 @@ namespace CommunityModChest.Patcher
         }
 
         // Trust is a per-agent NPCStat (QuestChainSchedulePatch.TrustMirrors owns the same three
-        // UIDs on the read side) — it can only be set on the live InGameNPC instance, which does
+        // UIDs on the read side) - it can only be set on the live InGameNPC instance, which does
         // not exist until CottageResidentSpawnPatch's own move-in poll spawns the resident. Each
         // entry is applied once, latched, the first tick FindNPC resolves.
         private const float TrustBoostValue = 25f;
@@ -98,13 +98,13 @@ namespace CommunityModChest.Patcher
             ["cmcStatQuestRenownApothecaryHerbs"] = 1f,
             ["cmcStatQuestRenownProfSpecimen"] = 1f,
             ["cmcStatInnFriendship"] = 25f,
-            // Miller/Weaver/Professor trust are NPCStats, not GameStats — they cannot be written
+            // Miller/Weaver/Professor trust are NPCStats, not GameStats - they cannot be written
             // through WriteStat (gm.StatsDict holds GameStats only) and no live NPCAgent exists
             // yet at apply time anyway (residents move in asynchronously, see below). Boosted by
-            // CheckTrustBoost once each resident is actually spawned — see TrustBoosts.
+            // CheckTrustBoost once each resident is actually spawned - see TrustBoosts.
             // Move-in timers: due "yesterday" (CurrentDay - 1 substituted at apply time) so
             // CottageResidentSpawnPatch's own arrival poll spawns each resident the moment the
-            // player next stands in their env — reuses its proven chassis unchanged.
+            // player next stands in their env - reuses its proven chassis unchanged.
             ["cmcStatMillerMoveIn"] = -1f,
             ["cmcStatWeaverMoveIn"] = -1f,
             ["cmcStatApothecaryMoveIn"] = -1f,
@@ -175,7 +175,7 @@ namespace CommunityModChest.Patcher
                         WarnOnce("apply-" + kvp.Key, $"[VillageFounderPerkPatch] Could not write stat '{kvp.Key}' - perk may apply incompletely.");
                 }
 
-                // Village clock epoch/week — back-dated so week-gated dialog reads as
+                // Village clock epoch/week - back-dated so week-gated dialog reads as
                 // "long since introduced" rather than day zero (same fields VillageClock.Tick
                 // itself stamps on first observing phase >= 1).
                 int backdatedEpoch = Math.Max(1, GameQuery.CurrentDay - 13); // +1 unset-sentinel offset, same as VillageClock
@@ -184,13 +184,13 @@ namespace CommunityModChest.Patcher
                 if (!WriteStat(gm, VillageWeekStatUid, 2f))
                     WarnOnce("apply-" + VillageWeekStatUid, $"[VillageFounderPerkPatch] Could not write stat '{VillageWeekStatUid}' - the village clock recomputes it on its next poll.");
 
-                // Structures are NOT placed here — SpawnService.Spawn targets the current
+                // Structures are NOT placed here - SpawnService.Spawn targets the current
                 // board, and at apply time that is the run's starting location, not the
                 // Village. CheckStructurePlacement (below) places each building the first
                 // time the player stands in its home env.
 
                 if (WriteStat(gm, AppliedStatUid, 1f))
-                    Plugin.Logger.LogInfo("[VillageFounderPerkPatch] Village Founder perk applied — village fast-forwarded; buildings appear on first visit to the Village / Foraging Forest.");
+                    Plugin.Logger.LogInfo("[VillageFounderPerkPatch] Village Founder perk applied - village fast-forwarded; buildings appear on first visit to the Village / Foraging Forest.");
                 else
                     WarnOnce("applied-write-failed", $"[VillageFounderPerkPatch] {AppliedStatUid} write failed - retried next tick; quest stats are re-stamped until it takes.");
             }
@@ -202,7 +202,7 @@ namespace CommunityModChest.Patcher
 
         // Places the founder structures on their HOME boards. Runs only while the player is
         // standing in a home env because SpawnService.Spawn targets the current board and
-        // AllCards (the duplicate guard) is current-environment-scoped — both are only
+        // AllCards (the duplicate guard) is current-environment-scoped - both are only
         // correct for the env the player is in.
         private static void CheckStructurePlacement()
         {
@@ -251,7 +251,7 @@ namespace CommunityModChest.Patcher
         }
 
         // Boosts each resident's trust NPCStat to TrustBoostValue the first tick their NPCAgent
-        // is actually live — cannot run any earlier since NPCStats are per-instance (see the
+        // is actually live - cannot run any earlier since NPCStats are per-instance (see the
         // TrustBoosts field comment). QuestChainSchedulePatch.MirrorTrust copies the live value
         // into the player-facing GameStat mirror on its own 5s poll, so this only needs to touch
         // the NPCStat itself.
@@ -328,7 +328,7 @@ namespace CommunityModChest.Patcher
             }
         }
 
-        // ── NPC trust access — identical idiom to QuestChainSchedulePatch.MirrorTrust ──
+        // ── NPC trust access - identical idiom to QuestChainSchedulePatch.MirrorTrust ──
 
         private static bool ResolveNpcStatMethods()
         {
@@ -351,7 +351,7 @@ namespace CommunityModChest.Patcher
             return _findNpcMethod != null && _hasStatMethod != null && _getStatMethod != null && _setStatValueFromEditorMethod != null;
         }
 
-        // ── GameStat access — identical idiom to VillageClock/CottageResidentSpawnPatch ──
+        // ── GameStat access - identical idiom to VillageClock/CottageResidentSpawnPatch ──
 
         private static bool ResolveGetFromId()
         {

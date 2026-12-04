@@ -10,7 +10,7 @@ namespace CommunityModChest.Patcher
     /// the cmcInn entrance card itself only has the vanilla-cabin-style "Enter" DA):
     ///   - The counter holds an "Inn Account" balance (SpecialDurability1, max 500).
     ///     Drag Salt / a metal Nugget (any type) / a Duros Coin onto the counter (the
-    ///     "Deposit Currency" CI) to add its value to the balance — see
+    ///     "Deposit Currency" CI) to add its value to the balance - see
     ///     <see cref="CurrencyValue"/>. A deposit is rejected outright (item untouched)
     ///     if the account has no headroom left at all.
     ///   - "Purchase Meal" (DaytimeCost 2) and "Stay the Night" (DaytimeCost 1; it rents a
@@ -18,7 +18,7 @@ namespace CommunityModChest.Patcher
     ///     from the balance (<see cref="InnPrices"/>), marked up while Wanted or Banished (BalanceGate,
     ///     DeductBalance and the tooltip all price through VillagePricing.Apply); stat
     ///     effects are applied via JSON StatModifications.
-    ///   - "Work Odd Jobs" DA is deliberately NOT gated or paid from the account — it
+    ///   - "Work Odd Jobs" DA is deliberately NOT gated or paid from the account - it
     ///     PAYS the player (pure JSON ProducedCards: 2 Salt, once a day through the hidden
     ///     cmcStatInnWorkCooldown; vanilla balance pass 1.69.17, it paid 1-2 copper nuggets
     ///     with no cap before). "Community Service" beside it pays nothing and lowers
@@ -83,13 +83,13 @@ namespace CommunityModChest.Patcher
 
             if (CardUtil.FindGameType("InGameCardBase") == null)
             {
-                Plugin.Logger.LogWarning("[InnPatch] InGameCardBase not found — inn account mechanics inactive.");
+                Plugin.Logger.LogWarning("[InnPatch] InGameCardBase not found - inn account mechanics inactive.");
                 return;
             }
 
             TryPatchBlockedMessage(harmony);
 
-            // Cancel gate — blocks Meal/Sleep if the account balance is too low
+            // Cancel gate - blocks Meal/Sleep if the account balance is too low
             ActionRouter.Register(new ActionHandler
             {
                 Name          = "InnSleepGate",
@@ -107,7 +107,7 @@ namespace CommunityModChest.Patcher
                 Before        = ctx => BalanceGate(ctx, MealPrice),
             });
 
-            // AfterWrapped — stat effects already applied by JSON; this draws from the account
+            // AfterWrapped - stat effects already applied by JSON; this draws from the account
             ActionRouter.Register(new ActionHandler
             {
                 Name          = "InnSleepConsume",
@@ -124,7 +124,7 @@ namespace CommunityModChest.Patcher
                 After         = ctx => DeductBalance(ctx, MealPrice),
             });
 
-            // Deposit CI — Cancel gate first (registration order matters: a full account
+            // Deposit CI - Cancel gate first (registration order matters: a full account
             // must short-circuit before InnDepositApply ever runs, so the dragged item
             // is never consumed for zero value).
             ActionRouter.Register(new ActionHandler
@@ -137,9 +137,9 @@ namespace CommunityModChest.Patcher
 
             // Timing.Before (not AfterWrapped): the balance MUST be written before the
             // native routine's own MiniTicksCost advance runs (UseMiniTicks:CostsAMiniTick,
-            // 1 mini-tick = 3 in-game minutes) — writing it in AfterWrapped would apply the
+            // 1 mini-tick = 3 in-game minutes) - writing it in AfterWrapped would apply the
             // new balance only after that tick's refresh pass already read the stale value
-            // (memory: reference_givecard_postfix_stat_init — stat writes precede ticks).
+            // (memory: reference_givecard_postfix_stat_init - stat writes precede ticks).
             ActionRouter.Register(new ActionHandler
             {
                 Name          = "InnDepositApply",
@@ -227,14 +227,14 @@ namespace CommunityModChest.Patcher
                 var cardActionType = AccessTools.TypeByName("CardAction");
                 if (cardActionType == null)
                 {
-                    Plugin.Logger.LogWarning("[InnPatch] CardAction type not found — blocked-message tooltip inactive.");
+                    Plugin.Logger.LogWarning("[InnPatch] CardAction type not found - blocked-message tooltip inactive.");
                     return;
                 }
 
                 var method = AccessTools.Method(cardActionType, "CollectActionModifiers");
                 if (method == null)
                 {
-                    Plugin.Logger.LogWarning("[InnPatch] CollectActionModifiers not found — blocked-message tooltip inactive.");
+                    Plugin.Logger.LogWarning("[InnPatch] CollectActionModifiers not found - blocked-message tooltip inactive.");
                     return;
                 }
 
@@ -246,7 +246,7 @@ namespace CommunityModChest.Patcher
             }
         }
 
-        // __0 = _ReceivingCard (InGameCardBase) — the card the DismantleAction belongs to.
+        // __0 = _ReceivingCard (InGameCardBase) - the card the DismantleAction belongs to.
         private static void CollectActionModifiers_Postfix(object __instance, object __0)
         {
             try
@@ -329,7 +329,7 @@ namespace CommunityModChest.Patcher
         {
             // CONFIRMED WORKING 2026-08-09 (log-verified: three successful deposits in a live
             // session, 0->50->100, demoted from the 2026-08-08 TEMP DIAGNOSTIC LogInfo escalation
-            // per CLAUDE.md Debugging Discipline — see project_cmc_innkeeper_academy_deposit_bug
+            // per CLAUDE.md Debugging Discipline - see project_cmc_innkeeper_academy_deposit_bug
             // memory). AcademyPatch's identical DepositGate/DepositApply pair was confirmed separately
             // (tracker T2.62, 2026-08-14; harness T2.127, 2026-10-12), and its diagnostics are gone.
             string givenUid = CardUtil.GetCardUniqueId(ctx.GivenCard) ?? "null";

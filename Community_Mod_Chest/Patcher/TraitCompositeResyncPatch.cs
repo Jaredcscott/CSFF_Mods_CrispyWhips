@@ -43,6 +43,14 @@ namespace CommunityModChest.Patcher
     /// vanilla rather than guess at (vanilla scales the deltas but InitCompositeValue does not).
     /// Vanilla composites keep vanilla behaviour. Any reflection miss falls back to vanilla, with one
     /// warning per cause.
+    ///
+    /// EA 0.70b: the game rebuilt composite stats as a graph (InGameStat.CompositeNode,
+    /// .decomp/CompositeStatGraph.cs). CompositeStatGraph.Calculate sums every source's at-base AND away
+    /// readings into two composites and InGameStat.CurrentValue picks the one for the current context, so no
+    /// delta is forwarded and none can be lost on travel; InGameStat.UpdateCompositeValue is gone with it. On
+    /// such a build Apply stands down with one Debug line, and this patch only acts on a build that still has
+    /// UpdateCompositeValue (EA 0.69e and earlier). Read from the decompile, 2026-12-03; the in-game check is
+    /// harness row T2.258 on 0.70b.
     /// </summary>
     internal static class TraitCompositeResyncPatch
     {
@@ -56,7 +64,8 @@ namespace CommunityModChest.Patcher
         private static bool _firstCorrectionLogged;
 
         private static FieldInfo _statModelField;        // InGameStat.StatModel (GameStat)
-        private static FieldInfo _compositeValueField;   // InGameStat.CurrentCompositeValue (float)
+        private static FieldInfo _compositeValueField;   // InGameStat.CurrentCompositeValue (float field through EA 0.69e)
+        private static PropertyInfo _compositeValueProperty; // the same name as a property (EA 0.70b)
         private static MethodInfo _currentValueMethod;   // InGameStat.CurrentValue(bool)
         private static FieldInfo _uniqueIdField;         // UniqueIDScriptable.UniqueID (string)
         private static FieldInfo _compositeStatsField;   // GameStat.CompositeStats (CompositeStatModifier[])
@@ -92,21 +101,31 @@ namespace CommunityModChest.Patcher
                 optionalType == null || uniqueIdType == null || modificationType == null || _statModifierType == null)
             {
                 Plugin.Logger.LogWarning("[TraitCompositeResyncPatch] a game type was not found (InGameStat, GameManager, GameStat, " +
-                                         "CompositeStatModifier, OptionalValue, UniqueIDScriptable, StatModification or StatModifier) — " +
+                                         "CompositeStatModifier, OptionalValue, UniqueIDScriptable, StatModification or StatModifier) - " +
                                          "trait composites fall back to vanilla and can drift across travel.");
+                return;
+            }
+
+            // EA 0.70b: composites are recalculated from their sources (see the class comment), so there is
+            // nothing to resync and no UpdateCompositeValue to patch.
+            if (AccessTools.Field(inGameStatType, "CompositeNode") != null)
+            {
+                Plugin.Logger.LogDebug("[TraitCompositeResyncPatch] this game build recalculates composite stats from their sources " +
+                                       "(CompositeStatGraph), so the travel resync is not needed and is not applied.");
                 return;
             }
 
             var target = AccessTools.Method(inGameStatType, "UpdateCompositeValue", new[] { typeof(float), inGameStatType });
             if (target == null)
             {
-                Plugin.Logger.LogWarning("[TraitCompositeResyncPatch] InGameStat.UpdateCompositeValue(float, InGameStat) not found — " +
+                Plugin.Logger.LogWarning("[TraitCompositeResyncPatch] InGameStat.UpdateCompositeValue(float, InGameStat) not found - " +
                                          "trait composites fall back to vanilla and can drift across travel.");
                 return;
             }
 
             _statModelField = AccessTools.Field(inGameStatType, "StatModel");
             _compositeValueField = AccessTools.Field(inGameStatType, "CurrentCompositeValue");
+            if (_compositeValueField == null) _compositeValueProperty = AccessTools.Property(inGameStatType, "CurrentCompositeValue");
             _currentValueMethod = AccessTools.Method(inGameStatType, "CurrentValue", new[] { typeof(bool) });
             _uniqueIdField = AccessTools.Field(uniqueIdType, "UniqueID");
             _compositeStatsField = AccessTools.Field(gameStatType, "CompositeStats");
@@ -124,7 +143,7 @@ namespace CommunityModChest.Patcher
 
             var missing = new List<string>();
             if (_statModelField == null) missing.Add("InGameStat.StatModel");
-            if (_compositeValueField == null) missing.Add("InGameStat.CurrentCompositeValue");
+            if (_compositeValueField == null && _compositeValueProperty == null) missing.Add("InGameStat.CurrentCompositeValue");
             if (_currentValueMethod == null) missing.Add("InGameStat.CurrentValue(bool)");
             if (_uniqueIdField == null) missing.Add("UniqueIDScriptable.UniqueID");
             if (_compositeStatsField == null) missing.Add("GameStat.CompositeStats");
@@ -138,7 +157,7 @@ namespace CommunityModChest.Patcher
             if (_compositeModification == null) missing.Add("StatModification.CompositeModifier");
             if (missing.Count > 0)
             {
-                Plugin.Logger.LogWarning($"[TraitCompositeResyncPatch] not found: {string.Join(", ", missing)} — " +
+                Plugin.Logger.LogWarning($"[TraitCompositeResyncPatch] not found: {string.Join(", ", missing)} - " +
                                          "trait composites fall back to vanilla and can drift across travel.");
                 return;
             }
@@ -204,7 +223,7 @@ namespace CommunityModChest.Patcher
                 }
                 if (matched == null) return true; // vanilla does nothing for a source it does not list either
 
-                if (_compositeValueField.GetValue(__instance) is not float current)
+                if (ReadComposite(__instance) is not float current)
                 {
                     WarnOnce("current-unreadable", "CurrentCompositeValue unreadable; composite left to vanilla.");
                     return true;
@@ -244,7 +263,7 @@ namespace CommunityModChest.Patcher
                 // The resync is only idempotent if ChangeStat writes CurrentCompositeValue before its
                 // first yield, which it does in EA 0.68a (no min/max change, so nothing waits before
                 // ChangeStatValue's += ). Say so if that ever stops being true.
-                if (Mathf.Abs(drift) > Epsilon && _compositeValueField.GetValue(__instance) is float after &&
+                if (Mathf.Abs(drift) > Epsilon && ReadComposite(__instance) is float after &&
                     Mathf.Abs(after - target) > Epsilon)
                 {
                     WarnOnce("deferred-write", $"{Describe(model)} did not reach {target:0.##} synchronously (reads {after:0.##}); " +
@@ -258,6 +277,9 @@ namespace CommunityModChest.Patcher
                 return !applied;
             }
         }
+
+        private static object ReadComposite(object stat)
+            => _compositeValueField != null ? _compositeValueField.GetValue(stat) : _compositeValueProperty?.GetValue(stat, null);
 
         private static bool InScope(object model)
         {

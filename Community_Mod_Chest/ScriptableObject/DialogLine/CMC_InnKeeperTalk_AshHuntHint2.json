@@ -2,7 +2,7 @@
     "StartingPoint": false,
     "Line": {
         "LocalizationKey": "CMC_InnKeeperTalk_AshHuntHint2_Line",
-        "DefaultText": "He can — but a boar doesn't play fair. Follow the game trail east past the old standing stones and you'll reach the Crossing soon enough. Go on."
+        "DefaultText": "He can, but a boar doesn't play fair. Follow the game trail east past the old standing stones and you'll reach the Crossing soon enough. Go on."
     },
     "PossibleAnswers": [
         {

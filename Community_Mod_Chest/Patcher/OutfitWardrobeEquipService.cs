@@ -6,18 +6,18 @@ using HarmonyLib;
 namespace CommunityModChest.Patcher
 {
     /// <summary>
-    /// Per-outfit equip/dequip for the Outfit Wardrobe (cmcOutfitWardrobe) — the single merged
+    /// Per-outfit equip/dequip for the Outfit Wardrobe (cmcOutfitWardrobe) - the single merged
     /// successor to the old Clothes Rack / Coat Rack / Wardrobe / Weapon Rack &amp; Armor Stand.
     /// Its 54 InventorySlots are three fixed 18-slot blocks (<see cref="SlotsPerOutfit"/>, one
     /// per non-wound EquipmentTag), one per outfit. "Equip Outfit N" moves every card sitting in
     /// that block onto the character if it fits an empty equipment slot; "Unequip Outfit N" moves
     /// every currently equipped card back into that block specifically (not wherever the whole
-    /// inventory has room — see below).
+    /// inventory has room - see below).
     ///
     /// Rewritten 2026-08-17 from the old ClothesRackEquipService, which had two confirmed latent
     /// bugs: (1) it read the rack's contents via the generic CardUtil.GetInventoryList helper,
-    /// which resolves InGameCardBase.CardsInInventory — a List&lt;InventorySlot&gt;, not a flat
-    /// card list — so every entry was actually an InventorySlot wrapper; (2) its IsAlive() null
+    /// which resolves InGameCardBase.CardsInInventory - a List&lt;InventorySlot&gt;, not a flat
+    /// card list - so every entry was actually an InventorySlot wrapper; (2) its IsAlive() null
     /// check assumed every reflected object was a UnityEngine.Object, but InventorySlot AND
     /// DynamicLayoutSlot are both plain C# classes, not Unity objects, so that check was always
     /// false for them. Together these meant "Dress" always iterated zero items. This rewrite uses
@@ -29,13 +29,13 @@ namespace CommunityModChest.Patcher
     /// cards (InventorySlot.AllCards), then for each one CharacterScreen.FindSlotFor finds a live
     /// empty equipment DynamicLayoutSlot for its EquipmentTags. DynamicLayoutSlot.AssignCard does
     /// the physical attach (and equip bookkeeping internally), but its private AddCard does NOT
-    /// detach the card from the rack's own inventory list — RemoveCardFromInventory +
+    /// detach the card from the rack's own inventory list - RemoveCardFromInventory +
     /// SetCurrentContainer(null) do that first, mirroring DropInInventory's own detach step.
     ///
     /// UNEQUIP path (body -> outfit N specifically): InGameCardBase.DropInInventory is the normal
     /// "move into this container" primitive, but its target-slot search (GetIndexForInventory)
     /// ignores the _From parameter for a normal (non-legacy) inventory and always scans from index
-    /// 0 — it cannot be scoped to one outfit's 18-slot block. TryPlaceInOutfit below finds a free
+    /// 0 - it cannot be scoped to one outfit's 18-slot block. TryPlaceInOutfit below finds a free
     /// slot within the target block itself and replicates DropInInventory's placement steps
     /// (detach from equipment slot, detach from any container, AddCardToInventory at that specific
     /// index) so "Unequip Outfit 2" cannot land an item in Outfit 1 or 3's block.
@@ -55,7 +55,7 @@ namespace CommunityModChest.Patcher
 
             for (int i = 0; i < OutfitCount; i++)
             {
-                int outfitIndex = i; // per-iteration capture — a `for` loop variable is NOT
+                int outfitIndex = i; // per-iteration capture - a `for` loop variable is NOT
                                       // captured fresh per closure the way `foreach` is.
                 int outfitNumber = i + 1;
                 string equipName = $"Equip Outfit {outfitNumber}";
@@ -194,7 +194,7 @@ namespace CommunityModChest.Patcher
                 }
 
                 if (skippedFull > 0)
-                    Plugin.Logger.LogInfo($"[OutfitWardrobeEquipService] Unequip Outfit {outfitNumber}: block ran out of room — {skippedFull} item(s) left equipped.");
+                    Plugin.Logger.LogInfo($"[OutfitWardrobeEquipService] Unequip Outfit {outfitNumber}: block ran out of room - {skippedFull} item(s) left equipped.");
                 if (stored > 0)
                     Plugin.Logger.LogInfo($"[OutfitWardrobeEquipService] Unequip Outfit {outfitNumber}: stored {stored} item(s).");
                 else if (skippedFull == 0)
@@ -210,7 +210,7 @@ namespace CommunityModChest.Patcher
 
         /// <summary>
         /// If the wardrobe's inspection popup is currently open, scrolls its inventory grid
-        /// straight to outfit N's block — clicking "Equip/Unequip Outfit N" doubles as a jump
+        /// straight to outfit N's block - clicking "Equip/Unequip Outfit N" doubles as a jump
         /// button to that section (paired with the "Outfit N" labels from
         /// OutfitWardrobeSectionsPatch), even when the click itself is a no-op (e.g. the block
         /// is empty). A no-op if the popup isn't open or is showing a different card.

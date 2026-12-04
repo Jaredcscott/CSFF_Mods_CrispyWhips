@@ -10,7 +10,7 @@ using UnityEngine;
 namespace CommunityModChest.Patcher
 {
     /// <summary>
-    /// Wanted-tier escalate-on-sight (Village_Master_Plan.md §10.8.2 Wanted band, 25-59) — one of
+    /// Wanted-tier escalate-on-sight (Village_Master_Plan.md §10.8.2 Wanted band, 25-59) - one of
     /// two follow-ups the 2026-08-06 pass explicitly deferred (the other is Captain Sterling's
     /// one-time warning line, pure JSON: GameStat/CMC_SterlingWarningGiven.json +
     /// ScriptableObject/DialogScene/CMC_SterlingTalk.json).
@@ -19,12 +19,12 @@ namespace CommunityModChest.Patcher
     /// player's CURRENT environment reacts short of pursuit: that guard's own Suspicion NPCStat
     /// (cmcNpcStatSuspicion, §10.8.1's per-guard detection tuning knob) rises, feeding the
     /// existing detection modifiers. This is deliberately NOT an Encounter and NOT the chase duty
-    /// — those stay gated at Banished (>=60), GuardDutyPatch.CrimeGateCondition. Captain
+    /// - those stay gated at Banished (>=60), GuardDutyPatch.CrimeGateCondition. Captain
     /// Sterling's dialog additionally carries a player-visible hostile line at this same band
-    /// (CMC_SterlingTalk_Wanted) — this class owns only the mechanical, silent half.
+    /// (CMC_SterlingTalk_Wanted) - this class owns only the mechanical, silent half.
     ///
     /// Reuses GuardWitnessPatch.FindGuardsAt (built for the witnessed-attack check, §10.8.4.2)
-    /// rather than re-scanning AllNPCs a second way — that class already owns "which of our four
+    /// rather than re-scanning AllNPCs a second way - that class already owns "which of our four
     /// guards is standing in environment X."
     ///
     /// Polled, not event-driven: unlike an attack there is no discrete "incident" moment for
@@ -33,13 +33,13 @@ namespace CommunityModChest.Patcher
     ///
     /// Per-guard, per-sighting latch, not per-tick: a guard's Suspicion bumps once when the
     /// player is first seen in the Wanted band, then waits until either the player leaves that
-    /// guard's environment or the player drops out of the Wanted band before reacting again —
+    /// guard's environment or the player drops out of the Wanted band before reacting again -
     /// otherwise a player standing still would be bumped every 5s indefinitely.
     ///
     /// Suspicion is written the same way every other IEnumerator-backed stat change in this
     /// codebase is (root CLAUDE.md "Runtime Stat Change Hook"): InGameNPC.ChangeStat(
     /// NPCStatInstantModifier, ...) returns an IEnumerator that must be STARTED, never
-    /// synchronously drained (reference_synchronous_coroutine_drain_freeze) — on the guard's own
+    /// synchronously drained (reference_synchronous_coroutine_drain_freeze) - on the guard's own
     /// MonoBehaviour, same idiom GuardDutyPatch.OnAttackWitnessed already uses to force an
     /// immediate CheckForDuties re-check.
     /// </summary>
@@ -176,7 +176,7 @@ namespace CommunityModChest.Patcher
                 if (!_loggedTypeFailure)
                 {
                     _loggedTypeFailure = true;
-                    Plugin.Logger.LogWarning("[GuardWantedReactionPatch] Could not resolve InGameNPC/NPCStatInstantModifier/UniqueIDScriptable — Wanted-tier reaction inactive.");
+                    Plugin.Logger.LogWarning("[GuardWantedReactionPatch] Could not resolve InGameNPC/NPCStatInstantModifier/UniqueIDScriptable - Wanted-tier reaction inactive.");
                 }
                 return false;
             }
@@ -194,7 +194,7 @@ namespace CommunityModChest.Patcher
                 if (!_loggedTypeFailure)
                 {
                     _loggedTypeFailure = true;
-                    Plugin.Logger.LogWarning("[GuardWantedReactionPatch] InGameNPC.ChangeStat(NPCStatInstantModifier,...) or UniqueIDScriptable.GetFromID not found — Wanted-tier reaction inactive.");
+                    Plugin.Logger.LogWarning("[GuardWantedReactionPatch] InGameNPC.ChangeStat(NPCStatInstantModifier,...) or UniqueIDScriptable.GetFromID not found - Wanted-tier reaction inactive.");
                 }
                 return false;
             }

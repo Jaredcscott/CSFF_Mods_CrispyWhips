@@ -12,7 +12,7 @@ namespace CommunityModChest.Patcher
     /// <para>Forage drop injection (Village Farm/Foraging Forest) and the Foraging Forest's
     /// SpecialDurability3 capacity override moved to declarative
     /// <c>DropInjections.json</c>/<c>WorldMap/MapNodes.json CapacityStats</c> 2026-07-02
-    /// (framework <c>CSFFModFramework.Injection.DropInjector</c>/<c>EnvCapacityPatcher</c>) —
+    /// (framework <c>CSFFModFramework.Injection.DropInjector</c>/<c>EnvCapacityPatcher</c>) -
     /// <c>MaxWeightCapacity</c> has no declarative equivalent (not one of the SD1-4 fields
     /// <c>CapacityStats</c> covers), so it stays here.
     /// </para>
@@ -36,7 +36,7 @@ namespace CommunityModChest.Patcher
                 if (villageLoc != null)
                     PatchVillageCapacity(villageLoc);
                 else
-                    Logger.LogWarning("[CMCForage] Village location not found — skipping capacity patch.");
+                    Logger.LogWarning("[CMCForage] Village location not found - skipping capacity patch.");
             }
             catch (Exception ex)
             {
@@ -54,7 +54,7 @@ namespace CommunityModChest.Patcher
                 var current = Reflect.GetFloat(locCard, "MaxWeightCapacity", float.NaN);
                 if (float.IsNaN(current))
                 {
-                    Logger.LogWarning("[CMCForage] Village: MaxWeightCapacity field not found — capacity patch skipped.");
+                    Logger.LogWarning("[CMCForage] Village: MaxWeightCapacity field not found - capacity patch skipped.");
                     return;
                 }
                 Reflect.SetMember(locCard, "MaxWeightCapacity", current + AddedCapacity);

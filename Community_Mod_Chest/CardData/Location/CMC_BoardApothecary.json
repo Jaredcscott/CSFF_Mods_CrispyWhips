@@ -176,7 +176,7 @@
       },
       "ActionDescription": {
         "LocalizationKey": "CMC_BoardApothecary_DA_Teaser1_Desc",
-        "DefaultText": "The Apothecary may have another small errand in mind before long — something to do with fresh forage, all three together, if the timing's right."
+        "DefaultText": "The Apothecary may have another small errand in mind before long: something to do with fresh forage, all three together, if the timing's right."
       },
       "DaytimeCost": 0,
       "UseMiniTicks": 0,
@@ -214,7 +214,7 @@
       },
       "ActionDescription": {
         "LocalizationKey": "CMC_BoardApothecary_DA_Teaser2_Desc",
-        "DefaultText": "The Apothecary may have another small errand in mind before long — something to do with the makings of a pigment, if the timing's right."
+        "DefaultText": "The Apothecary may have another small errand in mind before long: something to do with the makings of a pigment, if the timing's right."
       },
       "DaytimeCost": 0,
       "UseMiniTicks": 0,
@@ -252,7 +252,7 @@
       },
       "ActionDescription": {
         "LocalizationKey": "CMC_BoardApothecary_DA_Log1_Desc",
-        "DefaultText": "You once helped the apothecary with fresh billberries, springberries, and spirit mushrooms — and were thanked for it."
+        "DefaultText": "You once helped the apothecary with fresh billberries, springberries, and spirit mushrooms, and were thanked for it."
       },
       "DaytimeCost": 0,
       "UseMiniTicks": 0,
@@ -282,7 +282,7 @@
       },
       "ActionDescription": {
         "LocalizationKey": "CMC_BoardApothecary_DA_Log2_Desc",
-        "DefaultText": "You once helped the apothecary with charcoal and dried heather flowers — and were thanked for it."
+        "DefaultText": "You once helped the apothecary with charcoal and dried heather flowers, and were thanked for it."
       },
       "DaytimeCost": 0,
       "UseMiniTicks": 0,
@@ -312,7 +312,7 @@
       },
       "ActionDescription": {
         "LocalizationKey": "CMC_BoardApothecary_DA_InterlockS1_Desc",
-        "DefaultText": "You've heard whispers of some dye-work the Apothecary and the Weaver could do together — worth asking both of them about, once the time seems right."
+        "DefaultText": "You've heard whispers of some dye-work the Apothecary and the Weaver could do together - worth asking both of them about, once the time seems right."
       },
       "DaytimeCost": 0,
       "UseMiniTicks": 0,
@@ -342,7 +342,7 @@
       },
       "ActionDescription": {
         "LocalizationKey": "CMC_BoardApothecary_DA_InterlockS2_Desc",
-        "DefaultText": "You've heard whispers of a bit of protective gear the Weaver and the Apothecary have been discussing — worth asking both of them about, once the time seems right."
+        "DefaultText": "You've heard whispers of a bit of protective gear the Weaver and the Apothecary have been discussing - worth asking both of them about, once the time seems right."
       },
       "DaytimeCost": 0,
       "UseMiniTicks": 0,
@@ -372,7 +372,7 @@
       },
       "ActionDescription": {
         "LocalizationKey": "CMC_BoardApothecary_DA_InterlockS5_Desc",
-        "DefaultText": "You've heard whispers of a remedy the Inn Keeper's been asking the Apothecary about — worth asking both of them about, once the time seems right."
+        "DefaultText": "You've heard whispers of a remedy the Inn Keeper's been asking the Apothecary about - worth asking both of them about, once the time seems right."
       },
       "DaytimeCost": 0,
       "UseMiniTicks": 0,

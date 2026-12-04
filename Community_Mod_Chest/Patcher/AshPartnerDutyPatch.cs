@@ -10,22 +10,22 @@ namespace CommunityModChest.Patcher
 {
     /// <summary>
     /// Phase 0 spike (Documentation/Design plan "Convert Ash the Cat into a hands-free
-    /// Partner companion") — proves two primitives before any of Ash's real content is
+    /// Partner companion") - proves two primitives before any of Ash's real content is
     /// built on top of them: (1) a freshly-authored NPCDuty + MoveDutyAction(MoveToPlayer)
     /// actually makes an NPCAgent walk toward the player across environment transitions;
     /// (2) two competing NPCDutyRef entries, gated by NPCDuty.DutyConditions on a hidden
     /// GameStat, correctly hand control to whichever one's condition is true.
     ///
-    /// <c>NPCDuty.ActionSequence</c> is NOT JSON-authorable — confirmed by reading the
+    /// <c>NPCDuty.ActionSequence</c> is NOT JSON-authorable - confirmed by reading the
     /// framework's own <c>CSFFModFramework/Animals/DutyBuilder.cs</c>, which builds these
     /// exact SO graphs via <c>ScriptableObject.CreateInstance</c> + direct field
     /// assignment rather than JSON deserialization (vanilla duty ActionSequences are
     /// binary Unity sub-assets). This class mirrors that same idiom via reflection
     /// (CMC's Assembly-CSharp reference is the nstripped compile-time stub, same as every
-    /// other CMC patch — see root CLAUDE.md "Harmony Patching Pitfalls").
+    /// other CMC patch - see root CLAUDE.md "Harmony Patching Pitfalls").
     ///
     /// <c>Agent_AshPartner.json</c> ships with an empty <c>AgentDuties: []</c>; this patch
-    /// populates it at runtime, lazily, the first time it finds the agent loaded — mirrors
+    /// populates it at runtime, lazily, the first time it finds the agent loaded - mirrors
     /// <c>InnKeeperSpawnPatch.ResolveRefs</c>'s lazy-resolve pattern rather than hooking
     /// LoadMainGameData, because nothing reads AgentDuties before this mod itself calls
     /// GameManager.CreateNPC for cmcAshPartnerAgent (it is never in WorldSettings.NPCAgents).
@@ -34,7 +34,7 @@ namespace CommunityModChest.Patcher
     {
         private const string AgentUid = "cmcAshPartnerAgent";
         private const string NeglectedStatUid = "cmcStatAshNeglected";
-        // Phase 0 fixed test wander destination — a real, already-shipped CMC env.
+        // Phase 0 fixed test wander destination - a real, already-shipped CMC env.
         private const string DebugWanderEnvUid = "cmcEnvVillage";
 
         private static bool _initialized;
@@ -46,9 +46,9 @@ namespace CommunityModChest.Patcher
         private static Type _uidType, _statValueTriggerType, _cardDataType;
         private static MethodInfo _getFromIdMethod;
 
-        /// <summary>True once AgentDuties has been attached — AshPartnerSpawnPatch gates its
+        /// <summary>True once AgentDuties has been attached - AshPartnerSpawnPatch gates its
         /// spawn on this so InGameNPC.Init never snapshots an empty AgentDuties array (the
-        /// duty list is read once at Init/CreateDutiesDict time — see class doc).</summary>
+        /// duty list is read once at Init/CreateDutiesDict time - see class doc).</summary>
         public static bool DutiesReady => _dutiesBuilt;
 
         public static void Initialize()
@@ -104,13 +104,13 @@ namespace CommunityModChest.Patcher
                 if (!ResolveTypes()) return;
 
                 var agent = _getFromIdMethod.Invoke(null, new object[] { AgentUid });
-                if (agent == null) return; // Agent_AshPartner.json not loaded yet — retry next poll.
+                if (agent == null) return; // Agent_AshPartner.json not loaded yet - retry next poll.
 
                 var neglectedStat = _getFromIdMethod.Invoke(null, new object[] { NeglectedStatUid });
                 var wanderEnv = CardUtil.GetCardDataById(DebugWanderEnvUid);
                 if (neglectedStat == null || wanderEnv == null)
                 {
-                    Plugin.Logger.LogWarning("[AshPartnerDutyPatch] cmcStatAshNeglected or cmcEnvVillage not resolvable yet — retrying.");
+                    Plugin.Logger.LogWarning("[AshPartnerDutyPatch] cmcStatAshNeglected or cmcEnvVillage not resolvable yet - retrying.");
                     return;
                 }
 
@@ -122,7 +122,7 @@ namespace CommunityModChest.Patcher
                     return;
                 }
 
-                // Wander outranks Follow — whichever duty's own DutyConditions currently
+                // Wander outranks Follow - whichever duty's own DutyConditions currently
                 // matches cmcStatAshNeglected is the only one actually selectable, so the
                 // weight only matters as a tie-breaker/fallback.
                 var refs = NpcDuties.ToDutyRefArray(
@@ -136,7 +136,7 @@ namespace CommunityModChest.Patcher
                 }
                 else
                 {
-                    Plugin.Logger.LogWarning("[AshPartnerDutyPatch] NPCAgent.AgentDuties field not found — duties not attached.");
+                    Plugin.Logger.LogWarning("[AshPartnerDutyPatch] NPCAgent.AgentDuties field not found - duties not attached.");
                 }
             }
             catch (Exception ex)
@@ -192,7 +192,7 @@ namespace CommunityModChest.Patcher
 
             if (!NpcDuties.SetDutyConditions(duty, condition))
             {
-                Plugin.Logger.LogWarning($"[AshPartnerDutyPatch] NPCDuty.DutyConditions not found on {soName} — duty will be ungated.");
+                Plugin.Logger.LogWarning($"[AshPartnerDutyPatch] NPCDuty.DutyConditions not found on {soName} - duty will be ungated.");
             }
 
             return duty;

@@ -10,7 +10,7 @@ using UnityEngine;
 namespace CommunityModChest.Patcher
 {
     /// <summary>
-    /// Village Guards — gauntlet bookkeeping (Village_Master_Plan.md §10.8.6).
+    /// Village Guards - gauntlet bookkeeping (Village_Master_Plan.md §10.8.6).
     ///
     /// <para><b>What this class deliberately does NOT do.</b> It does not decide who won a fight,
     /// mark a guard as beaten, or record that the player lost. All three are declarative, on the
@@ -18,7 +18,7 @@ namespace CommunityModChest.Patcher
     /// <list type="bullet">
     /// <item><c>EnemyDefeatedEffects</c> / <c>EnemyEscapedEffects</c> carry an
     /// <c>NPCStatChanges</c> entry with <c>UseAssociatedAgent</c>, which writes
-    /// <c>cmcNpcStatGuardDowned = 1</c> onto whichever guard just lost — a kill and a forced rout
+    /// <c>cmcNpcStatGuardDowned = 1</c> onto whichever guard just lost - a kill and a forced rout
     /// both count as the player besting them (§10.8.4.3).</item>
     /// <item>On Captain Sterling's three Encounters, <c>PlayerDemoralizedEffects.StatChanges</c>
     /// raises <c>cmcStatArrestPending</c>, the clamped 0/1 marker <see cref="JailPatch"/>
@@ -39,7 +39,7 @@ namespace CommunityModChest.Patcher
     /// EncounterPopup.PressContinue at :2311/2321/2331/2341), and the original plan reserved a
     /// subscriber for the two things effect blocks "cannot express": the all-four-are-down
     /// transition and the arrest handoff. Neither turned out to need one. The markers the effect
-    /// blocks write are readable at any time, so this class polls them instead — which is strictly
+    /// blocks write are readable at any time, so this class polls them instead - which is strictly
     /// more robust, because a poll also reconciles state after a save/load, whereas an event only
     /// fires at the instant a fight ends. The arrest handoff is likewise a GameStat rather than a
     /// C# event, so a JSON-authored quest/dialog gate in Prompt 7 can read it directly instead of
@@ -54,35 +54,35 @@ namespace CommunityModChest.Patcher
     /// NPCStats. An NPCStat dies with its NPC, and a killed guard is exactly the case the timer
     /// exists to handle.</item>
     /// <item><b>The aggregate-down latch.</b> All four down at once sets
-    /// <c>cmcStatGuardsAllDown</c>, the ELIGIBILITY gate for the actual pardon — a confession
+    /// <c>cmcStatGuardsAllDown</c>, the ELIGIBILITY gate for the actual pardon - a confession
     /// dialog with the Inn Keeper (<c>CMC_InnKeeperTalk_GuardsConfession</c>), who has to warn
     /// the player about what they have done before Village Crime actually clears (owner decision,
-    /// 2026-08-15: killing guards must stay punished on the numbers — see the per-kill
+    /// 2026-08-15: killing guards must stay punished on the numbers - see the per-kill
     /// <c>cmcStatVillageCrime</c> StatChanges already on every guard Encounter's
-    /// <c>EnemyDefeatedEffects</c> — until the player deliberately comes clean; an automatic
+    /// <c>EnemyDefeatedEffects</c> - until the player deliberately comes clean; an automatic
     /// reset the instant the fourth guard falls undid that penalty before it meant anything).
-    /// This class does NOT clear the crime stat itself anymore — it only latches/unlatches
+    /// This class does NOT clear the crime stat itself anymore - it only latches/unlatches
     /// eligibility, exactly like every other declarative gate in this codebase.</item>
     /// <item><b>Respawn suppression.</b> <see cref="IsRespawnSuppressed"/> keeps
     /// <c>GuardSpawnPatch</c> from FIRST-PLACING a guard who is serving out a season.</item>
     /// </list>
     ///
     /// <para><b>What "down" means, stated plainly:</b> a routed guard (Morale hit zero,
-    /// <c>EnemyEscapedEffects</c>) stays standing on the board — "beaten, but not dead" is the
+    /// <c>EnemyEscapedEffects</c>) stays standing on the board - "beaten, but not dead" is the
     /// guard's own line, and the marker alone is what takes her out of the chase until the season
     /// timer clears it. A KILLED guard (Blood hit zero, <c>EnemyDefeatedEffects</c>) is different:
     /// her body is despawned the instant the kill resolves by <see cref="OnGuardDefeated"/>
     /// (subscribed to <c>GameManager.OnEncounterEnemyDefeated</c>), and <see cref="CheckKilledGuards"/>
     /// polls <c>cmcNpcStatGuardKilled</c> on a still-live NPC only as a save/load reconciliation
-    /// backstop — the marker is what the engine writes late (via a time-costed end-of-encounter
+    /// backstop - the marker is what the engine writes late (via a time-costed end-of-encounter
     /// action, .decomp/EncounterPopup.cs:2778-2791), which is why relying on the poll alone left the
     /// body standing for ~30 in-game minutes after the kill. That marker is separate from <c>cmcNpcStatGuardDowned</c>
-    /// deliberately — both effects set the shared downed marker (it also arms the respawn timer
+    /// deliberately - both effects set the shared downed marker (it also arms the respawn timer
     /// either way), but only <c>EnemyDefeatedEffects</c> also sets the killed one, which is how
     /// this class tells a corpse from a rout without touching the Encounter's own dispatch.
     /// <c>EncounterResultEffect</c> (the class backing both effect blocks) has no
-    /// <c>DeleteNPC</c>-equivalent field of its own — that struct only exists on
-    /// <c>CardAction</c>/<c>DialogAction</c>/<c>NPCAction</c> — so the removal cannot be authored
+    /// <c>DeleteNPC</c>-equivalent field of its own - that struct only exists on
+    /// <c>CardAction</c>/<c>DialogAction</c>/<c>NPCAction</c> - so the removal cannot be authored
     /// declaratively on the Encounter and has to happen here. Suppression is wired to first
     /// placement only, and deliberately NOT to <c>GuardSpawnPatch</c>'s restore path: skipping a
     /// restore would make a merely-routed guard vanish on the next reload.</para>
@@ -90,16 +90,16 @@ namespace CommunityModChest.Patcher
     /// <para><b>A killed guard's cooldown is shorter than a rout's, and she comes back through
     /// the Jail, not her post (owner request, 2026-08-15).</b> <see cref="KilledSeasonDays"/> (7)
     /// applies instead of the normal season whenever <see cref="WasLastDownKilled"/> is true for
-    /// that guard — set alongside a fresh (re-)arm of her DownDay timer, in the SAME poll tick and
+    /// that guard - set alongside a fresh (re-)arm of her DownDay timer, in the SAME poll tick and
     /// BEFORE <see cref="CheckKilledGuards"/> removes her body, and checked on EVERY poll rather
-    /// than only while she is not yet armed (see <see cref="Run"/>'s ordering comment — a
+    /// than only while she is not yet armed (see <see cref="Run"/>'s ordering comment - a
     /// rout-then-kill, the mod's own advertised common case, was Attempt 2's remaining bug: her
     /// DownDay timer was already armed from the rout, so the old "only on first arm" gate skipped
     /// the kill entirely). Unlike the DownDay timer, the killed flag is NOT cleared when the 7 days
-    /// are up — it stays set until <c>GuardSpawnPatch</c> actually re-places her in the Jail,
+    /// are up - it stays set until <c>GuardSpawnPatch</c> actually re-places her in the Jail,
     /// because <c>GameManager.CurrentSaveData</c> (<c>=&gt; CurrentGameData</c>,
     /// .decomp/GameManager.cs:734) is a snapshot taken once at load/new-game (assigned only at
-    /// .decomp/GameManager.cs:2039/2048/2053/2638) and never refreshed mid-session — a killed
+    /// .decomp/GameManager.cs:2039/2048/2053/2638) and never refreshed mid-session - a killed
     /// guard's entry in it still describes where she stood before she died for the rest of that
     /// session, even though the actual save FILE is correctly rebuilt fresh from live
     /// <c>AllNPCs</c> on every save (.decomp/GameLoad.cs:742). Restoring from that stale in-memory
@@ -120,7 +120,7 @@ namespace CommunityModChest.Patcher
     /// latch. If a player kills guards spread more than ~7 days apart, an earlier kill's window can
     /// close before a later one opens, and the Inn Keeper confession path never becomes available
     /// for that playthrough. This is a real design tradeoff of the owner's explicit "7 days"
-    /// request, not an oversight — surfaced here rather than silently worked around, since fixing
+    /// request, not an oversight - surfaced here rather than silently worked around, since fixing
     /// it would mean either not shortening the killed cooldown (contradicting the request) or
     /// redefining "all down" to not require simultaneity (a separate, larger design change).</para>
     /// </summary>
@@ -128,7 +128,7 @@ namespace CommunityModChest.Patcher
     {
         /// <summary>
         /// The four guards. MUST stay in sync with <c>GuardDutyPatch.Beats</c>,
-        /// <c>GuardSpawnPatch.Guards</c> and <c>GuardWitnessPatch.Guards</c> — a guard missing here
+        /// <c>GuardSpawnPatch.Guards</c> and <c>GuardWitnessPatch.Guards</c> - a guard missing here
         /// never arms a timer, and (worse) can never satisfy the all-four-down pardon, silently
         /// stranding the player at Banished forever.
         /// </summary>
@@ -162,12 +162,12 @@ namespace CommunityModChest.Patcher
         private const string AllDownLatchStatUid = "cmcStatGuardsAllDown";
 
         /// <summary>Set to 1 ONLY by <c>EnemyDefeatedEffects</c> (a kill), never by
-        /// <c>EnemyEscapedEffects</c> (a rout) — see the class doc. <see cref="CheckKilledGuards"/>
+        /// <c>EnemyEscapedEffects</c> (a rout) - see the class doc. <see cref="CheckKilledGuards"/>
         /// reads it once per still-live NPC and never clears it; the NPC is gone by the next poll.</summary>
         private const string GuardKilledStatUid = "cmcNpcStatGuardKilled";
 
         /// <summary>A killed guard's cooldown, distinct from and shorter than a routed guard's full
-        /// season (owner request, 2026-08-15) — killing one is meant to read as a heavier but
+        /// season (owner request, 2026-08-15) - killing one is meant to read as a heavier but
         /// faster-resolving consequence than merely breaking her morale, tied to the Jail rather
         /// than her old post. See <see cref="WasLastDownKilled"/>.</summary>
         private const int KilledSeasonDays = 7;
@@ -179,18 +179,18 @@ namespace CommunityModChest.Patcher
 
         /// <summary>
         /// Hidden count of guards killed since the last full jail sentence (owner request,
-        /// 2026-08-15: killing a guard should carry a heavier, distinct jail sentence — 7 days per
-        /// guard killed — rather than being folded into the same crime/8 formula every other
+        /// 2026-08-15: killing a guard should carry a heavier, distinct jail sentence - 7 days per
+        /// guard killed - rather than being folded into the same crime/8 formula every other
         /// incident uses, since a single kill already maxes crime to its 100 ceiling and would
         /// otherwise always read as "the same 8-day cap as starting one fight"). Incremented here,
         /// in both kill-detection sites (<see cref="OnGuardDefeated"/> and <see cref="Run"/>'s
         /// inline block), the same tick <see cref="GuardKilledStatUid"/>-equivalent per-guard flag
         /// is armed. <see cref="JailPatch"/> reads it to pick the sentence formula and resets it to
-        /// 0 once that sentence is served in full — see <c>GameStat/CMC_GuardKillsPending.json</c>.
+        /// 0 once that sentence is served in full - see <c>GameStat/CMC_GuardKillsPending.json</c>.
         /// </summary>
         internal const string GuardKillsPendingStatUid = "cmcStatGuardKillsPending";
 
-        /// <summary>Fallback if <c>GameManager.DaysPerMoon</c> cannot be read — the shipped value.</summary>
+        /// <summary>Fallback if <c>GameManager.DaysPerMoon</c> cannot be read - the shipped value.</summary>
         private const int DefaultSeasonDays = 30;
 
         private static bool _initialized;
@@ -215,32 +215,32 @@ namespace CommunityModChest.Patcher
         // does not apply). A guard's remaining Blood/Morale are Encounter METERS, not GameStats:
         // mid-fight they live on InGameEncounter, and between engagements on
         // InGameNPC.SavedEncounter (an EncounterSaveData, written by every guard Encounter's
-        // EnemyEscaped/PlayerEscaped/PlayerDemoralized effect blocks — each has
+        // EnemyEscaped/PlayerEscaped/PlayerDemoralized effect blocks - each has
         // "SaveEncounterToNPC": true, which is what makes four sequential duels read as one
         // running battle). Nothing declarative can read them:
         //   * `RequiredStatValues` gates on PLAYER GameStats, and no vanilla primitive copies an
-        //     encounter meter into one — EncounterResultEffect.StatChanges writes only fixed
+        //     encounter meter into one - EncounterResultEffect.StatChanges writes only fixed
         //     modifiers, so the cat/Village-Hall-Boards tiered-text idiom has no value to gate on.
         //   * EnemyValue.LoadedFromNPCStat is READ-ONLY at fight start (.decomp/EnemyValue.cs
-        //     ApplyModifiers) — the engine never writes a meter back to an NPCStat, so the
+        //     ApplyModifiers) - the engine never writes a meter back to an NPCStat, so the
         //     declarative NPCStat/NPCStatStatus band display can't reflect combat damage either
         //     (and adding an NPCStat to AgentStats would not reach guards already spawned in an
-        //     existing save — InGameNPC snapshots its stat set at Init).
-        //   * Encounter has no enemy-condition text field at all (.decomp/Encounter.cs) — the only
+        //     existing save - InGameNPC snapshots its stat set at Init).
+        //   * Encounter has no enemy-condition text field at all (.decomp/Encounter.cs) - the only
         //     mid-popup text surface is the combat log, driven by EnemyAction entries, and adding
         //     Blood/Morale-weighted flavour actions would consume the guard's action for that round
         //     (a balance change, not a display one).
         // So the plan's own fallback applies: a small reflection read on the EXISTING chassis. No
-        // new patch class and no new poll — it rides the 5s "GuardOutcome" TickEvents interval this
+        // new patch class and no new poll - it rides the 5s "GuardOutcome" TickEvents interval this
         // class already owns, inside the loop that already walks all four guards.
         //
         // WHAT THE PLAYER SEES: the guard's own AgentDescription with a two-clause condition line
         // appended, in the NPC inspection popup (NPCInspectionPopup : BlueprintConstructionPopup :
         // InspectionPopup renders CurrentCard.CardDescription(), which InGameNPC.ReallyUpdateDescription
-        // rebuilds from NPCModel.AgentDescription — .decomp/InGameNPC.cs:1388-1405). "Mid-fight" here
+        // rebuilds from NPCModel.AgentDescription - .decomp/InGameNPC.cs:1388-1405). "Mid-fight" here
         // means between engagements of the running battle: the Encounter popup is modal, so the only
         // moment a player can read a guard's card is after fleeing or routing her and before
-        // re-engaging — which is exactly the near-kill-vs-near-rout decision this exists to inform.
+        // re-engaging - which is exactly the near-kill-vs-near-rout decision this exists to inform.
 
         /// <summary>Blank line between a guard's own AgentDescription and the appended tell.</summary>
         private const string TellSeparator = "\n\n";
@@ -248,7 +248,7 @@ namespace CommunityModChest.Patcher
         /// <summary>
         /// Band edges as a fraction of the meter's STARTING value, not its <c>MaxValue</c>. Morale
         /// is deliberately authored with a MaxValue far above its start on every guard (Corrin
-        /// 60/285, Sterling 100/350) so in-fight morale boosts have headroom — dividing by MaxValue
+        /// 60/285, Sterling 100/350) so in-fight morale boosts have headroom - dividing by MaxValue
         /// would read a completely untouched Corrin as 21% and permanently "shaken".
         /// </summary>
         private const float TellBandCritical = 0.25f;
@@ -303,7 +303,7 @@ namespace CommunityModChest.Patcher
 
         /// <summary>
         /// True while this guard is serving out their season. Read by <c>GuardSpawnPatch</c> on
-        /// its FIRST-PLACEMENT path only — see the class doc for why the restore path must not
+        /// its FIRST-PLACEMENT path only - see the class doc for why the restore path must not
         /// honour it.
         /// </summary>
         internal static bool IsRespawnSuppressed(string agentUid)
@@ -317,7 +317,7 @@ namespace CommunityModChest.Patcher
         }
 
         /// <summary>
-        /// True while this guard's most recent defeat was a kill rather than a rout — see the
+        /// True while this guard's most recent defeat was a kill rather than a rout - see the
         /// class doc's "killed guard's cooldown" section. Stays true past the point
         /// <see cref="IsRespawnSuppressed"/> goes false (the 7-day cooldown ending does NOT clear
         /// this flag) until <c>GuardSpawnPatch</c> actually re-places her in the Jail and calls
@@ -357,7 +357,7 @@ namespace CommunityModChest.Patcher
             catch (Exception ex)
             {
                 Plugin.Logger.LogWarning(
-                    "[GuardOutcomePatch] failed to subscribe to GameManager.OnEncounterEnemyDefeated — " +
+                    "[GuardOutcomePatch] failed to subscribe to GameManager.OnEncounterEnemyDefeated - " +
                     "killed guards will fall back to the slower poll-based despawn: " +
                     (ex.InnerException?.ToString() ?? ex.ToString()));
             }
@@ -369,15 +369,15 @@ namespace CommunityModChest.Patcher
         /// observe the NPCStat marker. The marker (<c>cmcNpcStatGuardKilled</c>) is written ONLY by
         /// the Encounter's <c>EnemyDefeatedEffects.NPCStatChanges</c>, which the engine bundles into
         /// a time-costed end-of-encounter <c>DismantleCardAction</c> (<c>SetDayTimeCost(1)</c>,
-        /// .decomp/EncounterPopup.cs:2778-2791) performed only after the player presses Continue — so
+        /// .decomp/EncounterPopup.cs:2778-2791) performed only after the player presses Continue - so
         /// the body used to linger until game time advanced (~30 in-game minutes, owner report
         /// 2026-08-15). <c>OnEncounterEnemyDefeated</c> fires the moment Blood hits 0
         /// (.decomp/EncounterPopup.cs:2311), before that action, so arming + removal here is
         /// immediate. A rout fires <c>OnEncounterEnemyEscaped</c> instead, so this never runs for a
-        /// merely-routed guard — the kill/rout distinction is free. The 5s <see cref="Run"/> poll
+        /// merely-routed guard - the kill/rout distinction is free. The 5s <see cref="Run"/> poll
         /// stays as the save/load reconciliation backstop (and a no-op once the NPC is gone: its
         /// kill block is gated on <c>KilledFlag &lt; 0.5</c>, already set here). Removing the NPC
-        /// while the result popup is still open is a supported case, not a race — vanilla's own
+        /// while the result popup is still open is a supported case, not a race - vanilla's own
         /// end-of-encounter path null-guards <c>AssociatedNPC</c> throughout
         /// (.decomp/EncounterPopup.cs:2614/2778/2826). Same plain-<c>+=</c> precedent as
         /// <see cref="GuardCombatDiagnosticPatch"/> and vanilla's <c>CombatSubObjective</c>.
@@ -394,7 +394,7 @@ namespace CommunityModChest.Patcher
                 var npc = FindLiveNpc(gm, guard.AgentUid);
                 if (npc == null) return; // her NPC isn't spawned (already removed, or off-board)
 
-                // Arm the kill state now, from the day of the kill — identical to Run()'s kill
+                // Arm the kill state now, from the day of the kill - identical to Run()'s kill
                 // block, but without waiting for the marker. A kill overrides any prior rout arming,
                 // so DownDay is re-armed fresh (the 7-day countdown starts at the moment of death,
                 // not wherever a prior rout's 30-day countdown had reached).
@@ -403,10 +403,10 @@ namespace CommunityModChest.Patcher
                 if (!HiddenStat.Set(guard.KilledFlagStatUid, 1f))
                     Plugin.Logger.LogWarning(
                         $"[GuardOutcomePatch] {guard.Label}'s killed flag failed to write on the defeat " +
-                        "event — she will be treated as merely routed (season-length cooldown, own post).");
+                        "event - she will be treated as merely routed (season-length cooldown, own post).");
                 IncrementGuardKillsPending(guard.Label);
                 Plugin.Logger.LogInfo(
-                    $"[GuardOutcomePatch] {guard.Label} was killed in combat — despawning immediately (day {today}); " +
+                    $"[GuardOutcomePatch] {guard.Label} was killed in combat - despawning immediately (day {today}); " +
                     $"back on duty from the Village Jail in {KilledSeasonDays} days.");
 
                 RemoveGuardNpc(gm, npc, guard.Label);
@@ -422,18 +422,18 @@ namespace CommunityModChest.Patcher
         /// Owner report, 2026-08-16: killing a guard maxes <c>cmcStatVillageCrime</c> (each guard's
         /// own <c>EnemyDefeatedEffects.StatChanges</c>) and, as of the same fix, sets
         /// <c>cmcStatGuardsSummoned</c> so Captain Sterling's own summon duty can finally respond to
-        /// a kill directly instead of only to Vane's alarm or losing to Thorne/Corrin — but neither
+        /// a kill directly instead of only to Vane's alarm or losing to Thorne/Corrin - but neither
         /// stat change is itself a re-check signal for the OTHER guards standing right there. Their
         /// own chase duty gates on Crime via <c>GeneralCondition</c>, re-evaluated only on the next
         /// natural per-DTP-tick duty selection (up to 15 in-game minutes) unless something forces an
-        /// immediate re-check — <c>GuardWitnessPatch.ReportIncident</c> already does exactly that for
+        /// immediate re-check - <c>GuardWitnessPatch.ReportIncident</c> already does exactly that for
         /// every guard standing in the incident's environment, but it previously only fired from
         /// <c>StartEncounter_Postfix</c> (the moment a fight STARTS, before a kill has raised Crime
         /// at all). Calling it again here, at kill resolution, closes that gap for any co-located
         /// guard: same environment-generic entry point <c>GuardWitnessPatch</c>'s own class doc
         /// already advertises as safe for exactly this ("victim- and environment-generic by design,
         /// not guard-chase-specific"). Deliberately NOT wired into the <see cref="Run"/> poll's kill
-        /// block — that path only reconciles state after a save/load, when there is no "moment of
+        /// block - that path only reconciles state after a save/load, when there is no "moment of
         /// the kill" left for a co-located guard to react to.
         /// </summary>
         private static void AlertNearbyGuards(string victimLabel)
@@ -441,7 +441,7 @@ namespace CommunityModChest.Patcher
             var environmentUid = GameQuery.CurrentEnvironmentUniqueId;
             if (string.IsNullOrEmpty(environmentUid))
             {
-                Plugin.Logger.LogDebug($"[GuardOutcomePatch] {victimLabel}'s kill environment unknown — nearby guards will notice on their next natural tick instead.");
+                Plugin.Logger.LogDebug($"[GuardOutcomePatch] {victimLabel}'s kill environment unknown - nearby guards will notice on their next natural tick instead.");
                 return;
             }
             GuardWitnessPatch.ReportIncident(null, null, environmentUid);
@@ -463,15 +463,15 @@ namespace CommunityModChest.Patcher
                 bool allDown = true;
                 foreach (var guard in Guards)
                 {
-                    // Detect a kill on this tick's still-live NPC FIRST, unconditionally — not
+                    // Detect a kill on this tick's still-live NPC FIRST, unconditionally - not
                     // only while she is not yet armed. A guard who was ROUTED earlier already has
                     // DownDayStatUid armed; nothing stops the player attacking her again
                     // (Agent_GuardThorne.json's Attack interaction has no Conditions gate) and
                     // actually killing her this time (EncounterPopup resolves EnemyDefeated before
                     // EnemyEscaped, so a finishing blow reads as a kill). Gating this on "not yet
-                    // armed" was Attempt 2's bug: a rout-then-kill — the mod's own advertised
+                    // armed" was Attempt 2's bug: a rout-then-kill - the mod's own advertised
                     // common case, "guards break and flee... actually killing one takes real
-                    // determination" — skipped this block entirely, so CheckKilledGuards (below)
+                    // determination" - skipped this block entirely, so CheckKilledGuards (below)
                     // still removed her body with no cooldown re-armed and no killed flag set,
                     // reproducing the original instant-respawn bug via the stale-save restore path.
                     // Re-arms DownDayStatUid fresh from today even if it was already armed, so the
@@ -483,12 +483,12 @@ namespace CommunityModChest.Patcher
                         HiddenStat.Set(guard.DownDayStatUid, today + 1);
                         if (!HiddenStat.Set(guard.KilledFlagStatUid, 1f))
                             Plugin.Logger.LogWarning(
-                                $"[GuardOutcomePatch] {guard.Label}'s killed flag failed to write — " +
+                                $"[GuardOutcomePatch] {guard.Label}'s killed flag failed to write - " +
                                 "she will be treated as merely routed (season-length cooldown, own post) " +
                                 "instead of the shorter Jail cooldown.");
                         IncrementGuardKillsPending(guard.Label);
                         Plugin.Logger.LogInfo(
-                            $"[GuardOutcomePatch] {guard.Label} is down (day {today}) — killed; back on duty from the Village Jail in {KilledSeasonDays} days.");
+                            $"[GuardOutcomePatch] {guard.Label} is down (day {today}) - killed; back on duty from the Village Jail in {KilledSeasonDays} days.");
                     }
 
                     // Display-only, and deliberately placed here rather than at the end of the
@@ -510,7 +510,7 @@ namespace CommunityModChest.Patcher
                         if (ReadDownedMarker(gm, guard.AgentUid) >= 0.5f
                             && HiddenStat.Set(guard.DownDayStatUid, today + 1))
                             Plugin.Logger.LogInfo(
-                                $"[GuardOutcomePatch] {guard.Label} is down (day {today}) — back on duty in {seasonDays} days.");
+                                $"[GuardOutcomePatch] {guard.Label} is down (day {today}) - back on duty in {seasonDays} days.");
                         continue;
                     }
 
@@ -520,16 +520,16 @@ namespace CommunityModChest.Patcher
 
                     ClearDownedMarker(gm, guard.AgentUid);
                     HiddenStat.Set(guard.DownDayStatUid, 0f);
-                    // KilledFlagStatUid is deliberately NOT cleared here — see class doc. It stays
+                    // KilledFlagStatUid is deliberately NOT cleared here - see class doc. It stays
                     // set (and keeps redirecting GuardSpawnPatch to the Jail / blocking the stale
                     // restore) until she is actually re-placed.
                     allDown = false;
                     Plugin.Logger.LogInfo(wasKilled
-                        ? $"[GuardOutcomePatch] {guard.Label}'s Jail cooldown has ended — she will return to the Watch the next time she is found in the Village Jail."
+                        ? $"[GuardOutcomePatch] {guard.Label}'s Jail cooldown has ended - she will return to the Watch the next time she is found in the Village Jail."
                         : $"[GuardOutcomePatch] {guard.Label} has recovered and returns to the Watch.");
                 }
 
-                // Runs AFTER the arming loop above, deliberately — see that loop's comment. Any
+                // Runs AFTER the arming loop above, deliberately - see that loop's comment. Any
                 // guard removed here already had her markers read and her cooldown armed earlier
                 // in this same tick, so nothing downstream still needs her live NPC.
                 CheckKilledGuards(gm);
@@ -548,7 +548,7 @@ namespace CommunityModChest.Patcher
             if (pending && !_lastArrestPending)
             {
                 Plugin.Logger.LogDebug(
-                    "[GuardOutcomePatch] The Watch has beaten the player — handing the arrest to JailPatch.");
+                    "[GuardOutcomePatch] The Watch has beaten the player - handing the arrest to JailPatch.");
                 try { ArrestPendingRaised?.Invoke(); }
                 catch (Exception ex)
                 {
@@ -561,7 +561,7 @@ namespace CommunityModChest.Patcher
         /// <summary>
         /// §10.8.11.9 diagnostics. The escape counter itself is written declaratively by
         /// <c>cmcEncounterGuardSterling</c>'s <c>EscapeOptionStatChanges</c> and cleared by
-        /// <c>cmcEncounterSterlingArrest</c>'s <c>PlayerDemoralizedEffects</c> — no C# touches it.
+        /// <c>cmcEncounterSterlingArrest</c>'s <c>PlayerDemoralizedEffects</c> - no C# touches it.
         /// That means the ONLY way to confirm the mechanic from a log is to observe the value
         /// change, so this logs every transition at Info (root CLAUDE.md: diagnostics meant to be
         /// read in <c>LogOutput.log</c> must be <c>LogInfo</c>; <c>LogDebug</c> is filtered out by
@@ -588,7 +588,7 @@ namespace CommunityModChest.Patcher
             {
                 Plugin.Logger.LogInfo(
                     $"[GuardOutcomePatch] Captain Sterling's leniency counter reset ({previous:0} -> {count:0}) " +
-                    "— the arrest resolved, so the next manhunt starts with a full set of chances.");
+                    "- the arrest resolved, so the next manhunt starts with a full set of chances.");
                 return;
             }
 
@@ -599,7 +599,7 @@ namespace CommunityModChest.Patcher
                     $"({count:0} of 3 used, {remaining} left).");
             else
                 Plugin.Logger.LogInfo(
-                    "[GuardOutcomePatch] Captain Sterling is out of chances to give (3 of 3 used) — " +
+                    "[GuardOutcomePatch] Captain Sterling is out of chances to give (3 of 3 used) - " +
                     "his own Attack button now opens cmcEncounterSterlingArrest directly (Agent_GuardSterling.json's " +
                     "second Interactions entry), and Duty_SterlingForceArrest is the selectable summon-response " +
                     "duty if he's instead sent after the player via cmcStatCaptainSummoned (losing to Thorne or " +
@@ -607,7 +607,7 @@ namespace CommunityModChest.Patcher
         }
 
         /// <summary>
-        /// Despawns any guard whose live NPC has <c>cmcNpcStatGuardKilled</c> set — see the class
+        /// Despawns any guard whose live NPC has <c>cmcNpcStatGuardKilled</c> set - see the class
         /// doc for why a kill needs this and a rout does not. Cheap even when nobody was just
         /// killed: <see cref="FindLiveNpc(object,string)"/> only walks <c>AllNPCs</c>, which stays
         /// tiny (four guards plus whatever else is spawned).
@@ -626,7 +626,7 @@ namespace CommunityModChest.Patcher
         }
 
         /// <summary>Same as <see cref="ReadKilledMarker(object)"/> but resolves the live NPC by
-        /// agent UID first — used by the arming loop in <see cref="Run"/>, which only has the
+        /// agent UID first - used by the arming loop in <see cref="Run"/>, which only has the
         /// agent UID at that point, before <see cref="CheckKilledGuards"/> runs.</summary>
         private static float ReadKilledMarkerByAgent(object gm, string agentUid)
         {
@@ -642,10 +642,10 @@ namespace CommunityModChest.Patcher
             var getStatValue = GetStatValueMethod(npc, stat);
             if (getStatValue == null)
             {
-                Plugin.Logger.LogDebug("[GuardOutcomePatch] InGameNPC.GetStatValue(NPCStat) not found — killed markers unreadable.");
+                Plugin.Logger.LogDebug("[GuardOutcomePatch] InGameNPC.GetStatValue(NPCStat) not found - killed markers unreadable.");
                 return 0f;
             }
-            return getStatValue.Invoke(npc, new[] { stat }) is float f ? f : 0f;
+            return getStatValue.Invoke(npc, OptionalTailMethod.Args(getStatValue, stat)) is float f ? f : 0f;
         }
 
         private static object ResolveKilledStat()
@@ -659,7 +659,7 @@ namespace CommunityModChest.Patcher
             {
                 _loggedKilledStatMissing = true;
                 Plugin.Logger.LogWarning(
-                    $"[GuardOutcomePatch] NPCStat '{GuardKilledStatUid}' not found — killed guards will stay standing on the board.");
+                    $"[GuardOutcomePatch] NPCStat '{GuardKilledStatUid}' not found - killed guards will stay standing on the board.");
             }
             return _guardKilledStat;
         }
@@ -668,11 +668,11 @@ namespace CommunityModChest.Patcher
         /// Despawns a guard's InGameNPC the same way vanilla removes one for a <c>DeleteNPC</c>
         /// card action (.decomp/GameManager.cs:9876 <c>RemoveNPC</c>): drops it from
         /// <c>AllNPCs</c>, runs <c>InGameNPC.DestroyNPC</c>, and removes/destroys the associated
-        /// board card. Reflection is required because the method is private — same
+        /// board card. Reflection is required because the method is private - same
         /// resolve-once-and-invoke idiom <see cref="GuardDutyPatch.OnAttackWitnessed"/> uses for
         /// <c>InGameNPC.CheckForDuties</c>. <c>AllNPCs.Remove</c> runs synchronously inside
         /// <c>RemoveNPC</c> before its first <c>yield</c>, and <c>StartCoroutine</c> drives an
-        /// iterator's body up to that first yield immediately — so by the time this call returns,
+        /// iterator's body up to that first yield immediately - so by the time this call returns,
         /// <see cref="FindLiveNpc(object,string)"/> can no longer find this NPC, and the next poll
         /// will not try to remove it again.
         /// </summary>
@@ -712,12 +712,12 @@ namespace CommunityModChest.Patcher
 
         /// <summary>
         /// Latches <c>cmcStatGuardsAllDown</c> while all four guards are simultaneously down.
-        /// Deliberately does NOT clear Village Crime — that used to happen automatically here, but
+        /// Deliberately does NOT clear Village Crime - that used to happen automatically here, but
         /// it meant a lethal, crime-maxing kill of the fourth guard was wiped clean in the same
         /// tick, before the player ever felt the weight of it. The actual pardon is now the
         /// Inn Keeper confession dialog (<c>CMC_InnKeeperTalk_GuardsConfession</c>, gated on this
         /// same latch plus crime &gt; 0), which resets crime itself via a large negative
-        /// StatModifications entry relying on the stat's own floor clamp — no C# write needed.
+        /// StatModifications entry relying on the stat's own floor clamp - no C# write needed.
         /// </summary>
         private static void CheckAllDown(bool allDown)
         {
@@ -727,7 +727,7 @@ namespace CommunityModChest.Patcher
             if (allDown && latch < 0.5f)
             {
                 HiddenStat.Set(AllDownLatchStatUid, 1f);
-                Plugin.Logger.LogInfo("[GuardOutcomePatch] The entire Town Watch is down — the player can now confess to the Inn Keeper to clear their name.");
+                Plugin.Logger.LogInfo("[GuardOutcomePatch] The entire Town Watch is down - the player can now confess to the Inn Keeper to clear their name.");
             }
             else if (!allDown && latch >= 0.5f)
             {
@@ -747,7 +747,7 @@ namespace CommunityModChest.Patcher
             if (current < 0f)
             {
                 Plugin.Logger.LogDebug(
-                    $"[GuardOutcomePatch] '{GuardKillsPendingStatUid}' not readable — {label}'s kill will not " +
+                    $"[GuardOutcomePatch] '{GuardKillsPendingStatUid}' not readable - {label}'s kill will not " +
                     "add to the jail sentence formula (falls back to the crime-based formula instead).");
                 return;
             }
@@ -764,8 +764,8 @@ namespace CommunityModChest.Patcher
         ///
         /// <para>Writes only when the composed tell actually changes, so the steady state costs one
         /// <c>AllNPCs</c> walk (the same walk this poll already does twice per guard) plus a handful
-        /// of cached-<c>MemberInfo</c> reads. Mutating <c>NPCAgent.AgentDescription</c> — CMC's own
-        /// SO, one per guard, never shared — and calling <c>InGameNPC.UpdateDescription(true)</c> is
+        /// of cached-<c>MemberInfo</c> reads. Mutating <c>NPCAgent.AgentDescription</c> - CMC's own
+        /// SO, one per guard, never shared - and calling <c>InGameNPC.UpdateDescription(true)</c> is
         /// the engine's OWN description path, so nothing has to fight <c>LateUpdate</c>'s rebuild
         /// for ownership of <c>ModelCard.CardDescription</c>.</para>
         /// </summary>
@@ -804,7 +804,7 @@ namespace CommunityModChest.Patcher
                 _loggedTellUnavailable = true;
                 Plugin.Logger.LogWarning(
                     "[GuardOutcomePatch] the guard combat status tell failed and is being skipped from here on " +
-                    "(display only — no other guard behaviour is affected): " +
+                    "(display only - no other guard behaviour is affected): " +
                     (ex.InnerException?.ToString() ?? ex.ToString()));
             }
         }
@@ -823,7 +823,7 @@ namespace CommunityModChest.Patcher
                     "Beaten, and in no shape to take up the chase for a while.");
 
             // Null between the moment an Encounter loads it (EncounterPopup.cs:456-459 consumes and
-            // clears it) and the moment that fight's result block saves a fresh one — i.e. exactly
+            // clears it) and the moment that fight's result block saves a fresh one - i.e. exactly
             // while the modal combat popup is open and no card is inspectable anyway.
             var saved = Reflect.GetMember(npc, "SavedEncounter");
             if (saved == null) return string.Empty;
@@ -842,20 +842,20 @@ namespace CommunityModChest.Patcher
             return WoundClause(blood / bloodStart) + " " + NerveClause(morale / moraleStart);
         }
 
-        /// <summary>Blood tier — how close this guard is to being KILLED (Blood's
+        /// <summary>Blood tier - how close this guard is to being KILLED (Blood's
         /// <c>OnZeroEncounterResult</c> is EnemyDefeated on every guard Encounter).</summary>
         private static string WoundClause(float fraction)
         {
             if (fraction <= TellBandCritical)
                 return Localized("CMC_GuardTell_Wound4", "Barely standing; the next solid blow could be the last.");
             if (fraction <= TellBandHeavy)
-                return Localized("CMC_GuardTell_Wound3", "Bleeding badly — the wounds are starting to tell.");
+                return Localized("CMC_GuardTell_Wound3", "Bleeding badly - the wounds are starting to tell.");
             if (fraction <= TellBandLight)
                 return Localized("CMC_GuardTell_Wound2", "Cut and bleeding, but still sure on their feet.");
             return Localized("CMC_GuardTell_Wound1", "Barely marked.");
         }
 
-        /// <summary>Morale tier — how close this guard is to being ROUTED (Morale's
+        /// <summary>Morale tier - how close this guard is to being ROUTED (Morale's
         /// <c>OnZeroEncounterResult</c> is EnemyEscaped on every guard Encounter).</summary>
         private static string NerveClause(float fraction)
         {
@@ -873,7 +873,7 @@ namespace CommunityModChest.Patcher
         /// own <c>EncounterSaveData.MatchesEncounter</c> rather than re-implementing its
         /// <c>UniqueIDScriptable.LoadID</c> comparison. Candidates come from
         /// <see cref="KillEncounterToGuard"/> so there is no second per-guard Encounter table to
-        /// keep in sync — it matters for Sterling, who owns three (lenient chase, converge, arrest)
+        /// keep in sync - it matters for Sterling, who owns three (lenient chase, converge, arrest)
         /// with different Blood/Morale starting values.
         /// </summary>
         private static object MatchSavedEncounter(string agentUid, object saved)
@@ -921,7 +921,7 @@ namespace CommunityModChest.Patcher
             return so;
         }
 
-        /// <summary>See <see cref="_tellBaseDescription"/> — must run before the first
+        /// <summary>See <see cref="_tellBaseDescription"/> - must run before the first
         /// <see cref="WriteAgentDescription"/> for that guard, which the single call path
         /// guarantees.</summary>
         private static string CaptureBaseDescription(string agentUid, object agent)
@@ -944,7 +944,7 @@ namespace CommunityModChest.Patcher
         /// <c>LocalizationKey</c> to vanilla's own <c>IGNOREKEY</c> sentinel (the same one
         /// <c>InGameNPC.ReallyUpdateDescription</c> stamps onto <c>ModelCard.CardDescription</c>) so
         /// the composed string is used as-is, and clears the struct's <c>[NonSerialized]</c>
-        /// <c>LocalizedText</c> memo — without that, the first resolution would stick and every
+        /// <c>LocalizedText</c> memo - without that, the first resolution would stick and every
         /// later tier change would be silently ignored.
         /// </summary>
         private static bool WriteAgentDescription(object agent, string text)
@@ -971,7 +971,7 @@ namespace CommunityModChest.Patcher
         }
 
         /// <summary>One-shot breadcrumb for the only two "the game's field layout moved under us"
-        /// exits in <see cref="WriteAgentDescription"/> — without it a version drift would leave the
+        /// exits in <see cref="WriteAgentDescription"/> - without it a version drift would leave the
         /// tell silently absent forever with zero log output. Always returns false so it can be
         /// returned directly from those exits.</summary>
         private static bool WarnTellFieldsMissing(string what)
@@ -980,7 +980,7 @@ namespace CommunityModChest.Patcher
             {
                 _loggedTellUnavailable = true;
                 Plugin.Logger.LogWarning(
-                    $"[GuardOutcomePatch] {what} not found — the guard combat status tell is disabled " +
+                    $"[GuardOutcomePatch] {what} not found - the guard combat status tell is disabled " +
                     "(display only; no other guard behaviour is affected).");
             }
             return false;
@@ -1009,16 +1009,16 @@ namespace CommunityModChest.Patcher
             var getStatValue = GetStatValueMethod(npc, stat);
             if (getStatValue == null)
             {
-                Plugin.Logger.LogDebug("[GuardOutcomePatch] InGameNPC.GetStatValue(NPCStat) not found — downed markers unreadable.");
+                Plugin.Logger.LogDebug("[GuardOutcomePatch] InGameNPC.GetStatValue(NPCStat) not found - downed markers unreadable.");
                 return 0f;
             }
-            return getStatValue.Invoke(npc, new[] { stat }) is float f ? f : 0f;
+            return getStatValue.Invoke(npc, OptionalTailMethod.Args(getStatValue, stat)) is float f ? f : 0f;
         }
 
         /// <summary>
         /// Zeroes the marker on the live NPC. Same <c>InGameNPCStat.SetStatValueFromEditor</c>
         /// write AnimalLifecycleTicker uses for its own lifecycle stats. A no-op when the guard has
-        /// no live NPC — they will come back through GuardSpawnPatch with a fresh stat set once
+        /// no live NPC - they will come back through GuardSpawnPatch with a fresh stat set once
         /// suppression lifts.
         /// </summary>
         private static void ClearDownedMarker(object gm, string agentUid)
@@ -1049,7 +1049,7 @@ namespace CommunityModChest.Patcher
                 BindingFlags.Instance | BindingFlags.Public, null, new[] { typeof(float) }, null);
             if (setter == null)
             {
-                Plugin.Logger.LogWarning("[GuardOutcomePatch] InGameNPCStat.SetStatValueFromEditor not found — downed markers cannot be cleared.");
+                Plugin.Logger.LogWarning("[GuardOutcomePatch] InGameNPCStat.SetStatValueFromEditor not found - downed markers cannot be cleared.");
                 return;
             }
             setter.Invoke(inGameStat, new object[] { 0f });
@@ -1074,8 +1074,7 @@ namespace CommunityModChest.Patcher
         {
             if (_getStatValueResolved) return _getStatValueMethod;
             _getStatValueResolved = true;
-            _getStatValueMethod = npc.GetType().GetMethod("GetStatValue",
-                BindingFlags.Instance | BindingFlags.Public, null, new[] { stat.GetType() }, null);
+            _getStatValueMethod = OptionalTailMethod.Find(npc.GetType(), "GetStatValue", BindingFlags.Instance | BindingFlags.Public, stat.GetType());
             if (_getStatValueMethod == null)
                 WarnOnce("getstatvalue-missing", $"{npc.GetType().Name}.GetStatValue({stat.GetType().Name}) not found (renamed by a game update?): guard killed and downed markers read 0, so a beaten guard is never stood down. Logged once.");
             return _getStatValueMethod;
@@ -1099,7 +1098,7 @@ namespace CommunityModChest.Patcher
             {
                 _loggedDownedStatMissing = true;
                 Plugin.Logger.LogWarning(
-                    $"[GuardOutcomePatch] NPCStat '{GuardDutyPatch.GuardDownedStatUid}' not found — " +
+                    $"[GuardOutcomePatch] NPCStat '{GuardDutyPatch.GuardDownedStatUid}' not found - " +
                     "guards will never be marked down and the gauntlet cannot clear Village Crime.");
             }
             return _guardDownedStat;

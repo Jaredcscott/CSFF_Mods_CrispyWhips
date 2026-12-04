@@ -437,7 +437,7 @@
             "ActionName": {
                 "ParentObjectID": "cmcfishingnet",
                 "LocalizationKey": "CMC_FishingNet_DA_CastIceThaw",
-                "DefaultText": "Cast Net Through the Ice"
+                "DefaultText": "Cast Net Through the Thawing Ice"
             },
             "ActionDescription": {
                 "ParentObjectID": "cmcfishingnet",

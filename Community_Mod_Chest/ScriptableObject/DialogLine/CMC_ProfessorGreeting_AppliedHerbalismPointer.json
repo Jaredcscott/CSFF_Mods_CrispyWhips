@@ -2,7 +2,7 @@
     "StartingPoint": false,
     "Line": {
         "LocalizationKey": "CMC_ProfessorGreeting_AppliedHerbalismPointer_Line",
-        "DefaultText": "Now that you've graduated Herbalism, put the diploma to use — bring me four properly dried nettle leaves, and I'll show the class what real fieldwork looks like."
+        "DefaultText": "Now that you've graduated Herbalism, put the diploma to use: bring me four properly dried nettle leaves, and I'll show the class what real fieldwork looks like."
     },
     "PossibleAnswers": [
         {

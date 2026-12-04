@@ -14,10 +14,10 @@ namespace CommunityModChest.Patcher
     /// credits half its SD4 reading, and DurosCoinage mints 5 coins per nugget, so an
     /// unminted nugget (raw ore, no smithing labor) is priced 10% under that
     /// mint-then-deposit equivalent (copper: 100 SD4 -> 225 credit, vs. 250 if minted
-    /// first) — just enough of a discount to encourage coin production without making
+    /// first) - just enough of a discount to encourage coin production without making
     /// raw-ore deposits pointless.
-    /// Duros Coins themselves are priced off their own CardData.TradingValue — the
-    /// same field the vanilla innkeeper reads — NOT the SD4/2 mint-scale formula.
+    /// Duros Coins themselves are priced off their own CardData.TradingValue - the
+    /// same field the vanilla innkeeper reads - NOT the SD4/2 mint-scale formula.
     /// DurosCoinage's higher denominations (Ghost Copper, Bronze, White Copper, Pure
     /// Tin, ...) are priced by rarity/denomination, not raw metal-purity SD4, so the
     /// SD4/2 approximation only happened to match the base Copper Coin and badly
@@ -55,7 +55,7 @@ namespace CommunityModChest.Patcher
             if (uid.Equals(SaltGuid, StringComparison.OrdinalIgnoreCase))
                 return SaltValue;
             if (uid.Equals(NuggetGuid, StringComparison.OrdinalIgnoreCase))
-                return MetalTypeValue(givenCard) * NuggetValueMultiplier;
+                return NuggetDepositValue(CardUtil.GetDurability(givenCard, "SpecialDurability4"));
             if (uid.Equals(CoinUid, StringComparison.OrdinalIgnoreCase))
                 return CoinValue(givenCard);
 
@@ -87,10 +87,31 @@ namespace CommunityModChest.Patcher
             return MetalTypeValue(card) / 2f;
         }
 
-        private static float MetalTypeValue(object card)
+        /// <summary>
+        /// EA 0.70 put the precious and soft metals on the same Metal Nugget card, as Metal Type readings
+        /// Gold 150, Silver 160 and Lead 170. Read raw, gold and silver would trade below iron (200) and lead
+        /// above it, so these three are priced by rarity instead (owner decision Q4, 2026-12-03,
+        /// Documentation/Decisions/EA070_Map_Support_Decisions.html). Copper to iron keep their raw reading.
+        /// </summary>
+        internal static readonly Dictionary<int, float> PreciousMetalTypeValue = new()
         {
-            float sd4 = CardUtil.GetDurability(card, "SpecialDurability4");
-            return float.IsNaN(sd4) || sd4 <= 0f ? DefaultMetalTypeValue : sd4;
+            { 150, 600f }, // Gold
+            { 160, 400f }, // Silver
+            { 170, 80f },  // Lead
+        };
+
+        private static float MetalTypeValue(object card) => NuggetMetalValue(CardUtil.GetDurability(card, "SpecialDurability4"));
+
+        /// <summary>The metal value of a Metal Type reading: the rarity price for gold, silver and lead, the reading
+        /// itself for copper to iron, copper's for an unreadable one. Pure, so
+        /// Development_Tools/Tests/CMC-MetalRarityPrice.Tests.ps1 calls it from the built DLL.</summary>
+        internal static float NuggetMetalValue(float sd4)
+        {
+            if (float.IsNaN(sd4) || sd4 <= 0f) return DefaultMetalTypeValue;
+            return PreciousMetalTypeValue.TryGetValue((int)Math.Round(sd4), out float rarity) ? rarity : sd4;
         }
+
+        /// <summary>What one Metal Nugget of this Metal Type reading credits at the Inn or Academy counter.</summary>
+        internal static float NuggetDepositValue(float sd4) => NuggetMetalValue(sd4) * NuggetValueMultiplier;
     }
 }

@@ -296,7 +296,7 @@
     "LogText": {
      "ParentObjectID": "cmcEncounterSterlingArrest",
      "LocalizationKey": "CMC_SterlingArr_Failure",
-     "DefaultText": "You wrench free for a heartbeat — and his hand closes on you again."
+     "DefaultText": "You wrench free for a heartbeat, and his hand closes on you again."
     },
     "AlternateLogTexts": [],
     "TextSettings": {

@@ -11,29 +11,29 @@ using UnityEngine;
 namespace CommunityModChest.Patcher
 {
     /// <summary>
-    /// Village Professor — Phase P1 spawn + Phase P2 Foraging Arc scheduler
+    /// Village Professor - Phase P1 spawn + Phase P2 Foraging Arc scheduler
     /// (Documentation/Design/Village_Professor_Plan.md).
     ///
     /// Spawn/residency (P1, unchanged): structural copy of InnKeeperSpawnPatch.cs, targeting
     /// cmcAcademyInterior. See the P0/P1 write-up in the plan for the instanced-env citation
-    /// trail — already owner-verified in-game.
+    /// trail - already owner-verified in-game.
     ///
     /// Foraging Arc (P2, added 2026-07-15): a single TickEvents.Interval poll owns ALL NPC
     /// movement and ALL persisted/gating state via GameManager.MoveNPC (a plain synchronous
     /// method, never a coroutine) and a set of custom NPCStats. Actual NEW-CARD CREATION
     /// (forage drops, specialty-item rolls) is delegated to native JSON AgentActions on
-    /// Agent_Professor.json (DroppedCards + DropCardsInsideInventory) — the same mechanism
-    /// Agent_TraderGeneral.json already ships — because there is no safe way to reflectively
+    /// Agent_Professor.json (DroppedCards + DropCardsInsideInventory) - the same mechanism
+    /// Agent_TraderGeneral.json already ships - because there is no safe way to reflectively
     /// invoke the coroutine-chained GameManager.AddCard machinery from mod C# (see the P2
     /// correction note in the plan's §3c). This C# scheduler therefore only ever: moves the
     /// NPC (outdoor wander + Academy/Inn homing) and flips NPCStat values that the JSON
-    /// AgentActions gate on (RequiredEnvironment + RequiredNPCStatValues) — it never creates a
+    /// AgentActions gate on (RequiredEnvironment + RequiredNPCStatValues) - it never creates a
     /// card. Because C# is the only caller of MoveNPC for this NPC (Agent_Professor.json never
     /// sets MoveToEnvironment on any AgentAction), the two systems can never race over the same
     /// move.
     ///
     /// Portrait tracking (added 2026-07-16): SyncPortrait keeps his card art and dialog/trade
-    /// portrait matched to his current location (Academy / outdoors / Inn) — see its doc.
+    /// portrait matched to his current location (Academy / outdoors / Inn) - see its doc.
     /// </summary>
     internal static class ProfessorSchedulePatch
     {
@@ -42,7 +42,7 @@ namespace CommunityModChest.Patcher
         private const string InnInteriorUid = "cmcInnInterior";
 
         // Academy and Inn both sit on the Village tile (ConditionalDrops in WorldMap/MapNodes.json)
-        // — their shared "front door" for outdoor tile-walking purposes.
+        // - their shared "front door" for outdoor tile-walking purposes.
         private const string VillageEnvUid = "cmcEnvVillage";
         private const int TicksPerTile = NpcTileWalker.DefaultTicksPerTile;
 
@@ -53,7 +53,7 @@ namespace CommunityModChest.Patcher
 
         // Forage AgentAction ID per outdoor node (parallel to OutdoorNodeUids). These actions
         // are RepeatOptions:OnlyWhenTriggered in Agent_Professor.json so native CheckForActions
-        // never fires them — the scheduler fires them from C# (FireAgentAction) with the
+        // never fires them - the scheduler fires them from C# (FireAgentAction) with the
         // Professor's own card as the receiving container, the only path proven to route
         // DropCardsInsideInventory into an NPC's satchel rather than onto the ground (mirrors
         // InnKeeperSpawnPatch; see memory reference_npc_inventory_card_creation).
@@ -69,7 +69,7 @@ namespace CommunityModChest.Patcher
 
         // Narrative/enhancement stats (all declared in NPCStat/*.json and listed in
         // Agent_Professor.json AgentStats; dialog gates on them via explicit-agent
-        // RequiredNPCStatValues — see the enhancement-pack note in the plan doc).
+        // RequiredNPCStatValues - see the enhancement-pack note in the plan doc).
         private const string LastNodeStatUid = "cmcStatProfLastNode";          // 1..4 = OutdoorNodeUids index + 1
         private const string GradCountStatUid = "cmcStatProfGradCount";        // 0..6 graduated courses
         private const string BridgeNewsStatUid = "cmcStatProfBridgeNews";      // 0 unbuilt, 1 built+unheard, 2 heard
@@ -79,10 +79,10 @@ namespace CommunityModChest.Patcher
         private const string RiverBridgeImpUid = "cmcimpriverbridge";
         private const int SpecimenIntervalDays = 7;
 
-        // Phase P4 — event-triggered tasks (Village_Master_Plan.md §10.2 Phase P4). Each task is
+        // Phase P4 - event-triggered tasks (Village_Master_Plan.md §10.2 Phase P4). Each task is
         // a one-shot commission BP; the day-gated one needs its day-count check bridged into an
         // NPCStat the same way BridgeNews bridges CardUtil.IsImprovementBuilt. The subject-gated
-        // task reuses the existing cmcStatProfEligibleHerbalism eligibility stat directly — no new
+        // task reuses the existing cmcStatProfEligibleHerbalism eligibility stat directly - no new
         // bridge needed since course graduation is already mirrored there. (True only since 2026-11-12:
         // the stat used to carry a satchel-room term as well, which hid this task and the course
         // acknowledgment lines whenever he was stocked. See CourseStatEligible.)
@@ -94,7 +94,7 @@ namespace CommunityModChest.Patcher
         private const int WanderIntervalTicks = 24; // ~a quarter day between outdoor moves
         private const int SpecialtyCap = 2;    // at most this many specialty items held at once
 
-        // Portrait tracking — the Professor's card art (and dialog/trade portrait, which the
+        // Portrait tracking - the Professor's card art (and dialog/trade portrait, which the
         // game reads live off NPCModel.AgentImage) follows where the scheduler moved him.
         private const int PortraitAcademy = 1;
         private const int PortraitOutdoors = 2;
@@ -119,7 +119,7 @@ namespace CommunityModChest.Patcher
         }
 
         // Mirrors Documentation/Design/Village_Professor_Plan.md §3d's curated item table.
-        // Keep in sync with the matching AgentActions block in Agent_Professor.json — this
+        // Keep in sync with the matching AgentActions block in Agent_Professor.json - this
         // list is used only to COUNT currently-held specialty items for the cap check; the
         // actual drop tables live in JSON (a missing partner mod's slot simply never drops, via
         // normal WarpData resolution, and the framework logs one Info line per boot,
@@ -198,7 +198,7 @@ namespace CommunityModChest.Patcher
         };
 
         // Specialty-stock AgentAction ID per course (parallel to Courses). Fired from C# for the
-        // same inventory-routing reason as ForageActionIds — keep in sync with Courses order.
+        // same inventory-routing reason as ForageActionIds - keep in sync with Courses order.
         private static readonly string[] SpecialtyActionIds =
         {
             "ProfessorSpecialty_Metallurgy", "ProfessorSpecialty_Herbalism",
@@ -222,11 +222,11 @@ namespace CommunityModChest.Patcher
         private static object _phaseStat;        // NPCStat
         private static readonly Dictionary<string, object> _npcStatCache = new(StringComparer.OrdinalIgnoreCase);
 
-        // Captured once per session (instanced envs — see the P0 citation trail).
+        // Captured once per session (instanced envs - see the P0 citation trail).
         private static bool _academyCaptured;
         private static bool _innCaptured;
 
-        // Scheduler bookkeeping (not persisted — cheap to recompute, no save-format risk).
+        // Scheduler bookkeeping (not persisted - cheap to recompute, no save-format risk).
         private static int _lastWanderTotalTick = int.MinValue;
         private static string _wanderTargetUid; // outdoor uid he's currently walking to, or null when idle
         private static int _lastForageTotalTick = int.MinValue; // throttles C#-fired forage
@@ -254,19 +254,19 @@ namespace CommunityModChest.Patcher
         private static Type _gameSaveDataByRefType; // GameSaveDataByReference (declares GetNPCData; type of GameManager.CurrentSaveData)
         private static Type _savedNpcCharacterDataType; // SavedNPCCharacterData (CreateNPC's 2nd param, EA 0.66+)
         private static MethodInfo _getFromIdMethod; // UniqueIDScriptable.GetFromID(string)
-        private static MethodInfo _createNpcMethod;  // GameManager.CreateNPC(NPCAgent, SavedNPCCharacterData, bool) — EA 0.66+ (was (NPCAgent) only pre-0.66)
+        private static MethodInfo _createNpcMethod;  // GameManager.CreateNPC(NPCAgent, SavedNPCCharacterData, bool) - EA 0.66+ (was (NPCAgent) only pre-0.66)
         private static MethodInfo _initMethod;       // InGameNPC.Init(NPCAgentSaveDataByReference, EnvID)
         private static MethodInfo _getNpcDataMethod; // GameSaveDataByReference.GetNPCData(NPCAgent) -> NPCAgentSaveDataByReference
         private static MethodInfo _assignOrCreateCardsMethod; // GameManager.AssignOrCreateNPCCards() (private, no args)
         private static MethodInfo _getStatValueMethod; // InGameNPC.GetStatValue(NPCStat)
-        private static MethodInfo _setStatValueMethod; // InGameNPCStat.SetStatValueFromEditor(float) — resolved lazily (per-instance type)
+        private static MethodInfo _setStatValueMethod; // InGameNPCStat.SetStatValueFromEditor(float) - resolved lazily (per-instance type)
         private static bool _setStatValueMissingWarned;
         private static MethodInfo _setCardImageMethod; // CardData.SetCardImage(Sprite)
-        private static MethodInfo _refreshVisualsMethod; // CardGraphics.RefreshCookingStatus() — resolved lazily (per-instance type)
+        private static MethodInfo _refreshVisualsMethod; // CardGraphics.RefreshCookingStatus() - resolved lazily (per-instance type)
         private static bool _refreshVisualsFailureLogged;
         private static object _envIdEmpty;           // default(EnvID)
 
-        // Forage/specialty firing (mirrors InnKeeperSpawnPatch.FireAgentAction) — the proven
+        // Forage/specialty firing (mirrors InnKeeperSpawnPatch.FireAgentAction) - the proven
         // path that lands DropCardsInsideInventory drops in the NPC's own satchel.
         private static Type _npcActionType;          // NPCAction (declares ToAction)
         private static Type _inGameCardBaseType;     // InGameCardBase
@@ -282,18 +282,18 @@ namespace CommunityModChest.Patcher
 
             if (!ResolveTypes())
             {
-                Plugin.Logger.LogWarning("[ProfessorSchedulePatch] Required game types not found — Professor spawn inactive.");
+                Plugin.Logger.LogWarning("[ProfessorSchedulePatch] Required game types not found - Professor spawn inactive.");
                 return;
             }
 
             var initStatsMethod = AccessTools.Method(_gmType, "InitializeStatsAndActions");
             if (initStatsMethod == null)
             {
-                Plugin.Logger.LogWarning("[ProfessorSchedulePatch] GameManager.InitializeStatsAndActions not found — Professor reload restore inactive.");
+                Plugin.Logger.LogWarning("[ProfessorSchedulePatch] GameManager.InitializeStatsAndActions not found - Professor reload restore inactive.");
             }
             else
             {
-                harmony.Patch(initStatsMethod, postfix: new HarmonyMethod(typeof(ProfessorSchedulePatch), nameof(RestoreOnLoad_Postfix)));
+                InitStatsHook.Register(harmony, initStatsMethod, "ProfessorSchedulePatch", gm => RestoreOnLoad_Postfix(gm));
             }
 
             TickEvents.Interval(1f, CheckAndSpawnOnArrival, "ProfessorArrivalCheck");
@@ -330,12 +330,13 @@ namespace CommunityModChest.Patcher
             _initMethod = AccessTools.Method(_inGameNpcType, "Init", new[] { _saveDataByRefType, _envIdType });
             _getNpcDataMethod = AccessTools.Method(_gameSaveDataByRefType, "GetNPCData", new[] { _npcAgentType });
             _assignOrCreateCardsMethod = AccessTools.Method(_gmType, "AssignOrCreateNPCCards");
-            _getStatValueMethod = AccessTools.Method(_inGameNpcType, "GetStatValue", new[] { _npcStatType });
-            // Optional — portrait tracking degrades gracefully if absent (art just stays static).
+            // EA 0.70b appended bool? _NotInBase = null: leading types plus an optional tail, padded at the call.
+            _getStatValueMethod = OptionalTailMethod.Find(_inGameNpcType, "GetStatValue", BindingFlags.Instance | BindingFlags.Public, _npcStatType);
+            // Optional - portrait tracking degrades gracefully if absent (art just stays static).
             _setCardImageMethod = AccessTools.Method(_cardDataType, "SetCardImage", new[] { typeof(Sprite) });
             _envIdEmpty = Activator.CreateInstance(_envIdType);
 
-            // Optional — forage/specialty stock degrades gracefully (logged once) if absent.
+            // Optional - forage/specialty stock degrades gracefully (logged once) if absent.
             _npcActionType = CardUtil.FindGameType("NPCAction");
             _inGameCardBaseType = CardUtil.FindGameType("InGameCardBase");
             _inGameNpcOrPlayerType = CardUtil.FindGameType("InGameNPCOrPlayer");
@@ -382,11 +383,11 @@ namespace CommunityModChest.Patcher
             if (!resolved && !_refsUnresolvedWarned)
             {
                 // Before a run boots (menu-time tick), game data may not be loaded yet and a miss
-                // is expected — only a miss while a GameManager exists is a real failure.
+                // is expected - only a miss while a GameManager exists is a real failure.
                 if (CardUtil.GetGameManagerInstance() != null)
                 {
                     _refsUnresolvedWarned = true;
-                    Plugin.Logger.LogWarning($"[ProfessorSchedulePatch] ResolveRefs failed in-game (agent null={_agent == null}, academyInterior null={_academyInterior == null}, innInterior null={_innInterior == null}, outdoorNodes null={_outdoorNodes == null}, phaseStat null={_phaseStat == null}) — the Professor can never spawn/schedule until this succeeds.");
+                    Plugin.Logger.LogWarning($"[ProfessorSchedulePatch] ResolveRefs failed in-game (agent null={_agent == null}, academyInterior null={_academyInterior == null}, innInterior null={_innInterior == null}, outdoorNodes null={_outdoorNodes == null}, phaseStat null={_phaseStat == null}) - the Professor can never spawn/schedule until this succeeds.");
                 }
                 else
                 {
@@ -442,7 +443,7 @@ namespace CommunityModChest.Patcher
         }
 
         // Checks the cached reference first (O(1)) before falling back to a full AllNPCs
-        // scan — this runs every 1s (arrival check + scheduler), so once the Professor is
+        // scan - this runs every 1s (arrival check + scheduler), so once the Professor is
         // spawned and stable this avoids re-scanning the whole NPC roster every tick.
         private static object FindProfessorNpc(object gm)
         {
@@ -463,16 +464,16 @@ namespace CommunityModChest.Patcher
             return null;
         }
 
-        // Invokes the private GameManager.CreateNPC(NPCAgent, SavedNPCCharacterData, bool) (idempotent —
+        // Invokes the private GameManager.CreateNPC(NPCAgent, SavedNPCCharacterData, bool) (idempotent -
         // no-ops if AllNPCs already holds this agent) and returns the InGameNPC it just added. The 2nd/3rd
-        // params are unused inside CreateNPC's own body (confirmed via decompile) — null/false match the
+        // params are unused inside CreateNPC's own body (confirmed via decompile) - null/false match the
         // vanilla LoadNPC/boot-coroutine precedent for a first-time spawn with no saved character data.
         private static object SpawnAndReturn(object gm)
         {
             _createNpcMethod.Invoke(gm, new object[] { _agent, null, false });
             if (Reflect.GetMember(gm, "AllNPCs") is not IEnumerable allNpcs)
             {
-                Plugin.Logger.LogWarning("[ProfessorSchedulePatch] SpawnAndReturn: CreateNPC invoked but GameManager.AllNPCs did not resolve — spawn cannot be confirmed.");
+                Plugin.Logger.LogWarning("[ProfessorSchedulePatch] SpawnAndReturn: CreateNPC invoked but GameManager.AllNPCs did not resolve - spawn cannot be confirmed.");
                 return null;
             }
             object last = null;
@@ -480,7 +481,7 @@ namespace CommunityModChest.Patcher
                 if (ReferenceEquals(Reflect.GetMember(npc, "NPCModel"), _agent))
                     last = npc;
             if (last == null)
-                Plugin.Logger.LogWarning("[ProfessorSchedulePatch] SpawnAndReturn: CreateNPC succeeded but the post-spawn AllNPCs identity lookup found no matching NPCModel — Professor spawn effectively failed silently.");
+                Plugin.Logger.LogWarning("[ProfessorSchedulePatch] SpawnAndReturn: CreateNPC succeeded but the post-spawn AllNPCs identity lookup found no matching NPCModel - Professor spawn effectively failed silently.");
             return last;
         }
 
@@ -488,7 +489,7 @@ namespace CommunityModChest.Patcher
         {
             try
             {
-                // New run booting — drop the once-true caches so a different save loaded in
+                // New run booting - drop the once-true caches so a different save loaded in
                 // the same session re-derives them from ITS own state.
                 Array.Clear(_hasCourseCache, 0, _hasCourseCache.Length);
                 _bridgeSeenBuilt = false;
@@ -505,7 +506,7 @@ namespace CommunityModChest.Patcher
                 var saveData = Reflect.GetMember(__instance, "CurrentSaveData");
                 if (saveData == null) return;
                 var npcSaveData = _getNpcDataMethod.Invoke(saveData, new object[] { _agent });
-                if (npcSaveData == null) return; // never placed yet — the arrival check handles first placement
+                if (npcSaveData == null) return; // never placed yet - the arrival check handles first placement
 
                 var npc = SpawnAndReturn(__instance);
                 if (npc == null) return;
@@ -541,7 +542,7 @@ namespace CommunityModChest.Patcher
                 if (npc == null) return;
                 _initMethod.Invoke(npc, new object[] { null, currentEnv });
 
-                // CreateNPC/Init only build the InGameNPC data object (AllNPCs entry) — they never
+                // CreateNPC/Init only build the InGameNPC data object (AllNPCs entry) - they never
                 // spawn a board card. Vanilla only calls AssignOrCreateNPCCards() from the boot/load
                 // coroutine (.decomp/GameManager.cs:2375,2527); this arrival check runs mid-session,
                 // long after boot, so nothing else will ever give this NPC an AssociatedCard unless
@@ -574,7 +575,7 @@ namespace CommunityModChest.Patcher
                 var associatedCard = ReadOrWarn(npc, "AssociatedCard");
                 if (associatedCard == null) return;
 
-                // Copper Chest accrual (Village_Master_Plan.md §10.8.3.3) — a genuinely NEW weekly
+                // Copper Chest accrual (Village_Master_Plan.md §10.8.3.3) - a genuinely NEW weekly
                 // tick. His ForageActionIds mechanism is per-node forage into his SATCHEL and is a
                 // different concern entirely; this neither replaces nor reads it, and it never
                 // touches cmcAcademyLectern's tuition account (AcademyPatch owns that). Placed
@@ -584,14 +585,14 @@ namespace CommunityModChest.Patcher
                 //
                 // CopperChestPatch.TryAccrue owns the env gate (no-ops unless the player is
                 // standing in cmcAcademyInterior), the persistent due-day stamp and both caps. This
-                // is the single caller for the Professor's chest — a second one would be R6's
+                // is the single caller for the Professor's chest - a second one would be R6's
                 // double-drop.
                 _chestConfig ??= CopperChestPatch.ForAgent(ProfessorAgentUid);
                 if (_chestConfig != null)
                     CopperChestPatch.TryAccrue(_chestConfig, npc, GameQuery.CurrentDay, FireAgentAction);
 
                 // PR-1 village phase gate (Event Timeline plan §2): before the Inn Keeper's intro
-                // the Professor talks only to redirect — no wander, no forage, no specialty stock,
+                // the Professor talks only to redirect - no wander, no forage, no specialty stock,
                 // no specimen re-arm. He stays at the Academy (where he spawns) with indoor art.
                 if (!VillageClock.PhaseAtLeast(1f)) return;
 
@@ -611,7 +612,7 @@ namespace CommunityModChest.Patcher
                 if (QuietVillagePerkPatch.IsActive())
                 {
                     // Settle him into the Academy instead of leaving him stuck mid-Foraging-phase
-                    // with an empty satchel — Resident phase is what makes Commissions/course
+                    // with an empty satchel - Resident phase is what makes Commissions/course
                     // eligibility available, so this keeps that content working while cutting the
                     // wander/forage computation the Foraging phase would otherwise keep doing.
                     if (phase < 0.5f) SetNpcStatValue(npc, _phaseStat, PhaseResident);
@@ -625,7 +626,7 @@ namespace CommunityModChest.Patcher
                     RunResidentPhase(gm, npc, associatedCard, heldCount, isNight);
 
                 // After movement so a move this tick shows its art this tick (MoveNPC is
-                // synchronous — CurrentEnvironment is already the destination here).
+                // synchronous - CurrentEnvironment is already the destination here).
                 SyncPortrait(npc);
             }
             catch (Exception ex)
@@ -662,12 +663,12 @@ namespace CommunityModChest.Patcher
             if (heldCount >= ThresholdCount && _academyCaptured)
             {
                 SetNpcStatValue(npc, _phaseStat, PhaseResident);
-                Plugin.Logger.LogInfo("[ProfessorSchedulePatch] Professor's satchel is full — heading to the Academy.");
-                // Don't teleport him out from under the player mid-visit — he'll head over the
+                Plugin.Logger.LogInfo("[ProfessorSchedulePatch] Professor's satchel is full - heading to the Academy.");
+                // Don't teleport him out from under the player mid-visit - he'll head over the
                 // next tick the player isn't standing with him.
                 if (!withPlayer)
                 {
-                    _wanderTargetUid = null; // abandon any wander-in-progress — he's committed to the Academy/Inn now
+                    _wanderTargetUid = null; // abandon any wander-in-progress - he's committed to the Academy/Inn now
                     WalkTowards(gm, npc, VillageEnvUid, isNight && _innCaptured ? InnInteriorUid : AcademyInteriorUid);
                 }
                 return;
@@ -683,12 +684,12 @@ namespace CommunityModChest.Patcher
 
             if (isNight)
             {
-                _wanderTargetUid = null; // abandon any wander-in-progress — he's heading in for the night
+                _wanderTargetUid = null; // abandon any wander-in-progress - he's heading in for the night
                 if (_innCaptured) WalkTowards(gm, npc, VillageEnvUid, InnInteriorUid);
                 return;
             }
 
-            // Already walking toward a previously-picked wander target — keep stepping toward it
+            // Already walking toward a previously-picked wander target - keep stepping toward it
             // (one outdoor tile at a time) and forage only once he's actually arrived.
             if (_wanderTargetUid != null)
             {
@@ -699,11 +700,11 @@ namespace CommunityModChest.Patcher
                 {
                     _wanderTargetUid = null;
 
-                    // "Where were you today?" dialog flavor — 1-based index into OutdoorNodeUids
+                    // "Where were you today?" dialog flavor - 1-based index into OutdoorNodeUids
                     // (1=VillagePath, 2=VillageFarm, 3=Village, 4=ForagingForest).
                     SetNpcStatValue(npc, ResolveNpcStat(LastNodeStatUid), arrivedIndex + 1);
 
-                    // Forage the node he just arrived at — fired from C# (not native CheckForActions)
+                    // Forage the node he just arrived at - fired from C# (not native CheckForActions)
                     // so DropCardsInsideInventory lands in his own satchel, not on the ground.
                     FireForageThrottled(npc, associatedCard, arrivedIndex);
                 }
@@ -734,12 +735,12 @@ namespace CommunityModChest.Patcher
             // Rarer specialty stock for graduated courses, once per day, only at the Academy.
             if (IsAtAcademy(npc)) FireSpecialtyStock(npc, associatedCard);
 
-            // Don't drop out of Resident phase while the player is standing right here with him —
+            // Don't drop out of Resident phase while the player is standing right here with him -
             // cmcStatProfessorPhase gates ALL THREE Commissions (BlueprintNPCStatConditions
             // ConditionRange {1,1}), so flipping it to Foraging mid-visit hides the Commissions
             // option instantly even though he hasn't physically gone anywhere yet (owner report
             // 2026-08-21: "this option will disappear and reappear when we enters and leaves
-            // buildings" — the satchel dropping to/below WatermarkCount from trading or a
+            // buildings" - the satchel dropping to/below WatermarkCount from trading or a
             // delivery mid-conversation was flipping this unconditionally). The movement decision
             // right above already defers to SharesPlayerEnv; the phase-stat write itself is the
             // other half of "don't disrupt an ongoing visit" and was missing the same guard.
@@ -750,11 +751,11 @@ namespace CommunityModChest.Patcher
                 // Backdate so the very next Foraging-phase tick wanders immediately instead of
                 // waiting out a full WanderIntervalTicks window standing at the Academy.
                 _lastWanderTotalTick = CurrentTotalTick() - WanderIntervalTicks;
-                Plugin.Logger.LogInfo("[ProfessorSchedulePatch] Professor's stock is low — heading back out to forage.");
+                Plugin.Logger.LogInfo("[ProfessorSchedulePatch] Professor's stock is low - heading back out to forage.");
             }
         }
 
-        // Graduations cannot revert mid-run — cache each course's HasCourse once true.
+        // Graduations cannot revert mid-run - cache each course's HasCourse once true.
         private static bool HasCourseCached(int courseIndex)
         {
             if (!_hasCourseCache[courseIndex] && AcademyCourseService.HasCourse(Courses[courseIndex].PerkUid))
@@ -816,7 +817,7 @@ namespace CommunityModChest.Patcher
                 SetNpcStatValue(npc, gradStat, grads);
 
             // River-bridge news: 0 = not built, 1 = built + unheard, 2 = player heard the
-            // line (written by the dialog line's own NPCStatModifications — never by C#).
+            // line (written by the dialog line's own NPCStatModifications - never by C#).
             var bridgeStat = ResolveNpcStat(BridgeNewsStatUid);
             if (bridgeStat != null && GetNpcStatValue(npc, bridgeStat) < 0.5f)
             {
@@ -828,7 +829,7 @@ namespace CommunityModChest.Patcher
 
             // Field Samples task (P4): one-shot latch, never reset, once day 10 arrives. The
             // completed/claimed guard lives entirely in the blueprint's own NPCStatModifications
-            // (cmcStatProfFieldSamplesClaimed) — this scheduler only ever flips Ready 0 -> 1.
+            // (cmcStatProfFieldSamplesClaimed) - this scheduler only ever flips Ready 0 -> 1.
             var fieldSamplesReadyStat = ResolveNpcStat(FieldSamplesReadyStatUid);
             if (fieldSamplesReadyStat != null && GetNpcStatValue(npc, fieldSamplesReadyStat) < 0.5f
                 && GameQuery.CurrentDay >= FieldSamplesUnlockDay)
@@ -895,7 +896,7 @@ namespace CommunityModChest.Patcher
             if (ReferenceEquals(envCard, _academyInterior)) portrait = PortraitAcademy;
             else if (ReferenceEquals(envCard, _innInterior)) portrait = PortraitInn;
             else if (Array.IndexOf(_outdoorNodes, envCard) >= 0) portrait = PortraitOutdoors;
-            else return; // somewhere unexpected — leave the current art alone
+            else return; // somewhere unexpected - leave the current art alone
 
             if (portrait == _lastPortrait) return;
 
@@ -958,7 +959,7 @@ namespace CommunityModChest.Patcher
                 WarnOnce("refresh-visuals", $"[ProfessorSchedulePatch] {visuals.GetType().Name}.RefreshCookingStatus() not found (game update?), so a Professor card already on the board keeps its old picture until it is redrawn. Logged once.");
                 return;
             }
-            // Destroyed-but-not-null Unity objects throw inside — harmless to swallow here;
+            // Destroyed-but-not-null Unity objects throw inside - harmless to swallow here;
             // the next real render reads CurrentArt (and thus the new image) anyway.
             try { _refreshVisualsMethod?.Invoke(visuals, null); }
             catch (Exception ex)
@@ -1020,7 +1021,7 @@ namespace CommunityModChest.Patcher
 
         // ── Location helpers ─────────────────────────────────────────────────────
 
-        // True when the Professor is standing in the player's current environment — used to
+        // True when the Professor is standing in the player's current environment - used to
         // keep him from wandering off (or flipping his portrait) while the player is with him.
         private static bool SharesPlayerEnv(object npc)
         {
@@ -1052,7 +1053,7 @@ namespace CommunityModChest.Patcher
             return ReferenceEquals(ReadOrWarn(env, "EnvCard"), _innInterior);
         }
 
-        // The outdoor tile the Professor is standing on right now, for tile-walking purposes —
+        // The outdoor tile the Professor is standing on right now, for tile-walking purposes -
         // either one of the 4 wander nodes, or the Village (the shared front door he's
         // conceptually "at" whenever he's inside the Academy or the Inn).
         private static string CurrentOutdoorUidOf(object npc)
@@ -1066,7 +1067,7 @@ namespace CommunityModChest.Patcher
         // Walks one outdoor tile per call toward destOutdoorUid, then takes the (possibly
         // interior) finalEnvId hop once that tile is reached. If he's already on
         // destOutdoorUid (including the Academy<->Inn case, which share the Village tile as
-        // their front door — a same-tile hop needs no walking at all), the final hop fires
+        // their front door - a same-tile hop needs no walking at all), the final hop fires
         // immediately, matching the previous one-shot behavior for that case.
         private static void WalkTowards(object gm, object npc, string destOutdoorUid, string finalEnvUid)
         {
@@ -1078,7 +1079,7 @@ namespace CommunityModChest.Patcher
             }
 
             string nextUid = NpcTileWalker.AdvanceStep(npc, currentUid, destOutdoorUid, TicksPerTile, CurrentTotalTick());
-            if (nextUid == null) return; // step not due yet, or (rarely) no path — wait rather than stall on a bad hop
+            if (nextUid == null) return; // step not due yet, or (rarely) no path - wait rather than stall on a bad hop
 
             if (string.Equals(nextUid, destOutdoorUid, StringComparison.OrdinalIgnoreCase))
             {
@@ -1126,7 +1127,7 @@ namespace CommunityModChest.Patcher
         }
 
         // Fires an AgentAction by ID via ToAction+PerformAction with the Professor's own card as
-        // the receiving container — the path proven (InnKeeperSpawnPatch) to route
+        // the receiving container - the path proven (InnKeeperSpawnPatch) to route
         // DropCardsInsideInventory into an NPC's satchel. Native CheckForActions never fires
         // these (they are RepeatOptions:OnlyWhenTriggered), so there is no double-firing.
         // Returns true when the action was found AND dispatched. The forage/specialty call sites
@@ -1141,7 +1142,7 @@ namespace CommunityModChest.Patcher
                 if (!_fireActionUnavailableWarned)
                 {
                     _fireActionUnavailableWarned = true;
-                    Plugin.Logger.LogWarning("[ProfessorSchedulePatch] PerformAction reflection unavailable — forage/specialty stock inactive.");
+                    Plugin.Logger.LogWarning("[ProfessorSchedulePatch] PerformAction reflection unavailable - forage/specialty stock inactive.");
                 }
                 return false;
             }
@@ -1188,7 +1189,7 @@ namespace CommunityModChest.Patcher
         private static float GetNpcStatValue(object npc, object stat)
         {
             if (stat == null) return 0f;
-            try { return (float)_getStatValueMethod.Invoke(npc, new object[] { stat }); }
+            try { return (float)_getStatValueMethod.Invoke(npc, OptionalTailMethod.Args(_getStatValueMethod, stat)); }
             catch (Exception ex)
             {
                 if (!_loggedNpcStatErr) { _loggedNpcStatErr = true;

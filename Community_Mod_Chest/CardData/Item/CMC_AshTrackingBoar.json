@@ -7,7 +7,7 @@
     },
     "CardDescription": {
         "LocalizationKey": "CMC_AshTrackingBoar_CardDescription",
-        "DefaultText": "Ash didn't come home. He's gone to Hunter's Crossing — head there to find him. Once you do, he'll have a boar cornered in the thicket."
+        "DefaultText": "Ash didn't come home. He's gone to Hunter's Crossing: head there to find him. Once you do, he'll have a boar cornered in the thicket."
     },
     "CardImageWarpData": "CMC_InnCat_Wary",
     "CardImageWarpType": 3,

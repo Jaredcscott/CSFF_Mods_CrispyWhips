@@ -23,7 +23,7 @@ namespace CommunityModChest.Patcher
     ///   - Medicine course                → CMC Herb Poultice, Tincture and Spring Tonic
     /// (The Sawmill, Grinding Mill and ACT armor moved to CourseGrants on 2026-10-18: see below.)
     /// The Armorer course itself is pruned from the lectern entirely if ACT isn't
-    /// installed (see AcademyPatch.PruneUnavailableCourses) — this table's "owning
+    /// installed (see AcademyPatch.PruneUnavailableCourses) - this table's "owning
     /// mod not installed" skip below is a secondary safety net.
     ///
     /// GRANTS vs. LOCKS (CourseGrants table, added 1.68.17). A course payoff that is
@@ -47,17 +47,17 @@ namespace CommunityModChest.Patcher
     /// (GameManager.OnGMInitialized, which fires at the end of FinishInitializing when
     /// saved blueprint states have already been replayed) the matching
     /// UnlockableCards entry gets Disabled=true and the model state is set to Hidden.
-    /// An already-Available blueprint is NEVER touched — researched/earned blueprints
+    /// An already-Available blueprint is NEVER touched - researched/earned blueprints
     /// survive mod updates and are restored by the save replay before we run.
     /// Both structures are per-GameManager-instance, so runs without the trait are
     /// unaffected.
     ///
-    /// Unlocking goes through the public static GameManager.MakeBlueprintAvailable —
+    /// Unlocking goes through the public static GameManager.MakeBlueprintAvailable -
     /// the same routine CardAction.BlueprintsFullUnlock uses (spawns the model card,
     /// skips research, cascades AlsoUnlocks).
     ///
     /// Course completion is recorded as hidden in-run perks (CharacterPerkPerkGroup
-    /// "None") granted natively by the Study actions' AddedInRunPerks — persisted in
+    /// "None") granted natively by the Study actions' AddedInRunPerks - persisted in
     /// the save by the game itself.
     /// </summary>
     internal static class AcademyCourseService
@@ -203,7 +203,7 @@ namespace CommunityModChest.Patcher
         };
 
         // Historically the "unconditional" table (vs. the trait-gated CourseUnlocks above); since
-        // PR-1 retired the Higher Education trait BOTH tables apply to every run — kept separate
+        // PR-1 retired the Higher Education trait BOTH tables apply to every run - kept separate
         // only because this one predates the merge. Blueprint is Hidden until the named graduate
         // perk is earned at the Academy, then handed out via MakeBlueprintAvailable.
         // The Apothecary's Cabin is the first consumer (Village Apothecary arc, Phase 1).
@@ -216,7 +216,7 @@ namespace CommunityModChest.Patcher
                 Blueprints    = new[] { "BpCMCApothecaryCabin", "bpcmcapothecaryhealingmixture" }
             },
             // Medicine (N4): the course's graduate perk (Pk_GradMedicine.json,
-            // CharacterPerkPerkGroup "None") already existed with no craftable payoff —
+            // CharacterPerkPerkGroup "None") already existed with no craftable payoff -
             // GradMedicine has been declared above since before this entry existed, but
             // nothing ever gated a blueprint behind it. Herb Poultice + Tincture close
             // that gap the same way the Apothecary's own Herbalism payoff does.
@@ -341,7 +341,7 @@ namespace CommunityModChest.Patcher
             _subscribed = true;
 
             // OnGMInitialized can fire before GameManager.InRunAddedPerks finishes being
-            // restored from the save — confirmed 2026-08-09 (a save with all 6 Academy
+            // restored from the save - confirmed 2026-08-09 (a save with all 6 Academy
             // courses genuinely graduated logged "12 locked, 0 unlocked" at run start, since
             // HasCourse/AllPerksHeld found no perks yet). That wrongly re-locks blueprints
             // whose course was already earned. A one-shot delayed recheck a few seconds
@@ -392,7 +392,7 @@ namespace CommunityModChest.Patcher
         }
 
         // Course-gated pass for every run (PR-1 §8.7: the retired "Higher Education" trait no
-        // longer conditions this table — the Academy is a permanent fixture and its courses gate
+        // longer conditions this table - the Academy is a permanent fixture and its courses gate
         // these blueprints for everyone).
         private static void ApplyCourseGating(string reason)
         {
@@ -400,7 +400,7 @@ namespace CommunityModChest.Patcher
             GrantTable(CourseGrants, $"Academy course grants at {reason}");
         }
 
-        // Unconditional pass: runs on every run regardless of the Higher Education trait — the
+        // Unconditional pass: runs on every run regardless of the Higher Education trait - the
         // blueprints in UnconditionalCourseUnlocks are always graduate-perk-gated.
         private static void ApplyUnconditionalGating(string reason)
         {
@@ -502,7 +502,7 @@ namespace CommunityModChest.Patcher
         // Removes a station-CONTAINED operation blueprint from its host station's ContainedBlueprintCards
         // when a cross-mod ingredient dependency isn't installed, so the station never offers a recipe
         // that would trivialize once its unresolved ingredient drops out. This is the correct lever for
-        // contained op blueprints (StartUnlocked:true) — they live in GameManager.AllMiniBlueprints, not
+        // contained op blueprints (StartUnlocked:true) - they live in GameManager.AllMiniBlueprints, not
         // BlueprintModelStates, so a BlueprintModelStates hide can't touch them. CardData.
         // ContainedBlueprintCards is a public CardData[] the game reads live from the shared model
         // (.decomp/CardData.cs), so mutating it here removes the recipe from every station instance.
@@ -512,7 +512,7 @@ namespace CommunityModChest.Patcher
         {
             try
             {
-                if (FindCardData(presenceProbeUid) != null) return; // dependency installed — leave the recipe in place
+                if (FindCardData(presenceProbeUid) != null) return; // dependency installed - leave the recipe in place
 
                 var station = FindCardData(stationUid);
                 if (station == null) return;
@@ -521,7 +521,7 @@ namespace CommunityModChest.Patcher
                     BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
                 if (field == null)
                 {
-                    Plugin.Logger.LogDebug($"[AcademyCourseService] {stationUid} has no ContainedBlueprintCards field — cannot strip {containedBpUid}.");
+                    Plugin.Logger.LogDebug($"[AcademyCourseService] {stationUid} has no ContainedBlueprintCards field - cannot strip {containedBpUid}.");
                     return;
                 }
                 if (field.GetValue(station) is not Array arr || arr.Length == 0) return;
@@ -534,13 +534,13 @@ namespace CommunityModChest.Patcher
                     if (el != null && UidOf(el) == containedBpUid) { removed = true; continue; }
                     kept.Add(el);
                 }
-                if (!removed) return; // already stripped or never present — idempotent no-op
+                if (!removed) return; // already stripped or never present - idempotent no-op
 
                 var next = Array.CreateInstance(field.FieldType.GetElementType(), kept.Count);
                 for (int i = 0; i < kept.Count; i++) next.SetValue(kept[i], i);
                 field.SetValue(station, next);
 
-                Plugin.Logger.LogInfo($"[AcademyCourseService] {depLabel} not installed at {reason} — {containedBpUid} removed from {stationUid}'s contained recipes.");
+                Plugin.Logger.LogInfo($"[AcademyCourseService] {depLabel} not installed at {reason} - {containedBpUid} removed from {stationUid}'s contained recipes.");
             }
             catch (Exception ex)
             {
@@ -572,7 +572,7 @@ namespace CommunityModChest.Patcher
             var unlockables = CardUtil.GetMemberValue(gm, "UnlockableCards") as IList;
             if (states == null)
             {
-                Plugin.Logger.LogWarning("[AcademyCourseService] BlueprintModelStates not readable — course gating skipped.");
+                Plugin.Logger.LogWarning("[AcademyCourseService] BlueprintModelStates not readable - course gating skipped.");
                 return;
             }
 
@@ -594,7 +594,7 @@ namespace CommunityModChest.Patcher
                     {
                         if (!MakeAvailable(bp)) continue; // MakeAvailable warned once; not counted as unlocked
                         unlocked++;
-                        Plugin.Logger.LogDebug($"[AcademyCourseService] {course.Label} degree held — unlocked {bpUid}.");
+                        Plugin.Logger.LogDebug($"[AcademyCourseService] {course.Label} degree held - unlocked {bpUid}.");
                     }
                     else
                     {

@@ -252,7 +252,7 @@
       },
       "ActionDescription": {
         "LocalizationKey": "CMC_BoardMiller_DA_Teaser1_Desc",
-        "DefaultText": "The Miller may have another small errand in mind before long — something to do with grain for the stones, if the timing's right."
+        "DefaultText": "The Miller may have another small errand in mind before long: something to do with grain for the stones, if the timing's right."
       },
       "DaytimeCost": 0,
       "UseMiniTicks": 0,
@@ -290,7 +290,7 @@
       },
       "ActionDescription": {
         "LocalizationKey": "CMC_BoardMiller_DA_Teaser2_Desc",
-        "DefaultText": "The Miller may have another small errand in mind before long — something to do with leather for the grindstone belts, if the timing's right."
+        "DefaultText": "The Miller may have another small errand in mind before long: something to do with leather for the grindstone belts, if the timing's right."
       },
       "DaytimeCost": 0,
       "UseMiniTicks": 0,
@@ -328,7 +328,7 @@
       },
       "ActionDescription": {
         "LocalizationKey": "CMC_BoardMiller_DA_Teaser3_Desc",
-        "DefaultText": "The Miller may have another small errand in mind before long — something to do with planks for the workbench, if the timing's right."
+        "DefaultText": "The Miller may have another small errand in mind before long: something to do with planks for the workbench, if the timing's right."
       },
       "DaytimeCost": 0,
       "UseMiniTicks": 0,
@@ -366,7 +366,7 @@
       },
       "ActionDescription": {
         "LocalizationKey": "CMC_BoardMiller_DA_trust_low_Desc",
-        "DefaultText": "The Miller is polite but reserved with you still — there's more trust to earn."
+        "DefaultText": "The Miller is polite but reserved with you still - there's more trust to earn."
       },
       "DaytimeCost": 0,
       "UseMiniTicks": 0,
@@ -426,7 +426,7 @@
       },
       "ActionDescription": {
         "LocalizationKey": "CMC_BoardMiller_DA_trust_high_Desc",
-        "DefaultText": "The Miller trusts you as much as anyone in the village — you've more than proven yourself."
+        "DefaultText": "The Miller trusts you as much as anyone in the village: you've more than proven yourself."
       },
       "DaytimeCost": 0,
       "UseMiniTicks": 0,
@@ -456,7 +456,7 @@
       },
       "ActionDescription": {
         "LocalizationKey": "CMC_BoardMiller_DA_Log1_Desc",
-        "DefaultText": "You once helped the miller with a wheat grain — and were thanked for it."
+        "DefaultText": "You once helped the miller with a wheat grain, and were thanked for it."
       },
       "DaytimeCost": 0,
       "UseMiniTicks": 0,
@@ -486,7 +486,7 @@
       },
       "ActionDescription": {
         "LocalizationKey": "CMC_BoardMiller_DA_Log2_Desc",
-        "DefaultText": "You once helped the miller with hides or small leather — and were thanked for it."
+        "DefaultText": "You once helped the miller with hides or small leather, and were thanked for it."
       },
       "DaytimeCost": 0,
       "UseMiniTicks": 0,
@@ -516,7 +516,7 @@
       },
       "ActionDescription": {
         "LocalizationKey": "CMC_BoardMiller_DA_Log3_Desc",
-        "DefaultText": "You once helped the miller with spare planks — and were thanked for it."
+        "DefaultText": "You once helped the miller with spare planks, and were thanked for it."
       },
       "DaytimeCost": 0,
       "UseMiniTicks": 0,
@@ -546,7 +546,7 @@
       },
       "ActionDescription": {
         "LocalizationKey": "CMC_BoardMiller_DA_InterlockS3_Desc",
-        "DefaultText": "You've heard whispers of something baking-related that would need both the Miller's grain and the Inn Keeper's oven — worth asking both of them about, once the time seems right."
+        "DefaultText": "You've heard whispers of something baking-related that would need both the Miller's grain and the Inn Keeper's oven - worth asking both of them about, once the time seems right."
       },
       "DaytimeCost": 0,
       "UseMiniTicks": 0,

@@ -11,7 +11,7 @@
     "CardType": 7,
     "UnlockConditionsDesc": {
         "LocalizationKey": "Bp_CMC_BoneDice_UnlockConditionsDesc",
-        "DefaultText": "Basic bonecraft — no special training required"
+        "DefaultText": "Basic bonecraft: no special training required"
     },
     "StartUnlocked": true,
     "CardsOnBoard": [],

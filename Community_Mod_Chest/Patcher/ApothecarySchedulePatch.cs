@@ -10,7 +10,7 @@ using UnityEngine;
 namespace CommunityModChest.Patcher
 {
     /// <summary>
-    /// Village Apothecary — Phase 4/5 scheduler (Documentation/Design/Village_Apothecary_Plan.md),
+    /// Village Apothecary - Phase 4/5 scheduler (Documentation/Design/Village_Apothecary_Plan.md),
     /// extended 2026-07-18 with the owner's exact daily commute timetable, a portrait system, and
     /// the gift-a-rare-herb-mixture -> 2-day potion brew side quest. Extended again to add a
     /// guaranteed weekly Academy visit and a guaranteed evening Inn visit (village-life ask), with
@@ -21,38 +21,38 @@ namespace CommunityModChest.Patcher
     /// cmcApothecaryCabin at the Foraging Forest). This patch owns everything that happens
     /// AFTER she has moved in:
     ///
-    ///   1. Trade restock — unchanged from the original phase 4/5 build.
-    ///   2. Daily commute (new) — a fully deterministic function of GameQuery.HourOfDay, so it
+    ///   1. Trade restock - unchanged from the original phase 4/5 build.
+    ///   2. Daily commute (new) - a fully deterministic function of GameQuery.HourOfDay, so it
     ///      needs no persisted state and re-derives correctly after any reload:
-    ///        [0:00, 6:00)   inside the cabin (cmcApothecaryCabinInterior, an instanced CT4 —
+    ///        [0:00, 6:00)   inside the cabin (cmcApothecaryCabinInterior, an instanced CT4 -
     ///                       same Enter/Exit shape as the Academy/Inn interiors)
     ///        [6:00, 9:00)   walking home->village, 45 min/tile through MossyClearing,
     ///                       HighGrove, PineTrail (reverse of the outbound path)
     ///        [9:00, 19:15)  staffing the stall at the Village (on her one weekly Academy day,
-    ///                       [13:00, 17:00) of this window is spent at the Academy instead —
+    ///                       [13:00, 17:00) of this window is spent at the Academy instead -
     ///                       village-life ask: "the academy at least one day a week")
-    ///        [19:15, 21:00) the Inn, every evening — guaranteed daily, not a roll (village-life
+    ///        [19:15, 21:00) the Inn, every evening - guaranteed daily, not a roll (village-life
     ///                       ask: "all NPCs spend time in the Inn in the evenings")
     ///        [21:00, 24:00) walking village->home, 45 min/tile through PineTrail, HighGrove,
     ///                       MossyClearing, arriving at the Foraging Forest cabin exterior
     ///                       (or standing outside once she's arrived, until midnight)
-    ///      Before she's been gifted the stall kit she never leaves the Foraging Forest — the
+    ///      Before she's been gifted the stall kit she never leaves the Foraging Forest - the
     ///      indoor/outdoor half of the cycle (inside midnight-6am, outside the rest of the day)
     ///      still runs on its own, matching "when the Alchemist moves in she has an indoor image
     ///      where she is standing." Moving her into the instanced cabin/Academy/Inn interiors
     ///      requires the player to have physically visited each at least once this session (same
-    ///      EnvID-capture prerequisite ProfessorSchedulePatch's Academy/Inn homing has) — until
+    ///      EnvID-capture prerequisite ProfessorSchedulePatch's Academy/Inn homing has) - until
     ///      then she waits outside/at the village instead.
-    ///   3. Portrait sync (new) — her card + dialog/trade portrait follows the same states:
+    ///   3. Portrait sync (new) - her card + dialog/trade portrait follows the same states:
     ///      Village (CMC_Apothecary), in transit or standing outside the cabin (CMC_Alchemist_Forest),
     ///      inside the cabin (CMC_Alchemist_Cabin), brewing (CMC_Alchemist_Potions), her weekly
     ///      Academy visit (CMC_Alchemist_Academy), her evening Inn visit (CMC_Alchemist_Inn), or, while
     ///      she works a Market Stall that stands on the Village board, CMC_ApothecaryAtStall (C8). The
     ///      same reads feed <c>CurrentLegLabel</c>, the one-line "where she is" status her Notice Board shows (C5).
-    ///   4. Healing-potion brew (new) — "Give Herb Mixture" (Agent_Apothecary.json
+    ///   4. Healing-potion brew (new) - "Give Herb Mixture" (Agent_Apothecary.json
     ///      DragAndDropActions) consumes a player-crafted cmcApothecaryHealingMixture (rare H&F
     ///      herbs incl. hemp) and nudges cmcStatApothecaryPotionCraftDay from 0 to a small
-    ///      sentinel (JSON can't compute "today + 2" — only C# can, the same sanctioned exception
+    ///      sentinel (JSON can't compute "today + 2" - only C# can, the same sanctioned exception
     ///      CottageResidentSpawnPatch's move-in timer uses). This scheduler arms that sentinel to
     ///      an absolute due day, freezes her commute/portrait at CMC_Alchemist_Potions for the
     ///      two days, then fires the ApothecaryBrewPotion AgentAction (same FireAgentAction path
@@ -81,11 +81,11 @@ namespace CommunityModChest.Patcher
         private const int    RestockIntervalDays = 4;
         private const int    PotionCraftDays     = 2;
 
-        // Exactly one day per week — not a roll. Distinct from Miller (1) and Weaver (4) so the
+        // Exactly one day per week - not a roll. Distinct from Miller (1) and Weaver (4) so the
         // village's three scheduled NPCs don't all show up at the Academy the same day.
         private const int AcademyDayOfWeek = 6;
 
-        // Village <-> Foraging Forest commute path (5 nodes, 4 hops — matches the WorldMap's
+        // Village <-> Foraging Forest commute path (5 nodes, 4 hops - matches the WorldMap's
         // actual node graph: Village -PineTrail-HighGrove-MossyClearing- Foraging Forest).
         private static readonly string[] CommuteNodeUids =
         {
@@ -103,7 +103,7 @@ namespace CommunityModChest.Patcher
         private const float ReturnEndHour       = 9f;     // arrives at the village (4 tiles * 45 min)
         private const float AcademyVisitStartHour = 13f;  // weekly Academy visit window (only on AcademyDayOfWeek)
         private const float AcademyVisitEndHour   = 17f;
-        private const float StallCloseHour      = 19.25f; // 7:15 PM — stops staffing the stall, heads for the Inn
+        private const float StallCloseHour      = 19.25f; // 7:15 PM - stops staffing the stall, heads for the Inn
         private const float InnVisitEndHour     = 21f;    // leaves the Inn, heading home
         private const float OutboundEndHour     = InnVisitEndHour + 3 * TileTravelHours; // arrives at the cabin exterior
 
@@ -144,7 +144,7 @@ namespace CommunityModChest.Patcher
         private static object _potionCraftStat;   // GameStat SO
 
         // Gates her first move into each interior until the player has visited it at least once
-        // this session (same prerequisite as ProfessorSchedulePatch's Academy/Inn homing) — the
+        // this session (same prerequisite as ProfessorSchedulePatch's Academy/Inn homing) - the
         // move itself is Npc.MoveTo(npc, uid), which builds its own EnvID fresh from the card.
         private static bool _cabinInteriorCaptured;
         private static bool _academyCaptured;
@@ -165,7 +165,7 @@ namespace CommunityModChest.Patcher
         // One warning per cause (stall-read, stall-uids, leg-read) so a broken read cannot flood the log.
         private static readonly System.Collections.Generic.HashSet<string> _warnedCauses = new(StringComparer.Ordinal);
 
-        // Restock cadence (in-memory; resets on relaunch — self-heals an empty shelf immediately).
+        // Restock cadence (in-memory; resets on relaunch - self-heals an empty shelf immediately).
         private static int _lastRestockDay = int.MinValue;
         private static bool _missingRestockActionWarned;
 
@@ -182,10 +182,10 @@ namespace CommunityModChest.Patcher
         private static MethodInfo _performActionMethod; // GameManager.PerformAction(CardAction, InGameCardBase, bool, InGameNPCOrPlayer)
         private static ConstructorInfo _inGameNpcOrPlayerCtor; // InGameNPCOrPlayer(InGameNPC)
 
-        // Portrait application (optional — degrades gracefully if the game's SetCardImage/refresh
+        // Portrait application (optional - degrades gracefully if the game's SetCardImage/refresh
         // signatures shift; art just stays static rather than following her around).
         private static MethodInfo _setCardImageMethod;   // CardData.SetCardImage(Sprite)
-        private static MethodInfo _refreshVisualsMethod; // CardGraphics.RefreshCookingStatus() — resolved lazily (per-instance type)
+        private static MethodInfo _refreshVisualsMethod; // CardGraphics.RefreshCookingStatus() - resolved lazily (per-instance type)
         private static bool _refreshVisualsFailureLogged;
 
         public static void Initialize(Harmony harmony)
@@ -195,13 +195,13 @@ namespace CommunityModChest.Patcher
 
             if (!ResolveTypes())
             {
-                Plugin.Logger.LogWarning("[ApothecarySchedulePatch] Required game types not found — Apothecary scheduler inactive.");
+                Plugin.Logger.LogWarning("[ApothecarySchedulePatch] Required game types not found - Apothecary scheduler inactive.");
                 return;
             }
 
             var initStatsMethod = AccessTools.Method(_gmType, "InitializeStatsAndActions");
             if (initStatsMethod != null)
-                harmony.Patch(initStatsMethod, postfix: new HarmonyMethod(typeof(ApothecarySchedulePatch), nameof(ResetSessionState_Postfix)));
+                InitStatsHook.Register(harmony, initStatsMethod, "ApothecarySchedulePatch", gm => ResetSessionState_Postfix());
             else
                 // Resolved by name, unguarded by any signature gate (apothecary B6): if this method ever
                 // drifts the postfix silently never installs and ResetSessionState stops running, so
@@ -213,7 +213,7 @@ namespace CommunityModChest.Patcher
         }
 
         // A new run/save may hand her a different live instanced-env instance (or none yet) and
-        // her portrait sprite reference doesn't survive a reload — drop the in-memory caches so
+        // her portrait sprite reference doesn't survive a reload - drop the in-memory caches so
         // this session re-derives both from scratch instead of skipping on a stale comparison.
         private static void ResetSessionState_Postfix()
         {
@@ -254,7 +254,7 @@ namespace CommunityModChest.Patcher
                 .FirstOrDefault(m => m.Name == "PerformAction" && m.GetParameters().Length == 4);
             _inGameNpcOrPlayerCtor = _inGameNpcOrPlayerType.GetConstructor(new[] { _inGameNpcType });
 
-            // Optional — portrait tracking degrades gracefully if absent.
+            // Optional - portrait tracking degrades gracefully if absent.
             _setCardImageMethod = AccessTools.Method(_cardDataType, "SetCardImage", new[] { typeof(Sprite) });
 
             return _getFromIdMethod != null && _toActionMethod != null
@@ -269,7 +269,7 @@ namespace CommunityModChest.Patcher
             _giftedStat ??= _getFromIdMethod.Invoke(null, new object[] { GiftedStatUid });
             _potionCraftStat ??= _getFromIdMethod.Invoke(null, new object[] { PotionCraftStatUid });
             _cabinInteriorCard ??= CardUtil.GetCardDataById(CabinInteriorUid);
-            // Academy/Inn are optional — graceful degradation matches the cabin interior's own
+            // Academy/Inn are optional - graceful degradation matches the cabin interior's own
             // EnvID-capture prerequisite: if unresolved, the weekly/evening visits simply never
             // fire and she keeps to the stall/commute schedule she already had.
             _academyInteriorCard ??= CardUtil.GetCardDataById(AcademyInteriorUid);
@@ -293,11 +293,11 @@ namespace CommunityModChest.Patcher
             if (!resolved && !_refsUnresolvedWarned)
             {
                 // Before a run boots (menu-time tick), game data may not be loaded yet and a miss
-                // is expected — only a miss while a GameManager exists is a real failure.
+                // is expected - only a miss while a GameManager exists is a real failure.
                 if (CardUtil.GetGameManagerInstance() != null)
                 {
                     _refsUnresolvedWarned = true;
-                    Plugin.Logger.LogWarning($"[ApothecarySchedulePatch] ResolveRefs failed in-game (agent null={_agent == null}, giftedStat null={_giftedStat == null}, potionCraftStat null={_potionCraftStat == null}, cabinInteriorCard null={_cabinInteriorCard == null}, commuteNodes null={_commuteNodes == null}) — the Apothecary can never spawn/schedule until this succeeds.");
+                    Plugin.Logger.LogWarning($"[ApothecarySchedulePatch] ResolveRefs failed in-game (agent null={_agent == null}, giftedStat null={_giftedStat == null}, potionCraftStat null={_potionCraftStat == null}, cabinInteriorCard null={_cabinInteriorCard == null}, commuteNodes null={_commuteNodes == null}) - the Apothecary can never spawn/schedule until this succeeds.");
                 }
                 else
                 {
@@ -323,7 +323,7 @@ namespace CommunityModChest.Patcher
                 var associatedCard = Reflect.GetMember(npc, "AssociatedCard");
                 if (associatedCard == null) return; // AssignOrCreateNPCCards hasn't finished yet
 
-                // Trade restock — active from move-in, independent of the stall/commute phase.
+                // Trade restock - active from move-in, independent of the stall/commute phase.
                 RestockIfNeeded(npc, associatedCard);
 
                 // Copper Chest accrual (Village_Master_Plan.md §10.8.3.3). Deliberately PARALLEL to
@@ -342,7 +342,7 @@ namespace CommunityModChest.Patcher
                 CaptureSharedEnvIds(gm);
                 RefreshStallVerdict(gm);
 
-                // Brewing overrides the whole schedule — she stays put with the Potions portrait
+                // Brewing overrides the whole schedule - she stays put with the Potions portrait
                 // for the full 2 days regardless of what time or gift-phase it is.
                 if (HandlePotionCraft(gm, npc, associatedCard))
                 {
@@ -350,9 +350,9 @@ namespace CommunityModChest.Patcher
                     return;
                 }
 
-                // "Quiet Village" perk — skip the daily commute timetable and just head for the
+                // "Quiet Village" perk - skip the daily commute timetable and just head for the
                 // cabin. Still runs after restock/chest accrual/brewing above, so none of her
-                // economy content is affected — only her travel/wander behavior.
+                // economy content is affected - only her travel/wander behavior.
                 if (QuietVillagePerkPatch.IsActive())
                 {
                     RunCommute(gm, npc, DestInterior);
@@ -367,7 +367,7 @@ namespace CommunityModChest.Patcher
                 float hour = GameQuery.HourOfDay;
                 int destIndex = ComputeDestIndex(hour, commuting, isAcademyDay);
                 RunCommute(gm, npc, destIndex);
-                // Derived from where she ACTUALLY is (not the scheduled destination) — she may not
+                // Derived from where she ACTUALLY is (not the scheduled destination) - she may not
                 // have moved yet this tick (SharesPlayerEnv holds her back, or the cabin interior
                 // isn't captured yet), so the portrait must reflect reality, not intent. Mirrors
                 // ProfessorSchedulePatch.SyncPortrait's own envCard-based derivation.
@@ -379,11 +379,11 @@ namespace CommunityModChest.Patcher
             }
         }
 
-        // ── Daily commute timetable (pure function of the clock — no persisted state) ────────
+        // ── Daily commute timetable (pure function of the clock - no persisted state) ────────
 
         private static int ComputeDestIndex(float hour, bool commuting, bool isAcademyDay)
         {
-            if (hour < ReturnStartHour) return DestInterior; // 0:00-6:00 — inside the cabin
+            if (hour < ReturnStartHour) return DestInterior; // 0:00-6:00 - inside the cabin
 
             if (!commuting) return DestForagingForest; // cabin-only phase: outside all day
 
@@ -393,21 +393,21 @@ namespace CommunityModChest.Patcher
                 return 3 - seg; // home->village: MossyClearing(3) -> HighGrove(2) -> PineTrail(1) -> Village(0)
             }
 
-            // Weekly Academy visit — carves a window out of her stall hours, one day/week only.
+            // Weekly Academy visit - carves a window out of her stall hours, one day/week only.
             if (isAcademyDay && hour >= AcademyVisitStartHour && hour < AcademyVisitEndHour) return DestAcademy;
 
-            if (hour < StallCloseHour) return DestVillage; // 9:00-19:15 — staffing the stall
-            if (hour < InnVisitEndHour) return DestInn;     // 19:15-21:00 — the Inn, every evening
+            if (hour < StallCloseHour) return DestVillage; // 9:00-19:15 - staffing the stall
+            if (hour < InnVisitEndHour) return DestInn;     // 19:15-21:00 - the Inn, every evening
 
             if (hour < OutboundEndHour)
             {
                 int seg = Math.Min(3, (int)((hour - InnVisitEndHour) / TileTravelHours));
                 return 1 + seg; // village->home: PineTrail(1) -> HighGrove(2) -> MossyClearing(3) -> Forest(4)
             }
-            return DestForagingForest; // 23:15-24:00 — standing outside the cabin
+            return DestForagingForest; // 23:15-24:00 - standing outside the cabin
         }
 
-        // Reads her ACTUAL CurrentEnvironment.EnvCard — not the scheduled destination — so the
+        // Reads her ACTUAL CurrentEnvironment.EnvCard - not the scheduled destination - so the
         // portrait never contradicts where she's really standing (see ProfessorSchedulePatch's own
         // SyncPortrait, which derives its state the same way for exactly this reason).
         private static ApPortrait ActualPortrait(object npc)
@@ -426,7 +426,7 @@ namespace CommunityModChest.Patcher
             for (int i = 1; i <= DestForagingForest; i++)
                 if (ReferenceEquals(envCard, _commuteNodes[i])) return ApPortrait.Forest;
 
-            return ApPortrait.None; // somewhere unexpected — leave the current art alone
+            return ApPortrait.None; // somewhere unexpected - leave the current art alone
         }
 
         // ── Stall portrait (C8) and the board's location line (C5) ──────────────────────────
@@ -565,7 +565,7 @@ namespace CommunityModChest.Patcher
                 if (!_cabinInteriorCaptured)
                 {
                     // Can't send her inside until the player has visited the interior at least
-                    // once this session (instanced-env EnvID capture prerequisite) — wait outside.
+                    // once this session (instanced-env EnvID capture prerequisite) - wait outside.
                     WalkTowards(gm, npc, forestUid, forestUid);
                     return;
                 }
@@ -600,7 +600,7 @@ namespace CommunityModChest.Patcher
             WalkTowards(gm, npc, CommuteNodeUids[destIndex], CommuteNodeUids[destIndex]);
         }
 
-        // The outdoor tile she's standing on right now, for tile-walking purposes — one of the 5
+        // The outdoor tile she's standing on right now, for tile-walking purposes - one of the 5
         // commute nodes, or the Foraging Forest (the cabin's front door) whenever she's inside it,
         // or the Village (the Academy/Inn's shared front door) whenever she's inside either.
         private static string CurrentOutdoorUidOf(object npc)
@@ -633,7 +633,7 @@ namespace CommunityModChest.Patcher
         }
 
         // Walks one outdoor tile per call toward destOutdoorUid, then takes the (possibly
-        // interior) finalEnvId hop once that tile is reached — same pattern as
+        // interior) finalEnvId hop once that tile is reached - same pattern as
         // ProfessorSchedulePatch.WalkTowards. Preserves ComputeDestIndex's tuned clock schedule
         // (which node she SHOULD conceptually be at) while making the actual relocation
         // tile-stepped rather than a direct jump, so a big time-skip (e.g. sleeping through the
@@ -649,7 +649,7 @@ namespace CommunityModChest.Patcher
             }
 
             string nextUid = NpcTileWalker.AdvanceStep(npc, currentUid, destOutdoorUid, TicksPerTile, CurrentTotalTick());
-            if (nextUid == null) return; // step not due yet, or (rarely) no path — wait rather than stall on a bad hop
+            if (nextUid == null) return; // step not due yet, or (rarely) no path - wait rather than stall on a bad hop
 
             if (string.Equals(nextUid, destOutdoorUid, StringComparison.OrdinalIgnoreCase))
             {
@@ -680,21 +680,21 @@ namespace CommunityModChest.Patcher
 
         // ── Healing-potion brew (gift -> 2-day timer -> produce) ────────────────────────────
 
-        // Returns true while she is (or just started) brewing — the caller freezes the normal
+        // Returns true while she is (or just started) brewing - the caller freezes the normal
         // schedule/portrait for the rest of this tick when this is true.
         private static bool HandlePotionCraft(object gm, object npc, object associatedCard)
         {
             float craftDay = GetCraftDay(gm);
-            if (craftDay <= 0.001f) return false; // idle — no mixture gifted
+            if (craftDay <= 0.001f) return false; // idle - no mixture gifted
 
             if (craftDay < 1f)
             {
                 // "Give Herb Mixture" just nudged the stat to a small sentinel (JSON can't
-                // compute "today + N" — only C# can; same sanctioned exception
+                // compute "today + N" - only C# can; same sanctioned exception
                 // CottageResidentSpawnPatch's move-in timer uses). Arm it to an absolute due day.
                 int dueDay = GameQuery.CurrentDay + PotionCraftDays;
                 SetCraftDay(gm, dueDay);
-                Plugin.Logger.LogInfo($"[ApothecarySchedulePatch] Herb mixture received — the Powerful Healing Potion will be ready on day {dueDay}.");
+                Plugin.Logger.LogInfo($"[ApothecarySchedulePatch] Herb mixture received - the Powerful Healing Potion will be ready on day {dueDay}.");
                 return true;
             }
 
@@ -702,7 +702,7 @@ namespace CommunityModChest.Patcher
             {
                 if (!FireAgentAction(npc, associatedCard, BrewActionId))
                 {
-                    Plugin.Logger.LogWarning("[ApothecarySchedulePatch] Potion due but ApothecaryBrewPotion failed to fire — will retry next tick.");
+                    Plugin.Logger.LogWarning("[ApothecarySchedulePatch] Potion due but ApothecaryBrewPotion failed to fire - will retry next tick.");
                     return true; // keep the timer armed; try again rather than silently losing the potion
                 }
                 SetCraftDay(gm, 0f);
@@ -728,7 +728,7 @@ namespace CommunityModChest.Patcher
         // ── NPC / stat lookup ─────────────────────────────────────────────────────
 
         // Checks the cached reference first (O(1)) before falling back to a full AllNPCs
-        // scan — this runs every 1s via RunScheduler, so once the Apothecary is spawned and
+        // scan - this runs every 1s via RunScheduler, so once the Apothecary is spawned and
         // stable this avoids re-scanning the whole NPC roster every tick.
         private static object FindLiveNpc(object gm)
         {
@@ -862,7 +862,7 @@ namespace CommunityModChest.Patcher
 
             if (_lastRestockDay == int.MinValue)
             {
-                // First sighting this session — baseline the timer instead of restocking an
+                // First sighting this session - baseline the timer instead of restocking an
                 // already-stocked shelf. An empty shelf still falls through and restocks now.
                 _lastRestockDay = currentDay;
                 if (stockCount > 0) return;
@@ -874,7 +874,7 @@ namespace CommunityModChest.Patcher
             if (!FireAgentAction(npc, associatedCard, RestockActionId) && !_missingRestockActionWarned)
             {
                 _missingRestockActionWarned = true;
-                Plugin.Logger.LogWarning($"[ApothecarySchedulePatch] '{RestockActionId}' not found on Agent_Apothecary.json — restock inactive.");
+                Plugin.Logger.LogWarning($"[ApothecarySchedulePatch] '{RestockActionId}' not found on Agent_Apothecary.json - restock inactive.");
             }
             // Herbs & Fungi tinctures and teas: drops nothing when H&F isn't installed. The only trace is the
             // framework's one Info line per boot, "WarpResolver: [<mod>] unresolved: ...", naming the missing cards.
@@ -887,7 +887,7 @@ namespace CommunityModChest.Patcher
         }
 
         // Fires an AgentAction by ID via ToAction+PerformAction with the Apothecary's own card as
-        // the receiving container — the path proven (InnKeeperSpawnPatch) to route
+        // the receiving container - the path proven (InnKeeperSpawnPatch) to route
         // DropCardsInsideInventory into an NPC's satchel. These actions are
         // RepeatOptions:OnlyWhenTriggered, so native CheckForActions never double-fires them.
         private static bool FireAgentAction(object npc, object associatedCard, string actionId)

@@ -1,6 +1,10 @@
 {
   "UniqueID": "cmcJailLedgeLocation",
   "CardType": 8,
+  "CardTagsWarpData": [
+    "tag_EnvIndoors"
+  ],
+  "CardTagsWarpType": 3,
   "CardDescription": {
     "LocalizationKey": "CMC_JailLedgeLocation_CardDescription",
     "DefaultText": "A narrow shelf of rock beside a fallen tunnel. No daylight reaches this deep, and the dark presses close."

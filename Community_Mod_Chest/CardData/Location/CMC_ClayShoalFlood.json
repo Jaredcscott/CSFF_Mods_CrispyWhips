@@ -8,7 +8,7 @@
   "CardDescription": {
     "ParentObjectID": "cmcClayShoalFlood",
     "LocalizationKey": "CMC_ClayShoalFlood_CardDescription",
-    "DefaultText": "The spring thaw has swollen the river over the shoal, drowning the ford between Clay Shoal and Sodden Hollow under fast brown water. Camp at the bank and wait for the floodwaters to fall, or lay a Plank Causeway across it and cross dry. Once the ford is open it stays open for the rest of the spring — but the next thaw scours it out again."
+    "DefaultText": "The spring thaw has swollen the river over the shoal, drowning the ford between Clay Shoal and Sodden Hollow under fast brown water. Camp at the bank and wait for the floodwaters to fall, or lay a Plank Causeway across it and cross dry. Once the ford is open it stays open for the rest of the spring, but the next thaw scours it out again."
   },
   "CanBeRenamed": false,
   "AlternateNames": [],
@@ -50,8 +50,6 @@
     "TextDisplay": 0,
     "NumberPrecision": 0,
     "OverrideIcon": { "m_FileID": 0, "m_PathID": 0 },
-    "OverrideIconWarpData": "Durability",
-    "OverrideIconWarpType": 3,
     "SortInverted": false,
     "ResetWhenLoadedAtZero": false,
     "HasActionOnZero": true,
@@ -121,7 +119,7 @@
       "ActionDescription": {
         "ParentObjectID": "cmcClayShoalFlood",
         "LocalizationKey": "CMC_ClayShoalFlood_CI_Ford_Wait_ActionDescription",
-        "DefaultText": "Sit out the worst of the meltwater on the bank and watch the level drop. Slow — a full day of waiting in all — but it needs no planks, and it opens the road between Clay Shoal and Sodden Hollow all the same."
+        "DefaultText": "Sit out the worst of the meltwater on the bank and watch the level drop. Slow: a full day of waiting in all, but it needs no planks, and it opens the road between Clay Shoal and Sodden Hollow all the same."
       },
       "DaytimeCost": 32,
       "UseMiniTicks": 0,

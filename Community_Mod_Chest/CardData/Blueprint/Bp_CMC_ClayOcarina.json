@@ -11,7 +11,7 @@
     "CardType": 7,
     "UnlockConditionsDesc": {
         "LocalizationKey": "Bp_CMC_ClayOcarina_UnlockConditionsDesc",
-        "DefaultText": "Basic pottery — no special training required"
+        "DefaultText": "Basic pottery: no special training required"
     },
     "StartUnlocked": true,
     "CardsOnBoard": [],

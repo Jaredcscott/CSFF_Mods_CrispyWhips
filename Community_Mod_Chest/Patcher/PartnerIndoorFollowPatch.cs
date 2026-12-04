@@ -13,19 +13,19 @@ namespace CommunityModChest.Patcher
     ///
     /// Vanilla's own follow mechanism for an allied NPC is <c>NPCDuty</c> +
     /// <c>MoveDutyAction(MoveToPlayer)</c>, which reaches its destination via
-    /// <c>WorldMapData.GetPathNonAlloc</c> — real A* pathfinding over the WorldMap graph (tracker
+    /// <c>WorldMapData.GetPathNonAlloc</c> - real A* pathfinding over the WorldMap graph (tracker
     /// <c>T2.237</c> confirmed, 2026-10-05 and again 2026-10-14, that this duty does path across
     /// the base map into CMC's outdoor nodes after the framework's WorldMap pathfinding fix,
     /// 2.23.1; the diagnostic that watched for it, <c>CompanionFollowDiagnostics</c>, is retired).
-    /// Building interiors are never WorldMap graph nodes, though — <c>cmcInnInterior</c>/
+    /// Building interiors are never WorldMap graph nodes, though - <c>cmcInnInterior</c>/
     /// <c>cmcAcademyInterior</c> sit behind a single instantaneous "Enter"/"Exit"
     /// DismantleAction hop off <c>cmcEnvVillage</c> (same shape as the player's own doors; see
-    /// <c>NpcTileWalker</c>'s doc comment) — so no duty, however well-tuned, can ever route a
+    /// <c>NpcTileWalker</c>'s doc comment) - so no duty, however well-tuned, can ever route a
     /// companion through them. That is a categorical gap, not a tuning problem, independent of
     /// outdoor pathing.
     ///
     /// The fix bypasses pathfinding entirely and mirrors what CMC's own resident schedulers
-    /// (Professor/Miller/Weaver/Apothecary/Inn Keeper — see <c>ProfessorSchedulePatch</c>'s
+    /// (Professor/Miller/Weaver/Apothecary/Inn Keeper - see <c>ProfessorSchedulePatch</c>'s
     /// <c>MoveNpcTo</c>) already do for every interior transition: poll the player's current
     /// environment, and on a village&lt;-&gt;interior boundary crossing, directly
     /// <c>GameManager.MoveNPC</c> every allied NPC that was standing in the environment the
@@ -55,11 +55,11 @@ namespace CommunityModChest.Patcher
             var initStatsMethod = AccessTools.Method(_gmType, "InitializeStatsAndActions");
             if (initStatsMethod == null)
             {
-                Plugin.Logger.LogWarning("[PartnerIndoorFollowPatch] GameManager.InitializeStatsAndActions not found — session-boundary reset inactive.");
+                Plugin.Logger.LogWarning("[PartnerIndoorFollowPatch] GameManager.InitializeStatsAndActions not found - session-boundary reset inactive.");
             }
             else
             {
-                harmony.Patch(initStatsMethod, postfix: new HarmonyMethod(typeof(PartnerIndoorFollowPatch), nameof(ResetOnLoad_Postfix)));
+                InitStatsHook.Register(harmony, initStatsMethod, "PartnerIndoorFollowPatch", gm => ResetOnLoad_Postfix());
             }
 
             TickEvents.Interval(1f, CheckFollow, "PartnerIndoorFollow");
@@ -74,7 +74,7 @@ namespace CommunityModChest.Patcher
             _gmType = CardUtil.FindGameType("GameManager");
             if (_gmType == null)
             {
-                Plugin.Logger.LogWarning("[PartnerIndoorFollowPatch] Required game types not found — indoor follow inactive.");
+                Plugin.Logger.LogWarning("[PartnerIndoorFollowPatch] Required game types not found - indoor follow inactive.");
                 return false;
             }
 
@@ -120,7 +120,7 @@ namespace CommunityModChest.Patcher
                 var gm = CardUtil.GetGameManagerInstance();
                 if (gm == null)
                 {
-                    Plugin.Logger.LogWarning("[PartnerIndoorFollowPatch] GameManager instance unavailable — cannot relocate partners for this crossing.");
+                    Plugin.Logger.LogWarning("[PartnerIndoorFollowPatch] GameManager instance unavailable - cannot relocate partners for this crossing.");
                     return;
                 }
 
@@ -139,7 +139,7 @@ namespace CommunityModChest.Patcher
         {
             if (Reflect.GetMember(gm, "AlliedNPCs") is not IEnumerable allied)
             {
-                Plugin.Logger.LogWarning("[PartnerIndoorFollowPatch] GameManager.AlliedNPCs unavailable — cannot relocate partners for this crossing.");
+                Plugin.Logger.LogWarning("[PartnerIndoorFollowPatch] GameManager.AlliedNPCs unavailable - cannot relocate partners for this crossing.");
                 return;
             }
 

@@ -22,6 +22,7 @@
   "ObjectWeight": 0,
   "DoesNotPile": true,
   "MaxWeightCapacity": 50000,
+  "SpillsInventoryOnDestroy": true,
   "InventorySlots": [
     { "m_FileID": 0, "m_PathID": 0 },
     { "m_FileID": 0, "m_PathID": 0 },

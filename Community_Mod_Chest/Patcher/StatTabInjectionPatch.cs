@@ -16,7 +16,7 @@ namespace CommunityModChest.Patcher
     /// Previously attempted via GameSourceModify/Mental.json, which can never work: StatListTab
     /// assets are gameplay-scene objects that are not yet loaded during LoadMainGameData (menu
     /// time), so the GSM phase logged "no object found for 'Mental'" on every start. The append
-    /// has to happen at game boot instead — InitializeStatsAndActions postfix, when the tab
+    /// has to happen at game boot instead - InitializeStatsAndActions postfix, when the tab
     /// assets are guaranteed loaded. Idempotent, so re-boots and asset reloads are both safe.
     /// </summary>
     internal static class StatTabInjectionPatch
@@ -40,11 +40,11 @@ namespace CommunityModChest.Patcher
             var initStatsMethod = gmType != null ? AccessTools.Method(gmType, "InitializeStatsAndActions") : null;
             if (initStatsMethod == null)
             {
-                Plugin.Logger.LogWarning("[StatTabInjectionPatch] GameManager.InitializeStatsAndActions not found — no stat tab injections will run.");
+                Plugin.Logger.LogWarning("[StatTabInjectionPatch] GameManager.InitializeStatsAndActions not found - no stat tab injections will run.");
                 return;
             }
 
-            harmony.Patch(initStatsMethod, postfix: new HarmonyMethod(typeof(StatTabInjectionPatch), nameof(InitStats_Postfix)));
+            InitStatsHook.Register(harmony, initStatsMethod, "StatTabInjectionPatch", gm => InitStats_Postfix());
             Plugin.Logger.LogDebug("[StatTabInjectionPatch] initialized.");
         }
 
@@ -63,7 +63,7 @@ namespace CommunityModChest.Patcher
 
                 // Re-found every boot on purpose: StatListTab assets are scene-scoped and can be
                 // unloaded and reloaded between runs, and a cached destroyed UnityEngine.Object
-                // held as 'object' does not compare as null. One scan feeds every pair below —
+                // held as 'object' does not compare as null. One scan feeds every pair below -
                 // 9 assets, so the scan is trivial either way.
                 var tabsByName = new Dictionary<string, Object>();
                 foreach (var obj in Resources.FindObjectsOfTypeAll(tabType))
@@ -91,7 +91,7 @@ namespace CommunityModChest.Patcher
             {
                 if (_warnedTabMissing.Add(tabName))
                 {
-                    Plugin.Logger.LogWarning($"[StatTabInjectionPatch] StatListTab '{tabName}' not loaded at game boot — {statUid} stays untabbed.");
+                    Plugin.Logger.LogWarning($"[StatTabInjectionPatch] StatListTab '{tabName}' not loaded at game boot - {statUid} stays untabbed.");
                 }
                 return;
             }
@@ -101,7 +101,7 @@ namespace CommunityModChest.Patcher
             {
                 if (_warnedStatMissing.Add(statUid))
                 {
-                    Plugin.Logger.LogWarning($"[StatTabInjectionPatch] GameStat '{statUid}' not found — stays untabbed.");
+                    Plugin.Logger.LogWarning($"[StatTabInjectionPatch] GameStat '{statUid}' not found - stays untabbed.");
                 }
                 return;
             }

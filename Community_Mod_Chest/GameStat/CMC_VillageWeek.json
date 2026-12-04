@@ -6,7 +6,7 @@
     },
     "Description": {
         "LocalizationKey": "CMC_VillageWeek_StatDescription",
-        "DefaultText": "Hidden Village Clock week counter: ((CurrentDay - (epoch - 1)) / 7) + 1, recomputed every poll from cmcStatVillageEpochDay — derived and reload-safe, 0 until the intro is done. Week 1 is the intro week; dialog beats gate on week thresholds (Week-2 line at week 2, backstory at week 3, story pool at week 4, Ash arming at week 6)."
+        "DefaultText": "Hidden Village Clock week counter: ((CurrentDay - (epoch - 1)) / 7) + 1, recomputed every poll from cmcStatVillageEpochDay - derived and reload-safe, 0 until the intro is done. Week 1 is the intro week; dialog beats gate on week thresholds (Week-2 line at week 2, backstory at week 3, story pool at week 4, Ash arming at week 6)."
     },
     "IsRuntimeOnly": false,
     "BaseValue": 0.0,

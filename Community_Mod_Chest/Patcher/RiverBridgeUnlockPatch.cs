@@ -10,17 +10,17 @@ namespace CommunityModChest.Patcher;
 /// <summary>
 /// The River Bridge CT10 improvement (Imp_RiverBridge.json) only becomes visible in River
 /// Clearing's Improvements tab once ITS OWN CardUnlockConditions gate (CardsOnBoard: "HasPlank")
-/// evaluates true — until then <c>ExplorationPopup.SetupImprovements</c>'s
+/// evaluates true - until then <c>ExplorationPopup.SetupImprovements</c>'s
 /// <c>GameManager.CardIsOnBoard(EnvImprovement)</c> check finds no spawned ghost card and hides
 /// the slot entirely, regardless of the CT10 already being present in the CT8's
 /// EnvironmentImprovements array (see Documentation/Retrospectives/_Archive/
-/// river-bridge-improvement-menu-2026-07-16.md — same wiring, root-caused to this exact gate).
+/// river-bridge-improvement-menu-2026-07-16.md - same wiring, root-caused to this exact gate).
 /// Nothing guarantees a returning player is holding a Plank the moment the engine's periodic
-/// unlock scan runs, so satisfying the gate can be delayed indefinitely — most visibly on old
+/// unlock scan runs, so satisfying the gate can be delayed indefinitely - most visibly on old
 /// saves, where the bridge can stay invisible run after run even though the mod is installed
 /// and working correctly. This patch bypasses that discovery gate with
 /// <see cref="CardUtil.ForceUnlockCard"/> for EVERY player, every run start, so the slot always
-/// appears the first time River Clearing is visited that run — construction materials are still
+/// appears the first time River Clearing is visited that run - construction materials are still
 /// required as normal.
 ///
 /// The Village Pathfinder perk ("you know of an old path... the bridge is already standing...
@@ -32,7 +32,7 @@ internal static class RiverBridgeUnlockPatch
     private const string PerkUid = "traitsperkvillagepath";
     private const string BridgeUid = "cmcimpriverbridge";
 
-    // River Clearing CT4 UID — matches MapNodes.json ConnectionGates[].GateConditions[].EnvUID
+    // River Clearing CT4 UID - matches MapNodes.json ConnectionGates[].GateConditions[].EnvUID
     // for the "ImprovementBuilt" condition already gating travel to Village Path.
     private const string RiverClearingEnvUid = "2b19b942a09fdd148a43798e942a74eb";
 
@@ -66,7 +66,7 @@ internal static class RiverBridgeUnlockPatch
     /// Verifies the three CardUtil helpers this patch calls directly actually exist on the
     /// CardUtil type bound at runtime. CMC always compiles against the current framework
     /// source, but a player's installed framework DLL can be older (e.g. the public GitHub
-    /// repo shipped 2.14.2 while this patch needs 2.17.0+) — calling a helper missing from
+    /// repo shipped 2.14.2 while this patch needs 2.17.0+) - calling a helper missing from
     /// that older assembly throws MissingMethodException. Probing here lets us fail loud with
     /// an actionable message instead of relying solely on the runtime catch in OnRunStart.
     /// </summary>
@@ -91,7 +91,7 @@ internal static class RiverBridgeUnlockPatch
     {
         try
         {
-            // Bypass the HasPlank discovery gate for every player — the runtime
+            // Bypass the HasPlank discovery gate for every player - the runtime
             // CardUnlockConditions instance is rebuilt fresh each load, so this must be
             // re-applied every run start regardless of whether the player currently has a
             // Plank on hand.
@@ -110,7 +110,7 @@ internal static class RiverBridgeUnlockPatch
                 // a future SpawnCard call (.decomp/GameManager.cs ~9020). If the player saved
                 // and reloaded while STANDING AT River Clearing, the improvement card already
                 // spawned onto the current board before this OnGMInitialized handler ran (it
-                // fires after LoadCards — see the Initialize() comment above), so the queue
+                // fires after LoadCards - see the Initialize() comment above), so the queue
                 // never catches it and it stays at BlueprintStage 0 for the rest of the
                 // session. Scan the current board directly and complete it if found.
                 completedOnBoard = CompleteAlreadySpawnedBridge();
@@ -126,7 +126,7 @@ internal static class RiverBridgeUnlockPatch
         catch (MissingMemberException ex)
         {
             // MissingMethodException (thrown by a direct call whose target doesn't exist on
-            // an old framework DLL) derives from MissingMemberException — catch both here.
+            // an old framework DLL) derives from MissingMemberException - catch both here.
             Plugin.Logger.LogError(
                 $"[RiverBridgeUnlock] framework too old for this feature (need >= {MinFrameworkVersion}): " +
                 $"{ex.InnerException?.ToString() ?? ex.ToString()}. Village Pathfinder will not pre-build " +
@@ -139,12 +139,12 @@ internal static class RiverBridgeUnlockPatch
     }
 
     /// <summary>
-    /// Scans the current board (<c>GameManager.AllCards</c> — current-environment-scoped, see
+    /// Scans the current board (<c>GameManager.AllCards</c> - current-environment-scoped, see
     /// root CLAUDE.md "AllCards env-scoped") for an already-spawned <see cref="BridgeUid"/>
     /// improvement card and completes it directly via <c>InGameCardBase.CompleteImprovement()</c>
-    /// (the same call the engine's own SpawnCard makes for queued improvements). Idempotent —
+    /// (the same call the engine's own SpawnCard makes for queued improvements). Idempotent -
     /// CompleteImprovement just re-sets CurrentStage to the already-max value on a card that's
-    /// already complete — but the stage check below avoids re-logging every run start once
+    /// already complete - but the stage check below avoids re-logging every run start once
     /// the bridge is built. Returns false (never throws) on any missing link.
     /// </summary>
     private static bool CompleteAlreadySpawnedBridge()

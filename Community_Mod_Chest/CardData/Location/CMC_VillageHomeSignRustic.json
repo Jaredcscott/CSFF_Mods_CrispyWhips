@@ -9,7 +9,7 @@
     "CardDescription": {
         "ParentObjectID": "cmcvillagehomesignrustic",
         "LocalizationKey": "CMC_VillageHomeSignRustic_CardDescription",
-        "DefaultText": "A plain planked nameboard slung between two posts. The wood is sound but the face is bare and unworked — honest, and a little anonymous. It can be carved with a decorative face whenever there is an afternoon to spare."
+        "DefaultText": "A plain planked nameboard slung between two posts. The wood is sound but the face is bare and unworked: honest, and a little anonymous. It can be carved with a decorative face whenever there is an afternoon to spare."
     },
     "CardHelpSection": {
         "ParentObjectID": "cmcvillagehomesignrustic",
@@ -47,7 +47,7 @@
             "ActionDescription": {
                 "ParentObjectID": "cmcvillagehomesignrustic",
                 "LocalizationKey": "CMC_VillageHomeSignRustic_DA_Carve_ActionDescription",
-                "DefaultText": "Cut a decorative face into the bare board — a bordered panel and a little relief work along the crossbar."
+                "DefaultText": "Cut a decorative face into the bare board: a bordered panel and a little relief work along the crossbar."
             },
             "DaytimeCost": 4,
             "UseMiniTicks": 0,

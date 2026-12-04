@@ -6,7 +6,7 @@
     },
     "CardDescription": {
         "LocalizationKey": "CMC_ProfFieldSamples_CardDescription",
-        "DefaultText": "The Professor wants a proper set of field samples for the Academy's collection — five fresh billberries, undamaged, will do nicely."
+        "DefaultText": "The Professor wants a proper set of field samples for the Academy's collection: five fresh billberries, undamaged, will do nicely."
     },
     "CardImageWarpData": "Billberries_Item",
     "CardImageWarpType": 3,

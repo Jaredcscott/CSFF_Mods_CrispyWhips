@@ -14,14 +14,14 @@ namespace CommunityModChest.Patcher
     /// copies these onto our clone CT8s, but <c>WorldMap/MapNodes.json</c>'s <c>StripLegacyBoardUIDs</c>
     /// on cmcEnvVillagePath/cmcEnvVillage/cmcEnvVillageFarm also strips every action whose
     /// ProducedCards references one of the stripped tree UIDs (CardCloneService.StripActionsProducingUids
-    /// matches by produced-card UID, not by intent) — so the same fix that keeps Nettle/Clover/
+    /// matches by produced-card UID, not by intent) - so the same fix that keeps Nettle/Clover/
     /// Meadowgrass patches from sprouting in the finished Village silently deleted its native
     /// tree-respawn actions too. Re-adding those specific tree UIDs to the strip list is not an
-    /// option (that list also carries the legitimate one-time board-migration cleanup — and,
+    /// option (that list also carries the legitimate one-time board-migration cleanup - and,
     /// separately, WorldMapInjector.PreCreateCloneEnvSaveData treats any StripLegacyBoardUIDs card
     /// still present on a saved board as migration contamination and wipes the whole env entry to
     /// force a reseed, which would fire on EVERY load for a species this patch deliberately keeps
-    /// on the board forever — so tree UIDs must never be added to that list), so this patch
+    /// on the board forever - so tree UIDs must never be added to that list), so this patch
     /// replaces the missing behavior for all twelve CMC map locations with an env-scoped
     /// equivalent: once per in-game day, for the current environment only, spawn any of its listed
     /// tree species that isn't currently on the board, gated by a chance roll so regrowth feels
@@ -30,12 +30,12 @@ namespace CommunityModChest.Patcher
     /// The nine CMC nodes with NO StripLegacyBoardUIDs coverage at all (cmcEnvPineTrail,
     /// cmcEnvHighGrove, cmcEnvClayFlats, cmcEnvMarshHollow, cmcEnvMossyClearing,
     /// cmcEnvForagingForest, cmcEnvHuntersCrossing, cmcEnvDeerMeadow, cmcEnvBadgerWarren) still
-    /// carry that native regrowth action untouched — it can race this patch's own spawn-if-missing
+    /// carry that native regrowth action untouched - it can race this patch's own spawn-if-missing
     /// check on the same env-entry/day-rollover tick and place a second, duplicate instance of an
     /// otherwise UniqueOnBoard tree species (confirmed via player report: "Pine Trail" showing two
     /// Small Pine Tree, two Pine Tree, and a Birch Tree x2 stack). Since tree UIDs can't safely go
     /// into StripLegacyBoardUIDs (see above), <see cref="SpawnMissingTrees"/> also trims any excess
-    /// down to the declared per-species target — self-correcting both future races and any
+    /// down to the declared per-species target - self-correcting both future races and any
     /// already-duplicated save.
     ///
     /// CORRECTION 2026-09-26 (retro worldmap-clone-duplicate-terrain): the Pine Trail report above
@@ -154,7 +154,7 @@ namespace CommunityModChest.Patcher
         {
             // Group live board cards by species so both shortfalls (spawn) and excess (trim) can
             // be corrected. Excess arises on nodes whose clone CT8 still carries the vanilla
-            // native "Create X Tree" regrowth action (no StripLegacyBoardUIDs coverage — see the
+            // native "Create X Tree" regrowth action (no StripLegacyBoardUIDs coverage - see the
             // class summary for why tree UIDs can't safely go in that list) racing this same
             // spawn-if-missing check.
             var boardCards = new Dictionary<string, List<object>>(StringComparer.OrdinalIgnoreCase);

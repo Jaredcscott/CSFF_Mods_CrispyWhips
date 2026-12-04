@@ -9,28 +9,28 @@ using UnityEngine;
 namespace CommunityModChest.Patcher
 {
     /// <summary>
-    /// Village Guards — chase urgency (owner-directed, 2026-08-15: "we need to fix pursuit too").
+    /// Village Guards - chase urgency (owner-directed, 2026-08-15: "we need to fix pursuit too").
     ///
     /// Root cause of "guards never overtake me," confirmed via decompile + a direct graph analysis
     /// of <c>WorldMap/MapNodes.json</c>, not guessed: a chasing guard moves at EXACTLY the player's
-    /// own speed. <c>InGameNPC.UpdateTick</c> — the only thing that advances a duty's current
-    /// action — fires once per DTP tick, and DTP ticks are a side effect of SOME action (almost
+    /// own speed. <c>InGameNPC.UpdateTick</c> - the only thing that advances a duty's current
+    /// action - fires once per DTP tick, and DTP ticks are a side effect of SOME action (almost
     /// always the player's own) spending daytime points (.decomp/GameManager.cs:4283/5482/5823).
     /// A guard's <c>MoveDutyAction</c> step (<c>MoveDestination: MoveToPlayer</c>) advances exactly
     /// one environment node per such tick (<c>MoveDutyAction.PickDestinationAndMoveThere</c>,
-    /// .decomp/MoveDutyAction.cs:151-169) — the same rate the player themselves moves at.
+    /// .decomp/MoveDutyAction.cs:151-169) - the same rate the player themselves moves at.
     ///
     /// The <c>cmcTagVillageTerritory</c> the guards patrol/chase within (<c>GuardDutyPatch.
     /// VillageTerritoryCardUids</c>) is a fully CLOSED graph with exactly one exit, already locked
-    /// while Banished (confirmed this session by enumerating every <c>Connections[]</c> entry —
+    /// while Banished (confirmed this session by enumerating every <c>Connections[]</c> entry -
     /// an earlier research pass's "11 open exits" theory was checked and found false). But a closed
     /// graph does not by itself guarantee a catch: it contains THREE overlapping induced 4-node
     /// cycles (cmcEnvVillagePath-cmcEnvHighGrove-cmcEnvPineTrail-cmcEnvHuntersCrossing;
     /// cmcEnvVillagePath-cmcEnvHighGrove-cmcEnvMossyClearing-cmcEnvClayFlats;
-    /// cmcEnvClayFlats-cmcEnvMossyClearing-cmcEnvForagingForest-cmcEnvMarshHollow — verified via a
+    /// cmcEnvClayFlats-cmcEnvMossyClearing-cmcEnvForagingForest-cmcEnvMarshHollow - verified via a
     /// Python adjacency dump of the same JSON, no chord/shortcut in any of the three), and classical
     /// pursuit-evasion graph theory is unambiguous that a SINGLE pursuer moving at exactly the
-    /// evader's own speed can never force a catch on any chordless cycle of length >= 4 — the
+    /// evader's own speed can never force a catch on any chordless cycle of length >= 4 - the
     /// evader just keeps circling. Guard Iris Vane, the sole night-shift chaser, is exactly this
     /// single-pursuer case. Thorne and Corrin (day shift, two simultaneous chasers) are not
     /// mathematically doomed the same way, but their independently-selected, uncoordinated "beeline
@@ -39,33 +39,33 @@ namespace CommunityModChest.Patcher
     ///
     /// Fix: give any guard whose currently-PERFORMING duty is one of the three chase duties one
     /// extra <c>InGameNPC.StartOrUpdateCurrentDuty()</c> pass per real-time poll interval, on top of
-    /// whatever the engine's own DTP-tick cadence already grants — a genuine speed edge over the
+    /// whatever the engine's own DTP-tick cadence already grants - a genuine speed edge over the
     /// player, which trivially breaks the equal-speed cycle-evasion problem regardless of topology
     /// or coordination. Confirmed via decompile that this is NOT a no-op: <c>MoveDutyAction.
     /// UpdateDutyAction</c> (.decomp/MoveDutyAction.cs:172-180) unconditionally re-invokes
     /// <c>PickDestinationAndMoveThere</c> every single call, which for <c>MoveToPlayer</c> wipes the
     /// cached target and re-paths fresh against the player's live position every time
-    /// (.decomp/MoveDutyAction.cs:89-92) — so each extra call is a real, fresh-targeted node-hop,
+    /// (.decomp/MoveDutyAction.cs:89-92) - so each extra call is a real, fresh-targeted node-hop,
     /// not a repeat of stale progress.
     ///
     /// Same reflection + <c>StartCoroutine</c> idiom already proven in <see cref="GuardDutyPatch"/>.
-    /// <see cref="GuardDutyPatch.OnAttackWitnessed"/> — private-method invocation via reflection,
+    /// <see cref="GuardDutyPatch.OnAttackWitnessed"/> - private-method invocation via reflection,
     /// started and never synchronously drained (reference_synchronous_coroutine_drain_freeze).
     /// Guarded on <c>SelectedNPCDuty.IsBeingUpdated</c> (set true for the whole duration of a
     /// <c>StartOrUpdateCurrentDuty</c> pass, .decomp/InGameNPC.cs:1550) so this never races the
-    /// engine's own per-tick call to the identical coroutine, and on <c>!IsInCombat</c> — the engine
+    /// engine's own per-tick call to the identical coroutine, and on <c>!IsInCombat</c> - the engine
     /// itself skips duty progression entirely once a fight has started
     /// (.decomp/InGameNPC.cs:1480), and this patch must not interfere with an ongoing Encounter.
     /// </summary>
     internal static class GuardChaseUrgencyPatch
     {
-        /// <summary>Real-time seconds between bonus pursuit passes — matches the cadence of the
+        /// <summary>Real-time seconds between bonus pursuit passes - matches the cadence of the
         /// other periodic guard polls in this mod (GuardDutyDiagnostics 10s, ConnectionGateService
         /// 5s, GuardDutyBuild 2s); fast enough to matter, not so fast it floods the coroutine
         /// scheduler with redundant re-path calls.</summary>
         private const float PollIntervalSeconds = 3f;
 
-        /// <summary>The three chase duties built by <see cref="GuardDutyPatch"/>'s BuildChaseDuty —
+        /// <summary>The three chase duties built by <see cref="GuardDutyPatch"/>'s BuildChaseDuty -
         /// deliberately NOT Sterling's summon-response duties (<c>Duty_SterlingRespondToSummon</c>/
         /// <c>Duty_SterlingFinishArrest</c>/<c>Duty_SterlingForceArrest</c>): those already close
         /// distance the instant they're armed and aren't part of the cycle-evasion problem this
@@ -128,7 +128,7 @@ namespace CommunityModChest.Patcher
         private static void Run()
         {
             // Guards have no duties to be mid-chase on before GuardDutyPatch finishes building
-            // them — same readiness gate GuardSpawnPatch itself waits on.
+            // them - same readiness gate GuardSpawnPatch itself waits on.
             if (!GuardDutyPatch.DutiesReady) return;
 
             try
@@ -150,7 +150,7 @@ namespace CommunityModChest.Patcher
                     if (dutyName == null || Array.IndexOf(ChaseDutyUids, dutyName) < 0) continue;
 
                     // The engine's own tick (or an earlier poll of ours still in flight) is
-                    // already mid-pass on this exact coroutine — skip rather than race it.
+                    // already mid-pass on this exact coroutine - skip rather than race it.
                     if (Reflect.GetBool(currentDuty, "IsBeingUpdated")) continue;
 
                     // SelectedNPCDuty.CurrentAction is null while the step index sits outside the duty's
@@ -171,7 +171,7 @@ namespace CommunityModChest.Patcher
                         .GetMethod("StartOrUpdateCurrentDuty", BindingFlags.Instance | BindingFlags.NonPublic);
                     if (_startOrUpdateMethod == null)
                     {
-                        Plugin.Logger.LogWarning("[GuardChaseUrgencyPatch] InGameNPC.StartOrUpdateCurrentDuty not found — chase urgency inactive.");
+                        Plugin.Logger.LogWarning("[GuardChaseUrgencyPatch] InGameNPC.StartOrUpdateCurrentDuty not found - chase urgency inactive.");
                         return;
                     }
 

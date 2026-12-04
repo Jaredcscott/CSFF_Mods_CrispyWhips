@@ -9,12 +9,12 @@ using CSFFModFramework.Util;
 namespace CommunityModChest.Patcher
 {
     /// <summary>
-    /// Town Hall Boards — date stamping (Documentation/Plans/Community_Mod_Chest/Village_Master_Plan.md §3.5/§10.6
+    /// Town Hall Boards - date stamping (Documentation/Plans/Community_Mod_Chest/Village_Master_Plan.md §3.5/§10.6
     /// §4). Stamps cmcStatChronicle&lt;Structure&gt;Day = CurrentDay + 1 the first tick each of the
     /// 7 tracked village structures is found to exist (same +1-unset-sentinel idiom as
-    /// VillageClock.EpochDayStatUid — 0 always means "not built yet"). Read by the Town Board's
+    /// VillageClock.EpochDayStatUid - 0 always means "not built yet"). Read by the Town Board's
     /// Reputation/Contribution entries and the Construction Board's per-structure status entries
-    /// (both gated declaratively via RequiredStatValues on the stat itself — no runtime
+    /// (both gated declaratively via RequiredStatValues on the stat itself - no runtime
     /// LocalizedString mutation, no C# string assembly).
     ///
     /// Piggybacks a single new TickEvents.Interval, same justification as QuestChainSchedulePatch's
@@ -23,7 +23,7 @@ namespace CommunityModChest.Patcher
     /// it into one of those would be a layering violation rather than a real poll-count saving.
     ///
     /// Structure-existence check reuses CardFinder.Find (same idiom as VillageReputationPatch,
-    /// which already tracks 6 of these same 7 UIDs for the civic-total contribution formula) — deliberately
+    /// which already tracks 6 of these same 7 UIDs for the civic-total contribution formula) - deliberately
     /// consistent with that patch's established (scene-scoped) card-existence semantics rather than
     /// introducing a second, differently-scoped check for the same structures.
     /// </summary>
@@ -94,7 +94,7 @@ namespace CommunityModChest.Patcher
         private static void CheckAndStamp(object gm, Structure structure)
         {
             var stat = ResolveStatInstance(gm, structure.ChronicleStatUid);
-            if (stat == null) return; // stat not materialized yet (boot) — try again next poll
+            if (stat == null) return; // stat not materialized yet (boot) - try again next poll
 
             float day = StatAccess.GetCurrentValue(stat);
             if (float.IsNaN(day) || day >= 0.5f) return; // already stamped
@@ -107,7 +107,7 @@ namespace CommunityModChest.Patcher
                 WarnOnce("write-failed-" + structure.ChronicleStatUid, $"[VillageChroniclePatch] {structure.ChronicleStatUid} did not take the write - the {structure.Name} is not chronicled yet; retried every poll.");
                 return;
             }
-            Plugin.Logger.LogInfo($"[VillageChroniclePatch] {structure.Name} complete — chronicled on day {GameQuery.CurrentDay} (stat {stamp}).");
+            Plugin.Logger.LogInfo($"[VillageChroniclePatch] {structure.Name} complete - chronicled on day {GameQuery.CurrentDay} (stat {stamp}).");
         }
 
         private static bool ResolveGetFromId()

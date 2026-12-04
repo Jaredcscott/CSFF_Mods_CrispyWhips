@@ -9,7 +9,7 @@
     "CardDescription": {
         "ParentObjectID": "apparelchaperondyed",
         "LocalizationKey": "apparel_chaperon_dyed_CardDescription",
-        "DefaultText": "A cloth hood with a short cape, rubbed through with charcoal pigment until it darkens to a deep soot-black. More coverage than a simple coif. The dye is purely cosmetic — it hides ash and grime well, but offers nothing the plain cloth doesn't.\n\n<b>MUST BE EQUIPPED TO WORK</b>"
+        "DefaultText": "A cloth hood with a short cape, rubbed through with charcoal pigment until it darkens to a deep soot-black. More coverage than a simple coif. The dye is purely cosmetic: it hides ash and grime well, but offers nothing the plain cloth doesn't.\n\n<b>MUST BE EQUIPPED TO WORK</b>"
     },
     "CardType": 0,
     "CardImageWarpData": "CMC_ChaperonDyedCharcoal",

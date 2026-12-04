@@ -8,7 +8,7 @@ using CSFFModFramework.Util;
 namespace CommunityModChest.Patcher
 {
     /// <summary>
-    /// Village Reputation — a hidden GameStat that nets the village's civic score against the
+    /// Village Reputation - a hidden GameStat that nets the village's civic score against the
     /// player's own crime notoriety. Renamed and extended from the former
     /// <c>VillageRenownPatch</c>/<c>cmcStatVillageRenown</c> (2026-08-12 merge): the civic-score
     /// half (<see cref="ComputeCivicTotal"/>) is unchanged from the original Renown formula;
@@ -16,7 +16,7 @@ namespace CommunityModChest.Patcher
     ///
     /// <see cref="VillageCrimePatch"/> itself, its `cmcStatVillageCrime` GameStat, and every
     /// Guards/Jail/Banishment consumer of that stat are UNCHANGED by this merge and keep reading
-    /// `cmcStatVillageCrime` directly — merging Renown and Crime into one player-facing number
+    /// `cmcStatVillageCrime` directly - merging Renown and Crime into one player-facing number
     /// does not require touching the (built-but-never-verified-in-game) Guards system at all.
     /// Crime's own 0-100 unsigned ledger still exists internally; it simply gained a second,
     /// derived consumer.
@@ -25,14 +25,14 @@ namespace CommunityModChest.Patcher
     /// VillageChroniclePatch already maintains (day &gt;= 0.5 == built) instead of a live
     /// CardFinder scene scan. Miller's Cottage / Weaver's Cottage / Well / River Bridge are all
     /// documented as permanent, no-dismantle civic structures (README.md), so a persistent
-    /// day-stamp is a faithful model, not a workaround — and it fixes a real bug the original
+    /// day-stamp is a faithful model, not a workaround - and it fixes a real bug the original
     /// CardFinder-based version had. CardFinder.AllCards() (CSFFModFramework.Api.CardFinder) is a
     /// live scene scan (UnityEngine.Object.FindObjectsOfType(InGameCardBase)), and decompiled
     /// GameManager.ChangeEnvironment() physically removes every regular board card from the
     /// scene the instant the player leaves that environment (AllCards.Clear() +
     /// RemoveCard(..., RemoveOption.RemoveAll)). Because RunTick fires every 5 real-time
     /// seconds regardless of player location, the old scene-scoped checks read every Village
-    /// structure as "doesn't exist" the moment the player travelled away from the Village —
+    /// structure as "doesn't exist" the moment the player travelled away from the Village -
     /// silently resetting the stall's revenue bonus to 1x well before the Market
     /// Stall's own (location-independent) daily sale on TickEvents.DayRollover ever got to use
     /// it. The Village Hall's own Notice Board display looked correct whenever actually viewed
@@ -43,7 +43,7 @@ namespace CommunityModChest.Patcher
     /// accrued Sales Revenue) is a live per-card value only readable while the stall happens to
     /// be in-scene, and isn't independently persisted by this mod. Once the threshold is
     /// observed (necessarily while the player is standing at the Village), this patch latches a
-    /// permanent cmcStatQuestRenownMarketStallSales flag — the same one-shot idiom the
+    /// permanent cmcStatQuestRenownMarketStallSales flag - the same one-shot idiom the
     /// errand/commission quest flags below already use, and consistent with
     /// VillageChroniclePatch's own one-way "built" stamp for this same card (Chronicle doesn't
     /// unstamp Market Stall if packed up either). This trades "the bonus could theoretically
@@ -52,7 +52,7 @@ namespace CommunityModChest.Patcher
     /// Village" (the actual, constantly-hit bug it replaces).
     ///
     /// Mirrored onto Village Hall's own SpecialDurability1 bar (its Notice Board) once
-    /// the Hall exists (CardFinder.Find is correct there — no reason to write a Unity
+    /// the Hall exists (CardFinder.Find is correct there - no reason to write a Unity
     /// durability field on a card that isn't currently instantiated), and feeds a small real
     /// payoff (the Market Stall's revenue bonus, which grows step by step with Reputation: see
     /// VillagePricing.Multiplier with PriceSide.Earn).
@@ -88,11 +88,11 @@ namespace CommunityModChest.Patcher
         private const string QuestFlagProfAppliedHerbalismUid = "cmcStatQuestRenownProfAppliedHerbalism";
 
         // Two buckets, each worth half of CivicTotalMax, so reaching the 100 civic ceiling
-        // requires BOTH every construction milestone AND every quest flag complete — owner
+        // requires BOTH every construction milestone AND every quest flag complete - owner
         // decision 2026-08-15: reputation must start at a true neutral 0 and only reach its
         // positive ceiling once the village is fully built AND every errand is finished, not
         // either alone. Under the old flat weighting, Miller+Weaver+Well+Bridge+MarketStall
-        // summed to 100 on their own — a fresh save with the Village Founder perk equipped
+        // summed to 100 on their own - a fresh save with the Village Founder perk equipped
         // (which instantly completes 4 of 6 quest flags and, on first visit, spawns Miller's and
         // Weaver's cottages) read as "full reputation" almost immediately. See VillageFounderPerkPatch.
         private const float ConstructionBucketMax = 50f;
@@ -166,7 +166,7 @@ namespace CommunityModChest.Patcher
         /// <summary>
         /// Current net Reputation value, or <see cref="float.NaN"/> when the stat is not yet
         /// readable (SO missing, StatsDict not built). Unlike <see cref="VillageCrimePatch.CurrentCrime"/>'s
-        /// 0-default graceful degradation, 0 is a legitimate middle value for Reputation —
+        /// 0-default graceful degradation, 0 is a legitimate middle value for Reputation -
         /// callers must check <see cref="float.IsNaN(float)"/> rather than treat a read failure
         /// as "neutral." Public so other display code (e.g. VillageHallBoardsPatch) doesn't
         /// duplicate the StatsDict resolve dance.
@@ -235,7 +235,7 @@ namespace CommunityModChest.Patcher
 
                 // Clamp the civic total to its old intended 0-100 cap BEFORE subtracting crime.
                 // The pre-merge Renown sum was never explicitly clamped (structures + all 6
-                // quest flags can total up to 160 raw) — harmless before because every consumer
+                // quest flags can total up to 160 raw) - harmless before because every consumer
                 // read through the engine's own MinMaxValue-clamped SimpleCurrentValue, but
                 // clamping only at the end here would let up to 60 points of crime hide behind
                 // an unclamped civic overage with zero visible effect on the net value.
@@ -272,7 +272,7 @@ namespace CommunityModChest.Patcher
         }
 
         /// <summary>
-        /// The civic half of Reputation — two independent buckets (construction, quests), each
+        /// The civic half of Reputation - two independent buckets (construction, quests), each
         /// capped at half of <see cref="CivicTotalMax"/>. The 100 ceiling is reachable ONLY when
         /// both buckets are simultaneously full: every tracked structure built AND every tracked
         /// errand/commission finished. Neither category alone can carry the total past 50.
@@ -313,13 +313,13 @@ namespace CommunityModChest.Patcher
         /// observed at or above <see cref="MarketStallRevenueThreshold"/>. The stall's
         /// durability value can only be read while it happens to be in-scene (the player
         /// standing at the Village), so the first observation latches a permanent
-        /// cmcStatQuestRenownMarketStallSales flag and every later tick — from anywhere — reads
+        /// cmcStatQuestRenownMarketStallSales flag and every later tick - from anywhere - reads
         /// that flag instead of re-scanning the scene.
         /// </summary>
         private static bool MarketStallMilestoneReached(object gm)
         {
             if (GetStatValue(gm, ref _marketStallMilestoneStat, MarketStallMilestoneUid) >= 1.0f) return true;
-            if (_marketStallMilestoneStat == null) return false; // stat not registered yet — retry next tick
+            if (_marketStallMilestoneStat == null) return false; // stat not registered yet - retry next tick
 
             var stall = CardFinder.Find(MarketStallUid) ?? CardFinder.Find(MarketStallPatch.DressedStallUid);
             if (stall == null || CardUtil.GetDurability(stall, "SpecialDurability1") < MarketStallRevenueThreshold) return false;

@@ -11,55 +11,55 @@ using UnityEngine;
 namespace CommunityModChest.Patcher
 {
     /// <summary>
-    /// Miller/Weaver daily schedule — added on top of the existing CottageResidentSpawnPatch
+    /// Miller/Weaver daily schedule - added on top of the existing CottageResidentSpawnPatch
     /// (which still owns their move-in timer, spawn, reload restore, and weekly trade restock).
     /// This patch owns everything that happens AFTER a resident has moved in: where they stand
     /// through the day/night cycle.
     ///
     /// Mechanism, per resident, entirely a deterministic function of (CurrentDay, GameQuery.HourOfDay)
-    /// — no persisted state at all, so it re-derives correctly after any reload (same idiom as
+    /// - no persisted state at all, so it re-derives correctly after any reload (same idiom as
     /// ApothecarySchedulePatch's clock-driven commute):
     ///
     ///   - Night [22:00, 6:00): home, inside their own cottage (cmcMillerCottageInterior /
-    ///     cmcWeaverCottageInterior — lightweight CT4 interiors, structurally identical to the
+    ///     cmcWeaverCottageInterior - lightweight CT4 interiors, structurally identical to the
     ///     Apothecary's cabin interior: CT2 "Enter the Cottage" DA -> CT4 env -> CT8 backdrop +
     ///     CT2 exit door). Despite the "instanced interior" naming/chassis convention used
-    ///     throughout this village content, these interiors — like the Academy/Inn interiors
-    ///     below — are NOT flagged "InstancedEnvironment": true in their own JSON
+    ///     throughout this village content, these interiors - like the Academy/Inn interiors
+    ///     below - are NOT flagged "InstancedEnvironment": true in their own JSON
     ///     (CardData/Environment/CMC_{Miller,Weaver}CottageInterior.json). That flag is exactly
     ///     what the game's own EnvID(CardData,EnvID,int) constructor checks before it needs
-    ///     travel-path context (.decomp/EnvID.cs:214) — false here means the plain
+    ///     travel-path context (.decomp/EnvID.cs:214) - false here means the plain
     ///     EnvID(CardData,bool) constructor (BuildOutdoorEnvId, already used for every outdoor
     ///     tile below) produces a byte-for-byte equivalent destination with NO player visit
     ///     required (confirmed via .decomp/EnvDictKey.cs:24-46: with ParentEnvs always null for
     ///     a non-instanced card, the resulting key depends only on the card's own UniqueIDIndex).
     ///     A prior version of this file waited for the player to physically walk through each
-    ///     door first ("EnvID capture") before it would ever route a resident home — since most
+    ///     door first ("EnvID capture") before it would ever route a resident home - since most
     ///     players have no reason to ever open a Miller/Weaver cottage door, that made the
     ///     nightly homecoming silently never fire for most playthroughs (the reported "I never
     ///     see them enter" bug). Fixed: the interior EnvID is now built directly, the same way
     ///     the Village/wander tiles always were.
-    ///   - Every evening [18:00, 21:00): the Inn — guaranteed daily, not a roll (village-life ask:
+    ///   - Every evening [18:00, 21:00): the Inn - guaranteed daily, not a roll (village-life ask:
     ///     "all NPCs spend time in the Inn in the evenings").
     ///   - Exactly one day per week (a fixed, per-resident day-of-week so Miller and Weaver don't
     ///     both show up the same day): an afternoon window [13:00, 17:00) at the Academy.
-    ///   - Remaining daytime hours, [6:00, 18:00), on non-Academy days: "at work" — owned by
+    ///   - Remaining daytime hours, [6:00, 18:00), on non-Academy days: "at work" - owned by
     ///     <see cref="CottageResidentWorkDutyPatch"/>'s real engine NPCDuty chassis (same pattern
     ///     as the Village Guards' patrol), NOT this file. Dest.Work's RunCommute case is
     ///     a no-op while the resident is out in the world (the one hop it makes is out of an interior, see the case): during that window, the engine duty is the only caller of
     ///     MoveNPC for these two residents, so the two independent pollers can never race over
     ///     the same move. This file's only remaining job for that window is (a) keeping
-    ///     <c>AcademyTodayStat</c> current — the one gate the engine duty needs but ValidTimesOfDay
-    ///     cannot express on its own (no day-of-week support) — and (b) firing each resident's
+    ///     <c>AcademyTodayStat</c> current - the one gate the engine duty needs but ValidTimesOfDay
+    ///     cannot express on its own (no day-of-week support) - and (b) firing each resident's
     ///     once-a-day produce-stock action while they're actually standing at the Village. This
     ///     replaced a cosmetic per-day Wander roll to generic outdoor nodes that fired no
-    ///     profession-specific action at all (owner request 2026-08-21 — "they don't enter the
+    ///     profession-specific action at all (owner request 2026-08-21 - "they don't enter the
     ///     mill/workshop").
-    ///   The Inn/Academy legs use the same direct construction — no capture prerequisite either.
+    ///   The Inn/Academy legs use the same direct construction - no capture prerequisite either.
     ///
     /// Portrait sync (added alongside the guaranteed Inn/Academy schedule): each resident's card
     /// art follows Village (default) / Inn / Academy / their own Cottage interior the same way
-    /// ProfessorSchedulePatch's and ApothecarySchedulePatch's SyncPortrait do — derived from the
+    /// ProfessorSchedulePatch's and ApothecarySchedulePatch's SyncPortrait do - derived from the
     /// NPC's ACTUAL CurrentEnvironment, not the scheduled destination, so it never contradicts
     /// where they're really standing. The Cottage ("at home") leg was added 2026-08-26,
     /// and its two PNGs (CMC_Miller_Cottage / CMC_Weaver_Cottage) landed the same day in
@@ -72,7 +72,7 @@ namespace CommunityModChest.Patcher
     /// as the CSV key of one sentence, for that resident's Notice Board. Read-only: it never moves anyone.
     ///
     /// Never moves a resident out from under a player standing with them (SharesPlayerEnv guard,
-    /// same as every other village NPC scheduler). Never creates cards — weekly Copper Chest
+    /// same as every other village NPC scheduler). Never creates cards - weekly Copper Chest
     /// restock stays owned by CottageResidentSpawnPatch; this file's own produce-stock action
     /// targets the resident's satchel on a daily cadence, a distinct mechanism by construction
     /// (different ActionID, different receiving card, different trigger), so the two patches
@@ -101,7 +101,7 @@ namespace CommunityModChest.Patcher
             public string Name;
             public string AgentUid;
             public string CottageInteriorUid;
-            public int AcademyDayOfWeek; // 0-6 — CurrentDay % 7 == this is their one Academy day
+            public int AcademyDayOfWeek; // 0-6 - CurrentDay % 7 == this is their one Academy day
             public string VillageSpriteName;
             public string InnSpriteName;
             public string AcademySpriteName;
@@ -115,7 +115,7 @@ namespace CommunityModChest.Patcher
             public string LegWorkKey;
             public string LegVillageKey;
 
-            // "At work" leg — owned by CottageResidentWorkDutyPatch's engine duty, not this file
+            // "At work" leg - owned by CottageResidentWorkDutyPatch's engine duty, not this file
             // (see class doc). AcademyTodayStatUid is the gate that duty reads; ProduceActionId is
             // the AgentAction this file fires once/day while the resident is actually at work.
             public string AcademyTodayStatUid;
@@ -183,16 +183,16 @@ namespace CommunityModChest.Patcher
         private static Type _cardDataType;
         private static MethodInfo _getFromIdMethod; // UniqueIDScriptable.GetFromID(string)
 
-        // Portrait application (optional — degrades gracefully if the game's SetCardImage/refresh
+        // Portrait application (optional - degrades gracefully if the game's SetCardImage/refresh
         // signatures shift; art just stays static rather than following a resident around).
         private static MethodInfo _setCardImageMethod;   // CardData.SetCardImage(Sprite)
-        private static MethodInfo _refreshVisualsMethod; // CardGraphics.RefreshCookingStatus() — resolved lazily (per-instance type)
+        private static MethodInfo _refreshVisualsMethod; // CardGraphics.RefreshCookingStatus() - resolved lazily (per-instance type)
         private static bool _refreshVisualsFailureLogged;
 
         // Produce-stock firing (mirrors ProfessorSchedulePatch.FireAgentAction / this mod's own
-        // CottageResidentSpawnPatch.FireAgentAction — each file that fires a named AgentAction
+        // CottageResidentSpawnPatch.FireAgentAction - each file that fires a named AgentAction
         // carries its own small copy of this reflection idiom rather than a shared helper, matching
-        // the established convention). Optional — degrades gracefully if unresolvable: residents
+        // the established convention). Optional - degrades gracefully if unresolvable: residents
         // still commute normally, they just never top up their own satchel while at work.
         private static Type _npcActionType;         // NPCAction (declares ToAction)
         private static Type _inGameCardBaseType;    // InGameCardBase
@@ -209,13 +209,13 @@ namespace CommunityModChest.Patcher
 
             if (!ResolveTypes())
             {
-                Plugin.Logger.LogWarning("[CottageResidentSchedulePatch] Required game types not found — Miller/Weaver daily schedule inactive.");
+                Plugin.Logger.LogWarning("[CottageResidentSchedulePatch] Required game types not found - Miller/Weaver daily schedule inactive.");
                 return;
             }
 
             var initStatsMethod = AccessTools.Method(_gmType, "InitializeStatsAndActions");
             if (initStatsMethod != null)
-                harmony.Patch(initStatsMethod, postfix: new HarmonyMethod(typeof(CottageResidentSchedulePatch), nameof(ResetSessionState_Postfix)));
+                InitStatsHook.Register(harmony, initStatsMethod, "CottageResidentSchedulePatch", gm => ResetSessionState_Postfix());
 
             TickEvents.Interval(1f, RunScheduler, "CottageResidentSchedule");
             Plugin.Logger.LogDebug("[CottageResidentSchedulePatch] initialized.");
@@ -250,10 +250,10 @@ namespace CommunityModChest.Patcher
                 .FirstOrDefault(m => m.Name == "GetFromID" && !m.IsGenericMethodDefinition
                     && m.GetParameters().Length == 1 && m.GetParameters()[0].ParameterType == typeof(string));
 
-            // Optional — portrait tracking degrades gracefully if absent.
+            // Optional - portrait tracking degrades gracefully if absent.
             _setCardImageMethod = AccessTools.Method(_cardDataType, "SetCardImage", new[] { typeof(Sprite) });
 
-            // Optional — produce-stock firing degrades gracefully if absent (see field doc above).
+            // Optional - produce-stock firing degrades gracefully if absent (see field doc above).
             _npcActionType = CardUtil.FindGameType("NPCAction");
             _inGameCardBaseType = CardUtil.FindGameType("InGameCardBase");
             _inGameNpcOrPlayerType = CardUtil.FindGameType("InGameNPCOrPlayer");
@@ -302,9 +302,9 @@ namespace CommunityModChest.Patcher
                 foreach (var resident in Residents)
                 {
                     var npc = FindLiveNpc(gm, resident);
-                    if (npc == null) continue; // hasn't moved in yet — CottageResidentSpawnPatch owns that
+                    if (npc == null) continue; // hasn't moved in yet - CottageResidentSpawnPatch owns that
 
-                    // "Quiet Village" perk — skip the whole hour-clock/wander computation and just
+                    // "Quiet Village" perk - skip the whole hour-clock/wander computation and just
                     // head home. CottageResidentWorkDutyPatch's own engine duty is suppressed
                     // separately (QuietVillagePerkPatch.SyncResidentWorkDuties) so it can't fight
                     // this over the same NPC during work hours.
@@ -319,18 +319,18 @@ namespace CommunityModChest.Patcher
                     bool isAcademyDay = IsAcademyDay(today, resident);
                     var dest = ComputeDestination(hour, isAcademyDay);
 
-                    // Written every tick for the WHOLE Academy day (not just the visit window) —
+                    // Written every tick for the WHOLE Academy day (not just the visit window) -
                     // this is the one gate CottageResidentWorkDutyPatch's engine duty needs but
                     // ValidTimesOfDay cannot express on its own (no day-of-week support). See
                     // class doc for why whole-day is the safe choice over a narrower window.
                     SetAcademyTodayStat(gm, resident, isAcademyDay);
 
-                    // Never move him out from under a mid-visit player — but still let the
+                    // Never move him out from under a mid-visit player - but still let the
                     // portrait reflect wherever he's actually standing.
                     if (!SharesPlayerEnv(npc))
                         RunCommute(gm, npc, resident, dest);
 
-                    // Only while actually AT work (not mid-commute) — CottageResidentWorkDutyPatch
+                    // Only while actually AT work (not mid-commute) - CottageResidentWorkDutyPatch
                     // owns getting them there; this just fires the payoff once they've arrived.
                     if (dest == Dest.Work) FireProduceStockIfDue(npc, resident);
 
@@ -345,7 +345,7 @@ namespace CommunityModChest.Patcher
 
         // ── Daily schedule (pure function of the clock + day-of-week) ───────────────────────
 
-        // Exactly one day per week, per resident — not a roll. Deliberately staggered
+        // Exactly one day per week, per resident - not a roll. Deliberately staggered
         // (Miller/Weaver AcademyDayOfWeek differ) so they don't both show up the same day.
         private static bool IsAcademyDay(int day, Resident resident) => Mod(day, 7) == resident.AcademyDayOfWeek;
 
@@ -355,16 +355,16 @@ namespace CommunityModChest.Patcher
             if (isNight) return Dest.Cottage;
 
             // Guaranteed every evening, every resident, every day (village-life ask: "all NPCs
-            // spend time in the Inn in the evenings") — checked before Academy/Work so it can
+            // spend time in the Inn in the evenings") - checked before Academy/Work so it can
             // never be skipped by either.
             if (hour >= InnVisitStartHour && hour < InnVisitEndHour) return Dest.Inn;
 
             if (isAcademyDay && hour >= AcademyVisitStartHour && hour < AcademyVisitEndHour) return Dest.Academy;
 
-            // Remaining daytime hours — "at work" (see class doc). Falls through here even on an
+            // Remaining daytime hours - "at work" (see class doc). Falls through here even on an
             // Academy day outside the 13:00-17:00 visit window; CottageResidentWorkDutyPatch's own
             // engine duty is unselectable all day on an Academy day regardless (AcademyTodayStat
-            // gate), so this is a no-op then — a few cosmetic idle hours, never a conflict.
+            // gate), so this is a no-op then - a few cosmetic idle hours, never a conflict.
             return Dest.Work;
         }
 
@@ -380,7 +380,7 @@ namespace CommunityModChest.Patcher
             {
                 case Dest.Cottage:
                     // No "already there" shortcut needed (mirrors ApothecarySchedulePatch's own
-                    // cabin-interior homing) — WalkTowards' CurrentOutdoorUidOf/IsAtEnv checks
+                    // cabin-interior homing) - WalkTowards' CurrentOutdoorUidOf/IsAtEnv checks
                     // already short-circuit once the resident has arrived.
                     WalkTowards(gm, npc, resident, VillageEnvUid, resident.CottageInteriorUid);
                     return;
@@ -395,7 +395,7 @@ namespace CommunityModChest.Patcher
 
                 case Dest.Work:
                     // CottageResidentWorkDutyPatch's engine duty is the ONLY caller of MoveNPC for these
-                    // two residents during work hours while they are OUT in the world — see class doc for
+                    // two residents during work hours while they are OUT in the world - see class doc for
                     // why this is what keeps the two independent pollers from ever racing. The one thing
                     // that duty cannot do is start from an INTERIOR: the engine pathfinds only over WorldMap
                     // nodes, so a resident standing in a cottage, the Inn or the Academy never has the duty
@@ -414,9 +414,9 @@ namespace CommunityModChest.Patcher
             }
         }
 
-        // The outdoor tile this resident is standing on right now, for tile-walking purposes —
+        // The outdoor tile this resident is standing on right now, for tile-walking purposes -
         // the Village (the shared front door for the Village itself, the Academy, the Inn, and
-        // every resident's own cottage). No wander nodes to check anymore — daytime commuting
+        // every resident's own cottage). No wander nodes to check anymore - daytime commuting
         // outside the Village is CottageResidentWorkDutyPatch's engine duty now (see class doc),
         // which paths via the engine's own WorldMap graph, not this file's tile walker.
         private static string CurrentOutdoorUidOf(object npc, Resident resident)
@@ -428,7 +428,7 @@ namespace CommunityModChest.Patcher
         }
 
         // Walks one outdoor tile per call toward destOutdoorUid, then takes the (possibly
-        // interior) finalEnvId hop once that tile is reached — same pattern as
+        // interior) finalEnvId hop once that tile is reached - same pattern as
         // ProfessorSchedulePatch.WalkTowards / ApothecarySchedulePatch.WalkTowards.
         private static void WalkTowards(object gm, object npc, Resident resident, string destOutdoorUid, string finalEnvUid)
         {
@@ -440,7 +440,7 @@ namespace CommunityModChest.Patcher
             }
 
             string nextUid = NpcTileWalker.AdvanceStep(npc, currentUid, destOutdoorUid, TicksPerTile, CurrentTotalTick());
-            if (nextUid == null) return; // step not due yet, or (rarely) no path — wait rather than stall on a bad hop
+            if (nextUid == null) return; // step not due yet, or (rarely) no path - wait rather than stall on a bad hop
 
             if (string.Equals(nextUid, destOutdoorUid, StringComparison.OrdinalIgnoreCase))
             {
@@ -514,13 +514,13 @@ namespace CommunityModChest.Patcher
         /// <summary>
         /// True when the named resident's NPC is currently standing inside their OWN cottage
         /// interior. The Copper Chest theft roll (CopperChestPatch, §10.8.3.6) uses this for its
-        /// "instant detection, no roll — the owner is right there" case; exposed here rather than
+        /// "instant detection, no roll - the owner is right there" case; exposed here rather than
         /// duplicated so there is only one definition of "home" for these residents.
         ///
         /// <para>Reads the NPC's ACTUAL CurrentEnvironment, not the scheduled destination, for the
         /// same reason SyncPortrait does: a resident mid-commute has not arrived yet, and treating
         /// the schedule as ground truth would catch a burglar for a Miller who is still two tiles
-        /// away. Returns false whenever anything is unresolvable — a broken query must not
+        /// away. Returns false whenever anything is unresolvable - a broken query must not
         /// manufacture a crime (feedback_subsystem_graceful_degradation).</para>
         /// </summary>
         public static bool IsResidentHome(string agentUid)
@@ -537,7 +537,7 @@ namespace CommunityModChest.Patcher
                 {
                     if (!string.Equals(resident.AgentUid, agentUid, StringComparison.OrdinalIgnoreCase)) continue;
                     var npc = FindLiveNpc(gm, resident);
-                    if (npc == null) return false; // hasn't moved in — nobody home by definition
+                    if (npc == null) return false; // hasn't moved in - nobody home by definition
                     return IsAtEnv(npc, resident.CottageInteriorCard);
                 }
                 return false;
@@ -559,17 +559,17 @@ namespace CommunityModChest.Patcher
         }
 
         // Fires the resident's produce-stock AgentAction once per in-game day, only once they are
-        // ACTUALLY standing at the Village (not merely scheduled to be — CottageResidentWorkDutyPatch's
+        // ACTUALLY standing at the Village (not merely scheduled to be - CottageResidentWorkDutyPatch's
         // engine duty may still be mid-pathfind). Distinct from the weekly Copper Chest accrual
         // CottageResidentSpawnPatch owns by construction: different ActionID, targets the
-        // resident's own satchel (AssociatedCard) rather than the chest, different trigger — no
+        // resident's own satchel (AssociatedCard) rather than the chest, different trigger - no
         // risk of the R6 double-drop that rule guards against.
         private static void FireProduceStockIfDue(object npc, Resident resident)
         {
             if (resident.ProduceActionId == null) return;
             int today = GameQuery.CurrentDay;
             if (resident.LastProduceDay == today) return;
-            if (!IsAtEnv(npc, _villageEnvCard)) return; // still mid-commute — try again next tick
+            if (!IsAtEnv(npc, _villageEnvCard)) return; // still mid-commute - try again next tick
 
             var associatedCard = Reflect.GetMember(npc, "AssociatedCard");
             if (associatedCard == null) return;
@@ -585,7 +585,7 @@ namespace CommunityModChest.Patcher
             }
         }
 
-        // Fires a named AgentAction with `associatedCard` as the receiving container — same
+        // Fires a named AgentAction with `associatedCard` as the receiving container - same
         // ToAction+PerformAction idiom ProfessorSchedulePatch.FireAgentAction and
         // CottageResidentSpawnPatch.FireAgentAction each already carry their own copy of.
         private static readonly HashSet<string> _fireWarned = new HashSet<string>(StringComparer.Ordinal);
@@ -602,7 +602,7 @@ namespace CommunityModChest.Patcher
                 if (!_fireActionUnavailableWarned)
                 {
                     _fireActionUnavailableWarned = true;
-                    Plugin.Logger.LogWarning("[CottageResidentSchedulePatch] PerformAction reflection unavailable — produce-stock inactive.");
+                    Plugin.Logger.LogWarning("[CottageResidentSchedulePatch] PerformAction reflection unavailable - produce-stock inactive.");
                 }
                 return false;
             }
@@ -648,7 +648,7 @@ namespace CommunityModChest.Patcher
         // ── NPC / location helpers ────────────────────────────────────────────────
 
         // Checks the cached reference first (O(1)) before falling back to a full AllNPCs
-        // scan — this runs every 1s for both residents (Miller + Weaver), so once a resident
+        // scan - this runs every 1s for both residents (Miller + Weaver), so once a resident
         // is spawned and stable this avoids re-scanning the whole NPC roster every tick.
         private static object FindLiveNpc(object gm, Resident resident)
         {
@@ -685,8 +685,8 @@ namespace CommunityModChest.Patcher
 
         // ── Portrait sync ─────────────────────────────────────────────────────────
 
-        // Reads the resident's ACTUAL CurrentEnvironment.EnvCard — not the scheduled destination
-        // — so the portrait never contradicts where they're really standing (same reasoning as
+        // Reads the resident's ACTUAL CurrentEnvironment.EnvCard - not the scheduled destination
+        // - so the portrait never contradicts where they're really standing (same reasoning as
         // ProfessorSchedulePatch/ApothecarySchedulePatch's own SyncPortrait). Inn, Academy and
         // the resident's OWN cottage interior each get their own art; wander nodes, the Village
         // tile, and anywhere unresolved all fall back to the default Village photo.
@@ -765,7 +765,7 @@ namespace CommunityModChest.Patcher
             if (visuals == null) return;
             _refreshVisualsMethod ??= visuals.GetType().GetMethod("RefreshCookingStatus",
                 BindingFlags.Public | BindingFlags.Instance, null, Type.EmptyTypes, null);
-            // Destroyed-but-not-null Unity objects throw inside — harmless to swallow here;
+            // Destroyed-but-not-null Unity objects throw inside - harmless to swallow here;
             // the next real render reads CurrentArt (and thus the new image) anyway.
             try { _refreshVisualsMethod?.Invoke(visuals, null); }
             catch (Exception ex)

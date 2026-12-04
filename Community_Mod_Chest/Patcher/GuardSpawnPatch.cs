@@ -10,13 +10,13 @@ using HarmonyLib;
 namespace CommunityModChest.Patcher
 {
     /// <summary>
-    /// Village Guards — Wave 1 spawn chassis (Village_Master_Plan.md §10.8.1).
+    /// Village Guards - Wave 1 spawn chassis (Village_Master_Plan.md §10.8.1).
     ///
     /// Places the four Town Watch guards on the CMC village map, each at their own post,
     /// the first time the player stands in that post's environment. Cloned from the
     /// current <c>CottageResidentSpawnPatch</c> / <c>AshPartnerSpawnPatch</c> call sites:
     ///   • EA 0.66 signature <c>GameManager.CreateNPC(NPCAgent, SavedNPCCharacterData, bool)</c>
-    ///     — the 1-arg overload no longer exists, and CMC 1.36.2 fixed every resident spawn
+    ///     - the 1-arg overload no longer exists, and CMC 1.36.2 fixed every resident spawn
     ///     for exactly this (§10.8.0.1 rule 7).
     ///   • <c>CreateNPC → Init → AssignOrCreateNPCCards</c>, because vanilla only calls
     ///     AssignOrCreateNPCCards from its boot/load coroutine, so a mid-session NPC never
@@ -26,7 +26,7 @@ namespace CommunityModChest.Patcher
     ///
     /// Idempotence comes from two independent layers: <see cref="FindLiveNpc"/> short-circuits
     /// before any work, and <c>CreateNPC</c> itself refuses a second InGameNPC for an
-    /// NPCAgent that already has one (.decomp/GameManager.cs:3725-3733) — which is also why
+    /// NPCAgent that already has one (.decomp/GameManager.cs:3725-3733) - which is also why
     /// the four guards are four sibling NPCAgent assets rather than one shared asset spawned
     /// four times.
     ///
@@ -81,18 +81,18 @@ namespace CommunityModChest.Patcher
 
             if (!ResolveTypes())
             {
-                Plugin.Logger.LogWarning("[GuardSpawnPatch] Required game types not found — village guards inactive.");
+                Plugin.Logger.LogWarning("[GuardSpawnPatch] Required game types not found - village guards inactive.");
                 return;
             }
 
             var initStatsMethod = AccessTools.Method(_gmType, "InitializeStatsAndActions");
             if (initStatsMethod == null)
             {
-                Plugin.Logger.LogWarning("[GuardSpawnPatch] GameManager.InitializeStatsAndActions not found — guard reload restore inactive.");
+                Plugin.Logger.LogWarning("[GuardSpawnPatch] GameManager.InitializeStatsAndActions not found - guard reload restore inactive.");
             }
             else
             {
-                harmony.Patch(initStatsMethod, postfix: new HarmonyMethod(typeof(GuardSpawnPatch), nameof(RestoreOnLoad_Postfix)));
+                InitStatsHook.Register(harmony, initStatsMethod, "GuardSpawnPatch", gm => RestoreOnLoad_Postfix(gm));
             }
 
             TickEvents.Interval(1f, CheckAndSpawnOnArrival, "VillageGuardArrival");
@@ -152,14 +152,14 @@ namespace CommunityModChest.Patcher
             if (guard.Agent == null)
             {
                 if (_agentUnresolvedWarned.Add(guard.AgentUid))
-                    Plugin.Logger.LogWarning($"[GuardSpawnPatch] Agent UID '{guard.AgentUid}' ({guard.Label}) did not resolve via GetFromID — this guard can never spawn until this is fixed.");
+                    Plugin.Logger.LogWarning($"[GuardSpawnPatch] Agent UID '{guard.AgentUid}' ({guard.Label}) did not resolve via GetFromID - this guard can never spawn until this is fixed.");
                 return false;
             }
             return true;
         }
 
         // Checks the cached reference first (O(1): a liveness check + one reflected member
-        // read) before falling back to a full AllNPCs scan — this runs every 1s for all 4
+        // read) before falling back to a full AllNPCs scan - this runs every 1s for all 4
         // guards forever via CheckAndSpawnOnArrival, so once a guard is spawned and stable
         // this avoids re-scanning the whole NPC roster every tick just to confirm what was
         // already found last tick. Cache is invalidated (re-scans) if the guard's InGameNPC
@@ -184,7 +184,7 @@ namespace CommunityModChest.Patcher
         }
 
         // The 2nd/3rd CreateNPC params are unused inside CreateNPC's own body beyond
-        // SetCharacterData(null) — null/false match the vanilla LoadNPC/boot-coroutine
+        // SetCharacterData(null) - null/false match the vanilla LoadNPC/boot-coroutine
         // precedent for a first-time spawn with no saved character data. Passing null here
         // is what makes InGameNPC.Init build the character data itself from NPCAgent.Perks
         // (CreateCharacterData → new SavedNPCCharacterData(NPCModel, null, ...)), which is
@@ -194,7 +194,7 @@ namespace CommunityModChest.Patcher
             _createNpcMethod.Invoke(gm, new object[] { guard.Agent, null, false });
             var npc = FindLiveNpc(gm, guard);
             if (npc == null)
-                Plugin.Logger.LogWarning($"[GuardSpawnPatch] SpawnAndReturn: CreateNPC succeeded but the post-spawn AllNPCs identity lookup found no matching NPCModel for {guard.Label} — spawn effectively failed silently.");
+                Plugin.Logger.LogWarning($"[GuardSpawnPatch] SpawnAndReturn: CreateNPC succeeded but the post-spawn AllNPCs identity lookup found no matching NPCModel for {guard.Label} - spawn effectively failed silently.");
             return npc;
         }
 
@@ -204,7 +204,7 @@ namespace CommunityModChest.Patcher
             {
                 if (!ResolveTypes()) return;
 
-                // "Quiet Village" perk — the Watch has stood down for the whole run. No saved
+                // "Quiet Village" perk - the Watch has stood down for the whole run. No saved
                 // guard is restored, so a character who equipped this trait never pays any guard
                 // NPCDuty/patrol overhead even on a save that predates this check.
                 if (QuietVillagePerkPatch.IsActive()) return;
@@ -212,13 +212,13 @@ namespace CommunityModChest.Patcher
                 var saveData = Reflect.GetMember(__instance, "CurrentSaveData");
                 if (saveData == null) return;
 
-                // Build duties synchronously before ANY restore — the 2s build poll has
+                // Build duties synchronously before ANY restore - the 2s build poll has
                 // not necessarily run yet at this point in the load, and a guard restored
                 // with an empty AgentDuties never patrols again for the session.
                 GuardDutyPatch.EnsureBuiltNow();
                 if (!GuardDutyPatch.DutiesReady)
                 {
-                    Plugin.Logger.LogWarning("[GuardSpawnPatch] Guard duties not built at load time — deferring guard restore to the arrival poll.");
+                    Plugin.Logger.LogWarning("[GuardSpawnPatch] Guard duties not built at load time - deferring guard restore to the arrival poll.");
                     return;
                 }
 
@@ -231,17 +231,17 @@ namespace CommunityModChest.Patcher
                     if (!PresenceRequired(guard)) continue;
 
                     // A killed guard's entry in CurrentSaveData is a stale load/new-game snapshot
-                    // (never refreshed mid-session — see GuardOutcomePatch's class doc) that still
+                    // (never refreshed mid-session - see GuardOutcomePatch's class doc) that still
                     // describes where she stood before she died; restoring from it here would
                     // resurrect her at her old post, bypassing the whole point of the kill
                     // cooldown/Jail redirect. A routed guard is never flagged, so her (still
-                    // accurate — she never left AllNPCs) save data restores normally; this only
+                    // accurate - she never left AllNPCs) save data restores normally; this only
                     // skips a killed guard (see GuardOutcomePatch.WasLastDownKilled's doc). The
                     // arrival poll re-places her in the Jail once she is actually due back.
                     if (GuardOutcomePatch.WasLastDownKilled(guard.AgentUid)) continue;
 
                     var npcSaveData = _getNpcDataMethod.Invoke(saveData, new object[] { guard.Agent });
-                    if (npcSaveData == null) continue; // never placed yet — the arrival poll handles first placement
+                    if (npcSaveData == null) continue; // never placed yet - the arrival poll handles first placement
 
                     var npc = SpawnAndReturn(__instance, guard);
                     if (npc == null) continue;
@@ -259,7 +259,7 @@ namespace CommunityModChest.Patcher
         // picks up any restore the postfix had to defer because duties were not built yet.
         // A guard with existing NPC save data is RESTORED (Init from save data, which
         // rebuilds their environment and stats from the save) rather than re-created from
-        // scratch — a fresh Init(null, env) would silently reset their position and their
+        // scratch - a fresh Init(null, env) would silently reset their position and their
         // Suspicion value back to the perk default.
         private static void CheckAndSpawnOnArrival()
         {
@@ -268,7 +268,7 @@ namespace CommunityModChest.Patcher
                 if (!ResolveTypes()) return;
                 if (!GuardDutyPatch.DutiesReady) return; // §10.8.0.1 rule 6
 
-                // "Quiet Village" perk — the Watch has stood down for the whole run; none of the
+                // "Quiet Village" perk - the Watch has stood down for the whole run; none of the
                 // four guards ever take up a post, so their patrol/chase duties never get evaluated.
                 if (QuietVillagePerkPatch.IsActive()) return;
 
@@ -300,9 +300,9 @@ namespace CommunityModChest.Patcher
 
                     bool killFlagged = GuardOutcomePatch.WasLastDownKilled(guard.AgentUid);
 
-                    // Restore takes priority and is env-independent — the saved data carries
+                    // Restore takes priority and is env-independent - the saved data carries
                     // the guard's own environment key. Skipped for a killed guard whose save data
-                    // is stale (see RestoreOnLoad_Postfix's comment) — she is handled by the
+                    // is stale (see RestoreOnLoad_Postfix's comment) - she is handled by the
                     // Jail-redirected first-placement branch below instead.
                     if (!killFlagged)
                     {
@@ -324,7 +324,7 @@ namespace CommunityModChest.Patcher
                     // only take up their post while the player is standing at it
                     // (reference_spawn_targets_current_board). A guard flagged from a kill
                     // reappears in the Village Jail instead of her normal post (owner request,
-                    // 2026-08-15) — reachable any time via the Jail's own "Step into the Jail" DA,
+                    // 2026-08-15) - reachable any time via the Jail's own "Step into the Jail" DA,
                     // not only while under arrest.
                     string spawnEnvUid = killFlagged ? JailPatch.JailCellEnvUid : guard.SpawnEnvUid;
                     if (currentEnvUid != spawnEnvUid) continue;
@@ -337,7 +337,7 @@ namespace CommunityModChest.Patcher
                     // on its own; GuardOutcomePatch clears it when the season is up.
                     if (GuardOutcomePatch.IsRespawnSuppressed(guard.AgentUid)) continue;
 
-                    // Init(null, ...) — same fresh-build path as a true first-ever spawn (see the
+                    // Init(null, ...) - same fresh-build path as a true first-ever spawn (see the
                     // class doc above), which means a guard coming back from the Jail also gets a
                     // fresh Suspicion/stat set from her NPCCharacterPerk rather than whatever she
                     // had accrued before she died. Intentional here, not an oversight: her old

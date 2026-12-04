@@ -40,9 +40,7 @@
                 "DefaultText": "The mattress has worn through and the down has scattered."
             },
             "ReceivingCardChanges": { "ModType": 3 }
-        },
-        "OverrideIconWarpData": "Durability",
-        "OverrideIconWarpType": 3
+        }
     },
     "FuelCapacity": { "Active": false },
     "Progress": { "Active": false },

@@ -18,7 +18,7 @@ namespace CommunityModChest.Patcher
     /// obfuscated), so the predicate is <see cref="HerbUids"/> (vanilla herbs and mushrooms plus CMC's two rare
     /// herbs) or a card tagged with one of the mod tags in <see cref="HerbTagNames"/> (Herbs & Fungi's cards).
     ///
-    /// Postfixes GameManager.SelectCardCollection — the private method that returns the
+    /// Postfixes GameManager.SelectCardCollection - the private method that returns the
     /// rolled CardsDropCollection copy consumed by ProduceCards. It sits ONLY on the
     /// action-execution path (ActionRoutine); the dismantle-hover preview calls
     /// GetCollectionDropsReport directly, so previews are untouched and the CLAUDE.md
@@ -80,14 +80,14 @@ namespace CommunityModChest.Patcher
             var gmType = CardUtil.FindGameType("GameManager");
             if (gmType == null)
             {
-                Plugin.Logger.LogWarning("[HerbalismForagePatch] GameManager type not found — forage doubling inactive.");
+                Plugin.Logger.LogWarning("[HerbalismForagePatch] GameManager type not found - forage doubling inactive.");
                 return;
             }
 
             var method = AccessTools.Method(gmType, "SelectCardCollection");
             if (method == null)
             {
-                Plugin.Logger.LogWarning("[HerbalismForagePatch] GameManager.SelectCardCollection not found — forage doubling inactive.");
+                Plugin.Logger.LogWarning("[HerbalismForagePatch] GameManager.SelectCardCollection not found - forage doubling inactive.");
                 return;
             }
 
@@ -163,7 +163,12 @@ namespace CommunityModChest.Patcher
             if (!Reflect.TryGetMember(endResult, "Card", out var card) || card == null) return false;
             string uid = CardUtil.GetCardUniqueId(card) ?? Reflect.GetMember(card, "UniqueID") as string;
             if (uid != null && HerbUids.Contains(uid)) return true;
-            if (Reflect.GetMember(card, "CardTags") is IEnumerable tags)
+            if (!Reflect.TryGetMember(card, "CardTags", out var cardTags))
+            {
+                WarnOnce("CardTags-missing", $"{card.GetType().Name}.CardTags not found - herbs matched by tag are not doubled.");
+                return false;
+            }
+            if (cardTags is IEnumerable tags)
             {
                 foreach (var tag in tags)
                 {
@@ -195,8 +200,15 @@ namespace CommunityModChest.Patcher
         private static bool IsNpcUser(object user)
         {
             if (user == null) return false;
-            if (Reflect.GetMember(user, "Player") is bool isPlayer && isPlayer) return false;
-            return Reflect.GetMember(user, "NPC") is UnityEngine.Object npc && npc != null;
+            // InGameNPCOrPlayer (a struct, boxed here) holds public fields Player and NPC at EA 0.69e. A miss
+            // fails closed: every forager reads as a villager, so nothing is doubled until the mod is updated.
+            if (!Reflect.TryGetMember(user, "Player", out var player) || !Reflect.TryGetMember(user, "NPC", out var npc))
+            {
+                WarnOnce("NpcOrPlayer-missing", $"{user.GetType().Name}.Player/NPC not found - forage doubling inactive.");
+                return true;
+            }
+            if (player is bool isPlayer && isPlayer) return false;
+            return npc is UnityEngine.Object npcObject && npcObject != null;
         }
 
         private static void WarnOnce(string cause, string message)
@@ -206,7 +218,7 @@ namespace CommunityModChest.Patcher
         }
 
         // Shallow clone keeps the entry independent of its sibling in the list while
-        // sharing the immutable CardData/rule references — same data a second vanilla
+        // sharing the immutable CardData/rule references - same data a second vanilla
         // roll of the identical drop would carry.
         private static object CloneEntry(object entry)
         {
@@ -222,7 +234,7 @@ namespace CommunityModChest.Patcher
                     _cloneErrorLogged = true;
                     Plugin.Logger.LogDebug($"[HerbalismForagePatch] CloneEntry fell back to shared descriptor: {ex.InnerException?.ToString() ?? ex.ToString()}");
                 }
-                return entry; // fallback: reuse the same descriptor — ProduceCards only reads it
+                return entry; // fallback: reuse the same descriptor - ProduceCards only reads it
             }
         }
     }

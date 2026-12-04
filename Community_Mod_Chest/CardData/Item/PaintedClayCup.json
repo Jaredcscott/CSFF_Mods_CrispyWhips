@@ -51,9 +51,7 @@
                 "ModType": 3
             }
         },
-        "HasActionOnFull": false,
-        "OverrideIconWarpData": "Durability",
-        "OverrideIconWarpType": 3
+        "HasActionOnFull": false
     },
     "FuelCapacity": {
         "Active": false

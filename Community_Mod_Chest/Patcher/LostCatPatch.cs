@@ -11,7 +11,7 @@ namespace CommunityModChest.Patcher
     /// former standalone InnKeeper plan's Chat-dialog arc).
     ///
     /// State machine lives in the hidden GameStat cmcStatLostCat (GameStat/CMC_LostCat.json),
-    /// written ONLY by authored JSON actions — this patch never writes it:
+    /// written ONLY by authored JSON actions - this patch never writes it:
     ///   0 = story not heard; 1 = Inn Keeper's dialog answer armed the search (+1 via
     ///   DialogAction.StatModifications); 2 = cat befriended (+1 via the Stray Cat's feed CI);
     ///   3 = Inn Keeper thanked, reward given (+1 via the thank-you dialog line).
@@ -33,7 +33,7 @@ namespace CommunityModChest.Patcher
         private const string StrayCatUid = "cmcStrayCat";
         private const string InnCatUid = "cmcInnCat";
 
-        // Where and when the cat prowls — must stay consistent with the Inn Keeper's dialog text
+        // Where and when the cat prowls - must stay consistent with the Inn Keeper's dialog text
         // (CMC_InnKeeperTalk: "seen prowling the Foraging Forest around dusk").
         private const string TargetEnvUid = "cmcEnvForagingForest";
         private const float ProwlStartHour = 17f; // dusk
@@ -121,12 +121,12 @@ namespace CommunityModChest.Patcher
                 if (_catOnSavedBoard) return;
 
                 // SpawnService.Spawn returns null on success (GiveCard is void this game
-                // version) — verify by re-querying the board, not the return value.
+                // version) - verify by re-querying the board, not the return value.
                 SpawnService.Spawn(StrayCatUid);
                 if (CatExistsAnywhere(gm))
                     Plugin.Logger.LogInfo("[LostCatPatch] The stray cat slinks out of the undergrowth.");
                 else
-                    Plugin.Logger.LogWarning("[LostCatPatch] Stray cat did not appear after spawn — is cmcStrayCat loaded?");
+                    Plugin.Logger.LogWarning("[LostCatPatch] Stray cat did not appear after spawn - is cmcStrayCat loaded?");
             }
             catch (Exception ex)
             {

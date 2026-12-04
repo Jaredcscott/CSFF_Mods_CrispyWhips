@@ -11,25 +11,25 @@ using UnityEngine;
 namespace CommunityModChest.Patcher
 {
     /// <summary>
-    /// Village Guards — Wave 1 patrol chassis (Village_Master_Plan.md §10.8.1).
+    /// Village Guards - Wave 1 patrol chassis (Village_Master_Plan.md §10.8.1).
     ///
     /// Builds one <c>Duty_VillagePatrol</c> NPCDuty per guard and attaches it to that
     /// guard's <c>NPCAgent.AgentDuties</c>. Duties MUST be built in C#:
     /// <c>NPCDuty.ActionSequence</c> holds Unity sub-assets that serialize to obfuscated
     /// names, so it is not JSON-authorable (§10.8.0.1 rule 1). This class is a direct
-    /// copy of <c>AshPartnerDutyPatch</c>'s reflection idiom — CMC's Assembly-CSharp
+    /// copy of <c>AshPartnerDutyPatch</c>'s reflection idiom - CMC's Assembly-CSharp
     /// reference is the nstripped compile-time stub, so every game type is reached by
     /// reflection (root CLAUDE.md "Harmony Patching Pitfalls").
     ///
     /// The five silent duty-authoring footguns from §10.8.0.1, and how this file avoids
     /// each one:
     ///   1. ActionSequence is C#-built (above).
-    ///   2. Weights live on <c>NPCDutyRef.PreferenceWeights</c>, never on the NPCDuty —
+    ///   2. Weights live on <c>NPCDutyRef.PreferenceWeights</c>, never on the NPCDuty -
     ///      <see cref="BuildDutyRef"/> is the only place a weight is set.
     ///   3. <c>BaseWeight</c> is always &gt; 0. <c>NPCDutySelectionInfo.TotalWeight &lt;= 0</c>
     ///      makes a duty permanently unselectable with no error.
     ///   4. Second gate layer: <c>NPCDutyRef.ActivatingMode</c> = ActivateAutomatically with
-    ///      an EMPTY <c>ActivatingConditions</c>. This is load-bearing, not cosmetic — see
+    ///      an EMPTY <c>ActivatingConditions</c>. This is load-bearing, not cosmetic - see
     ///      the reload note below.
     ///   5. <c>RequiredForSelectingDuty</c> stays false on every action step.
     /// Plus rule 6 (AgentDuties is snapshotted at InGameNPC init): <see cref="DutiesReady"/>
@@ -41,7 +41,7 @@ namespace CommunityModChest.Patcher
     /// them after a load. What saves us is footgun-4's setting: the duty-selection tick
     /// re-evaluates <c>ActivatingConditions</c> for every non-AlwaysActive ref every tick
     /// (.decomp/InGameNPC.cs:2026-2031), so an empty condition re-activates the patrol on
-    /// the first tick after any load. Do not switch these refs to AlwaysActive — that
+    /// the first tick after any load. Do not switch these refs to AlwaysActive - that
     /// branch is SKIPPED by that loop and the duty would stay out of ActiveDuties forever
     /// after a reload.
     ///
@@ -49,7 +49,7 @@ namespace CommunityModChest.Patcher
     /// of landmarks (Village Hall, Market Stall, Well) that are CARDS on the Village board,
     /// not WorldMap nodes, and duty movement is env-to-env only (MoveDutyAction ends in
     /// <c>GameManager.MoveNPC(npc, EnvID)</c>). All four guards hold a single patrol node
-    /// (<c>cmcEnvVillage</c>) as of the §10.8.11 role split — Thorne and Corrin were relocated
+    /// (<c>cmcEnvVillage</c>) as of the §10.8.11 role split - Thorne and Corrin were relocated
     /// from their original multi-node river/farm beats to the shared Town Square, where their
     /// day-shift <c>ValidTimesOfDay</c> window now does the work their old beat separation did.
     /// </summary>
@@ -64,8 +64,8 @@ namespace CommunityModChest.Patcher
             public string DutyDisplayText;  // NPCDuty.DutyName, shown in the NPC inspection UI
             public string[] PatrolEnvUids;  // MoveToEnvironments, picked at random each cycle
             public int BaseWeight;
-            public bool NightOnly;          // Iris Vane — ValidTimesOfDay gate, 20:00-05:00
-            public bool DayShiftOnly;       // Thorne & Corrin — ValidTimesOfDay gate, 05:00-20:00 (§10.8.11.3)
+            public bool NightOnly;          // Iris Vane - ValidTimesOfDay gate, 20:00-05:00
+            public bool DayShiftOnly;       // Thorne & Corrin - ValidTimesOfDay gate, 05:00-20:00 (§10.8.11.3)
             public object Agent;            // NPCAgent, resolved lazily
 
             // Pursuit (§10.8.5/§10.8.6, reshaped by §10.8.11). Thorne, Corrin and Vane carry the
@@ -73,7 +73,7 @@ namespace CommunityModChest.Patcher
             // HasLocalChase below). They need no chaining code: StartEncounterDutyAction.CanBePerformed
             // refuses to start while EncounterPopup.OngoingEncounter is true
             // (.decomp/StartEncounterDutyAction.cs:21-24), so whoever arrives first fights while the
-            // rest keep closing — the "back-to-back guards" feel is emergent from independent duties,
+            // rest keep closing - the "back-to-back guards" feel is emergent from independent duties,
             // not an authored sequence.
             public string ChaseDutyUid;
             public string ChaseDutyDisplayText;
@@ -81,7 +81,7 @@ namespace CommunityModChest.Patcher
             public object ChaseEncounter;   // Encounter, resolved lazily
 
             /// <summary>
-            /// False only for Captain Sterling (§10.8.11.4) — he no longer gets the shared
+            /// False only for Captain Sterling (§10.8.11.4) - he no longer gets the shared
             /// territory-gated Duty_GuardChasePlayer built by BuildChaseDuty at all; he only
             /// responds to a summon (see SummonDutyUid/FinishArrestDutyUid below). True for the
             /// other three, whose local chase is otherwise unchanged.
@@ -89,7 +89,7 @@ namespace CommunityModChest.Patcher
             public bool HasLocalChase = true;
 
             /// <summary>
-            /// True only for Guard Vane (§10.8.11.2) — the one permanent exception to
+            /// True only for Guard Vane (§10.8.11.2) - the one permanent exception to
             /// cmcTagVillageTerritory. BuildChaseDuty drops her RequiredEnvironmentTags block and
             /// swaps her chase's second action from a fight to a ChangeStatDutyAction alarm call.
             /// </summary>
@@ -103,7 +103,7 @@ namespace CommunityModChest.Patcher
             public string FinishArrestDutyDisplayText;
 
             /// <summary>
-            /// §10.8.11.9 — the third Sterling duty. Same gate as FinishArrest PLUS
+            /// §10.8.11.9 - the third Sterling duty. Same gate as FinishArrest PLUS
             /// "the player has already used up all three chances", routing to
             /// <see cref="ArrestEncounterUid"/> instead of the lenient encounter.
             /// </summary>
@@ -111,7 +111,7 @@ namespace CommunityModChest.Patcher
             public string ForceArrestDutyDisplayText;
 
             /// <summary>
-            /// §10.8.11.9 — the two extra Encounter assets Sterling's paths route to.
+            /// §10.8.11.9 - the two extra Encounter assets Sterling's paths route to.
             /// <c>Converge</c> is the whole-Watch gauntlet (ForceFight, no leniency);
             /// <c>Arrest</c> is the forced arrest after the third decline (ForceFight plus a
             /// non-damaging subdual action that forces <c>EncounterResult.PlayerDemoralized</c>).
@@ -137,10 +137,10 @@ namespace CommunityModChest.Patcher
                 Label = "Captain Reeve Sterling", AgentUid = "cmcGuardSterlingAgent",
                 DutyUid = "cmcGuardSterlingPatrol_Duty", DutyDisplayText = "Watching the square",
                 PatrolEnvUids = new[] { "cmcEnvVillage" }, BaseWeight = 20,
-                // §10.8.11.4 — no local chase; he only responds when summoned.
+                // §10.8.11.4 - no local chase; he only responds when summoned.
                 HasLocalChase = false,
                 ChaseEncounterUid = "cmcEncounterGuardSterling",
-                // §10.8.11.9 — one encounter per path. The base UID stays the lenient one so
+                // §10.8.11.9 - one encounter per path. The base UID stays the lenient one so
                 // the Attack button on his own NPCAgent keeps working unchanged.
                 ConvergeEncounterUid = "cmcEncounterSterlingConverge",
                 ArrestEncounterUid = "cmcEncounterSterlingArrest",
@@ -154,7 +154,7 @@ namespace CommunityModChest.Patcher
             {
                 Label = "Guard Nella Thorne", AgentUid = "cmcGuardThorneAgent",
                 DutyUid = "cmcGuardThornePatrol_Duty", DutyDisplayText = "Walking the town square beat",
-                // §10.8.11.3 — relocated from the river/path beat to the shared Town Square.
+                // §10.8.11.3 - relocated from the river/path beat to the shared Town Square.
                 PatrolEnvUids = new[] { "cmcEnvVillage" }, BaseWeight = 20, DayShiftOnly = true,
                 ChaseDutyUid = "cmcGuardThorneChase_Duty", ChaseDutyDisplayText = "Hunting a criminal",
                 ChaseEncounterUid = "cmcEncounterGuardThorne",
@@ -165,7 +165,7 @@ namespace CommunityModChest.Patcher
             {
                 Label = "Guard Old Corrin", AgentUid = "cmcGuardCorrinAgent",
                 DutyUid = "cmcGuardCorrinPatrol_Duty", DutyDisplayText = "Walking the town square beat",
-                // §10.8.11.3 — relocated from the farm/clay-flats beat to the shared Town Square.
+                // §10.8.11.3 - relocated from the farm/clay-flats beat to the shared Town Square.
                 PatrolEnvUids = new[] { "cmcEnvVillage" }, BaseWeight = 20, DayShiftOnly = true,
                 ChaseDutyUid = "cmcGuardCorrinChase_Duty", ChaseDutyDisplayText = "Going after a criminal",
                 ChaseEncounterUid = "cmcEncounterGuardCorrin",
@@ -177,7 +177,7 @@ namespace CommunityModChest.Patcher
                 Label = "Guard Iris Vane", AgentUid = "cmcGuardVaneAgent",
                 DutyUid = "cmcGuardVanePatrol_Duty", DutyDisplayText = "Walking the night watch",
                 PatrolEnvUids = new[] { "cmcEnvVillage" }, BaseWeight = 20, NightOnly = true,
-                // §10.8.11.2 — the seeker: no territory gate, calls the Watch in instead of fighting.
+                // §10.8.11.2 - the seeker: no territory gate, calls the Watch in instead of fighting.
                 IsUnrestrictedSeeker = true,
                 ChaseDutyUid = "cmcGuardVaneChase_Duty", ChaseDutyDisplayText = "Running down a criminal",
                 ChaseEncounterUid = "cmcEncounterGuardVane",
@@ -194,7 +194,7 @@ namespace CommunityModChest.Patcher
         private const int NightShiftStartHour = 20;
         private const int NightShiftEndHour = 5;
 
-        // Thorne & Corrin's day shift (§10.8.11.3) — the exact complement of Vane's night window.
+        // Thorne & Corrin's day shift (§10.8.11.3) - the exact complement of Vane's night window.
         private const int DayShiftStartHour = 5;
         private const int DayShiftEndHour = 20;
 
@@ -203,7 +203,7 @@ namespace CommunityModChest.Patcher
         internal const string CrimeStatUid = "cmcStatVillageCrime";
         private const float EnemyCrimeThreshold = 60f;
         // The stat is clamped 0-100 by its own MinMaxValue, so the upper bound only has to
-        // be "anything at or above 100". Deliberately not 1e9 — a TriggerRange that large
+        // be "anything at or above 100". Deliberately not 1e9 - a TriggerRange that large
         // loses integer precision as a float and the range check misbehaves
         // (reference_triggerrange_fractional_overflow).
         private const float CrimeRangeMax = 999999f;
@@ -215,7 +215,7 @@ namespace CommunityModChest.Patcher
         // ── warden rotation (§10.8.7.1) ─────────────────────────────────────────
         /// <summary>
         /// Outranks Patrol (20) inside the guard's shift block, and is outranked by the chase
-        /// (100000) — an active manhunt always beats standing warden.
+        /// (100000) - an active manhunt always beats standing warden.
         /// </summary>
         private const int WardenBaseWeight = 60;
 
@@ -227,7 +227,7 @@ namespace CommunityModChest.Patcher
         /// and for a non-instanced env it still resolves the destination through
         /// <c>WorldMapData.GetOneStepPath</c> → <c>GetEnvData</c> → <c>MapDict</c>
         /// (.decomp/WorldMapData.cs:353-380), which only ever contains WorldMap nodes. The jail
-        /// cell is deliberately neither, so no duty can put a guard literally inside it — the
+        /// cell is deliberately neither, so no duty can put a guard literally inside it - the
         /// warden stands on the jail's step, in the village square where <c>cmcJail</c> sits.
         /// </summary>
         private const string WardenPostEnvUid = "cmcEnvVillage";
@@ -246,7 +246,7 @@ namespace CommunityModChest.Patcher
         /// EnemyDefeatedEffects, 1.58.2) and by Vane's PlayerDemoralizedEffects (1.68.46; she has
         /// no subdual action, so that branch is data consistency rather than a live path);
         /// read by Sterling's Duty_SterlingRespondToSummon;
-        /// cleared by his own Encounter once it resolves. Deliberately NOT cmcStatArrestPending —
+        /// cleared by his own Encounter once it resolves. Deliberately NOT cmcStatArrestPending -
         /// that stat self-clears the same tick it fires (JailPatch.OnArrestPendingRaised) and
         /// cannot hold a durable state across a multi-hour cross-map walk.
         /// </summary>
@@ -263,12 +263,12 @@ namespace CommunityModChest.Patcher
         internal const string CaptainSummonedStatUid = "cmcStatCaptainSummoned";
 
         /// <summary>
-        /// §10.8.11.9 — how many times the player has taken Sterling's "Think better of it"
+        /// §10.8.11.9 - how many times the player has taken Sterling's "Think better of it"
         /// option instead of fighting him. Incremented declaratively by
         /// <c>cmcEncounterGuardSterling</c>'s <c>StartingOptions.EscapeOptionStatChanges</c>
         /// (<c>EncounterStartPopup.SelectOptionRoutine</c> runs them through the normal
         /// PerformAction pipeline and AWAITS them before <c>CancelEncounter()</c>, so the
-        /// increment has landed by the time the duty is re-selected — no C# writes it), and
+        /// increment has landed by the time the duty is re-selected - no C# writes it), and
         /// reset to 0 by <c>cmcEncounterSterlingArrest</c>'s <c>PlayerDemoralizedEffects</c>.
         ///
         /// <para>Clamped 0-3 by its own <c>MinMaxValue</c>. That clamp is load-bearing, not
@@ -281,7 +281,7 @@ namespace CommunityModChest.Patcher
         /// <summary>
         /// Chances the player gets before Sterling stops offering. Lenient duty requires
         /// strictly fewer than this; the forced-arrest duty requires at least this.
-        /// MUST equal <c>CMC_SterlingEscapeCount.json</c>'s <c>MinMaxValue.y</c> — a mismatch
+        /// MUST equal <c>CMC_SterlingEscapeCount.json</c>'s <c>MinMaxValue.y</c> - a mismatch
         /// either strands the counter below the gate (never arrests) or opens both gates at once.
         /// </summary>
         private const int SterlingChancesAllowed = 3;
@@ -292,14 +292,14 @@ namespace CommunityModChest.Patcher
         /// Per-guard "the player has bested me" marker (§10.8.6). Declared on each guard through
         /// their NPCCharacterPerk's <c>AddedNPCStats</c> (the same route cmcNpcStatSuspicion
         /// already takes) and written declaratively by that guard's own Encounter from its
-        /// <c>EnemyDefeatedEffects</c>/<c>EnemyEscapedEffects</c> — no C# writes it.
+        /// <c>EnemyDefeatedEffects</c>/<c>EnemyEscapedEffects</c> - no C# writes it.
         /// <see cref="GuardOutcomePatch"/> only ever CLEARS it, once the season timer expires.
         /// </summary>
         internal const string GuardDownedStatUid = "cmcNpcStatGuardDowned";
 
         /// <summary>
         /// Every CMC village-side WorldMap node, as (CT4 environment UID, CT8 location UID)
-        /// pairs. Guards pursue INSIDE this set and stop at its edge — the "guards won't cross
+        /// pairs. Guards pursue INSIDE this set and stop at its edge - the "guards won't cross
         /// the river" rule is literally this list.
         ///
         /// MUST stay in sync with <c>Community_Mod_Chest/WorldMap/MapNodes.json</c>: a node
@@ -381,7 +381,7 @@ namespace CommunityModChest.Patcher
 
         /// <summary>
         /// True once every guard's AgentDuties array has been attached. GuardSpawnPatch
-        /// gates its spawn on this — <c>InGameNPC</c> snapshots AgentDuties into DutiesDict
+        /// gates its spawn on this - <c>InGameNPC</c> snapshots AgentDuties into DutiesDict
         /// once at init (.decomp/InGameNPC.cs:638-661), so a guard created before this flips
         /// would have no duties for the rest of the session, silently.
         /// </summary>
@@ -401,10 +401,10 @@ namespace CommunityModChest.Patcher
             _initialized = true;
             TickEvents.Interval(2f, EnsureDutiesBuilt, "GuardDutyBuild");
             TickEvents.Interval(10f, GuardDutyDiagnostics.Run, "GuardDutyDiagnostics");
-            // §10.8.4.2 — close the gap left by GuardWitnessPatch's unconsumed AttackWitnessed
+            // §10.8.4.2 - close the gap left by GuardWitnessPatch's unconsumed AttackWitnessed
             // event: without this, a witnessing guard only re-evaluates their chase duty on the
             // next natural InGameNPC.UpdateTick (once per in-game DTP tick,
-            // .decomp/GameManager.cs:5817 — up to 15 in-game minutes, not "immediate").
+            // .decomp/GameManager.cs:5817 - up to 15 in-game minutes, not "immediate").
             // Subscribing here is order-independent: it's a static event, GuardWitnessPatch does
             // not need to be initialized yet for this to attach.
             GuardWitnessPatch.AttackWitnessed += OnAttackWitnessed;
@@ -420,14 +420,14 @@ namespace CommunityModChest.Patcher
         /// <c>InGameNPC.UpdateTick</c>) via reflection, on the guard's own MonoBehaviour. The
         /// argument comes from <see cref="BuildCheckForDutiesArgs"/>; through 1.68.39 this passed a
         /// bool, which Invoke rejected on every witnessed attack, so the re-check never ran. Started, never synchronously drained
-        /// (reference_synchronous_coroutine_drain_freeze) — it runs across normal frames exactly
+        /// (reference_synchronous_coroutine_drain_freeze) - it runs across normal frames exactly
         /// like the engine's own call does, it just doesn't wait for the next tick to begin.
         ///
-        /// Safe to call before pursuit duties exist (<c>_dutiesBuilt</c> false — bails, the guard
+        /// Safe to call before pursuit duties exist (<c>_dutiesBuilt</c> false - bails, the guard
         /// has nothing to select yet), before the crime gate actually passes (CheckForDuties'
         /// own condition evaluation just finds nothing selectable and no-ops, same as any regular
         /// tick), and for the attacked guard's own witness entry (FindWitnesses does not exclude
-        /// the victim — but that guard is IsInCombat, and SelectDuty returns null for an NPC in
+        /// the victim - but that guard is IsInCombat, and SelectDuty returns null for an NPC in
         /// combat, so CheckForDuties selects nothing and no extra guard is needed here).
         /// </summary>
         private static void OnAttackWitnessed(GuardWitnessPatch.Witness witness)
@@ -441,7 +441,7 @@ namespace CommunityModChest.Patcher
                     .GetMethod("CheckForDuties", BindingFlags.Instance | BindingFlags.NonPublic);
                 if (_checkForDutiesMethod == null)
                 {
-                    Plugin.Logger.LogWarning("[GuardDutyPatch] InGameNPC.CheckForDuties not found — witnessed-attack immediate re-check inactive.");
+                    Plugin.Logger.LogWarning("[GuardDutyPatch] InGameNPC.CheckForDuties not found - witnessed-attack immediate re-check inactive.");
                     return;
                 }
 
@@ -548,12 +548,12 @@ namespace CommunityModChest.Patcher
                 foreach (var beat in Beats)
                 {
                     beat.Agent ??= _getFromIdMethod.Invoke(null, new object[] { beat.AgentUid });
-                    if (beat.Agent == null) return; // agent JSON not loaded yet — retry next poll
+                    if (beat.Agent == null) return; // agent JSON not loaded yet - retry next poll
                 }
 
                 // Pursuit prerequisites. These are OPTIONAL relative to patrolling: if the
                 // Crime stat, the territory tag or an Encounter asset is not resolvable yet we
-                // retry for a while, but we never block the patrol chassis on them forever —
+                // retry for a while, but we never block the patrol chassis on them forever -
                 // a guard with no duties at all is a worse failure than a guard who patrols
                 // but never chases (feedback_subsystem_graceful_degradation).
                 _crimeStat ??= _getFromIdMethod.Invoke(null, new object[] { CrimeStatUid });
@@ -571,7 +571,7 @@ namespace CommunityModChest.Patcher
                     beat.ChaseEncounter ??= _getFromIdMethod.Invoke(null, new object[] { beat.ChaseEncounterUid });
                     if (beat.ChaseEncounter == null) pursuitReady = false;
 
-                    // §10.8.11.9 — Sterling's two extra path-specific encounters. Deliberately
+                    // §10.8.11.9 - Sterling's two extra path-specific encounters. Deliberately
                     // NOT folded into pursuitReady: if either fails to resolve the leniency
                     // mechanic degrades to the pre-1.48.0 behaviour (both summon duties run the
                     // base encounter) rather than taking the whole Watch down with it.
@@ -588,14 +588,14 @@ namespace CommunityModChest.Patcher
                         $"territoryTag={_villageTerritoryTag != null}, " +
                         $"guardsSummonedStat={_guardsSummonedStat != null}, captainSummonedStat={_captainSummonedStat != null}, encounters=" +
                         $"{Beats.Count(b => b.ChaseEncounterUid != null && b.ChaseEncounter != null)}/" +
-                        $"{Beats.Count(b => b.ChaseEncounterUid != null)}) — guards will patrol but never chase.");
+                        $"{Beats.Count(b => b.ChaseEncounterUid != null)}) - guards will patrol but never chase.");
 
                 // The warden post. Unlike the patrol beats this is one shared env, so it is
                 // resolved once; a null here only costs the warden rotation, not the patrol.
                 var wardenEnv = CardUtil.GetCardDataById(WardenPostEnvUid);
                 if (wardenEnv == null)
                     Plugin.Logger.LogWarning(
-                        $"[GuardDutyPatch] Warden post env '{WardenPostEnvUid}' not resolvable — " +
+                        $"[GuardDutyPatch] Warden post env '{WardenPostEnvUid}' not resolvable - " +
                         "no guard will stand watch at the jail this session.");
 
                 var built = new List<(GuardBeat Beat, object Refs)>(Beats.Length);
@@ -608,7 +608,7 @@ namespace CommunityModChest.Patcher
                         var env = CardUtil.GetCardDataById(envUid);
                         if (env == null)
                         {
-                            Plugin.Logger.LogWarning($"[GuardDutyPatch] Patrol env '{envUid}' for {beat.Label} not resolvable yet — retrying.");
+                            Plugin.Logger.LogWarning($"[GuardDutyPatch] Patrol env '{envUid}' for {beat.Label} not resolvable yet - retrying.");
                             return;
                         }
                         envCards.Add(env);
@@ -617,7 +617,7 @@ namespace CommunityModChest.Patcher
                     var duty = BuildPatrolDuty(beat, envCards);
                     if (duty == null)
                     {
-                        Plugin.Logger.LogWarning($"[GuardDutyPatch] Failed to build the patrol duty for {beat.Label} — no guard duties attached.");
+                        Plugin.Logger.LogWarning($"[GuardDutyPatch] Failed to build the patrol duty for {beat.Label} - no guard duties attached.");
                         return;
                     }
 
@@ -626,30 +626,30 @@ namespace CommunityModChest.Patcher
                     {
                         // A null here is an authoring failure, not a load-order one (every asset
                         // it needs was resolved above), so degrade to patrol-only rather than
-                        // blocking DutiesReady — which would also stop the guard from spawning.
+                        // blocking DutiesReady - which would also stop the guard from spawning.
                         var chaseDuty = BuildChaseDuty(beat);
                         if (chaseDuty == null)
                         {
-                            Plugin.Logger.LogWarning($"[GuardDutyPatch] Could not build the chase duty for {beat.Label} — they will patrol but never pursue.");
+                            Plugin.Logger.LogWarning($"[GuardDutyPatch] Could not build the chase duty for {beat.Label} - they will patrol but never pursue.");
                         }
                         else
                         {
                             // The coarse "is the player Banished at all" gate lives on the ref
                             // (evaluated every tick, InGameNPC.cs:2027-2033); the duty's own
                             // DutyConditions carry the same check PLUS the per-tick territory
-                            // check. §10.8.0.1 rule 4 — both layers gate selection, ref first.
+                            // check. §10.8.0.1 rule 4 - both layers gate selection, ref first.
                             chaseRef = BuildDutyRef(chaseDuty, ChaseBaseWeight, CrimeGateCondition());
                             chases++;
                         }
                     }
 
-                    // Captain Sterling's two summon-response duties (§10.8.11.4) — same shape as
+                    // Captain Sterling's two summon-response duties (§10.8.11.4) - same shape as
                     // the chase minus the territory tag, gated on the two new signal stats instead
                     // of Crime. Nobody else has SummonDutyUid set, so this is a no-op for them.
                     var summonRefs = new List<object>();
                     if (pursuitReady && beat.SummonDutyUid != null && beat.ChaseEncounter != null)
                     {
-                        // §10.8.11.9 — the leniency split only arms when BOTH the counter stat and
+                        // §10.8.11.9 - the leniency split only arms when BOTH the counter stat and
                         // the arrest encounter resolved. Either missing and we fall back to the
                         // pre-1.48.0 shape: one lenient encounter on both paths, no forced arrest.
                         bool leniencyArmed = _sterlingEscapeCountStat != null
@@ -659,7 +659,7 @@ namespace CommunityModChest.Patcher
                             Plugin.Logger.LogWarning(
                                 $"[GuardDutyPatch] {beat.Label}'s three-chances arrest is NOT armed " +
                                 $"(escapeCountStat={_sterlingEscapeCountStat != null}, " +
-                                $"arrestEncounter={beat.ArrestEncounter != null}) — he will keep offering " +
+                                $"arrestEncounter={beat.ArrestEncounter != null}) - he will keep offering " +
                                 "'Think better of it' forever and never force the arrest.");
 
                         if (_guardsSummonedStat != null)
@@ -691,8 +691,8 @@ namespace CommunityModChest.Patcher
                         {
                             // Chances used up. Identical gate PLUS "counter is at the cap", routed
                             // to the ForceFight arrest asset. The two finish-arrest duties are
-                            // mutually exclusive by construction — their counter ranges do not
-                            // overlap — so exactly one is ever selectable at a time.
+                            // mutually exclusive by construction - their counter ranges do not
+                            // overlap - so exactly one is ever selectable at a time.
                             var forceArrestDuty = BuildSummonDuty(beat, beat.ForceArrestDutyUid, beat.ForceArrestDutyDisplayText,
                                 _captainSummonedStat, beat.ArrestEncounter, ChancesExhaustedTrigger());
                             if (forceArrestDuty == null)
@@ -712,7 +712,7 @@ namespace CommunityModChest.Patcher
                         var wardenDuty = BuildWardenDuty(beat, wardenEnv);
                         if (wardenDuty == null)
                             Plugin.Logger.LogWarning(
-                                $"[GuardDutyPatch] Could not build the warden duty for {beat.Label} — they will " +
+                                $"[GuardDutyPatch] Could not build the warden duty for {beat.Label} - they will " +
                                 "never stand watch at the jail, and the jail reads as unguarded during their shift.");
                         else
                         {
@@ -734,7 +734,7 @@ namespace CommunityModChest.Patcher
                 {
                     if (!Reflect.SetMember(beat.Agent, "AgentDuties", refs))
                     {
-                        Plugin.Logger.LogWarning($"[GuardDutyPatch] NPCAgent.AgentDuties field not found on {beat.AgentUid} — guard duties not attached.");
+                        Plugin.Logger.LogWarning($"[GuardDutyPatch] NPCAgent.AgentDuties field not found on {beat.AgentUid} - guard duties not attached.");
                         return;
                     }
                 }
@@ -771,13 +771,13 @@ namespace CommunityModChest.Patcher
             NpcDuties.SetEnumField(duty, "DutyExecutionOptions", "EarlyBeforeDurabilities");
             NpcDuties.SetEnumField(duty, "GiveUpOptions", "GiveUpInstantly");
 
-            // Null-array hygiene — the engine indexes these without guards.
+            // Null-array hygiene - the engine indexes these without guards.
             Reflect.SetMember(duty, "DutyTags", Array.CreateInstance(_npcDutyTagType, 0));
             Reflect.SetMember(duty, "OnCancelActions", Array.CreateInstance(_npcDutyActionType, 0));
 
             // Patrolling is unconditional; the only per-guard gate in Wave 1 is Vane's
             // shift, which belongs on ValidTimesOfDay (NPCDuty), NOT on the ref's
-            // NPCDutyWeights.TimeOfDayWeightModifiers — the latter only nudges weight,
+            // NPCDutyWeights.TimeOfDayWeightModifiers - the latter only nudges weight,
             // it cannot make a duty unselectable (§10.8.0.1, ValidTimesOfDay note).
             Reflect.SetMember(duty, "DutyConditions", NpcDuties.EmptyCondition());
             Reflect.SetMember(duty, "ValidTimesOfDay", beat.NightOnly
@@ -800,7 +800,7 @@ namespace CommunityModChest.Patcher
             var action = ScriptableObject.CreateInstance(_moveDutyActionType);
             action.name = soName;
 
-            // §10.8.0.1 rule 5 — never flag a step for selection-time checking beyond
+            // §10.8.0.1 rule 5 - never flag a step for selection-time checking beyond
             // step 0 (which is always checked anyway).
             Reflect.SetMember(action, "RequiredForSelectingDuty", false);
 
@@ -819,7 +819,7 @@ namespace CommunityModChest.Patcher
             for (int i = 0; i < envCards.Count; i++) envArray.SetValue(envCards[i], i);
             Reflect.SetMember(action, "MoveToEnvironments", envArray);
 
-            // Null-array hygiene — MoveDutyAction iterates all of these without null
+            // Null-array hygiene - MoveDutyAction iterates all of these without null
             // guards (mirrors DutyBuilder.NewAction<T> and AshPartnerDutyPatch).
             Reflect.SetMember(action, "MoveToTags", Array.CreateInstance(_cardTagType, 0));
             Reflect.SetMember(action, "MoveToItems", Array.CreateInstance(_cardOrTagRefWithDurabilitiesType, 0));
@@ -852,7 +852,7 @@ namespace CommunityModChest.Patcher
         /// outside it.
         ///
         /// <para>The four shift blocks are fixed and non-overlapping and together tile all 24
-        /// hours, which is how "at least one guard is normally on warden duty" is guaranteed —
+        /// hours, which is how "at least one guard is normally on warden duty" is guaranteed -
         /// deliberately NOT cross-agent <c>RequiredNPCActiveDuties</c> coordination, which §10.8.7.1
         /// rules out for this purpose (<c>NPCDutyRef.IsActive</c> reports selection eligibility,
         /// not what the guard is currently doing).</para>
@@ -901,16 +901,16 @@ namespace CommunityModChest.Patcher
             }
             else
             {
-                // Not fatal — the rotation still works, there is just never an escape window.
+                // Not fatal - the rotation still works, there is just never an escape window.
                 Plugin.Logger.LogWarning(
-                    $"[GuardDutyPatch] GameStat '{WardenGapStatUid}' not found — {beat.Label} will never " +
+                    $"[GuardDutyPatch] GameStat '{WardenGapStatUid}' not found - {beat.Label} will never " +
                     "leave the jail for a warden-absence window.");
             }
             if (_guardDownedStat != null)
                 Reflect.SetMember(conditions, "RequiredNPCStatValues", NotDownedCondition());
             if (!Reflect.SetMember(duty, "DutyConditions", conditions))
                 Plugin.Logger.LogWarning(
-                    $"[GuardDutyPatch] NPCDuty.DutyConditions not found on {beat.WardenDutyUid} — the warden " +
+                    $"[GuardDutyPatch] NPCDuty.DutyConditions not found on {beat.WardenDutyUid} - the warden " +
                     "post will be held even during an absence window, so the jail is never diggable.");
 
             var envCards = new List<object> { wardenEnv };
@@ -964,7 +964,7 @@ namespace CommunityModChest.Patcher
             Reflect.SetMember(duty, "OnCancelActions", Array.CreateInstance(_npcDutyActionType, 0));
             Reflect.SetMember(duty, "ValidTimesOfDay", Array.CreateInstance(_inGameTimeConditionType, 0));
 
-            // Crime >= 60 (the player's own GameStat — GeneralCondition falls through to
+            // Crime >= 60 (the player's own GameStat - GeneralCondition falls through to
             // StatsDict for a mod stat with no NPCStat mapping, .decomp/GeneralCondition.cs:766-773)
             // AND [unless this is Vane, the one permanent exception, §10.8.11.2] the guard's own
             // env carries the village-territory tag AND this guard is not currently down.
@@ -978,15 +978,15 @@ namespace CommunityModChest.Patcher
             }
             if (!Reflect.SetMember(conditions, "RequiredNPCStatValues", NotDownedCondition()))
                 Plugin.Logger.LogWarning(
-                    $"[GuardDutyPatch] GeneralCondition.RequiredNPCStatValues not found — {beat.Label} " +
+                    $"[GuardDutyPatch] GeneralCondition.RequiredNPCStatValues not found - {beat.Label} " +
                     "will keep chasing after being beaten, and the gauntlet can never complete.");
             if (!Reflect.SetMember(duty, "DutyConditions", conditions))
             {
-                Plugin.Logger.LogWarning($"[GuardDutyPatch] NPCDuty.DutyConditions not found on {beat.ChaseDutyUid} — the chase would be UNGATED. Refusing to build it.");
+                Plugin.Logger.LogWarning($"[GuardDutyPatch] NPCDuty.DutyConditions not found on {beat.ChaseDutyUid} - the chase would be UNGATED. Refusing to build it.");
                 return null;
             }
 
-            // [0] walk toward the player, [1] fight them once in the same env — or, for Vane,
+            // [0] walk toward the player, [1] fight them once in the same env - or, for Vane,
             // call the rest of the Watch in instead of fighting (§10.8.11.2).
             var move = NewMoveAction(beat.ChaseDutyUid + "_Move", new List<object>());
             if (move == null) return null;
@@ -1009,7 +1009,7 @@ namespace CommunityModChest.Patcher
             {
                 var startEncounter = ScriptableObject.CreateInstance(_startEncounterDutyActionType);
                 startEncounter.name = beat.ChaseDutyUid + "_Encounter";
-                // §10.8.0.1 rule 5 — MUST stay false. CanBePerformed returns false until the guard
+                // §10.8.0.1 rule 5 - MUST stay false. CanBePerformed returns false until the guard
                 // is already in the player's env, so flagging it makes the chase unselectable
                 // forever (.decomp/NPCDuty.cs:100-110 + StartEncounterDutyAction.cs:16-20).
                 Reflect.SetMember(startEncounter, "RequiredForSelectingDuty", false);
@@ -1027,13 +1027,13 @@ namespace CommunityModChest.Patcher
         }
 
         /// <summary>
-        /// Vane's alarm call (§10.8.11.2) — a <c>ChangeStatDutyAction</c> that sets
+        /// Vane's alarm call (§10.8.11.2) - a <c>ChangeStatDutyAction</c> that sets
         /// <see cref="GuardsSummonedStatUid"/> to 1 instead of starting a fight.
         /// <c>ChangeOverTicks</c> is deliberately left at its zeroed/inactive default so the
-        /// modifier applies instantly on one pass (.decomp/ChangeStatDutyAction.cs:11-25,60-67) —
+        /// modifier applies instantly on one pass (.decomp/ChangeStatDutyAction.cs:11-25,60-67) -
         /// no waiting step, no JSON-authorable counterpart (this action type has no string-typed
         /// fields the framework's WarpResolver could target, same as every other NPCDutyAction in
-        /// this file — §10.8.0.1 rule 1).
+        /// this file - §10.8.0.1 rule 1).
         /// </summary>
         private static object BuildAlarmCallAction(string soName, object triggerStat)
         {
@@ -1058,7 +1058,7 @@ namespace CommunityModChest.Patcher
         }
 
         /// <summary>
-        /// Captain Sterling's three summon-response duties (§10.8.11.4/§10.8.11.9) — the same
+        /// Captain Sterling's three summon-response duties (§10.8.11.4/§10.8.11.9) - the same
         /// shape as <see cref="BuildChaseDuty"/> minus the territory tag, gated on one of the two
         /// signal stats (== 1) instead of Crime, and optionally on a second
         /// <c>StatValueTrigger</c> (<paramref name="extraGateTrigger"/>) that splits the
@@ -1089,16 +1089,16 @@ namespace CommunityModChest.Patcher
             Reflect.SetMember(duty, "ValidTimesOfDay", Array.CreateInstance(_inGameTimeConditionType, 0));
 
             // Trigger stat == 1 AND this guard is not currently down. Deliberately no
-            // RequiredEnvironmentTags — Sterling responds to a summon regardless of where in the
+            // RequiredEnvironmentTags - Sterling responds to a summon regardless of where in the
             // world it was raised (§10.8.11.4).
             var conditions = TriggerStatGateCondition(triggerStat, extraGateTrigger);
             if (!Reflect.SetMember(conditions, "RequiredNPCStatValues", NotDownedCondition()))
                 Plugin.Logger.LogWarning(
-                    $"[GuardDutyPatch] GeneralCondition.RequiredNPCStatValues not found — {beat.Label} " +
+                    $"[GuardDutyPatch] GeneralCondition.RequiredNPCStatValues not found - {beat.Label} " +
                     "will keep responding to a summon after being beaten.");
             if (!Reflect.SetMember(duty, "DutyConditions", conditions))
             {
-                Plugin.Logger.LogWarning($"[GuardDutyPatch] NPCDuty.DutyConditions not found on {dutyUid} — the summon duty would be UNGATED. Refusing to build it.");
+                Plugin.Logger.LogWarning($"[GuardDutyPatch] NPCDuty.DutyConditions not found on {dutyUid} - the summon duty would be UNGATED. Refusing to build it.");
                 return null;
             }
 
@@ -1121,8 +1121,8 @@ namespace CommunityModChest.Patcher
             return duty;
         }
 
-        /// <summary>A <c>GeneralCondition</c> carrying "this stat is (approximately) 1" — the
-        /// same width-1-range "== N" idiom <see cref="BuildWardenDuty"/> uses for "== 0" — plus,
+        /// <summary>A <c>GeneralCondition</c> carrying "this stat is (approximately) 1" - the
+        /// same width-1-range "== N" idiom <see cref="BuildWardenDuty"/> uses for "== 0" - plus,
         /// optionally, one extra <c>StatValueTrigger</c> ANDed onto it. <c>RequiredStatValues</c>
         /// entries are conjunctive, which is what makes the two finish-arrest duties in
         /// §10.8.11.9 mutually exclusive off a single shared summon stat.</summary>
@@ -1141,11 +1141,11 @@ namespace CommunityModChest.Patcher
         }
 
         /// <summary>
-        /// §10.8.11.9 — "the player still has at least one 'Think better of it' left", i.e.
+        /// §10.8.11.9 - "the player still has at least one 'Think better of it' left", i.e.
         /// <see cref="SterlingEscapeCountStatUid"/> is 0, 1 or 2.
         ///
         /// <para>The range is {0, chances - 1} rather than an open-ended sentinel because the stat
-        /// is clamped 0-3 by its own <c>MinMaxValue</c> — a huge upper bound would only reintroduce
+        /// is clamped 0-3 by its own <c>MinMaxValue</c> - a huge upper bound would only reintroduce
         /// the float-precision hazard the <see cref="CrimeRangeMax"/> comment warns about
         /// (reference_triggerrange_fractional_overflow) for no reachable values. Integer bounds,
         /// because the compare floors both bounds (see <see cref="ChancesExhaustedTrigger"/>).</para>
@@ -1159,7 +1159,7 @@ namespace CommunityModChest.Patcher
             return trigger;
         }
 
-        /// <summary>§10.8.11.9 — "all three chances are used up". The exact complement of
+        /// <summary>§10.8.11.9 - "all three chances are used up". The exact complement of
         /// <see cref="ChancesRemainingTrigger"/>, so exactly one of Sterling's two finish-arrest
         /// duties is selectable at any moment.</summary>
         private static object ChancesExhaustedTrigger()
@@ -1176,14 +1176,14 @@ namespace CommunityModChest.Patcher
         }
 
         /// <summary>
-        /// "This guard's own <c>cmcNpcStatGuardDowned</c> is exactly 0" — a bested guard drops out
+        /// "This guard's own <c>cmcNpcStatGuardDowned</c> is exactly 0" - a bested guard drops out
         /// of the chase until their season timer expires (§10.8.6).
         ///
         /// <para><c>UseAssociatedAgent</c> resolves against the evaluated card's owner:
         /// <c>NPCDutySelectionInfo.PopulateReport</c> calls
         /// <c>ConditionsValid(..., NPC.AssociatedCard, null, NPC)</c>, and
         /// <c>GeneralCondition</c>'s RequiredNPCStatValues branch takes the
-        /// <c>_FromCard.NPCModel</c> path (.decomp/GeneralCondition.cs:786-800) — i.e. the guard
+        /// <c>_FromCard.NPCModel</c> path (.decomp/GeneralCondition.cs:786-800) - i.e. the guard
         /// being asked whether to chase. An EXPLICIT TargetAgent would be wrong here: that branch
         /// scans <c>AllNPCs</c> and returns false outright if the named agent has not spawned
         /// (:817-831), which would silently disable the chase before the guards are placed.</para>
@@ -1229,7 +1229,7 @@ namespace CommunityModChest.Patcher
         ///
         /// Each card gets a NEW array rather than an in-place append: these nodes are CLONES of
         /// vanilla envs and their <c>CardTags</c> array may still be the template's own
-        /// reference — appending in place would tag vanilla environments too.
+        /// reference - appending in place would tag vanilla environments too.
         /// </summary>
         private static void EnsureVillageTerritoryTag()
         {
@@ -1250,7 +1250,7 @@ namespace CommunityModChest.Patcher
 
             // Pass 1: resolve every card and stage its replacement CardTags array WITHOUT
             // writing anything yet. If ANY card in this batch fails to resolve, `tag` is
-            // destroyed below with zero cards holding a reference to it — safe to retry
+            // destroyed below with zero cards holding a reference to it - safe to retry
             // next poll with a fresh instance. Writing as each card resolved (the prior
             // single-pass version) let an earlier success in the SAME failed attempt keep
             // a live reference to `tag` even after it was destroyed on the later failure,
@@ -1287,7 +1287,7 @@ namespace CommunityModChest.Patcher
                 return;
             }
 
-            // Pass 2: everything resolved — commit all writes together with the SAME tag
+            // Pass 2: everything resolved - commit all writes together with the SAME tag
             // instance. If a write unexpectedly fails here (readable-but-not-writable field,
             // effectively unseen in practice), roll back every card already committed this
             // pass before destroying `tag`, so no card is left holding it.
@@ -1300,13 +1300,13 @@ namespace CommunityModChest.Patcher
                 {
                     Reflect.SetMember(stagedCards[j], "CardTags", stagedExisting[j]);
                 }
-                Plugin.Logger.LogWarning($"[GuardDutyPatch] Village territory tag commit failed writing CardTags on card {i} of {stagedCards.Count} — rolled back {i} already-committed card(s) this attempt and will retry next poll.");
+                Plugin.Logger.LogWarning($"[GuardDutyPatch] Village territory tag commit failed writing CardTags on card {i} of {stagedCards.Count} - rolled back {i} already-committed card(s) this attempt and will retry next poll.");
                 UnityEngine.Object.Destroy(tag);
                 return;
             }
 
             _villageTerritoryTag = tag;
-            Plugin.Logger.LogInfo($"[GuardDutyPatch] '{VillageTerritoryTagName}' stamped onto {stamped} village map cards — guards will not pursue past them.");
+            Plugin.Logger.LogInfo($"[GuardDutyPatch] '{VillageTerritoryTagName}' stamped onto {stamped} village map cards - guards will not pursue past them.");
         }
 
         // BuildHourWindow, EmptyCondition, EmptyWeights and SetEnumField moved onto the framework's
@@ -1321,7 +1321,7 @@ namespace CommunityModChest.Patcher
         // ── diagnostics ─────────────────────────────────────────────────────────
 
         /// <summary>
-        /// One-shot per-guard duty dump, at Info (never Debug — BepInEx's default filter
+        /// One-shot per-guard duty dump, at Info (never Debug - BepInEx's default filter
         /// suppresses Debug, and a suppressed diagnostic costs a whole restart cycle).
         /// The engine builds its own human-readable reason string in
         /// <c>NPCDutySelectionInfo.GetNotSelectableReport</c>, which distinguishes all of
@@ -1331,7 +1331,7 @@ namespace CommunityModChest.Patcher
         ///
         /// Fires once per guard per session, the first tick that guard's live NPC has a
         /// populated WeightInfo (the engine only fills it inside its own duty-selection
-        /// tick, for ACTIVE duties — before then it reports "SPEND A TICK TO FILL
+        /// tick, for ACTIVE duties - before then it reports "SPEND A TICK TO FILL
         /// REPORTS"). Set the EnableGuardDiagnostics config flag to keep re-reporting
         /// every poll while tuning.
         /// </summary>
@@ -1393,11 +1393,11 @@ namespace CommunityModChest.Patcher
                   // The two inputs to the chase's DutyConditions, printed separately so a
                   // "Conditions are not valid" report below can be attributed to one of them
                   // rather than guessed at across a restart cycle. Deliberately NOT
-                  // StatAccess.GetCurrentValue(_crimeStat) — _crimeStat is the raw GameStat SO
+                  // StatAccess.GetCurrentValue(_crimeStat) - _crimeStat is the raw GameStat SO
                   // template, not the per-player runtime instance; reading it directly returns
                   // NaN/garbage. The engine's own DutyConditions check resolves the live value
                   // correctly via instance.StatsDict[Stat] (.decomp/GeneralCondition.cs:761), so
-                  // pursuit gating was never affected by this — only this diagnostic line was.
+                  // pursuit gating was never affected by this - only this diagnostic line was.
                   .Append(" playerCrime=").Append(_crimeStat == null ? "<stat unresolved>" : VillageCrimePatch.CurrentCrime().ToString("0.##"))
                   .Append(" guardEnvIsVillageTerritory=").Append(EnvHasTerritoryTag(npcEnv))
                   .Append(" playerEnv=").Append(GameQuery.CurrentEnvironmentUniqueId ?? "?");
@@ -1439,7 +1439,7 @@ namespace CommunityModChest.Patcher
                         // RequiredForSelectingDuty). Every guard duty starts with a MoveDutyAction
                         // (BuildPatrolDuty/BuildWardenDuty/BuildChaseDuty), so re-run its own
                         // FindDestination as a read-only probe to see exactly where the pathfind
-                        // breaks down — temporary, until the root cause of the guards never moving
+                        // breaks down - temporary, until the root cause of the guards never moving
                         // is confirmed against a live log.
                         if (reason.Contains("Required actions are not doable") && targetDuty != null)
                             sb.AppendLine().Append("      ").Append(ProbeMove(npc, targetDuty));
@@ -1457,7 +1457,7 @@ namespace CommunityModChest.Patcher
             /// Read-only probe: re-runs step 0's own <c>MoveDutyAction.FindDestination</c>
             /// (.decomp/MoveDutyAction.cs:327) exactly as the engine's own
             /// <c>CanBePerformed</c> does (.decomp/MoveDutyAction.cs:248), and reports the
-            /// resulting <c>MapPath</c>'s validity/step count/end env — the three fields that
+            /// resulting <c>MapPath</c>'s validity/step count/end env - the three fields that
             /// decide whether "Required actions are not doable" fires. Diagnostic only; does
             /// not mutate NPC or world state.
             /// </summary>
@@ -1470,7 +1470,7 @@ namespace CommunityModChest.Patcher
                     var step0 = sequence.GetValue(0);
                     if (step0 == null) return "move-probe: step 0 is null";
                     if (_moveDutyActionType == null || step0.GetType() != _moveDutyActionType)
-                        return $"move-probe: step 0 is a {step0.GetType().Name}, not MoveDutyAction — skipping";
+                        return $"move-probe: step 0 is a {step0.GetType().Name}, not MoveDutyAction - skipping";
 
                     _findDestinationMethod ??= _moveDutyActionType.GetMethod("FindDestination",
                         BindingFlags.Instance | BindingFlags.Public);
@@ -1479,7 +1479,7 @@ namespace CommunityModChest.Patcher
                         if (!_findDestinationMissingLogged)
                         {
                             _findDestinationMissingLogged = true;
-                            Plugin.Logger.LogWarning("[GuardDutyPatch] MoveDutyAction.FindDestination not found — move-probe disabled.");
+                            Plugin.Logger.LogWarning("[GuardDutyPatch] MoveDutyAction.FindDestination not found - move-probe disabled.");
                         }
                         return "move-probe: FindDestination method not found";
                     }
@@ -1512,7 +1512,7 @@ namespace CommunityModChest.Patcher
             /// <summary>
             /// Asks the ENGINE whether the guard's env carries the territory tag, via the same
             /// <c>GameManager.EnvironmentHasTag</c> call <c>GeneralCondition</c> itself uses
-            /// (.decomp/GeneralCondition.cs:441-461) — so this reports what the gate sees, not
+            /// (.decomp/GeneralCondition.cs:441-461) - so this reports what the gate sees, not
             /// what our own stamping pass believes it did.
             /// </summary>
             private static string EnvHasTerritoryTag(object npcEnv)
@@ -1530,10 +1530,9 @@ namespace CommunityModChest.Patcher
             {
                 var stat = _getFromIdMethod?.Invoke(null, new object[] { statUid });
                 if (stat == null) return "<stat unresolved>";
-                var getStatValue = npc.GetType().GetMethod("GetStatValue", BindingFlags.Instance | BindingFlags.Public,
-                    null, new[] { stat.GetType() }, null);
+                var getStatValue = OptionalTailMethod.Find(npc.GetType(), "GetStatValue", BindingFlags.Instance | BindingFlags.Public, stat.GetType());
                 if (getStatValue == null) return "<GetStatValue missing>";
-                var value = getStatValue.Invoke(npc, new[] { stat });
+                var value = getStatValue.Invoke(npc, OptionalTailMethod.Args(getStatValue, stat));
                 return value == null ? "<null>" : value.ToString();
             }
         }

@@ -11,17 +11,17 @@ namespace CommunityModChest.Patcher
     /// (cmcVillageHallInterior), Miller's Cottage (cmcMillerCottageInterior), Weaver's Cottage
     /// (cmcWeaverCottageInterior), and the Apothecary's Cabin (cmcApothecaryCabinInterior) each carry
     /// their own vanilla Fireplace (e50543ef8a7e7d543a42e199adeee963), dropped via each interior's
-    /// DefaultEnvCardDrops. Warmth comes entirely from vanilla's own Fireplace mechanism now — the
+    /// DefaultEnvCardDrops. Warmth comes entirely from vanilla's own Fireplace mechanism now - the
     /// "Body Temp"/"Indoors Temp" PassiveEffects present only on the lit CardData, absent on
-    /// FireplaceExtinguished — the exact same source every player-built fireplace uses, so it
+    /// FireplaceExtinguished - the exact same source every player-built fireplace uses, so it
     /// naturally caps at a comfortable level instead of being able to cook a player to death. This
     /// REPLACES the old "Hearth-Warmed" PassiveEffect (an unconditional RateModifier directly on
     /// Body Temperature, independent of whether any fire was actually lit) and its compensating
     /// IndoorHeatCapPatch (a C# patch that force-set Body Temperature to a target value every tick)
-    /// — both removed in CMC 1.65.2. See CHANGELOG 1.65.2 for the incident that prompted the
+    /// - both removed in CMC 1.65.2. See CHANGELOG 1.65.2 for the incident that prompted the
     /// redesign (a player died of heat stroke in the Inn despite the force-set patch already
     /// running). The three cottages/cabin were added in the same manner (Village_Master_Plan.md
-    /// §10.11 Chunk C) — no unconditional RateModifier was reintroduced, only the same proven
+    /// §10.11 Chunk C) - no unconditional RateModifier was reintroduced, only the same proven
     /// mechanism extended to three more interiors.
     ///
     /// FUEL GATE RETIRED 2026-10-31 (Chiwei, Nexus c178551927; plan 1.5): every top-off and re-light
@@ -32,7 +32,7 @@ namespace CommunityModChest.Patcher
     /// is no longer free. Every ONGOING top-off and every re-light of a hearth that actually
     /// burned down through real play is paid for out of the Town Wood Pile's shared pool (<see
     /// cref="TownWoodPilePatch"/>, cmcStatTownWoodPileFuel) in the same FuelCapacity units the
-    /// fireplace burns, and the debit is all-or-nothing — a pool that cannot cover a whole top-off
+    /// fireplace burns, and the debit is all-or-nothing - a pool that cannot cover a whole top-off
     /// buys nothing, and the hearth burns down on its own normal schedule until a player restocks
     /// the pile in the village. This applies to ALL SIX interiors listed below, per the owner's
     /// confirmed scope call on §9 item 22 (the originating player report named only the Inn and
@@ -40,10 +40,10 @@ namespace CommunityModChest.Patcher
     /// unreadable stat lets the top-off through rather than freezing every village hearth behind a
     /// broken stat.
     ///
-    /// EXCEPTION — first ignition is free (CMC 1.68.13 bugfix, see TopOffIfLow): a hearth found at
+    /// EXCEPTION - first ignition is free (CMC 1.68.13 bugfix, see TopOffIfLow): a hearth found at
     /// CurrentFuel=0 while still classified as the lit Fireplace card was never actually lit in
     /// the first place (DefaultEnvCardDrops spawns the vanilla template as-is, and that template's
-    /// FuelCapacity starts at 0) — this is a construction detail of the building, not something
+    /// FuelCapacity starts at 0) - this is a construction detail of the building, not something
     /// the village's shared wood pile should have to pay for. Only fuel actually burned through
     /// real play draws on the pool.
     ///
@@ -62,24 +62,24 @@ namespace CommunityModChest.Patcher
     /// full Fireplace by the same check.
     ///
     /// UID SCOPING (CMC 1.65.2 fix, carried over from the Inn-only original): FireplaceLitUid/
-    /// FireplaceExtinguishedUid are the vanilla Fireplace UIDs — the SAME UID any player can build
+    /// FireplaceExtinguishedUid are the vanilla Fireplace UIDs - the SAME UID any player can build
     /// anywhere, and UniqueOnBoard is false on vanilla Fireplace, so a player can place their own
     /// fireplace inside any of these six interiors too. Matching "every card on this board with
     /// this UID" can't distinguish a building's own built-in hearth from a player-owned one and
-    /// will force-refill both — the forced SetDurability doesn't go through the normal ignition
+    /// will force-refill both - the forced SetDurability doesn't go through the normal ignition
     /// path, so a caught fireplace looks fully fueled but produces no heat until manually
     /// extinguished and relit (reported bug: player's own fireplace going "infinite fuel, can't
     /// heat up"). Since there's no stable per-instance identity to key on here (object references
     /// don't survive a save/reload, and none of the six hearths carries a distinguishing marker),
     /// this patch only acts when EXACTLY ONE Fireplace/FireplaceExtinguished card is present on the
-    /// current board — the expected count for that building's own hearth. If a player adds a
+    /// current board - the expected count for that building's own hearth. If a player adds a
     /// second one, auto-maintenance backs off entirely for both rather than guessing which is the
     /// building's, since silently touching a player-owned fireplace is worse than a hearth
     /// occasionally needing a manual re-light.
     ///
-    /// ENTRY POLL (CMC 1.68.12, player report — "Academy fireplace never refills, Inn hearth
+    /// ENTRY POLL (CMC 1.68.12, player report - "Academy fireplace never refills, Inn hearth
     /// stuck at 100%"): the DTP-tick hook above is necessary but was not sufficient. DayTimePoints
-    /// in this game only advance on a DaytimeCost-spending action — a player who steps into a
+    /// in this game only advance on a DaytimeCost-spending action - a player who steps into a
     /// building, glances at it, and leaves without doing anything that costs time passes ZERO
     /// DtpTick events while physically present, so a hearth that spawned dead (or burned out
     /// between visits) was never caught. A save-file inspection confirmed this exactly: five of
@@ -89,7 +89,7 @@ namespace CommunityModChest.Patcher
     /// already self-corrected the same way this fix generalizes. <see cref="TickEvents.Interval"/>
     /// adds a cheap (1s, unscaled real time) poll that detects the moment
     /// <see cref="GameQuery.CurrentEnvironmentUniqueId"/> actually CHANGES into one of the six
-    /// hearth envs and runs the exact same maintenance check immediately — no DTP tick required.
+    /// hearth envs and runs the exact same maintenance check immediately - no DTP tick required.
     /// This closes the gap without changing the fuel economy at all: it is still gated by the same
     /// pool check, the same 20% threshold, and the same exactly-one-fireplace guard; it just no
     /// longer depends on the player happening to spend time while standing in the room.
@@ -122,7 +122,7 @@ namespace CommunityModChest.Patcher
 
         // One Info line per CHANGE of verdict per environment. RunMaintenance runs on every DTP
         // tick AND every environment change across six hearths, so an unconditional Info line here
-        // floods LogOutput.log — that flooding is exactly why audit finding A10 demoted these to
+        // floods LogOutput.log - that flooding is exactly why audit finding A10 demoted these to
         // LogDebug, which in turn left three sessions unable to diagnose this at all because
         // BepInEx excludes Debug from the disk log by default. Keying on the verdict string keeps
         // a steady state to a single line while still always reporting a transition, so the
@@ -141,7 +141,7 @@ namespace CommunityModChest.Patcher
 
         private static void OnDtpTick() => RunMaintenance(GameQuery.CurrentEnvironmentUniqueId);
 
-        // Edge-triggered on the current environment actually changing — catches a dead/zero-fuel
+        // Edge-triggered on the current environment actually changing - catches a dead/zero-fuel
         // hearth the instant the player steps in, without waiting for a DTP-costing action.
         //
         // RETRY UNTIL SETTLED (bugfix, retro cmc-village-hearth-fuel-not-refilling Attempt 3).
@@ -156,7 +156,7 @@ namespace CommunityModChest.Patcher
         // reports the interior for a long window during which FindAllLiveCards can legitimately
         // find zero fireplace cards. A latch there silently skipped the entire visit, and the
         // DtpTick path could not cover for it because a player who walks in and straight back out
-        // spends no DayTimePoints at all — which is the exact case the entry poll was added for.
+        // spends no DayTimePoints at all - which is the exact case the entry poll was added for.
         // Now the environment is only marked settled once RunMaintenance actually reaches a
         // verdict, with a bounded attempt count so a genuinely undecidable room cannot spin.
         private static void OnEnvironmentPoll()
@@ -184,7 +184,7 @@ namespace CommunityModChest.Patcher
             {
                 _pollSettled = true;
                 if (!string.IsNullOrEmpty(envUid) && Array.IndexOf(HearthEnvUids, envUid) >= 0)
-                    LogVerdict(envUid, $"auto-tend gave up after {MaxEntryAttempts} attempts — no single hearth card ever appeared on this board.");
+                    LogVerdict(envUid, $"auto-tend gave up after {MaxEntryAttempts} attempts - no single hearth card ever appeared on this board.");
             }
         }
 
@@ -235,7 +235,7 @@ namespace CommunityModChest.Patcher
                 // OnEnvironmentPoll). Report not-settled so the poll tries again next second.
                 if (total == 0)
                 {
-                    Plugin.Logger.LogDebug($"[VillageFireplacePatch] '{envUid}': no fireplace-type card on the board yet — will retry.");
+                    Plugin.Logger.LogDebug($"[VillageFireplacePatch] '{envUid}': no fireplace-type card on the board yet - will retry.");
                     return false;
                 }
 
@@ -245,7 +245,7 @@ namespace CommunityModChest.Patcher
                 // the few things worth an Info line.
                 if (total != 1)
                 {
-                    LogVerdict(envUid, $"auto-tend disabled — {total} fireplace-type cards on this board (expected 1). A player-placed fireplace is probably sharing the room; remove it to restore auto-tending.");
+                    LogVerdict(envUid, $"auto-tend disabled - {total} fireplace-type cards on this board (expected 1). A player-placed fireplace is probably sharing the room; remove it to restore auto-tending.");
                     return true;
                 }
 
@@ -283,28 +283,28 @@ namespace CommunityModChest.Patcher
             }
             if (current > max * RefillThresholdFraction) return;
 
-            // DEAD-ON-ARRIVAL SPAWN (CMC 1.68.13 bugfix — see
+            // DEAD-ON-ARRIVAL SPAWN (CMC 1.68.13 bugfix - see
             // Documentation/Retrospectives/cmc-village-hearth-fuel-not-refilling.md): vanilla
-            // Fireplace.json's FuelCapacity.FloatValue is 0 — a real player-built fireplace never
+            // Fireplace.json's FuelCapacity.FloatValue is 0 - a real player-built fireplace never
             // starts this way (it's always ignited via an explicit CardAction), but
             // DefaultEnvCardDrops spawns this exact template directly, so all six built-in hearths
             // begin life at CurrentFuel=0. Vanilla's own OnZero transform (.decomp/
             // InGameCardBase.cs:8338, `durabilityStat.HasActionOnZero && num2<=0.0001f &&
-            // (num>0f || ...)`) only fires on a genuine positive->zero crossing — a card that
+            // (num>0f || ...)`) only fires on a genuine positive->zero crossing - a card that
             // spawns AT zero never satisfies num>0, so it can never self-transform to
             // FireplaceExtinguished and is stuck reading as "Fireplace" at 0% forever. Critically,
             // this means current<=0 on a still-"lit"-classified card is UNAMBIGUOUS: any hearth
             // that actually burned down through real play would already have crossed that same
             // check with num>0 and be sitting in extinguishedCards (Revive's territory) by the
             // time RunMaintenance sees it, not here. So this branch can only be a hearth that was
-            // never ignited in the first place — lighting the building's OWN fixture for the first
+            // never ignited in the first place - lighting the building's OWN fixture for the first
             // time is a construction detail, not a draw on the village's shared wood stockpile.
             // Ongoing top-offs below (current > 0, a real mid-burn low point) still cost the pool.
             if (current <= 0.0001f)
             {
                 if (!CardUtil.SetDurability(card, FuelStat, max))
                 {
-                    LogVerdict(envUid, "free first ignition FAILED — SetDurability refused the write.");
+                    LogVerdict(envUid, "free first ignition FAILED - SetDurability refused the write.");
                     return;
                 }
 
@@ -313,13 +313,13 @@ namespace CommunityModChest.Patcher
                 // value landed on the instance the game will save. If it silently diverges, the
                 // hearth stays at 0, stays classified lit (vanilla's OnZero needs a genuine
                 // positive->zero crossing, .decomp/InGameCardBase.cs:9366, so a card sitting at 0
-                // can never transform itself), and this branch re-fires on every single tick —
+                // can never transform itself), and this branch re-fires on every single tick -
                 // which reads as "the fix ran and the hearth is still cold" and would also flood
                 // the log. Verdict-gated so it reports once per environment instead.
                 float readBack = CardUtil.GetDurability(card, FuelStat);
                 if (float.IsNaN(readBack) || readBack < max - 0.5f)
                 {
-                    LogVerdict(envUid, $"free first ignition did NOT stick — wrote {max:0}, read back {readBack}. The write is not reaching the card the game saves.");
+                    LogVerdict(envUid, $"free first ignition did NOT stick - wrote {max:0}, read back {readBack}. The write is not reaching the card the game saves.");
                     return;
                 }
 
@@ -327,7 +327,7 @@ namespace CommunityModChest.Patcher
                 CardVisualsRefresh.RefreshOpenInventoryPopup();
                 // Wording preserved verbatim: cmc-village-hearth-fuel-not-refilling names this exact
                 // string as the signal to grep for. Do not reword without updating that retro.
-                Plugin.Logger.LogInfo($"[VillageFireplacePatch] '{envUid}' hearth spawned dead (never ignited) — lit for free, no pool debit (0 -> {max:0}).");
+                Plugin.Logger.LogInfo($"[VillageFireplacePatch] '{envUid}' hearth spawned dead (never ignited) - lit for free, no pool debit (0 -> {max:0}).");
                 _lastVerdict.Remove(envUid);
                 return;
             }
@@ -377,13 +377,13 @@ namespace CommunityModChest.Patcher
         //
         // AllCards is NOT purely current-environment-scoped, despite the shorthand this comment
         // used to carry. ChangeEnvironment clears it and then re-adds `cardsRemainingInBG`
-        // (.decomp/GameManager.cs:10321-10328) — carried inventory, IndependentFromEnv cards, the
-        // hand/weather/event cards — so a card belonging to no board at all, or one the player is
+        // (.decomp/GameManager.cs:10321-10328) - carried inventory, IndependentFromEnv cards, the
+        // hand/weather/event cards - so a card belonging to no board at all, or one the player is
         // carrying, is in the list too. The game's own lookups therefore always pair the UID test
         // with an environment test (e.g. .decomp/GameManager.cs:1657-1659, which gates on
         // `CardEnvironment.MatchesEnv(_InEnv)`), and this one did not. That matters here because
         // the caller's "exactly one fireplace-type card" guard turns any extra match into a
-        // permanent, silent shutdown of auto-tending for that room — so a stray fireplace-type
+        // permanent, silent shutdown of auto-tending for that room - so a stray fireplace-type
         // card that is not even on this board could disable the building's own hearth.
         // Filtering by the same EnvID.MatchesPlayerEnv the framework uses in
         // GameQuery.IsInPlayerEnv keeps the count to cards actually in the room.

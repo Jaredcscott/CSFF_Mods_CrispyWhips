@@ -8,7 +8,7 @@
   "CardDescription": {
     "ParentObjectID": "cmcDeadfallSouth",
     "LocalizationKey": "CMC_DeadfallSouth_CardDescription",
-    "DefaultText": "An autumn storm has toppled a huge pine across the trail between Pine Trail and Highland Pines, blocking the way. Chop through it with an axe to clear the path — once cleared, it stays open for the rest of autumn."
+    "DefaultText": "An autumn storm has toppled a huge pine across the trail between Pine Trail and Highland Pines, blocking the way. Chop through it with an axe to clear the path - once cleared, it stays open for the rest of autumn."
   },
   "CanBeRenamed": false,
   "AlternateNames": [],
@@ -50,8 +50,6 @@
     "TextDisplay": 0,
     "NumberPrecision": 0,
     "OverrideIcon": { "m_FileID": 0, "m_PathID": 0 },
-    "OverrideIconWarpData": "Durability",
-    "OverrideIconWarpType": 3,
     "SortInverted": false,
     "ResetWhenLoadedAtZero": false,
     "HasActionOnZero": true,

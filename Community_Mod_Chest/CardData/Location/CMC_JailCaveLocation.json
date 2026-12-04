@@ -1,6 +1,10 @@
 {
   "UniqueID": "cmcJailCaveLocation",
   "CardType": 8,
+  "CardTagsWarpData": [
+    "tag_EnvIndoors"
+  ],
+  "CardTagsWarpType": 3,
   "CardDescription": {
     "LocalizationKey": "CMC_JailCaveLocation_CardDescription",
     "DefaultText": "Pale daylight falls through a gap in the roof far above and lands on a tree growing out of the rubble. The air is cool, damp and still. Behind you a crawl leads back to the cell, for as long as the Watch does not find your bed empty at a headcount (06:00 and 21:00) and fill it in from above."

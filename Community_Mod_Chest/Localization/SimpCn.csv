@@ -364,7 +364,7 @@ CMC_DeerMeadow_CardHelpSection,"<b>Pine Grove, Pond:</b>
 
 <b>植物：</b>松树、疗伤地衣、火根、越橘（夏季）、松子（秋季）环绕着一汪静谧的池塘。
 
-<b>动物：</b>灰山鹑、狐狸、母鹿、公鹿和狼群；正是这片草甸得名的由来——鹿群常在水边觅食，是这里常见的景象。"
+<b>动物：</b>灰山鹑、狐狸、母鹿、公鹿和狼群；正是这片草甸得名的由来，鹿群常在水边觅食，是这里常见的景象。"
 CMC_BadgerWarren_CardName,Sett Warren,獾巢地
 CMC_Env_BadgerWarren_CardName,Sett Warren,獾巢地
 CMC_BadgerWarren_CardDescription,A pine-covered hillside pockmarked with sett-diggings and burrow entrances.,一片松树覆盖的山坡，坡面布满了獾群挖掘的洞穴和地洞入口。
@@ -386,9 +386,9 @@ CharacterTraits_Perk_VillagePath_PerkDescription,"You know of an old path across
 CharacterTraits_Perk_VillageInn_PerkName,Village Inn,旅店旧友
 CharacterTraits_Perk_VillageInn_PerkDescription,"The innkeeper across the river already counts you among friends. You start with a head start on his friendship, and he skips the formal introductions: the village's construction projects, trade, and Academy study are open to you from your first day.",河对岸的旅店老板早已将你视为朋友。开局即拥有领先的友谊值，他也省去了寒暄客套：从第一天起，村庄的建设项目、交易与学院课程便已向你敞开。
 CharacterTraits_Perk_VillageFounder_PerkName,Village Founder,村庄奠基人
-CharacterTraits_Perk_VillageFounder_PerkDescription,"You've been here before — long before today. The Miller's Cottage, the Weaver's Cottage, the Village Hall, and the Apothecary's Cabin are already standing, their residents already moved in, and the Inn Keeper, Professor, Miller, Weaver, and Apothecary all treat you like an old friend. All four of their first errands are already settled. Because all of that is already true when you arrive, every tracker that follows village progress — the Inn Keeper's and Professor's news about each building, the notice board, and any other building-complete marker — already reads as finished from day one too. That's this trait doing its job, not a bug.",你早已来过此地——远在今日之前。磨坊主的小屋、织工的小屋、村公所与药剂师的小屋都已建成，住户也已入住，旅店老板、教授、磨坊主、织工与药剂师都将你视为故交。他们四人的第一件差事都已经办妥。由于这一切从你抵达的那一刻起便已成真，所有追踪村庄进度的记录——包括旅店老板与教授关于各栋建筑的消息、告示板，以及其他任何建筑完工标记——也会从第一天起就显示为已完成。这并非故障，而是此特质应有的效果。
+CharacterTraits_Perk_VillageFounder_PerkDescription,"You've been here before - long before today. The Miller's Cottage, the Weaver's Cottage, the Village Hall, and the Apothecary's Cabin are already standing, their residents already moved in, and the Inn Keeper, Professor, Miller, Weaver, and Apothecary all treat you like an old friend. All four of their first errands are already settled. Because all of that is already true when you arrive, every tracker that follows village progress - the Inn Keeper's and Professor's news about each building, the notice board, and any other building-complete marker - already reads as finished from day one too. That's this trait doing its job, not a bug.",你早已来过此地，远在今日之前。磨坊主的小屋、织工的小屋、村公所与药剂师的小屋都已建成，住户也已入住，旅店老板、教授、磨坊主、织工与药剂师都将你视为故交。他们四人的第一件差事都已经办妥。由于这一切从你抵达的那一刻起便已成真，所有追踪村庄进度的记录，包括旅店老板与教授关于各栋建筑的消息、告示板，以及其他任何建筑完工标记，也会从第一天起就显示为已完成。这并非故障，而是此特质应有的效果。
 CharacterTraits_Perk_QuietVillage_PerkName,Quiet Village,寂静村庄
-CharacterTraits_Perk_QuietVillage_PerkDescription,"The village keeps to itself. The Miller, Weaver, Apothecary, and Professor stay at home, the Academy, or the Inn instead of travelling or foraging, and the Town Watch has stood down entirely -- none of the four guards take up their posts. Reduces simulation overhead, at the cost of the Watch's crime-and-pursuit content and the villagers' wandering and forage behavior. Recommended on lower-end systems.",村庄变得安静起来。磨坊主、织工、药剂师和教授都留在家中、学院或旅店，不再外出旅行或采集，镇守卫队也已全面撤岗——四名守卫都不再驻守岗位。这能降低模拟运算负担，但代价是失去守卫队的犯罪与追捕内容，以及村民的游荡与采集行为。推荐配置较低的电脑使用。
+CharacterTraits_Perk_QuietVillage_PerkDescription,"The village keeps to itself. The Miller, Weaver, Apothecary, and Professor stay at home, the Academy, or the Inn instead of travelling or foraging, and the Town Watch has stood down entirely -- none of the four guards take up their posts. Reduces simulation overhead, at the cost of the Watch's crime-and-pursuit content and the villagers' wandering and forage behavior. Recommended on lower-end systems.",村庄变得安静起来。磨坊主、织工、药剂师和教授都留在家中、学院或旅店，不再外出旅行或采集，镇守卫队也已全面撤岗：四名守卫都不再驻守岗位。这能降低模拟运算负担，但代价是失去守卫队的犯罪与追捕内容，以及村民的游荡与采集行为。推荐配置较低的电脑使用。
 CharacterTraits_Perk_Graduate_PerkName,Graduate,毕业生
 CharacterTraits_Perk_Graduate_PerkDescription,"You are a quick study. Every Academy course takes you half its sessions, and so half its tuition; you still sit each final exam to earn the course's graduate perk and blueprints.",你学东西很快。每门学院课程你只需上一半的课时，也只付一半学费；你仍需参加每门课的结业考试，才能获得该课程的毕业生特质和蓝图。
 Combat_And_Armor_StoneMace_OnZero,Stone Mace Broken!,石锤已损坏！
@@ -570,7 +570,7 @@ CharacterTraits_Perk_Bleeder_PerkDescription,"Your blood does not clot well. Wou
 CharacterTraits_Perk_WeakCourage_PerkName,Weak Courage,微弱勇气
 CharacterTraits_Perk_WeakCourage_PerkDescription,"You have a bit more nerve than most. A modest, permanent boost to your Courage makes scary actions somewhat easier without erasing your fear entirely.",你比大多数人更有一点胆量。你的勇气获得小幅永久提升，让可怕的行动略微容易一些，但恐惧感并未完全消失。
 CharacterTraits_Perk_WeakCowardice_PerkName,Cowardice,怯懦
-CharacterTraits_Perk_WeakCowardice_PerkDescription,"Your nerve falters more easily than most. A modest, permanent reduction to your Courage makes scary actions a little harder to push through — but you still have enough grit to act when it truly matters.",你比大多数人更容易胆怯。你的勇气受到小幅永久削弱，让可怕的行动稍难坚持——但在真正关键的时刻，你仍有足够的勇气去行动。
+CharacterTraits_Perk_WeakCowardice_PerkDescription,"Your nerve falters more easily than most. A modest, permanent reduction to your Courage makes scary actions a little harder to push through, but you still have enough grit to act when it truly matters.",你比大多数人更容易胆怯。你的勇气受到小幅永久削弱，让可怕的行动稍难坚持，但在真正关键的时刻，你仍有足够的勇气去行动。
 CharacterTraits_Perk_SpirituallyTroubled_PerkName,Spiritually Troubled,灵性不安
 CharacterTraits_Perk_SpirituallyTroubled_PerkDescription,"The spirits do not look kindly upon you. A hollowness hangs about you that never lifts, as though a life had been taken and never released, so the spirits stay colder to you for as long as you live, and every life you take without release drives you deeper.",灵体并不善待你。一股挥之不去的空壳化始终缠绕着你，仿佛曾夺去性命却未曾送走其魂，因此灵体终生都对你格外冷淡；你每夺去一条性命而未送走其魂，都会让你陷得更深。
 CharacterTraits_Perk_WeakenedGrowth_PerkName,Weakened Growth,生长迟滞
@@ -725,7 +725,7 @@ CMC_InnKeeperTalk_Start_Answer_Leave,Just warming my hands.,只是来暖暖手�
 CMC_InnKeeperTalk_Forest1_Line,"Old-timers say this forest was old when the hills were young. Cross the water at the River Clearing and the trees start listening, and past the Green Glade, out in the Old Woods and the Primeval Woods beyond, they do more than listen. My gran swore she watched a great oak pull up its roots by moonlight and stride off between the groves. Folk call it the Wandering Oak, and nobody cuts timber where it's passed.",老一辈的人说，这片森林在群山还年轻的时候就已经苍老了。渡过河边空地的水流，树木便开始竖起耳朵倾听；再往前，穿过绿荫空地，进入老林子和更深处的远古林地，它们做的可就不只是倾听了。我祖母发誓说，她曾在月光下亲眼看见一棵大橡树拔起根须，在林间大步走开。村里人管它叫“漫游橡树”，它走过的地方，没人敢去砍伐。
 CMC_InnKeeperTalk_Forest1_Answer_GoOn,Go on.,接着说。
 CMC_InnKeeperTalk_Forest1_Answer_Enough,Maybe another night.,改天晚上再说吧。
-CMC_InnKeeperTalk_Forest2_Line,"Mind you, not everything walking those woods is timber. Shepherds up by the Moon Hills tell of the Humming Widow's lullaby drifting down after dusk, and away south in the Black Mire squats the Hag, she'll trade you wonders, sure, but her bargains cost dearer than salt. And on the coldest nights, when every wolf in the forest goes quiet at once? That's the Primeval Wolf passing through, and even the bears in the Bear Cave hold their breath.",不过啊，在那片林子里走动的，可不都是些木头精怪。月丘那边的牧羊人说，黄昏之后能听见“哼唱寡妇”的摇篮曲随风飘来；再往南边的黑泥沼里蹲着那个巫婆，她愿意跟你交换些稀奇东西，没错，可她的交易代价，比盐还贵。还有啊，最冷的那些夜里，要是整片森林里的狼突然一起安静下来——那就是远古狼在经过，就连熊穴里的熊都得屏住呼吸。
+CMC_InnKeeperTalk_Forest2_Line,"Mind you, not everything walking those woods is timber. Shepherds up by the Moon Hills tell of the Humming Widow's lullaby drifting down after dusk, and away south in the Black Mire squats the Hag, she'll trade you wonders, sure, but her bargains cost dearer than salt. And on the coldest nights, when every wolf in the forest goes quiet at once? That's the Primeval Wolf passing through, and even the bears in the Bear Cave hold their breath.",不过啊，在那片林子里走动的，可不都是些木头精怪。月丘那边的牧羊人说，黄昏之后能听见“哼唱寡妇”的摇篮曲随风飘来；再往南边的黑泥沼里蹲着那个巫婆，她愿意跟你交换些稀奇东西，没错，可她的交易代价，比盐还贵。还有啊，最冷的那些夜里，要是整片森林里的狼突然一起安静下来，那就是远古狼在经过，就连熊穴里的熊都得屏住呼吸。
 CMC_InnKeeperTalk_Forest2_Answer_True,Is any of it true?,这些都是真的吗？
 CMC_InnKeeperTalk_Forest3_Line,"True enough that I keep salt on the sill and the fire lit. The forest gives: mushrooms, game, timber, and it takes. House rule: respect the groves, mind the mire, and be indoors by full dark.",真到我一直在窗台上放着盐、炉火从不熄灭的地步。森林给予：蘑菇、猎物、木材，它也索取。这屋子的规矩是：敬重树林，小心泥沼，天黑透之前一定要待在屋里。
 CMC_InnKeeperTalk_Forest3_Answer_Mind,You've gone quiet. Something on your mind?,你突然不说话了，是在想什么吗？
@@ -740,7 +740,7 @@ CMC_InnKeeperTalk_CatThanks_Answer_Ok,He's in good hands. Thank you.,他在我�
 CMC_LostCat_StatName,The Inn Keeper's Cat,旅店老板的猫
 CMC_LostCat_StatDescription,Hidden tracker for the Inn Keeper's lost cat.,隐藏追踪器：旅店老板走失的猫。
 CMC_StrayCat_CardName,Ash the Stray Cat,流浪猫艾什
-CMC_StrayCat_CardDescription,"A slate-gray cat with ember-orange eyes, watching from the ferns. This must be Ash, the Village Inn's lost mouser. He keeps his distance, but his nose twitches at your pack. A bit of meat or fish might win his trust.",一只灰蓝色的猫，眼睛如炭火般橙红，正从蕨丛中注视着你。这一定就是艾什——旅店走失的捕鼠猫。它与你保持着距离，但鼻子却不停地嗅着你的背包。也许一点肉或鱼能换来它的信任。
+CMC_StrayCat_CardDescription,"A slate-gray cat with ember-orange eyes, watching from the ferns. This must be Ash, the Village Inn's lost mouser. He keeps his distance, but his nose twitches at your pack. A bit of meat or fish might win his trust.",一只灰蓝色的猫，眼睛如炭火般橙红，正从蕨丛中注视着你。这一定就是艾什，旅店走失的捕鼠猫。它与你保持着距离，但鼻子却不停地嗅着你的背包。也许一点肉或鱼能换来它的信任。
 CMC_StrayCat_CI_OfferFood,Offer Food,喂食
 CMC_StrayCat_CI_OfferFood_Desc,Hold out a morsel and keep very still.,拿出一小块食物，保持静止不动。
 CMC_InnCat_CardName,Ash the Cat,猫咪艾什
@@ -888,12 +888,12 @@ CMC_InnKeeperTalk_AshCheckIn_Answer_Lazy,Sleeps most of the day. Spoiled rotten.
 CMC_InnKeeperTalk_AshCheckIn_Answer_Pack,He's decided he owns my pack now.,他现在把我的背包当成自己的地盘了。
 CMC_InnKeeperTalk_AshCheckIn_Answer_Company,Keeps me company on the cold nights.,冷夜里他一直陪着我。
 CMC_InnKeeperTalk_AshCheckIn_Answer_Gone,Truth is… he wandered off. Haven't seen him in days.,说实话……他跑丢了，我好几天没见着他了。
-CMC_InnKeeperTalk_AshLostAgain_Line,"Gone off again, has he? That's Ash for you — slips his collar the moment your back's turned. Same as before: try the Foraging Forest off the Village Path, at dusk when he prowls the ferns. Bring a bit of meat or fish and keep still, and he'll pick you a second time. He always does.",又跑了，是吧？这就是艾什的脾气——你一转身，他项圈一甩就没影了。老办法：去村间小径边上的觅食林找找，黄昏时候他就在蕨丛里晃悠。带点肉或鱼，安静地等着，他还会再选你一次的。他一向如此。
+CMC_InnKeeperTalk_AshLostAgain_Line,"Gone off again, has he? That's Ash for you: slips his collar the moment your back's turned. Same as before: try the Foraging Forest off the Village Path, at dusk when he prowls the ferns. Bring a bit of meat or fish and keep still, and he'll pick you a second time. He always does.",又跑了，是吧？这就是艾什的脾气：你一转身，他项圈一甩就没影了。老办法：去村间小径边上的觅食林找找，黄昏时候他就在蕨丛里晃悠。带点肉或鱼，安静地等着，他还会再选你一次的。他一向如此。
 CMC_InnKeeperTalk_AshLostAgain_Answer_Ok,I'll bring him home.,我会把他带回家的。
-CMC_InnKeeperTalk_AshHuntHint_Line,"Haven't seen that cat of yours since yesterday's dusk. He had the look — ears up, tail low, nose testing the wind — then slipped off toward Hunter's Crossing when the light went. When Ash moves like that, there's quarry involved and he means to see it through. You need to get to Hunter's Crossing soon; he'll have tracked something dangerous into the thicket and he won't want to face a boar alone.",从昨天黄昏起就没见着你那只猫了。他当时那模样——耳朵竖着，尾巴压低，鼻子迎风嗅着——天一黑就朝猎人岔口那边溜走了。艾什要是这副样子，那就是盯上猎物了，非要追到底不可。你得尽快赶去猎人岔口；他多半是跟着什么危险的东西钻进了灌木丛，一只猫可对付不了一头野猪。
+CMC_InnKeeperTalk_AshHuntHint_Line,"Haven't seen that cat of yours since yesterday's dusk. He had the look - ears up, tail low, nose testing the wind - then slipped off toward Hunter's Crossing when the light went. When Ash moves like that, there's quarry involved and he means to see it through. You need to get to Hunter's Crossing soon; he'll have tracked something dangerous into the thicket and he won't want to face a boar alone.",从昨天黄昏起就没见着你那只猫了。他当时那模样：耳朵竖着，尾巴压低，鼻子迎风嗅着，天一黑就朝猎人岔口那边溜走了。艾什要是这副样子，那就是盯上猎物了，非要追到底不可。你得尽快赶去猎人岔口；他多半是跟着什么危险的东西钻进了灌木丛，一只猫可对付不了一头野猪。
 CMC_InnKeeperTalk_AshHuntHint_Answer_Go,I'll go find him.,我这就去找他。
 CMC_InnKeeperTalk_AshHuntHint_Answer_Manage,He can hold his own.,他能应付得来的。
-CMC_InnKeeperTalk_AshHuntHint2_Line,He can — but a boar doesn't play fair. Follow the game trail east past the old standing stones and you'll reach the Crossing soon enough. Go on.,他是能应付——可野猪从不讲规矩。沿着兽径往东走，过了那些古老的立石，很快就能到岔口。快去吧。
+CMC_InnKeeperTalk_AshHuntHint2_Line,"He can, but a boar doesn't play fair. Follow the game trail east past the old standing stones and you'll reach the Crossing soon enough. Go on.",他是能应付，可野猪从不讲规矩。沿着兽径往东走，过了那些古老的立石，很快就能到岔口。快去吧。
 CMC_InnKeeperTalk_AshHuntHint2_Answer_OnMyWay,On my way.,这就出发。
 CMC_AshTakeover_StatName,The Inn Keeper's Worry,旅店老板的忧虑
 CMC_AshTakeover_StatDescription,"Hidden tracker for the Ash reveal, armed at village week 6 once the Well is built.",隐藏追踪器：艾什剧情揭晓，村庄第6周水井建成后启动。
@@ -934,11 +934,11 @@ CMC_InnKeeperTalk_Mushroom_3_Answer_GoOn,How did the night end?,那天晚上后�
 CMC_InnKeeperTalk_Mushroom_4_Line,"Come sunrise he woke up on the floor, boots still on his feet, utterly baffled why every soul in the inn was grinning at him over breakfast. Swore off foraging for himself forever after, and paid double for a proper forager's basket before he left, no questions asked. To this day I tell every newcomer: if you don't know the mushroom, ask before you eat it, that peddler's shadow is still owed an apology somewhere.",天亮的时候，他在地板上醒来，靴子还穿在脚上，完全搞不明白为什么吃早饭时满屋子人都冲他笑。从那以后他发誓再也不自己采蘑菇，临走前二话不说，花双倍的价钱买了个像样的采集篮子。直到今天，我还是会跟每个新来的人说：认不出蘑菇，吃之前先问一句，那个货郎的影子，欠着一份道歉呢，还没还清。
 CMC_InnKeeperTalk_Mushroom_4_Answer_Thanks,I'll be sure to ask first.,我一定会先问清楚的。
 CMC_InnKeeperTalk_Mushroom_4_Answer_Wry,Honorary badger. I like that title.,“荣誉獾”，这称号我挺喜欢。
-CMC_InnKeeperTalk_Fish_1_Line,"Now this one my uncle swears is true, though he swears a great many things are true. Out on the river one summer evening, quiet water, not a ripple, when something took his line so hard it nearly dragged him clean off the bank, bending his rod into a shape no rod ought to bend into. He fought it for the better part of an hour, or so he tells it, and each retelling the hour grows a little longer. Said the fish surfaced once, just once, and looked him square in the eye with an expression he could only describe as disappointed in him personally. By his account it was the size of a rowboat, though the size seems to grow a bit with every winter that passes too.",这个故事，我叔叔发誓是真的，不过他发誓是真的事情多了去了。一个夏日的傍晚，他在河边钓鱼，水面平静得没有一丝涟漪，忽然有什么东西猛地咬住了他的钓线，差点把他整个人拽下河岸，鱼竿都弯成了不该有的形状。他跟那东西较量了大半个钟头——至少他自己是这么说的，而且每次重讲，这“大半个钟头”都会变得更长一点。他说那条鱼浮出水面过一次，就那么一次，直勾勾地盯着他的眼睛，那表情，他形容说只能叫“对他本人感到失望”。据他讲，那鱼有一艘小船那么大，不过这尺寸似乎也随着一年年冬天过去，越长越大了。
+CMC_InnKeeperTalk_Fish_1_Line,"Now this one my uncle swears is true, though he swears a great many things are true. Out on the river one summer evening, quiet water, not a ripple, when something took his line so hard it nearly dragged him clean off the bank, bending his rod into a shape no rod ought to bend into. He fought it for the better part of an hour, or so he tells it, and each retelling the hour grows a little longer. Said the fish surfaced once, just once, and looked him square in the eye with an expression he could only describe as disappointed in him personally. By his account it was the size of a rowboat, though the size seems to grow a bit with every winter that passes too.",这个故事，我叔叔发誓是真的，不过他发誓是真的事情多了去了。一个夏日的傍晚，他在河边钓鱼，水面平静得没有一丝涟漪，忽然有什么东西猛地咬住了他的钓线，差点把他整个人拽下河岸，鱼竿都弯成了不该有的形状。他跟那东西较量了大半个钟头，至少他自己是这么说的，而且每次重讲，这“大半个钟头”都会变得更长一点。他说那条鱼浮出水面过一次，就那么一次，直勾勾地盯着他的眼睛，那表情，他形容说只能叫“对他本人感到失望”。据他讲，那鱼有一艘小船那么大，不过这尺寸似乎也随着一年年冬天过去，越长越大了。
 CMC_InnKeeperTalk_Fish_1_Answer_GoOn,Did he land it?,他把鱼钓上来了吗？
-CMC_InnKeeperTalk_Fish_2_Line,"Fought it for the better part of an hour, or so he tells it, and each retelling the hour grows a little longer. Said the fish surfaced once, just once, and looked him square in the eye with an expression he could only describe as disappointed in him personally. By his account it was the size of a rowboat, though the size seems to grow a bit with every winter that passes too.",他跟那东西较量了大半个钟头——至少他自己是这么说的，而且每次重讲，这“大半个钟头”都会变得更长一点。他说那条鱼浮出水面过一次，就那么一次，直勾勾地盯着他的眼睛，那表情，他形容说只能叫“对他本人感到失望”。据他讲，那鱼有一艘小船那么大，不过这尺寸似乎也随着一年年冬天过去，越长越大了。
+CMC_InnKeeperTalk_Fish_2_Line,"Fought it for the better part of an hour, or so he tells it, and each retelling the hour grows a little longer. Said the fish surfaced once, just once, and looked him square in the eye with an expression he could only describe as disappointed in him personally. By his account it was the size of a rowboat, though the size seems to grow a bit with every winter that passes too.",他跟那东西较量了大半个钟头，至少他自己是这么说的，而且每次重讲，这“大半个钟头”都会变得更长一点。他说那条鱼浮出水面过一次，就那么一次，直勾勾地盯着他的眼睛，那表情，他形容说只能叫“对他本人感到失望”。据他讲，那鱼有一艘小船那么大，不过这尺寸似乎也随着一年年冬天过去，越长越大了。
 CMC_InnKeeperTalk_Fish_2_Answer_GoOn,Did he land it?,他把鱼钓上来了吗？
-CMC_InnKeeperTalk_Fish_3_Line,"Just as he had it near the bank, close enough to touch, the line snapped clean through, and the fish gave what he insists was a mocking little flick of its tail before it vanished back under. He came home soaked to the bone, empty handed, and utterly certain it was the finest fish that had ever lived in that river or any other, and nobody else was there to see a scale of it, of course, which he says is exactly the sort of detail a truly legendary fish arranges for itself. Half the village has started calling that stretch of river 'the old man's grief' just to needle him over it. He still fishes that same spot every summer, same rod even, waiting on what he calls a proper rematch. I've long since given up asking whether any of it happened the way he says, a good fish story doesn't need much truth in it to be worth the telling.",就在快要把鱼拉到岸边、伸手就能摸到的时候，钓线“啪”地一声断了，那鱼——他坚持说——甩了甩尾巴，那神气活像在嘲笑他，然后就沉回水底不见了。他浑身湿透地回到家，两手空空，却打心底认定那是那条河、乃至任何一条河里活过的最好的一条鱼，当然了，也没别人在场看见哪怕一片鱼鳞，他说这正是一条真正的传奇之鱼该安排的细节。村里有一半人开始把那段河叫“老头的伤心地”，就为了拿这事逗他。他每年夏天还是去那个老地方钓鱼，用的还是那根老鱼竿，等着他嘴里说的“堂堂正正的复仇之战”。我早就不问他讲的到底是不是真事了，一个好的钓鱼故事，本来就用不着多少真话才值得讲。
+CMC_InnKeeperTalk_Fish_3_Line,"Just as he had it near the bank, close enough to touch, the line snapped clean through, and the fish gave what he insists was a mocking little flick of its tail before it vanished back under. He came home soaked to the bone, empty handed, and utterly certain it was the finest fish that had ever lived in that river or any other, and nobody else was there to see a scale of it, of course, which he says is exactly the sort of detail a truly legendary fish arranges for itself. Half the village has started calling that stretch of river 'the old man's grief' just to needle him over it. He still fishes that same spot every summer, same rod even, waiting on what he calls a proper rematch. I've long since given up asking whether any of it happened the way he says, a good fish story doesn't need much truth in it to be worth the telling.",就在快要把鱼拉到岸边、伸手就能摸到的时候，钓线“啪”地一声断了，那鱼，他坚持说，甩了甩尾巴，那神气活像在嘲笑他，然后就沉回水底不见了。他浑身湿透地回到家，两手空空，却打心底认定那是那条河、乃至任何一条河里活过的最好的一条鱼，当然了，也没别人在场看见哪怕一片鱼鳞，他说这正是一条真正的传奇之鱼该安排的细节。村里有一半人开始把那段河叫“老头的伤心地”，就为了拿这事逗他。他每年夏天还是去那个老地方钓鱼，用的还是那根老鱼竿，等着他嘴里说的“堂堂正正的复仇之战”。我早就不问他讲的到底是不是真事了，一个好的钓鱼故事，本来就用不着多少真话才值得讲。
 CMC_InnKeeperTalk_Fish_3_Answer_GoOn,So nobody can back up the story?,这么说没人能证实这个故事？
 CMC_InnKeeperTalk_Fish_4_Line,"Not one soul, no, but my uncle tells it with such conviction that half the village has started calling that stretch of river 'the old man's grief' just to needle him. He still fishes that same spot every summer, same rod even, waiting on what he calls a proper rematch. I've long since given up asking whether any of it happened the way he says, a good fish story doesn't need much truth in it to be worth the telling.",一个人也没有，不过我叔叔讲得那么信誓旦旦，村里有一半人都开始把那段河叫“老头的伤心地”，专门拿来逗他。他每年夏天还是去那个老地方钓鱼，用的还是那根老鱼竿，等着他嘴里说的“堂堂正正的复仇之战”。我早就不问他讲的到底是不是真事了，一个好的钓鱼故事，本来就用不着多少真话才值得讲。
 CMC_InnKeeperTalk_Fish_4_Answer_Thanks,"A tale worth its salt, true or not.",不管真假，这故事都值得一听。
@@ -956,9 +956,9 @@ CMC_InnKeeperTalk_Ferryman_1_Line,"There's an old crossing further down the rive
 CMC_InnKeeperTalk_Ferryman_1_Answer_GoOn,Has anyone seen him?,有人见过他吗？
 CMC_InnKeeperTalk_Ferryman_2_Line,"Story goes he ferried travelers across for a fair coin his whole life, honest work, until one crossing in a storm the current took the boat and him with it, and he was never found. Some say he still keeps to his old post out of habit more than haunting, waiting on a fare that drowned along with him. Others say he's simply forgotten he's not needed anymore, and keeps rowing all the same.",故事是这么说的：他一辈子靠公道的价钱摆渡旅人，本本分分，直到有一次遇上暴风雨，水流把船和他一起卷走了，再没找到过。有人说他还守着老岗位，与其说是作祟，不如说是习惯，在等一个跟他一起淹死的乘客。也有人说，他只是忘了自己已经不被需要了，还在照样划着船。
 CMC_InnKeeperTalk_Ferryman_2_Answer_GoOn,Has anyone seen him?,有人见过他吗？
-CMC_InnKeeperTalk_Ferryman_3_Line,"A trapper I knew swore he saw a lantern bobbing low over the water one autumn night, right where the old landing used to stand before the river shifted its course. Called out to it, thinking it a traveler in trouble, and the light simply drifted off downstream without a word of answer, faster than any current should carry it. He didn't go back to that stretch of river again, not for trapping, not for anything, and truth be told I don't think anyone else rightly wants to either. Some tales are better left as tales, a light on the water, an old creak of oarlocks, nothing more than that so long as you keep your distance and mind your own crossing. All the same, if you ever find yourself down by that old landing after dark, I'd thank you to walk the long way round instead, just to be safe.",我认识的一个猎人发誓说，有一年秋夜，他看见一盏灯笼低低地在水面上晃悠，就在河流改道之前那个老渡口所在的位置。他冲着灯喊了一声，以为是遇上麻烦的旅人，结果那灯光一言不发地顺流飘走了，速度快得不像任何水流能带动的。从那以后他再没回过那段河，捕猎也好，别的事也罢，说实话我看谁都不太想去。有些故事最好就留作故事——水面上的一盏灯，桨架古老的“吱呀”声，仅此而已，只要你保持距离，管好自己的渡口就行。不过话说回来，你要是哪天天黑后正好路过那个老渡口，我劝你还是绕远路走，安全第一。
+CMC_InnKeeperTalk_Ferryman_3_Line,"A trapper I knew swore he saw a lantern bobbing low over the water one autumn night, right where the old landing used to stand before the river shifted its course. Called out to it, thinking it a traveler in trouble, and the light simply drifted off downstream without a word of answer, faster than any current should carry it. He didn't go back to that stretch of river again, not for trapping, not for anything, and truth be told I don't think anyone else rightly wants to either. Some tales are better left as tales, a light on the water, an old creak of oarlocks, nothing more than that so long as you keep your distance and mind your own crossing. All the same, if you ever find yourself down by that old landing after dark, I'd thank you to walk the long way round instead, just to be safe.",我认识的一个猎人发誓说，有一年秋夜，他看见一盏灯笼低低地在水面上晃悠，就在河流改道之前那个老渡口所在的位置。他冲着灯喊了一声，以为是遇上麻烦的旅人，结果那灯光一言不发地顺流飘走了，速度快得不像任何水流能带动的。从那以后他再没回过那段河，捕猎也好，别的事也罢，说实话我看谁都不太想去。有些故事最好就留作故事：水面上的一盏灯，桨架古老的“吱呀”声，仅此而已，只要你保持距离，管好自己的渡口就行。不过话说回来，你要是哪天天黑后正好路过那个老渡口，我劝你还是绕远路走，安全第一。
 CMC_InnKeeperTalk_Ferryman_3_Answer_GoOn,Did he ever find out the truth of it?,他后来查出真相了吗？
-CMC_InnKeeperTalk_Ferryman_4_Line,"No, and truth be told I don't think anyone rightly wants to. Some tales are better left as tales, a light on the water, an old creak of oarlocks, nothing more than that so long as you keep your distance and mind your own crossing. All the same, if you ever find yourself down by that old landing after dark, I'd thank you to walk the long way round instead, just to be safe.",没有，说实话我看谁都不太想查。有些故事最好就留作故事——水面上的一盏灯，桨架古老的“吱呀”声，仅此而已，只要你保持距离，管好自己的渡口就行。不过话说回来，你要是哪天天黑后正好路过那个老渡口，我劝你还是绕远路走，安全第一。
+CMC_InnKeeperTalk_Ferryman_4_Line,"No, and truth be told I don't think anyone rightly wants to. Some tales are better left as tales, a light on the water, an old creak of oarlocks, nothing more than that so long as you keep your distance and mind your own crossing. All the same, if you ever find yourself down by that old landing after dark, I'd thank you to walk the long way round instead, just to be safe.",没有，说实话我看谁都不太想查。有些故事最好就留作故事：水面上的一盏灯，桨架古老的“吱呀”声，仅此而已，只要你保持距离，管好自己的渡口就行。不过话说回来，你要是哪天天黑后正好路过那个老渡口，我劝你还是绕远路走，安全第一。
 CMC_InnKeeperTalk_Ferryman_4_Answer_Thanks,"I'll take the long way round, just in case.",我会绕远路走的，以防万一。
 CMC_InnKeeperTalk_Ferryman_4_Answer_Wry,Maybe he just wants exact fare.,说不定他只是想要个整数的船钱。
 CMC_ClayFlats_CardName,Clay Shoal,粘土沙洲
@@ -1144,7 +1144,7 @@ CMC_Professor_Menu_Backstory,How did you come to teach here?,你是怎么来这�
 CMC_Professor_Menu_Ash,The innkeeper's cat has taken to me.,旅店老板的猫喜欢上我了。
 CMC_Professor_Menu_Bridge,The river bridge is finished.,河上的桥修好了。
 CMC_ProfessorGreeting_GiftVale_Answer,I had good teachers.,是因为我遇到了好老师。
-CMC_ProfessorGreeting_GiftVale_Line,"Stand still a moment. Six courses. Six! In all my years at this lectern nobody has taken every degree the Academy offers. Consider yourself, formally, our first Valedictorian. This purse is the endowment prize; I've been guarding it for someone worth handing it to.",稍站一会儿。六门课程。整整六门！我在这讲台前执教这么多年，从没有人修完过学院开设的每一个学位。请你正式接受这个称号——我们的第一位优等毕业生。这个钱袋是基金奖学金；我一直守着它，等一个配得上它的人出现。
+CMC_ProfessorGreeting_GiftVale_Line,"Stand still a moment. Six courses. Six! In all my years at this lectern nobody has taken every degree the Academy offers. Consider yourself, formally, our first Valedictorian. This purse is the endowment prize; I've been guarding it for someone worth handing it to.",稍站一会儿。六门课程。整整六门！我在这讲台前执教这么多年，从没有人修完过学院开设的每一个学位。请你正式接受这个称号：我们的第一位优等毕业生。这个钱袋是基金奖学金；我一直守着它，等一个配得上它的人出现。
 CMC_ProfessorGreeting_GiftFirst_Answer,"Thank you, Professor.",谢谢您，教授。
 CMC_ProfessorGreeting_GiftFirst_Line,"One moment, before anything else. You've passed your first course. Do you know how few villagers ever finish one? Here, a small prize from the Academy's coffers. Put it toward your next enrollment, or don't; it's yours.",稍等一下，在别的事之前。你已经通过了你的第一门课程。你可知道，村里能修完一门课的人有多么稀少？来，这是学院金库里的一份小奖励。用它去报下一门课，或者不用，都随你，这是你的了。
 CMC_ProfessorGreeting_TrustHigh_Line,"Come in, come in. Of everyone in this village, you're the only one who asks the right questions. Sit. What's on your mind?",进来吧，进来。在这个村子里，只有你会问出恰当的问题。坐下吧。你在想些什么？
@@ -1202,7 +1202,7 @@ CMC_WeaverTalk_Start_Line,"Oh! Come in out of the wind. You're the one who raise
 CMC_WeaverTalk_Start_Answer_Work,What are you weaving?,你在织什么？
 CMC_WeaverTalk_Start_Answer_Village,Settling in all right?,安顿得还顺利吗？
 CMC_WeaverTalk_Start_Answer_Bye,I'll let you get back to it.,那我不打扰你干活了。
-CMC_WeaverTalk_Work_Line,"Cloth for whoever needs it: plain and warm for winter, finer stuff when traders come through. A village that makes its own cloth never goes cold, that's what my mother always said.",谁需要布料我就织给谁：冬天要的是朴素保暖的，商人路过时就织些精细点的。一个能自己织布的村子，永远不会挨冻——我母亲一直这么说。
+CMC_WeaverTalk_Work_Line,"Cloth for whoever needs it: plain and warm for winter, finer stuff when traders come through. A village that makes its own cloth never goes cold, that's what my mother always said.",谁需要布料我就织给谁：冬天要的是朴素保暖的，商人路过时就织些精细点的。一个能自己织布的村子，永远不会挨冻，我母亲一直这么说。
 CMC_WeaverTalk_Work_Answer_Bye,Lovely work.,织得真好。
 CMC_WeaverTalk_Village_Line,"Better than all right. Well water for washing wool, neighbors who wave hello, and a door that latches against the wind. I've thread enough to stay a long while; thank you for the roof, truly.",岂止是顺利。井水能洗羊毛，邻居见面都会打招呼，门也能挡住风。我这儿线够我用上好一阵子的了；谢谢你给我这个屋顶，真心的。
 CMC_WeaverTalk_Village_Answer_Bye,Happy to have you in the village.,很高兴你能加入这个村子。
@@ -1266,11 +1266,11 @@ Hunters_Cache_Bp_HuntingStand_CardDescription,Build an elevated tree platform th
 CMC_InnCat_BoarHunt_OnZero,Goes Hunting,外出狩猎
 CMC_InnCat_BoarHunt_OnZero_Desc,"Ash slips out after dusk, hot on the scent of something in the underbrush.",黄昏之后，艾什悄悄溜了出去，紧追着灌木丛里某种气味的踪迹。
 CMC_AshTrackingBoar_CardName,"Ash, On the Hunt",出猎的艾什
-CMC_AshTrackingBoar_CardDescription,Ash didn't come home. He's gone to Hunter's Crossing — head there to find him. Once you do he'll have a boar cornered in the thicket.,艾什没有回家。它去了猎人岔口——前往那里寻找它。找到它时，它已经把一头野猪逼到了灌木丛中。
+CMC_AshTrackingBoar_CardDescription,Ash didn't come home. He's gone to Hunter's Crossing: head there to find him. Once you do he'll have a boar cornered in the thicket.,艾什没有回家。它去了猎人岔口：前往那里寻找它。找到它时，它已经把一头野猪逼到了灌木丛中。
 CMC_AshTrackingBoar_DA_CornerBoar,Corner the Boar,逼退野猪
 CMC_AshTrackingBoar_DA_CornerBoar_Desc,Ash has the boar pinned in the thicket. Move in together and force the fight.,艾什已经把野猪逼进了灌木丛。一起上前，逼它决一死战。
 CMC_AshBoarTrail_CardName,Ash's Trail,艾什的踪迹
-CMC_AshBoarTrail_CardDescription,A tuft of grey fur and a scuff of paw prints in the mud. Ash slipped out after dark — the tracks lead toward Hunter's Crossing.,一撮灰色的毛发和泥地上一串模糊的爪印。艾什在天黑后溜了出去——足迹指向猎人岔口。
+CMC_AshBoarTrail_CardDescription,A tuft of grey fur and a scuff of paw prints in the mud. Ash slipped out after dark: the tracks lead toward Hunter's Crossing.,一撮灰色的毛发和泥地上一串模糊的爪印。艾什在天黑后溜了出去，足迹指向猎人岔口。
 Bp_CMC_ApothecaryCabin_CardName,Apothecary's Cabin,药剂师的小屋
 Bp_CMC_ApothecaryCabin_CardDescription,"Raise a small herbalist's cabin among the pines of the Foraging Forest, with drying-racks under the eaves and a lean-to for the roots. Learned only by graduating the Academy's Herbalism course. Can only be built in the Foraging Forest.",在觅食林的松树间建起一座小型草药师小屋，屋檐下设有晾晒架，还有一间存放根茎的偏棚。只有从学院药草学课程毕业才能学会。只能在觅食林建造。
 Bp_CMC_ApothecaryCabin_UnlockConditionsDesc,Graduate the Academy's Herbalism course,从学院的药草学课程毕业
@@ -1390,13 +1390,13 @@ CMC_ApothecaryTalk_HerbQuestThanks_Line,"All three, and none of them bruised. Yo
 CMC_ApothecaryTalk_HerbQuestThanks_Answer_Thanks,Happy to forage for you.,很乐意为你去采集。
 CMC_ApothecaryTalk_HerbQuestThanksCold_Line,"All three, and fresh. I've heard what the village is saying about you, and I'll not pretend I haven't. But a bargain is a bargain, and you kept your side of it. The recipe's yours, as promised. That squares us.",三样都齐了，也都新鲜。村里怎么说你，我听到了，也不打算装作没听见。不过说好的就是说好的，你的那一半你做到了。方子按约定归你。这样我们就两清了。
 CMC_Professor_Menu_Specimen,Need anything pressed for your herbarium?,你的标本室还需要压制什么标本吗？
-CMC_ProfessorGreeting_SpecimenPointer_Line,"As it happens, I've a standing request on the board for nettle leaves, three fresh ones, whenever you've a moment in the forest. Small thing, but my herbarium thanks you all the same.",说来正好，告示板上我留了个长期的请求——三片新鲜荨麻叶，等你有空进森林的时候顺手采一下。小事一桩，不过我的标本室仍会因此感激你。
+CMC_ProfessorGreeting_SpecimenPointer_Line,"As it happens, I've a standing request on the board for nettle leaves, three fresh ones, whenever you've a moment in the forest. Small thing, but my herbarium thanks you all the same.",说来正好，告示板上我留了个长期的请求：三片新鲜荨麻叶，等你有空进森林的时候顺手采一下。小事一桩，不过我的标本室仍会因此感激你。
 CMC_ProfessorGreeting_SpecimenPointer_Answer_Close,I'll keep an eye out.,我会留意的。
 CMC_InnKeeperTalk_Cat2ndLife_1_Line,"You know, this inn's always had exactly one cat. Never two, never none for long, just the one. Ash isn't the first. Before him there was an old three-legged tom named Soot, black as a cold hearth, and he picked my father the very same way Ash picked you: walked in unbidden one evening and simply decided he lived here.",你知道吗，这家旅店向来只养一只猫。从来不是两只，也不会长时间一只都没有，就是一只。艾什不是第一只。在他之前有只三条腿的老公猫，叫“煤灰”，黑得像熄灭的炉膛，他当年选中我父亲的方式，跟艾什选中你一模一样：一天傍晚不请自来，径直走进屋子，就决定要住下了。
 CMC_InnKeeperTalk_Cat2ndLife_1_Answer_GoOn,What became of Soot?,“煤灰”后来怎么样了？
 CMC_InnKeeperTalk_Cat2ndLife_2_Line,"One hard winter he wandered off into the Old Woods and never came back. We looked, I'll tell you, we looked for weeks. And then for two full years, not a single cat came near the place. Not a stray, not a barn kitten, nothing. It was as if the inn itself was in mourning and wouldn't take another.",一个艰难的冬天，他走进老林子，再也没回来。我们找过，真的找过，找了好几个星期。之后整整两年，没有一只猫靠近过这地方。流浪猫没有，谷仓里的小猫也没有，什么都没有。就好像这家旅店自己在守丧，不肯再接纳别的猫。
 CMC_InnKeeperTalk_Cat2ndLife_2_Answer_GoOn,And then Ash turned up?,后来艾什就出现了？
-CMC_InnKeeperTalk_Cat2ndLife_3_Line,"The very week the well was finished, out he strolled from nowhere, this scruffy young thing, and made himself at home on the warm hearthstone like he'd always owned it. I've chosen to believe, half in jest and half not, that a place only earns a cat again once it's proven it deserves one. And you helped prove it.",就在水井修好的那个星期，他不知从哪儿溜达出来，一只毛茸茸的小家伙，径直趴在温暖的炉石上，那副样子，好像这地方一直就是他的。我愿意相信——半开玩笑半认真地——一个地方只有证明自己配得上，才能再次拥有一只猫。而你，正是帮着证明了这一点的人。
+CMC_InnKeeperTalk_Cat2ndLife_3_Line,"The very week the well was finished, out he strolled from nowhere, this scruffy young thing, and made himself at home on the warm hearthstone like he'd always owned it. I've chosen to believe, half in jest and half not, that a place only earns a cat again once it's proven it deserves one. And you helped prove it.",就在水井修好的那个星期，他不知从哪儿溜达出来，一只毛茸茸的小家伙，径直趴在温暖的炉石上，那副样子，好像这地方一直就是他的。我愿意相信，半开玩笑半认真地，一个地方只有证明自己配得上，才能再次拥有一只猫。而你，正是帮着证明了这一点的人。
 CMC_InnKeeperTalk_Cat2ndLife_3_Answer_Close,Maybe he was just waiting for the right place to be worth it.,也许他只是在等一个真正值得的地方。
 CMC_Miller_GiveWheatGrain_ActionName,Give Wheat Grain,给予小麦谷粒
 CMC_Miller_GiveWheatGrain_ActionDescription,"Hand over a wheat grain for the Miller's errand. He tips it straight onto the hopper, pleased the stones won't sit idle.",把小麦谷粒交给磨坊主，完成他的差事。他直接把谷粒倒进料斗，很高兴磨石不用闲着了。
@@ -1441,10 +1441,10 @@ CMC_QuestRenownProfSpecimen_StatDescription,Hidden one-shot flag: 1 once the Pro
 CMC_InnKeeperTalk_Intro_Line,"Well now, come in, come in. A new face in the valley is rarer than a dry spring. Sit; the fire doesn't charge. I keep this inn, and if you mean to last in these woods, you and I ought to get acquainted first.",哎呀，快进来，快进来。这山谷里出现张新面孔，比干旱的春天还稀罕。坐吧，炉火不收钱。这家旅店是我在打理，你要是打算在这片林子里长久待下去，咱俩得先认识认识。
 CMC_InnKeeperTalk_Intro_Answer_How,How do things work around here?,这地方是怎么运作的？
 CMC_InnKeeperTalk_Intro_Answer_Leave,Just warming my hands for now.,暂时只是来暖暖手。
-CMC_InnKeeperTalk_Intro_Money_Line,"Simple enough. Minted coin is scarce out here; what the village trusts is salt and metal. Salt, nuggets, coins: all of it spends. Leave a deposit with me and I'll keep you an account, meals and a warm bed drawn against it at fair rates. The Academy across the way runs the same: the Professor draws tuition from a lectern account for his courses. Earn, deposit, spend: that's the whole economy.",说来简单。这地方铸币稀罕，村里信得过的是盐和金属。盐、金属块、硬币——都能花。把东西存到我这儿，我给你开个账户，饭菜和床铺都能按公道的价钱从里头扣。对面的学院也是一样的规矩：教授的课业学费也是从讲台账户里扣的。挣、存、花，整套经济就是这么回事。
+CMC_InnKeeperTalk_Intro_Money_Line,"Simple enough. Minted coin is scarce out here; what the village trusts is salt and metal. Salt, nuggets, coins: all of it spends. Leave a deposit with me and I'll keep you an account, meals and a warm bed drawn against it at fair rates. The Academy across the way runs the same: the Professor draws tuition from a lectern account for his courses. Earn, deposit, spend: that's the whole economy.",说来简单。这地方铸币稀罕，村里信得过的是盐和金属。盐、金属块、硬币，都能花。把东西存到我这儿，我给你开个账户，饭菜和床铺都能按公道的价钱从里头扣。对面的学院也是一样的规矩：教授的课业学费也是从讲台账户里扣的。挣、存、花，整套经济就是这么回事。
 CMC_InnKeeperTalk_Intro_Money_Answer_Projects,Anything around here I could help with?,这附近有什么我能帮上忙的吗？
 CMC_InnKeeperTalk_Intro_Money_Answer_Later,I'll think it over.,我会考虑一下的。
-CMC_InnKeeperTalk_Intro_Projects_Line,"Now that you ask, this village dreams bigger than its hands. A proper cottage for a miller: there's a man who'd grind grain for the whole valley if he had a roof over his stones. Another for a weaver, so we stop hauling every bolt of cloth in by cart. And a Village Hall, so the place finally has a heart to gather in. Help raise them, and you'll find this village doesn't forget its friends.",你既然问了，这村子的梦想啊，比手头能做的事大得多。得给磨坊主盖一座像样的小屋——那人只要石磨上有片屋顶，愿意给全山谷的人磨粮食。还得给织工也盖一座，免得我们每匹布都得靠马车运进来。再有就是村公所，让这地方总算有个大伙儿能聚在一起的心脏。帮着把这些建起来，你会发现这村子不会忘记自己的朋友。
+CMC_InnKeeperTalk_Intro_Projects_Line,"Now that you ask, this village dreams bigger than its hands. A proper cottage for a miller: there's a man who'd grind grain for the whole valley if he had a roof over his stones. Another for a weaver, so we stop hauling every bolt of cloth in by cart. And a Village Hall, so the place finally has a heart to gather in. Help raise them, and you'll find this village doesn't forget its friends.",你既然问了，这村子的梦想啊，比手头能做的事大得多。得给磨坊主盖一座像样的小屋，那人只要石磨上有片屋顶，愿意给全山谷的人磨粮食。还得给织工也盖一座，免得我们每匹布都得靠马车运进来。再有就是村公所，让这地方总算有个大伙儿能聚在一起的心脏。帮着把这些建起来，你会发现这村子不会忘记自己的朋友。
 CMC_InnKeeperTalk_Intro_Projects_Answer_In,Count me in.,算我一个。
 CMC_InnKeeperTalk_Intro_Close_Line,"Ha! I knew I liked you. The plans are yours to study whenever you're ready, no rush; the village has waited this long. Ask around, lend a hand where you can, and watch this valley wake up. My door's always open: a meal, a bed, or a look through the pantry.",哈！我就知道我看你顺眼。图纸随时给你看，不急，这村子都等了这么久了，也不差这一会儿。四处问问，能搭把手就搭一把，看着这山谷慢慢苏醒过来。我这门一直开着：一顿饭、一张床，或者到储藏柜里看看都行。
 CMC_InnKeeperTalk_Intro_Close_Answer_Done,(Shake his hand),（与他握手）
@@ -1541,7 +1541,7 @@ CMC_MillerTalk_QuestOffer3_Line,"One more thing, since you're clearly the helpfu
 CMC_MillerTalk_QuestThanks2_Answer_Glad,Glad it helped.,很高兴能帮上忙。
 CMC_MillerTalk_QuestThanks2_Line,"Now that's a proper patch job. Stones'll turn smooth as a millpond now. Here, I've been meaning to put up a hunter's platform out past the fields, figured you'd want the plans more than I would.",这补得像样。磨石现在转得跟磨坊池塘一样顺滑了。来，我一直想在田地那边搭个猎人平台，寻思着这图纸对你比对我更有用。
 CMC_MillerTalk_QuestThanks3_Answer_Glad,Happy to help.,很乐意帮忙。
-CMC_MillerTalk_QuestThanks3_Line,"Perfect, just what the bench needed. You've a good eye for craft, you know. Here's something for the trouble, an old stonecutting trick my father showed me. Might come in handy for flooring.",正好，工作台就缺这个。你手艺上的眼光是真不错。这个给你，作为谢礼——是我父亲教我的一个老石匠诀窍，铺地板的时候说不定用得上。
+CMC_MillerTalk_QuestThanks3_Line,"Perfect, just what the bench needed. You've a good eye for craft, you know. Here's something for the trouble, an old stonecutting trick my father showed me. Might come in handy for flooring.",正好，工作台就缺这个。你手艺上的眼光是真不错。这个给你，作为谢礼：是我父亲教我的一个老石匠诀窍，铺地板的时候说不定用得上。
 CMC_MillerTalk_Start_Answer_QuestOffer2,Need anything for the mill?,磨坊有什么需要的吗？
 CMC_MillerTalk_Start_Answer_QuestOffer3,Anything else you're short on?,还缺什么别的东西吗？
 CMC_Miller_GiveLeather_ActionDescription,"Hand over a small piece of leather for the Miller's grindstone belts. He turns it over, testing the give in it, and nods.",把一小块皮革交给磨坊主，用于修补传动带。他把皮革翻来覆去，试了试韧性，点了点头。
@@ -1660,31 +1660,31 @@ CMC_BoardInnKeeper_DA_Status5_Desc,The Inn Keeper could use your help: news of t
 CMC_BoardInnKeeper_DA_Hint5_Name,A hint: see what the forest has been keeping from him,提示：看看森林一直瞒着他什么
 CMC_BoardInnKeeper_DA_Hint5_Desc,A hint: see what the forest has been keeping from him.,提示：看看森林一直瞒着他什么。
 CMC_BoardInnKeeper_DA_Teaser1_Name,Word around the village: something warm from the kitchen,村里的传闻：厨房里的暖心之物
-CMC_BoardInnKeeper_DA_Teaser1_Desc,"The Inn Keeper may have another small errand in mind before long — something to do with something warm from the kitchen, if the timing's right.",旅店老板过不了多久可能又会想到个小差事——和厨房里的暖心之物有关，只要时机合适。
+CMC_BoardInnKeeper_DA_Teaser1_Desc,"The Inn Keeper may have another small errand in mind before long: something to do with something warm from the kitchen, if the timing's right.",旅店老板过不了多久可能又会想到个小差事：和厨房里的暖心之物有关，只要时机合适。
 CMC_BoardInnKeeper_DA_Teaser2_Name,Word around the village: a drink for brew night,村里的传闻：酿酒之夜的一杯酒
-CMC_BoardInnKeeper_DA_Teaser2_Desc,"The Inn Keeper may have another small errand in mind before long — something to do with a drink for brew night, if the timing's right.",旅店老板过不了多久可能又会想到个小差事——和酿酒之夜的一杯酒有关，只要时机合适。
+CMC_BoardInnKeeper_DA_Teaser2_Desc,"The Inn Keeper may have another small errand in mind before long: something to do with a drink for brew night, if the timing's right.",旅店老板过不了多久可能又会想到个小差事：和酿酒之夜的一杯酒有关，只要时机合适。
 CMC_BoardInnKeeper_DA_Teaser3_Name,Word around the village: something worth setting aside,村里的传闻：值得留存的东西
-CMC_BoardInnKeeper_DA_Teaser3_Desc,"The Inn Keeper may have another small errand in mind before long — something to do with something worth setting aside, if the timing's right.",旅店老板过不了多久可能又会想到个小差事——和值得留存的东西有关，只要时机合适。
+CMC_BoardInnKeeper_DA_Teaser3_Desc,"The Inn Keeper may have another small errand in mind before long: something to do with something worth setting aside, if the timing's right.",旅店老板过不了多久可能又会想到个小差事：和值得留存的东西有关，只要时机合适。
 CMC_BoardInnKeeper_DA_Teaser4_Name,Word around the village: provisions for the pantry,村里的传闻：储藏柜的补给
-CMC_BoardInnKeeper_DA_Teaser4_Desc,"The Inn Keeper may have another small errand in mind before long — something to do with provisions for the pantry, if the timing's right.",旅店老板过不了多久可能又会想到个小差事——和储藏柜的补给有关，只要时机合适。
+CMC_BoardInnKeeper_DA_Teaser4_Desc,"The Inn Keeper may have another small errand in mind before long: something to do with provisions for the pantry, if the timing's right.",旅店老板过不了多久可能又会想到个小差事：和储藏柜的补给有关，只要时机合适。
 CMC_BoardInnKeeper_DA_Teaser5_Name,Word around the village: a story worth telling,村里的传闻：一个值得讲的故事
-CMC_BoardInnKeeper_DA_Teaser5_Desc,"The Inn Keeper may have another small errand in mind before long — something to do with a story worth telling, if the timing's right.",旅店老板过不了多久可能又会想到个小差事——和一个值得讲的故事有关，只要时机合适。
+CMC_BoardInnKeeper_DA_Teaser5_Desc,"The Inn Keeper may have another small errand in mind before long: something to do with a story worth telling, if the timing's right.",旅店老板过不了多久可能又会想到个小差事：和一个值得讲的故事有关，只要时机合适。
 CMC_BoardInnKeeper_DA_trust_low_Name,Standing in the village: trust low,村中地位：信任度低
 CMC_BoardInnKeeper_DA_trust_low_Desc,"The Inn Keeper is friendly enough, but this is still mostly business.",旅店老板待人还算友善，不过大体上还是公事公办。
 CMC_BoardInnKeeper_DA_trust_mid_Name,Standing in the village: trust mid,村中地位：信任度中等
 CMC_BoardInnKeeper_DA_trust_mid_Desc,"The Inn Keeper treats you like a regular now, not just another traveler passing through.",旅店老板现在把你当常客看待，不再只是个路过的旅人。
 CMC_BoardInnKeeper_DA_trust_high_Name,Standing in the village: trust high,村中地位：信任度高
-CMC_BoardInnKeeper_DA_trust_high_Desc,The Inn Keeper counts you among the village's own — you're family at the Inn.,旅店老板已经把你当村里自己人了——在这家旅店，你就是家人。
+CMC_BoardInnKeeper_DA_trust_high_Desc,The Inn Keeper counts you among the village's own: you're family at the Inn.,旅店老板已经把你当村里自己人了，在这家旅店，你就是家人。
 CMC_BoardInnKeeper_DA_Log1_Name,A past errand: a hot meal,过去的差事：一顿热饭
-CMC_BoardInnKeeper_DA_Log1_Desc,You once helped the inn keeper with a hot meal — and were thanked for it.,你曾帮旅店老板送去一顿热饭——并因此受到了感谢。
+CMC_BoardInnKeeper_DA_Log1_Desc,"You once helped the inn keeper with a hot meal, and were thanked for it.",你曾帮旅店老板送去一顿热饭，并因此受到了感谢。
 CMC_BoardInnKeeper_DA_Log2_Name,A past errand: ale or beer,过去的差事：麦酒或啤酒
-CMC_BoardInnKeeper_DA_Log2_Desc,You once helped the inn keeper with ale or beer — and were thanked for it.,你曾帮旅店老板送去麦酒或啤酒——并因此受到了感谢。
+CMC_BoardInnKeeper_DA_Log2_Desc,"You once helped the inn keeper with ale or beer, and were thanked for it.",你曾帮旅店老板送去麦酒或啤酒，并因此受到了感谢。
 CMC_BoardInnKeeper_DA_Log3_Name,A past errand: a fine wine or a second ale,过去的差事：一瓶好酒或二等麦酒
-CMC_BoardInnKeeper_DA_Log3_Desc,You once helped the inn keeper with a fine wine or a second ale — and were thanked for it.,你曾帮旅店老板送去一瓶好酒或二等麦酒——并因此受到了感谢。
+CMC_BoardInnKeeper_DA_Log3_Desc,"You once helped the inn keeper with a fine wine or a second ale, and were thanked for it.",你曾帮旅店老板送去一瓶好酒或二等麦酒，并因此受到了感谢。
 CMC_BoardInnKeeper_DA_Log4_Name,A past errand: dried mushrooms or berries,过去的差事：风干蘑菇或浆果
-CMC_BoardInnKeeper_DA_Log4_Desc,You once helped the inn keeper with dried mushrooms or berries — and were thanked for it.,你曾帮旅店老板送去风干蘑菇或浆果——并因此受到了感谢。
+CMC_BoardInnKeeper_DA_Log4_Desc,"You once helped the inn keeper with dried mushrooms or berries, and were thanked for it.",你曾帮旅店老板送去风干蘑菇或浆果，并因此受到了感谢。
 CMC_BoardInnKeeper_DA_Log5_Name,A past errand: news of the woods,过去的差事：森林的消息
-CMC_BoardInnKeeper_DA_Log5_Desc,You once helped the inn keeper with news of the woods — and were thanked for it.,你曾帮旅店老板打听森林的消息——并因此受到了感谢。
+CMC_BoardInnKeeper_DA_Log5_Desc,"You once helped the inn keeper with news of the woods, and were thanked for it.",你曾帮旅店老板打听森林的消息，并因此受到了感谢。
 CMC_BoardMiller_DA_Status1_Name,Active errand: a wheat grain,进行中的差事：一颗小麦谷粒
 CMC_BoardMiller_DA_Status1_Desc,The Miller could use your help: a wheat grain.,磨坊主需要你帮忙：一颗小麦谷粒。
 CMC_BoardMiller_DA_Hint1_Name,A hint: bring grain before the stones sit idle,提示：在磨石闲下来之前带些谷物
@@ -1698,23 +1698,23 @@ CMC_BoardMiller_DA_Status3_Desc,The Miller could use your help: spare planks.,�
 CMC_BoardMiller_DA_Hint3_Name,A hint: spare a few planks from the sawmill,提示：从锯木厂匀出几块木板
 CMC_BoardMiller_DA_Hint3_Desc,A hint: spare a few planks from the sawmill.,提示：从锯木厂匀出几块木板。
 CMC_BoardMiller_DA_Teaser1_Name,Word around the village: grain for the stones,村里的传闻：给磨石用的谷物
-CMC_BoardMiller_DA_Teaser1_Desc,"The Miller may have another small errand in mind before long — something to do with grain for the stones, if the timing's right.",磨坊主过不了多久可能又会想到个小差事——和给磨石用的谷物有关，只要时机合适。
+CMC_BoardMiller_DA_Teaser1_Desc,"The Miller may have another small errand in mind before long: something to do with grain for the stones, if the timing's right.",磨坊主过不了多久可能又会想到个小差事：和给磨石用的谷物有关，只要时机合适。
 CMC_BoardMiller_DA_Teaser2_Name,Word around the village: leather for the grindstone belts,村里的传闻：磨石传动带用的皮革
-CMC_BoardMiller_DA_Teaser2_Desc,"The Miller may have another small errand in mind before long — something to do with leather for the grindstone belts, if the timing's right.",磨坊主过不了多久可能又会想到个小差事——和磨石传动带用的皮革有关，只要时机合适。
+CMC_BoardMiller_DA_Teaser2_Desc,"The Miller may have another small errand in mind before long: something to do with leather for the grindstone belts, if the timing's right.",磨坊主过不了多久可能又会想到个小差事：和磨石传动带用的皮革有关，只要时机合适。
 CMC_BoardMiller_DA_Teaser3_Name,Word around the village: planks for the workbench,村里的传闻：工作台用的木板
-CMC_BoardMiller_DA_Teaser3_Desc,"The Miller may have another small errand in mind before long — something to do with planks for the workbench, if the timing's right.",磨坊主过不了多久可能又会想到个小差事——和工作台用的木板有关，只要时机合适。
+CMC_BoardMiller_DA_Teaser3_Desc,"The Miller may have another small errand in mind before long: something to do with planks for the workbench, if the timing's right.",磨坊主过不了多久可能又会想到个小差事：和工作台用的木板有关，只要时机合适。
 CMC_BoardMiller_DA_trust_low_Name,Standing in the village: trust low,村中地位：信任度低
-CMC_BoardMiller_DA_trust_low_Desc,The Miller is polite but reserved with you still — there's more trust to earn.,磨坊主对你还算客气，但仍有所保留——还需要多多建立信任。
+CMC_BoardMiller_DA_trust_low_Desc,The Miller is polite but reserved with you still - there's more trust to earn.,磨坊主对你还算客气，但仍有所保留，还需要多多建立信任。
 CMC_BoardMiller_DA_trust_mid_Name,Standing in the village: trust mid,村中地位：信任度中等
 CMC_BoardMiller_DA_trust_mid_Desc,The Miller has warmed to you; you're more than a passing face around here now.,磨坊主对你的态度热络了不少；在这儿你已经不只是个过路的面孔了。
 CMC_BoardMiller_DA_trust_high_Name,Standing in the village: trust high,村中地位：信任度高
-CMC_BoardMiller_DA_trust_high_Desc,The Miller trusts you as much as anyone in the village — you've more than proven yourself.,磨坊主信任你不亚于村里任何人——你早已证明了自己。
+CMC_BoardMiller_DA_trust_high_Desc,The Miller trusts you as much as anyone in the village: you've more than proven yourself.,磨坊主信任你不亚于村里任何人，你早已证明了自己。
 CMC_BoardMiller_DA_Log1_Name,A past errand: a wheat grain,过去的差事：一颗小麦谷粒
-CMC_BoardMiller_DA_Log1_Desc,You once helped the miller with a wheat grain — and were thanked for it.,你曾帮磨坊主送去一颗小麦谷粒——并因此受到了感谢。
+CMC_BoardMiller_DA_Log1_Desc,"You once helped the miller with a wheat grain, and were thanked for it.",你曾帮磨坊主送去一颗小麦谷粒，并因此受到了感谢。
 CMC_BoardMiller_DA_Log2_Name,A past errand: hides or small leather,过去的差事：兽皮或小块皮革
-CMC_BoardMiller_DA_Log2_Desc,You once helped the miller with hides or small leather — and were thanked for it.,你曾帮磨坊主送去兽皮或小块皮革——并因此受到了感谢。
+CMC_BoardMiller_DA_Log2_Desc,"You once helped the miller with hides or small leather, and were thanked for it.",你曾帮磨坊主送去兽皮或小块皮革，并因此受到了感谢。
 CMC_BoardMiller_DA_Log3_Name,A past errand: spare planks,过去的差事：多余的木板
-CMC_BoardMiller_DA_Log3_Desc,You once helped the miller with spare planks — and were thanked for it.,你曾帮磨坊主送去多余的木板——并因此受到了感谢。
+CMC_BoardMiller_DA_Log3_Desc,"You once helped the miller with spare planks, and were thanked for it.",你曾帮磨坊主送去多余的木板，并因此受到了感谢。
 CMC_BoardWeaver_DA_Status1_Name,Active errand: dried flax stems,进行中的差事：晒干的亚麻茎
 CMC_BoardWeaver_DA_Status1_Desc,The Weaver could use your help: dried flax stems.,织工需要你帮忙：晒干的亚麻茎。
 CMC_BoardWeaver_DA_Hint1_Name,A hint: bring a bundle of dried flax,提示：带一捆晒干的亚麻
@@ -1744,39 +1744,39 @@ CMC_BoardWeaver_DA_Status7_Desc,The Weaver could use your help: a small piece of
 CMC_BoardWeaver_DA_Hint7_Name,A hint: bring a small piece of leather,提示：带一小块皮革
 CMC_BoardWeaver_DA_Hint7_Desc,A hint: bring a small piece of leather.,提示：带一小块皮革。
 CMC_BoardWeaver_DA_Teaser1_Name,Word around the village: flax for a pattern she's dying to try,村里的传闻：她一直想试的花样所需要的亚麻
-CMC_BoardWeaver_DA_Teaser1_Desc,"The Weaver may have another small errand in mind before long — something to do with flax for a pattern she's dying to try, if the timing's right.",织工过不了多久可能又会想到个小差事——和她一直想试的花样所需要的亚麻有关，只要时机合适。
+CMC_BoardWeaver_DA_Teaser1_Desc,"The Weaver may have another small errand in mind before long: something to do with flax for a pattern she's dying to try, if the timing's right.",织工过不了多久可能又会想到个小差事：和她一直想试的花样所需要的亚麻有关，只要时机合适。
 CMC_BoardWeaver_DA_Teaser2_Name,Word around the village: cloth made by your own hands,村里的传闻：你亲手织出的布
-CMC_BoardWeaver_DA_Teaser2_Desc,"The Weaver may have another small errand in mind before long — something to do with cloth made by your own hands, if the timing's right.",织工过不了多久可能又会想到个小差事——和你亲手织出的布有关，只要时机合适。
+CMC_BoardWeaver_DA_Teaser2_Desc,"The Weaver may have another small errand in mind before long: something to do with cloth made by your own hands, if the timing's right.",织工过不了多久可能又会想到个小差事：和你亲手织出的布有关，只要时机合适。
 CMC_BoardWeaver_DA_Teaser3_Name,Word around the village: a scarf sewn by your own hand,村里的传闻：你亲手缝制的围巾
-CMC_BoardWeaver_DA_Teaser3_Desc,"The Weaver may have another small errand in mind before long — something to do with a scarf sewn by your own hand, if the timing's right.",织工过不了多久可能又会想到个小差事——和你亲手缝制的围巾有关，只要时机合适。
+CMC_BoardWeaver_DA_Teaser3_Desc,"The Weaver may have another small errand in mind before long: something to do with a scarf sewn by your own hand, if the timing's right.",织工过不了多久可能又会想到个小差事：和你亲手缝制的围巾有关，只要时机合适。
 CMC_BoardWeaver_DA_Teaser4_Name,Word around the village: something warm for underneath,村里的传闻：贴身保暖的东西
-CMC_BoardWeaver_DA_Teaser4_Desc,"The Weaver may have another small errand in mind before long — something to do with something warm for underneath, if the timing's right.",织工过不了多久可能又会想到个小差事——和贴身保暖的东西有关，只要时机合适。
+CMC_BoardWeaver_DA_Teaser4_Desc,"The Weaver may have another small errand in mind before long: something to do with something warm for underneath, if the timing's right.",织工过不了多久可能又会想到个小差事：和贴身保暖的东西有关，只要时机合适。
 CMC_BoardWeaver_DA_Teaser5_Name,Word around the village: cloth enough for a full coat pattern,村里的传闻：够做一整件外套的布料
-CMC_BoardWeaver_DA_Teaser5_Desc,"The Weaver may have another small errand in mind before long — something to do with cloth enough for a full coat pattern, if the timing's right.",织工过不了多久可能又会想到个小差事——和够做一整件外套的布料有关，只要时机合适。
+CMC_BoardWeaver_DA_Teaser5_Desc,"The Weaver may have another small errand in mind before long: something to do with cloth enough for a full coat pattern, if the timing's right.",织工过不了多久可能又会想到个小差事：和够做一整件外套的布料有关，只要时机合适。
 CMC_BoardWeaver_DA_Teaser6_Name,Word around the village: leather for an apron,村里的传闻：做围裙用的皮革
-CMC_BoardWeaver_DA_Teaser6_Desc,"The Weaver may have another small errand in mind before long — something to do with leather for an apron, if the timing's right.",织工过不了多久可能又会想到个小差事——和做围裙用的皮革有关，只要时机合适。
+CMC_BoardWeaver_DA_Teaser6_Desc,"The Weaver may have another small errand in mind before long: something to do with leather for an apron, if the timing's right.",织工过不了多久可能又会想到个小差事：和做围裙用的皮革有关，只要时机合适。
 CMC_BoardWeaver_DA_Teaser7_Name,Word around the village: leather for river-crossing sandals,村里的传闻：过河用凉鞋所需的皮革
-CMC_BoardWeaver_DA_Teaser7_Desc,"The Weaver may have another small errand in mind before long — something to do with leather for river-crossing sandals, if the timing's right.",织工过不了多久可能又会想到个小差事——和过河用凉鞋所需的皮革有关，只要时机合适。
+CMC_BoardWeaver_DA_Teaser7_Desc,"The Weaver may have another small errand in mind before long: something to do with leather for river-crossing sandals, if the timing's right.",织工过不了多久可能又会想到个小差事：和过河用凉鞋所需的皮革有关，只要时机合适。
 CMC_BoardWeaver_DA_trust_low_Name,Standing in the village: trust low,村中地位：信任度低
-CMC_BoardWeaver_DA_trust_low_Desc,The Weaver is polite but reserved with you still — there's more trust to earn.,织工对你还算客气，但仍有所保留——还需要多多建立信任。
+CMC_BoardWeaver_DA_trust_low_Desc,The Weaver is polite but reserved with you still - there's more trust to earn.,织工对你还算客气，但仍有所保留，还需要多多建立信任。
 CMC_BoardWeaver_DA_trust_mid_Name,Standing in the village: trust mid,村中地位：信任度中等
 CMC_BoardWeaver_DA_trust_mid_Desc,The Weaver has warmed to you; you're more than a passing face around here now.,织工对你的态度热络了不少；在这儿你已经不只是个过路的面孔了。
 CMC_BoardWeaver_DA_trust_high_Name,Standing in the village: trust high,村中地位：信任度高
-CMC_BoardWeaver_DA_trust_high_Desc,The Weaver trusts you as much as anyone in the village — you've more than proven yourself.,织工信任你不亚于村里任何人——你早已证明了自己。
+CMC_BoardWeaver_DA_trust_high_Desc,The Weaver trusts you as much as anyone in the village: you've more than proven yourself.,织工信任你不亚于村里任何人，你早已证明了自己。
 CMC_BoardWeaver_DA_Log1_Name,A past errand: dried flax stems,过去的差事：晒干的亚麻茎
-CMC_BoardWeaver_DA_Log1_Desc,You once helped the weaver with dried flax stems — and were thanked for it.,你曾帮织工送去晒干的亚麻茎——并因此受到了感谢。
+CMC_BoardWeaver_DA_Log1_Desc,"You once helped the weaver with dried flax stems, and were thanked for it.",你曾帮织工送去晒干的亚麻茎，并因此受到了感谢。
 CMC_BoardWeaver_DA_Log2_Name,A past errand: a length of hand-woven cloth,过去的差事：一段手织的布
-CMC_BoardWeaver_DA_Log2_Desc,You once helped the weaver with a length of hand-woven cloth — and were thanked for it.,你曾帮织工送去一段手织的布——并因此受到了感谢。
+CMC_BoardWeaver_DA_Log2_Desc,"You once helped the weaver with a length of hand-woven cloth, and were thanked for it.",你曾帮织工送去一段手织的布，并因此受到了感谢。
 CMC_BoardWeaver_DA_Log3_Name,A past errand: a cloth scarf you've sewn,过去的差事：你亲手缝制的布围巾
-CMC_BoardWeaver_DA_Log3_Desc,You once helped the weaver with a cloth scarf you've sewn — and were thanked for it.,你曾帮织工送去你亲手缝制的布围巾——并因此受到了感谢。
+CMC_BoardWeaver_DA_Log3_Desc,"You once helped the weaver with a cloth scarf you've sewn, and were thanked for it.",你曾帮织工送去你亲手缝制的布围巾，并因此受到了感谢。
 CMC_BoardWeaver_DA_Log4_Name,A past errand: wool or fiber,过去的差事：羊毛或纤维
-CMC_BoardWeaver_DA_Log4_Desc,You once helped the weaver with wool or fiber — and were thanked for it.,你曾帮织工送去羊毛或纤维——并因此受到了感谢。
+CMC_BoardWeaver_DA_Log4_Desc,"You once helped the weaver with wool or fiber, and were thanked for it.",你曾帮织工送去羊毛或纤维，并因此受到了感谢。
 CMC_BoardWeaver_DA_Log5_Name,A past errand: a large piece of cloth,过去的差事：一大块布
-CMC_BoardWeaver_DA_Log5_Desc,You once helped the weaver with a large piece of cloth — and were thanked for it.,你曾帮织工送去一大块布——并因此受到了感谢。
+CMC_BoardWeaver_DA_Log5_Desc,"You once helped the weaver with a large piece of cloth, and were thanked for it.",你曾帮织工送去一大块布，并因此受到了感谢。
 CMC_BoardWeaver_DA_Log6_Name,A past errand: a large piece of leather,过去的差事：一大块皮革
-CMC_BoardWeaver_DA_Log6_Desc,You once helped the weaver with a large piece of leather — and were thanked for it.,你曾帮织工送去一大块皮革——并因此受到了感谢。
+CMC_BoardWeaver_DA_Log6_Desc,"You once helped the weaver with a large piece of leather, and were thanked for it.",你曾帮织工送去一大块皮革，并因此受到了感谢。
 CMC_BoardWeaver_DA_Log7_Name,A past errand: a small piece of leather,过去的差事：一小块皮革
-CMC_BoardWeaver_DA_Log7_Desc,You once helped the weaver with a small piece of leather — and were thanked for it.,你曾帮织工送去一小块皮革——并因此受到了感谢。
+CMC_BoardWeaver_DA_Log7_Desc,"You once helped the weaver with a small piece of leather, and were thanked for it.",你曾帮织工送去一小块皮革，并因此受到了感谢。
 CMC_BoardApothecary_DA_Status1_Name,"Active errand: fresh billberries, springberries, and spirit mushrooms",进行中的差事：新鲜越橘、春莓和灵魂菇
 CMC_BoardApothecary_DA_Status1_Desc,"The Apothecary could use your help: fresh billberries, springberries, and spirit mushrooms.",药剂师需要你帮忙：新鲜越橘、春莓和灵魂菇。
 CMC_BoardApothecary_DA_Hint1_Name,"A hint: bring billberries, springberries, and spirit mushrooms fresh, not dried",提示：带新鲜的越橘、春莓和灵魂菇，不能是风干的
@@ -1786,13 +1786,13 @@ CMC_BoardApothecary_DA_Status2_Desc,The Apothecary could use your help: charcoal
 CMC_BoardApothecary_DA_Hint2_Name,A hint: bring charcoal and dried heather flowers,提示：带木炭和风干石楠花
 CMC_BoardApothecary_DA_Hint2_Desc,A hint: bring charcoal and dried heather flowers.,提示：带木炭和风干石楠花。
 CMC_BoardApothecary_DA_Teaser1_Name,"Word around the village: fresh forage, all three together",村里的传闻：三样一起的新鲜采集物
-CMC_BoardApothecary_DA_Teaser1_Desc,"The Apothecary may have another small errand in mind before long — something to do with fresh forage, all three together, if the timing's right.",药剂师过不了多久可能又会想到个小差事——和三样一起的新鲜采集物有关，只要时机合适。
+CMC_BoardApothecary_DA_Teaser1_Desc,"The Apothecary may have another small errand in mind before long: something to do with fresh forage, all three together, if the timing's right.",药剂师过不了多久可能又会想到个小差事：和三样一起的新鲜采集物有关，只要时机合适。
 CMC_BoardApothecary_DA_Teaser2_Name,Word around the village: the makings of a pigment,村里的传闻：制作颜料的材料
-CMC_BoardApothecary_DA_Teaser2_Desc,"The Apothecary may have another small errand in mind before long — something to do with the makings of a pigment, if the timing's right.",药剂师过不了多久可能又会想到个小差事——和制作颜料的材料有关，只要时机合适。
+CMC_BoardApothecary_DA_Teaser2_Desc,"The Apothecary may have another small errand in mind before long: something to do with the makings of a pigment, if the timing's right.",药剂师过不了多久可能又会想到个小差事：和制作颜料的材料有关，只要时机合适。
 CMC_BoardApothecary_DA_Log1_Name,"A past errand: fresh billberries, springberries, and spirit mushrooms",过去的差事：新鲜越橘、春莓和灵魂菇
-CMC_BoardApothecary_DA_Log1_Desc,"You once helped the apothecary with fresh billberries, springberries, and spirit mushrooms — and were thanked for it.",你曾帮药剂师送去新鲜越橘、春莓和灵魂菇——并因此受到了感谢。
+CMC_BoardApothecary_DA_Log1_Desc,"You once helped the apothecary with fresh billberries, springberries, and spirit mushrooms, and were thanked for it.",你曾帮药剂师送去新鲜越橘、春莓和灵魂菇，并因此受到了感谢。
 CMC_BoardApothecary_DA_Log2_Name,A past errand: charcoal and dried heather flowers,过去的差事：木炭和风干石楠花
-CMC_BoardApothecary_DA_Log2_Desc,You once helped the apothecary with charcoal and dried heather flowers — and were thanked for it.,你曾帮药剂师送去木炭和风干石楠花——并因此受到了感谢。
+CMC_BoardApothecary_DA_Log2_Desc,"You once helped the apothecary with charcoal and dried heather flowers, and were thanked for it.",你曾帮药剂师送去木炭和风干石楠花，并因此受到了感谢。
 CMC_BoardProfessor_DA_Status1_Name,Active errand: a specimen for his weekly commission,进行中的差事：他每周委托所需的标本
 CMC_BoardProfessor_DA_Status1_Desc,The Professor could use your help: a specimen for his weekly commission.,教授需要你帮忙：他每周委托所需的标本。
 CMC_BoardProfessor_DA_Hint1_Name,A hint: bring him whatever specimen he's asked for this week,提示：把他本周要的标本带给他
@@ -1810,47 +1810,47 @@ CMC_BoardProfessor_DA_Status4_Desc,The Professor could use your help: bones or a
 CMC_BoardProfessor_DA_Hint4_Name,A hint: bring bones or antler,提示：带骨头或鹿角
 CMC_BoardProfessor_DA_Hint4_Desc,A hint: bring bones or antler.,提示：带骨头或鹿角。
 CMC_BoardProfessor_DA_Teaser1_Name,Word around the village: his standing commission,村里的传闻：他的长期委托
-CMC_BoardProfessor_DA_Teaser1_Desc,"The Professor may have another small errand in mind before long — something to do with his standing commission, if the timing's right.",教授过不了多久可能又会想到个小差事——和他的长期委托有关，只要时机合适。
+CMC_BoardProfessor_DA_Teaser1_Desc,"The Professor may have another small errand in mind before long: something to do with his standing commission, if the timing's right.",教授过不了多久可能又会想到个小差事：和他的长期委托有关，只要时机合适。
 CMC_BoardProfessor_DA_Teaser2_Name,Word around the village: material for a miniature reconstruction,村里的传闻：复原微缩模型所需的材料
-CMC_BoardProfessor_DA_Teaser2_Desc,"The Professor may have another small errand in mind before long — something to do with material for a miniature reconstruction, if the timing's right.",教授过不了多久可能又会想到个小差事——和复原微缩模型所需的材料有关，只要时机合适。
+CMC_BoardProfessor_DA_Teaser2_Desc,"The Professor may have another small errand in mind before long: something to do with material for a miniature reconstruction, if the timing's right.",教授过不了多久可能又会想到个小差事：和复原微缩模型所需的材料有关，只要时机合适。
 CMC_BoardProfessor_DA_Teaser3_Name,Word around the village: material for a cast figure,村里的传闻：铸造塑像所需的材料
-CMC_BoardProfessor_DA_Teaser3_Desc,"The Professor may have another small errand in mind before long — something to do with material for a cast figure, if the timing's right.",教授过不了多久可能又会想到个小差事——和铸造塑像所需的材料有关，只要时机合适。
+CMC_BoardProfessor_DA_Teaser3_Desc,"The Professor may have another small errand in mind before long: something to do with material for a cast figure, if the timing's right.",教授过不了多久可能又会想到个小差事：和铸造塑像所需的材料有关，只要时机合适。
 CMC_BoardProfessor_DA_Teaser4_Name,Word around the village: material for old lamellar work,村里的传闻：古老札甲工艺所需的材料
-CMC_BoardProfessor_DA_Teaser4_Desc,"The Professor may have another small errand in mind before long — something to do with material for old lamellar work, if the timing's right.",教授过不了多久可能又会想到个小差事——和古老札甲工艺所需的材料有关，只要时机合适。
+CMC_BoardProfessor_DA_Teaser4_Desc,"The Professor may have another small errand in mind before long: something to do with material for old lamellar work, if the timing's right.",教授过不了多久可能又会想到个小差事：和古老札甲工艺所需的材料有关，只要时机合适。
 CMC_BoardProfessor_DA_trust_low_Name,Standing in the village: trust low,村中地位：信任度低
-CMC_BoardProfessor_DA_trust_low_Desc,The Professor is polite but reserved with you still — there's more trust to earn.,教授对你还算客气，但仍有所保留——还需要多多建立信任。
+CMC_BoardProfessor_DA_trust_low_Desc,The Professor is polite but reserved with you still - there's more trust to earn.,教授对你还算客气，但仍有所保留，还需要多多建立信任。
 CMC_BoardProfessor_DA_trust_mid_Name,Standing in the village: trust mid,村中地位：信任度中等
 CMC_BoardProfessor_DA_trust_mid_Desc,The Professor has warmed to you; you're more than a passing face around here now.,教授对你的态度热络了不少；在这儿你已经不只是个过路的面孔了。
 CMC_BoardProfessor_DA_trust_high_Name,Standing in the village: trust high,村中地位：信任度高
-CMC_BoardProfessor_DA_trust_high_Desc,The Professor trusts you as much as anyone in the village — you've more than proven yourself.,教授信任你不亚于村里任何人——你早已证明了自己。
+CMC_BoardProfessor_DA_trust_high_Desc,The Professor trusts you as much as anyone in the village: you've more than proven yourself.,教授信任你不亚于村里任何人，你早已证明了自己。
 CMC_BoardProfessor_DA_Log1_Name,A past errand: a specimen for his weekly commission,过去的差事：他每周委托所需的标本
-CMC_BoardProfessor_DA_Log1_Desc,You once helped the professor with a specimen for his weekly commission — and were thanked for it.,你曾帮教授送去他每周委托所需的标本——并因此受到了感谢。
+CMC_BoardProfessor_DA_Log1_Desc,"You once helped the professor with a specimen for his weekly commission, and were thanked for it.",你曾帮教授送去他每周委托所需的标本，并因此受到了感谢。
 CMC_BoardProfessor_DA_Log2_Name,A past errand: clay,过去的差事：黏土
-CMC_BoardProfessor_DA_Log2_Desc,You once helped the professor with clay — and were thanked for it.,你曾帮教授送去黏土——并因此受到了感谢。
+CMC_BoardProfessor_DA_Log2_Desc,"You once helped the professor with clay, and were thanked for it.",你曾帮教授送去黏土，并因此受到了感谢。
 CMC_BoardProfessor_DA_Log3_Name,A past errand: metal nuggets,过去的差事：金属块
-CMC_BoardProfessor_DA_Log3_Desc,You once helped the professor with metal nuggets — and were thanked for it.,你曾帮教授送去金属块——并因此受到了感谢。
+CMC_BoardProfessor_DA_Log3_Desc,"You once helped the professor with metal nuggets, and were thanked for it.",你曾帮教授送去金属块，并因此受到了感谢。
 CMC_BoardProfessor_DA_Log4_Name,A past errand: bones or antler,过去的差事：骨头或鹿角
-CMC_BoardProfessor_DA_Log4_Desc,You once helped the professor with bones or antler — and were thanked for it.,你曾帮教授送去骨头或鹿角——并因此受到了感谢。
+CMC_BoardProfessor_DA_Log4_Desc,"You once helped the professor with bones or antler, and were thanked for it.",你曾帮教授送去骨头或鹿角，并因此受到了感谢。
 CMC_BoardApothecary_DA_InterlockS1_Name,Word around the village: some dye-work the Apothecary and the Weaver could do together,村里的传闻：药剂师和织工也许能一起做的一件染色活计
-CMC_BoardApothecary_DA_InterlockS1_Desc,"You've heard whispers of some dye-work the Apothecary and the Weaver could do together — worth asking both of them about, once the time seems right.",你听到了些风声，药剂师和织工也许能一起做一件染色活计——等时机合适，值得找他们两个都问问看。
+CMC_BoardApothecary_DA_InterlockS1_Desc,"You've heard whispers of some dye-work the Apothecary and the Weaver could do together - worth asking both of them about, once the time seems right.",你听到了些风声，药剂师和织工也许能一起做一件染色活计，等时机合适，值得找他们两个都问问看。
 CMC_BoardWeaver_DA_InterlockS1_Name,Word around the village: some dye-work the Apothecary and the Weaver could do together,村里的传闻：药剂师和织工也许能一起做的一件染色活计
-CMC_BoardWeaver_DA_InterlockS1_Desc,"You've heard whispers of some dye-work the Apothecary and the Weaver could do together — worth asking both of them about, once the time seems right.",你听到了些风声，药剂师和织工也许能一起做一件染色活计——等时机合适，值得找他们两个都问问看。
+CMC_BoardWeaver_DA_InterlockS1_Desc,"You've heard whispers of some dye-work the Apothecary and the Weaver could do together - worth asking both of them about, once the time seems right.",你听到了些风声，药剂师和织工也许能一起做一件染色活计，等时机合适，值得找他们两个都问问看。
 CMC_BoardWeaver_DA_InterlockS2_Name,Word around the village: a bit of protective gear the Weaver and the Apothecary have been discussing,村里的传闻：织工和药剂师一直在讨论的一件防护装备
-CMC_BoardWeaver_DA_InterlockS2_Desc,"You've heard whispers of a bit of protective gear the Weaver and the Apothecary have been discussing — worth asking both of them about, once the time seems right.",你听到了些风声，织工和药剂师一直在讨论一件防护装备——等时机合适，值得找他们两个都问问看。
+CMC_BoardWeaver_DA_InterlockS2_Desc,"You've heard whispers of a bit of protective gear the Weaver and the Apothecary have been discussing - worth asking both of them about, once the time seems right.",你听到了些风声，织工和药剂师一直在讨论一件防护装备，等时机合适，值得找他们两个都问问看。
 CMC_BoardApothecary_DA_InterlockS2_Name,Word around the village: a bit of protective gear the Weaver and the Apothecary have been discussing,村里的传闻：织工和药剂师一直在讨论的一件防护装备
-CMC_BoardApothecary_DA_InterlockS2_Desc,"You've heard whispers of a bit of protective gear the Weaver and the Apothecary have been discussing — worth asking both of them about, once the time seems right.",你听到了些风声，织工和药剂师一直在讨论一件防护装备——等时机合适，值得找他们两个都问问看。
+CMC_BoardApothecary_DA_InterlockS2_Desc,"You've heard whispers of a bit of protective gear the Weaver and the Apothecary have been discussing - worth asking both of them about, once the time seems right.",你听到了些风声，织工和药剂师一直在讨论一件防护装备，等时机合适，值得找他们两个都问问看。
 CMC_BoardMiller_DA_InterlockS3_Name,Word around the village: something baking-related that would need both the Miller's grain and the Inn Keeper's oven,村里的传闻：一件和烘焙有关的事，需要磨坊主的粮食和旅店老板的烤炉
-CMC_BoardMiller_DA_InterlockS3_Desc,"You've heard whispers of something baking-related that would need both the Miller's grain and the Inn Keeper's oven — worth asking both of them about, once the time seems right.",你听到了些和烘焙有关的风声，需要磨坊主的粮食和旅店老板的烤炉——等时机合适，值得找他们两个都问问看。
+CMC_BoardMiller_DA_InterlockS3_Desc,"You've heard whispers of something baking-related that would need both the Miller's grain and the Inn Keeper's oven - worth asking both of them about, once the time seems right.",你听到了些和烘焙有关的风声，需要磨坊主的粮食和旅店老板的烤炉，等时机合适，值得找他们两个都问问看。
 CMC_BoardInnKeeper_DA_InterlockS3_Name,Word around the village: something baking-related that would need both the Miller's grain and the Inn Keeper's oven,村里的传闻：一件和烘焙有关的事，需要磨坊主的粮食和旅店老板的烤炉
-CMC_BoardInnKeeper_DA_InterlockS3_Desc,"You've heard whispers of something baking-related that would need both the Miller's grain and the Inn Keeper's oven — worth asking both of them about, once the time seems right.",你听到了些和烘焙有关的风声，需要磨坊主的粮食和旅店老板的烤炉——等时机合适，值得找他们两个都问问看。
+CMC_BoardInnKeeper_DA_InterlockS3_Desc,"You've heard whispers of something baking-related that would need both the Miller's grain and the Inn Keeper's oven - worth asking both of them about, once the time seems right.",你听到了些和烘焙有关的风声，需要磨坊主的粮食和旅店老板的烤炉，等时机合适，值得找他们两个都问问看。
 CMC_BoardWeaver_DA_InterlockS4_Name,Word around the village: a cold-weather favor the Professor's hoping the Weaver can help with,村里的传闻：教授希望织工能帮忙的一件寒冬相关的事
-CMC_BoardWeaver_DA_InterlockS4_Desc,"You've heard whispers of a cold-weather favor the Professor's hoping the Weaver can help with — worth asking both of them about, once the time seems right.",你听到了些风声，教授希望织工能帮忙做一件和寒冬有关的事——等时机合适，值得找他们两个都问问看。
+CMC_BoardWeaver_DA_InterlockS4_Desc,"You've heard whispers of a cold-weather favor the Professor's hoping the Weaver can help with - worth asking both of them about, once the time seems right.",你听到了些风声，教授希望织工能帮忙做一件和寒冬有关的事，等时机合适，值得找他们两个都问问看。
 CMC_BoardProfessor_DA_InterlockS4_Name,Word around the village: a cold-weather favor the Professor's hoping the Weaver can help with,村里的传闻：教授希望织工能帮忙的一件寒冬相关的事
-CMC_BoardProfessor_DA_InterlockS4_Desc,"You've heard whispers of a cold-weather favor the Professor's hoping the Weaver can help with — worth asking both of them about, once the time seems right.",你听到了些风声，教授希望织工能帮忙做一件和寒冬有关的事——等时机合适，值得找他们两个都问问看。
+CMC_BoardProfessor_DA_InterlockS4_Desc,"You've heard whispers of a cold-weather favor the Professor's hoping the Weaver can help with - worth asking both of them about, once the time seems right.",你听到了些风声，教授希望织工能帮忙做一件和寒冬有关的事，等时机合适，值得找他们两个都问问看。
 CMC_BoardApothecary_DA_InterlockS5_Name,Word around the village: a remedy the Inn Keeper's been asking the Apothecary about,村里的传闻：旅店老板一直在向药剂师打听的一种药方
-CMC_BoardApothecary_DA_InterlockS5_Desc,"You've heard whispers of a remedy the Inn Keeper's been asking the Apothecary about — worth asking both of them about, once the time seems right.",你听到了些风声，旅店老板一直在向药剂师打听一种药方——等时机合适，值得找他们两个都问问看。
+CMC_BoardApothecary_DA_InterlockS5_Desc,"You've heard whispers of a remedy the Inn Keeper's been asking the Apothecary about - worth asking both of them about, once the time seems right.",你听到了些风声，旅店老板一直在向药剂师打听一种药方，等时机合适，值得找他们两个都问问看。
 CMC_BoardInnKeeper_DA_InterlockS5_Name,Word around the village: a remedy the Inn Keeper's been asking the Apothecary about,村里的传闻：旅店老板一直在向药剂师打听的一种药方
-CMC_BoardInnKeeper_DA_InterlockS5_Desc,"You've heard whispers of a remedy the Inn Keeper's been asking the Apothecary about — worth asking both of them about, once the time seems right.",你听到了些风声，旅店老板一直在向药剂师打听一种药方——等时机合适，值得找他们两个都问问看。
+CMC_BoardInnKeeper_DA_InterlockS5_Desc,"You've heard whispers of a remedy the Inn Keeper's been asking the Apothecary about - worth asking both of them about, once the time seems right.",你听到了些风声，旅店老板一直在向药剂师打听一种药方，等时机合适，值得找他们两个都问问看。
 CMC_BoardTown_DA_renown_low_Name,Village standing: renown low,村庄状况：声望低
 CMC_BoardTown_DA_renown_low_Desc,The village is barely known beyond its own fields.,村庄的名声几乎从未传出自家的田野。
 CMC_BoardTown_DA_renown_mid_Name,Village standing: renown mid,村庄状况：声望中等
@@ -1873,53 +1873,53 @@ CMC_BoardTown_DA_contrib_stall_Name,Contribution: thriving Market Stall,贡献�
 CMC_BoardTown_DA_contrib_stall_Desc,A thriving Market Stall adds to the village's standing.,兴旺的集市摊位为村庄状况添砖加瓦。
 CMC_BoardTownConstruction_CardName,Village Projects,村庄建设
 CMC_BoardTownConstruction_CardDescription,A planning board listing which civic projects are still ahead and which have already been finished.,一块规划板，列出了尚待完成和已经完工的公共建设项目。
-CMC_BoardTownConstruction_DA_struct_miller_NotBegun_Name,Construction status: Miller's Cottage - not yet begun,建设状态：磨坊主的小屋——尚未开工
+CMC_BoardTownConstruction_DA_struct_miller_NotBegun_Name,Construction status: Miller's Cottage - not yet begun,建设状态：磨坊主的小屋，尚未开工
 CMC_BoardTownConstruction_DA_struct_miller_NotBegun_Desc,Miller's Cottage: not yet begun.,磨坊主的小屋：尚未开工。
-CMC_BoardTownConstruction_DA_struct_miller_Complete_Name,Construction status: Miller's Cottage - complete,建设状态：磨坊主的小屋——已完工
+CMC_BoardTownConstruction_DA_struct_miller_Complete_Name,Construction status: Miller's Cottage - complete,建设状态：磨坊主的小屋，已完工
 CMC_BoardTownConstruction_DA_struct_miller_Complete_Desc,Miller's Cottage: complete.,磨坊主的小屋：已完工。
-CMC_BoardTownConstruction_DA_struct_weaver_NotBegun_Name,Construction status: Weaver's Cottage - not yet begun,建设状态：织工的小屋——尚未开工
+CMC_BoardTownConstruction_DA_struct_weaver_NotBegun_Name,Construction status: Weaver's Cottage - not yet begun,建设状态：织工的小屋，尚未开工
 CMC_BoardTownConstruction_DA_struct_weaver_NotBegun_Desc,Weaver's Cottage: not yet begun.,织工的小屋：尚未开工。
-CMC_BoardTownConstruction_DA_struct_weaver_Complete_Name,Construction status: Weaver's Cottage - complete,建设状态：织工的小屋——已完工
+CMC_BoardTownConstruction_DA_struct_weaver_Complete_Name,Construction status: Weaver's Cottage - complete,建设状态：织工的小屋，已完工
 CMC_BoardTownConstruction_DA_struct_weaver_Complete_Desc,Weaver's Cottage: complete.,织工的小屋：已完工。
-CMC_BoardTownConstruction_DA_struct_apothecary_NotBegun_Name,Construction status: Apothecary's Cabin - not yet begun,建设状态：药剂师的小屋——尚未开工
+CMC_BoardTownConstruction_DA_struct_apothecary_NotBegun_Name,Construction status: Apothecary's Cabin - not yet begun,建设状态：药剂师的小屋，尚未开工
 CMC_BoardTownConstruction_DA_struct_apothecary_NotBegun_Desc,Apothecary's Cabin: not yet begun.,药剂师的小屋：尚未开工。
-CMC_BoardTownConstruction_DA_struct_apothecary_Complete_Name,Construction status: Apothecary's Cabin - complete,建设状态：药剂师的小屋——已完工
+CMC_BoardTownConstruction_DA_struct_apothecary_Complete_Name,Construction status: Apothecary's Cabin - complete,建设状态：药剂师的小屋，已完工
 CMC_BoardTownConstruction_DA_struct_apothecary_Complete_Desc,Apothecary's Cabin: complete.,药剂师的小屋：已完工。
-CMC_BoardTownConstruction_DA_struct_hall_NotBegun_Name,Construction status: Village Hall - not yet begun,建设状态：村公所——尚未开工
+CMC_BoardTownConstruction_DA_struct_hall_NotBegun_Name,Construction status: Village Hall - not yet begun,建设状态：村公所，尚未开工
 CMC_BoardTownConstruction_DA_struct_hall_NotBegun_Desc,Village Hall: not yet begun.,村公所：尚未开工。
-CMC_BoardTownConstruction_DA_struct_hall_Complete_Name,Construction status: Village Hall - complete,建设状态：村公所——已完工
+CMC_BoardTownConstruction_DA_struct_hall_Complete_Name,Construction status: Village Hall - complete,建设状态：村公所，已完工
 CMC_BoardTownConstruction_DA_struct_hall_Complete_Desc,Village Hall: complete.,村公所：已完工。
-CMC_BoardTownConstruction_DA_struct_well_NotBegun_Name,Construction status: Village Well - not yet begun,建设状态：村庄水井——尚未开工
+CMC_BoardTownConstruction_DA_struct_well_NotBegun_Name,Construction status: Village Well - not yet begun,建设状态：村庄水井，尚未开工
 CMC_BoardTownConstruction_DA_struct_well_NotBegun_Desc,the Village Well: not yet begun.,村庄水井：尚未开工。
-CMC_BoardTownConstruction_DA_struct_well_Complete_Name,Construction status: Village Well - complete,建设状态：村庄水井——已完工
+CMC_BoardTownConstruction_DA_struct_well_Complete_Name,Construction status: Village Well - complete,建设状态：村庄水井，已完工
 CMC_BoardTownConstruction_DA_struct_well_Complete_Desc,the Village Well: complete.,村庄水井：已完工。
-CMC_BoardTownConstruction_DA_struct_bridge_NotBegun_Name,Construction status: River Bridge - not yet begun,建设状态：河桥——尚未开工
+CMC_BoardTownConstruction_DA_struct_bridge_NotBegun_Name,Construction status: River Bridge - not yet begun,建设状态：河桥，尚未开工
 CMC_BoardTownConstruction_DA_struct_bridge_NotBegun_Desc,the River Bridge: not yet begun.,河桥：尚未开工。
-CMC_BoardTownConstruction_DA_struct_bridge_Complete_Name,Construction status: River Bridge - complete,建设状态：河桥——已完工
+CMC_BoardTownConstruction_DA_struct_bridge_Complete_Name,Construction status: River Bridge - complete,建设状态：河桥，已完工
 CMC_BoardTownConstruction_DA_struct_bridge_Complete_Desc,the River Bridge: complete.,河桥：已完工。
-CMC_BoardTownConstruction_DA_struct_stall_NotBegun_Name,Construction status: Market Stall - not yet begun,建设状态：集市摊位——尚未开工
+CMC_BoardTownConstruction_DA_struct_stall_NotBegun_Name,Construction status: Market Stall - not yet begun,建设状态：集市摊位，尚未开工
 CMC_BoardTownConstruction_DA_struct_stall_NotBegun_Desc,the Market Stall: not yet begun.,集市摊位：尚未开工。
-CMC_BoardTownConstruction_DA_struct_stall_Complete_Name,Construction status: Market Stall - complete,建设状态：集市摊位——已完工
+CMC_BoardTownConstruction_DA_struct_stall_Complete_Name,Construction status: Market Stall - complete,建设状态：集市摊位，已完工
 CMC_BoardTownConstruction_DA_struct_stall_Complete_Desc,the Market Stall: complete.,集市摊位：已完工。
 CMC_Professor_Menu_Work,Any work for me?,有什么工作要给我做吗？
-CMC_ProfessorGreeting_FieldSamplesPointer_Line,"Since you've been at this a while now, I've put in a standing request on the board — five fresh billberries, whole and undamaged, for the Academy's field collection.",既然你干这行也有一阵子了，我在告示板上留了个长期请求——五颗完整无损的新鲜越橘，供学院的野外采集收藏之用。
+CMC_ProfessorGreeting_FieldSamplesPointer_Line,"Since you've been at this a while now, I've put in a standing request on the board: five fresh billberries, whole and undamaged, for the Academy's field collection.",既然你干这行也有一阵子了，我在告示板上留了个长期请求：五颗完整无损的新鲜越橘，供学院的野外采集收藏之用。
 CMC_ProfessorGreeting_FieldSamplesPointer_Answer_Close,I'll bring some by.,我会带一些过来的。
-CMC_ProfessorGreeting_AppliedHerbalismPointer_Line,"Now that you've graduated Herbalism, put the diploma to use — bring me four properly dried nettle leaves, and I'll show the class what real fieldwork looks like.",既然你已经从药草学毕业了，就该让这文凭派上用场——给我带四片妥善风干的荨麻叶来，我要让全班见识一下真正的田野工作是什么样子。
+CMC_ProfessorGreeting_AppliedHerbalismPointer_Line,"Now that you've graduated Herbalism, put the diploma to use: bring me four properly dried nettle leaves, and I'll show the class what real fieldwork looks like.",既然你已经从药草学毕业了，就该让这文凭派上用场：给我带四片妥善风干的荨麻叶来，我要让全班见识一下真正的田野工作是什么样子。
 CMC_ProfessorGreeting_AppliedHerbalismPointer_Answer_Close,Consider it done.,就当已经办好了。
 CMC_ProfFieldSamples_CardName,Field Samples: 5 Billberries,野外样本：5颗越橘
-CMC_ProfFieldSamples_CardDescription,"The Professor wants a proper set of field samples for the Academy's collection — five fresh billberries, undamaged, will do nicely.",教授想为学院的收藏补充一套正式的野外样本——五颗完好无损的新鲜越橘就正合适。
-CMC_ProfFieldSamplesThanks_Line,"Undamaged, every one — this is exactly the kind of specimen work I hoped a student of the outskirts could manage. The Academy's collection is better for it.",一件都没有损坏——这正是我希望一位在乡野间历练的学生能拿出的标本水准。学院的收藏因此更加完整了。
+CMC_ProfFieldSamples_CardDescription,"The Professor wants a proper set of field samples for the Academy's collection: five fresh billberries, undamaged, will do nicely.",教授想为学院的收藏补充一套正式的野外样本：五颗完好无损的新鲜越橘就正合适。
+CMC_ProfFieldSamplesThanks_Line,"Undamaged, every one - this is exactly the kind of specimen work I hoped a student of the outskirts could manage. The Academy's collection is better for it.",一件都没有损坏，这正是我希望一位在乡野间历练的学生能拿出的标本水准。学院的收藏因此更加完整了。
 CMC_ProfAppliedHerbalism_CardName,Applied Herbalism: 4 Dried Nettle Leaves,应用药草学：4片干荨麻叶
-CMC_ProfAppliedHerbalism_CardDescription,"Now that you've graduated Herbalism, the Professor wants to see it put to use — four properly dried nettle leaves, processed by your own hand, for a follow-up lecture.",既然你已经从药草学课程毕业，教授想看看学以致用的成果——亲手妥善晾干的四片荨麻叶，用于后续的讲课。
-CMC_ProfAppliedHerbalismThanks_Line,"Properly dried, properly cured — a diploma means something when the hands behind it can prove the theory. I'll use these in the next lecture, with your name attached.",干燥得当，处理得当——当一双手能够印证理论时，一纸文凭才真正有了分量。下次讲课我会用上这些，并署上你的名字。
-CMC_ProfessorGreeting_GiftTrust_Line,"Come here a moment — I've meant to give you this for a while now. Not every visitor to this valley earns a scholar's confidence, but you have, time and again. A crate of the Academy's own fired stone tiles, out of the old teaching kilns. Better used underfoot than gathering dust in a storeroom.",过来一下——这东西我早就想给你了。不是每个来这山谷的访客都能赢得一位学者的信任，可你一次又一次地做到了。这一箱是学院自己烧制的石砖，出自老教学窑。与其放在储藏室里积灰，不如铺在脚下更有用。
+CMC_ProfAppliedHerbalism_CardDescription,"Now that you've graduated Herbalism, the Professor wants to see it put to use: four properly dried nettle leaves, processed by your own hand, for a follow-up lecture.",既然你已经从药草学课程毕业，教授想看看学以致用的成果：亲手妥善晾干的四片荨麻叶，用于后续的讲课。
+CMC_ProfAppliedHerbalismThanks_Line,"Properly dried, properly cured: a diploma means something when the hands behind it can prove the theory. I'll use these in the next lecture, with your name attached.",干燥得当，处理得当，当一双手能够印证理论时，一纸文凭才真正有了分量。下次讲课我会用上这些，并署上你的名字。
+CMC_ProfessorGreeting_GiftTrust_Line,"Come here a moment - I've meant to give you this for a while now. Not every visitor to this valley earns a scholar's confidence, but you have, time and again. A crate of the Academy's own fired stone tiles, out of the old teaching kilns. Better used underfoot than gathering dust in a storeroom.",过来一下，这东西我早就想给你了。不是每个来这山谷的访客都能赢得一位学者的信任，可你一次又一次地做到了。这一箱是学院自己烧制的石砖，出自老教学窑。与其放在储藏室里积灰，不如铺在脚下更有用。
 CMC_ProfessorGreeting_GiftTrust_Answer,"I'm honored, Professor.",我深感荣幸，教授。
 CMC_QuestRenownProfFieldSamples_StatName,Renown: Professor's Field Samples,声望：教授的野外样本
 CMC_QuestRenownProfFieldSamples_StatDescription,Hidden one-shot flag: 1 once the Professor's Field Samples task is completed. Contributes to Village Renown.,隐藏的一次性标记：教授的野外样本任务完成后置为1。计入村庄声望。
 CMC_QuestRenownProfAppliedHerbalism_StatName,Renown: Professor's Applied Herbalism,声望：教授的应用药草学
 CMC_QuestRenownProfAppliedHerbalism_StatDescription,Hidden one-shot flag: 1 once the Professor's Applied Herbalism task is completed. Contributes to Village Renown.,隐藏的一次性标记：教授的应用药草学任务完成后置为1。计入村庄声望。
 CMC_ShadowCat_CardName,Shadow the Cat,猫咪影子
-CMC_ShadowCat_CardDescription,"A cat black as pitch, all but invisible until he moves — you almost step on him before he melts back into the dark. He doesn't flinch from you, doesn't beg either. He just watches, ears turning toward the sound of your pack. Something about him seems to be waiting for a particular kind of quiet.",一只黑如沥青的猫，静止不动时几乎难以察觉——你差点一脚踩上它，它才悄然融入黑暗之中。它不畏惧你，也不向你乞讨，只是静静地注视着，耳朵随着你背包的声响转动。它身上似乎藏着某种在等待特定宁静的东西。
+CMC_ShadowCat_CardDescription,"A cat black as pitch, all but invisible until he moves - you almost step on him before he melts back into the dark. He doesn't flinch from you, doesn't beg either. He just watches, ears turning toward the sound of your pack. Something about him seems to be waiting for a particular kind of quiet.",一只黑如沥青的猫，静止不动时几乎难以察觉，你差点一脚踩上它，它才悄然融入黑暗之中。它不畏惧你，也不向你乞讨，只是静静地注视着，耳朵随着你背包的声响转动。它身上似乎藏着某种在等待特定宁静的东西。
 CMC_ShadowCat_CI_PlayInstrument,Play Music,演奏音乐
 CMC_ShadowCat_CI_PlayInstrument_Desc,"A few soft notes, and he stops mid-step to listen.",几个轻柔的音符响起，他停下脚步，侧耳倾听。
 CMC_ShadowCatTamed_CardName,Shadow,影子
@@ -1938,25 +1938,25 @@ CMC_ShadowCatTamed_CI_GiveWater_Fail,Not thirsty yet.,还不渴。
 CMC_QuestRenownMarketStallSales_StatName,Renown: Market Stall Sales Milestone,声望：集市摊位销售里程碑
 CMC_QuestRenownMarketStallSales_StatDescription,"Hidden one-shot flag: 1 once the Market Stall's Sales Revenue has ever been observed at or above its Renown threshold. Contributes to Village Renown. Latched permanently the first time it's observed (the stall's revenue can only be read while the player is standing at the Village), so the Renown contribution survives being away from the Village afterward.",隐藏的一次性标记：一旦集市摊位的销售收入被观测到达到或超过声望门槛，即置为1。计入村庄声望。该标记在首次被观测到时永久锁定（摊位收入只能在玩家站在村庄内时读取），因此即便之后离开村庄，声望贡献依然会保留。
 CMC_SnowDriftNorth_CardName,Snow Drift,雪堆
-CMC_SnowDriftNorth_CardDescription,"Deep winter snow has drifted across the northern road to Stillwater Meadow, burying the path. Dig through it with a shovel to clear the way quickly, or claw through it with your bare hands if you have no tool — slower, but it works. Once cleared, it stays open for the rest of the winter.",深冬的积雪堆满了通往静水草甸的北面道路，将小径彻底掩埋。用铲子挖开积雪可以更快地清出道路，若没有工具，也可以徒手刨挖——速度较慢，但同样可行。一旦清理完毕，这条路将在整个冬季保持畅通。
+CMC_SnowDriftNorth_CardDescription,"Deep winter snow has drifted across the northern road to Stillwater Meadow, burying the path. Dig through it with a shovel to clear the way quickly, or claw through it with your bare hands if you have no tool - slower, but it works. Once cleared, it stays open for the rest of the winter.",深冬的积雪堆满了通往静水草甸的北面道路，将小径彻底掩埋。用铲子挖开积雪可以更快地清出道路，若没有工具，也可以徒手刨挖，速度较慢，但同样可行。一旦清理完毕，这条路将在整个冬季保持畅通。
 CMC_SnowDriftNorth_CI_Dig_ByHand_ActionName,Dig Through the Snow Drift by Hand,徒手挖开雪堆
 CMC_SnowDriftNorth_CI_Dig_ByHand_ActionDescription,"Claw through the drift with your bare hands for 2 hours. Six goes clear the road to Stillwater Meadow, slower than a shovel but just as sure.",徒手刨挖雪堆2小时。挖六次即可清出通往静水草甸的道路，比用铲子慢，但同样可靠。
 CMC_SnowDriftNorth_CI_Dig_ActionName,Dig Through the Snow Drift,挖开积雪
 CMC_SnowDriftNorth_CI_Dig_ActionDescription,Shovel at the drift for 1 hour. Six goes clear the road to Stillwater Meadow.,用铲子铲雪堆1小时。铲六次即可清出通往静水草甸的道路。
 CMC_SnowDriftSouth_CardName,Snow Drift,雪堆
-CMC_SnowDriftSouth_CardDescription,"Deep winter snow has drifted across the southern road to Pine Trail, burying the path. Dig through it with a shovel to clear the way quickly, or claw through it with your bare hands if you have no tool — slower, but it works. Once cleared, it stays open for the rest of the winter.",深冬的积雪堆满了通往松林小径的南面道路，将小径彻底掩埋。用铲子挖开积雪可以更快地清出道路，若没有工具，也可以徒手刨挖——速度较慢，但同样可行。一旦清理完毕，这条路将在整个冬季保持畅通。
+CMC_SnowDriftSouth_CardDescription,"Deep winter snow has drifted across the southern road to Pine Trail, burying the path. Dig through it with a shovel to clear the way quickly, or claw through it with your bare hands if you have no tool - slower, but it works. Once cleared, it stays open for the rest of the winter.",深冬的积雪堆满了通往松林小径的南面道路，将小径彻底掩埋。用铲子挖开积雪可以更快地清出道路，若没有工具，也可以徒手刨挖，速度较慢，但同样可行。一旦清理完毕，这条路将在整个冬季保持畅通。
 CMC_SnowDriftSouth_CI_Dig_ByHand_ActionName,Dig Through the Snow Drift by Hand,徒手挖开雪堆
 CMC_SnowDriftSouth_CI_Dig_ByHand_ActionDescription,"Claw through the drift with your bare hands for 2 hours. Six goes clear the road to Pine Trail, slower than a shovel but just as sure.",徒手刨挖雪堆2小时。挖六次即可清出通往松林小径的道路，比用铲子慢，但同样可靠。
 CMC_SnowDriftSouth_CI_Dig_ActionName,Dig Through the Snow Drift,挖开积雪
 CMC_SnowDriftSouth_CI_Dig_ActionDescription,Shovel at the drift for 1 hour. Six goes clear the road to Pine Trail.,用铲子铲雪堆1小时。铲六次即可清出通往松林小径的道路。
 CMC_SnowDriftEast_CardName,Snow Drift,雪堆
-CMC_SnowDriftEast_CardDescription,"Deep winter snow has drifted across the eastern road to the Village Farm, burying the path. Dig through it with a shovel to clear the way quickly, or claw through it with your bare hands if you have no tool — slower, but it works. Once cleared, it stays open for the rest of the winter.",深冬的积雪堆满了通往村庄农田的东面道路，将小径彻底掩埋。用铲子挖开积雪可以更快地清出道路，若没有工具，也可以徒手刨挖——速度较慢，但同样可行。一旦清理完毕，这条路将在整个冬季保持畅通。
+CMC_SnowDriftEast_CardDescription,"Deep winter snow has drifted across the eastern road to the Village Farm, burying the path. Dig through it with a shovel to clear the way quickly, or claw through it with your bare hands if you have no tool - slower, but it works. Once cleared, it stays open for the rest of the winter.",深冬的积雪堆满了通往村庄农田的东面道路，将小径彻底掩埋。用铲子挖开积雪可以更快地清出道路，若没有工具，也可以徒手刨挖，速度较慢，但同样可行。一旦清理完毕，这条路将在整个冬季保持畅通。
 CMC_SnowDriftEast_CI_Dig_ByHand_ActionName,Dig Through the Snow Drift by Hand,徒手挖开雪堆
 CMC_SnowDriftEast_CI_Dig_ByHand_ActionDescription,"Claw through the drift with your bare hands for 2 hours. Six goes clear the road to the Village Farm, slower than a shovel but just as sure.",徒手刨挖雪堆2小时。挖六次即可清出通往村庄农田的道路，比用铲子慢，但同样可靠。
 CMC_SnowDriftEast_CI_Dig_ActionName,Dig Through the Snow Drift,挖开积雪
 CMC_SnowDriftEast_CI_Dig_ActionDescription,Shovel at the drift for 1 hour. Six goes clear the road to the Village Farm.,用铲子铲雪堆1小时。铲六次即可清出通往村庄农田的道路。
 CMC_BrambleThicket_CardName,Bramble Thicket,荆棘丛
-CMC_BrambleThicket_CardDescription,"In the heat of summer the brambles have run wild across the trail between Stillwater Meadow and Sett Warren, a wall of thorny canes too dense to walk through. Cut a way through with a sickle to clear the path quickly, or tear through it with your bare hands if you have no blade - slower, but it works. Once cut back, the trail stays open for the rest of the summer.",盛夏时节，荆棘在静水草甸与獾巢地之间的小径上疯长，密密麻麻的带刺藤蔓织成一堵墙，根本无法穿行。用镰刀砍开可以更快地清出道路，若没有刀具，也可以徒手撕扯开路——速度较慢，但同样可行。一旦砍开，这条小径将在整个夏季保持畅通。
+CMC_BrambleThicket_CardDescription,"In the heat of summer the brambles have run wild across the trail between Stillwater Meadow and Sett Warren, a wall of thorny canes too dense to walk through. Cut a way through with a sickle to clear the path quickly, or tear through it with your bare hands if you have no blade - slower, but it works. Once cut back, the trail stays open for the rest of the summer.",盛夏时节，荆棘在静水草甸与獾巢地之间的小径上疯长，密密麻麻的带刺藤蔓织成一堵墙，根本无法穿行。用镰刀砍开可以更快地清出道路，若没有刀具，也可以徒手撕扯开路，速度较慢，但同样可行。一旦砍开，这条小径将在整个夏季保持畅通。
 CMC_BrambleThicket_CI_Cut_Sickle_ActionName,Cut Back the Bramble Thicket,砍开荆棘丛
 CMC_BrambleThicket_CI_Cut_Sickle_ActionDescription,"Hack a path through the brambles with a sickle. Clears the trail to Sett Warren once fully cut through.",用镰刀砍出一条穿过荆棘的通路。完全砍通后，通往獾巢地的小径便会畅通。
 CMC_BrambleThicket_CI_Cut_ByHand_ActionName,Tear Through the Bramble Thicket by Hand,徒手撕开荆棘丛
@@ -1964,7 +1964,7 @@ CMC_BrambleThicket_CI_Cut_ByHand_ActionDescription,"Wrestle through the brambles
 CharacterTraits_Perk_Homestead_PerkName,Founders Kit,奠基者套件
 CharacterTraits_Perk_Homestead_PerkDescription,"You've come prepared to settle down. Start with a Founders Kit, bundled for travel. Drop it wherever you want to build your homestead, then use Place to unpack a cabin kit, two rain cistern kits, and a stockpile of building materials (15 planks, 15 mud bricks, 20 stones, 6 heavy stones, 6 tree logs, 10 clay, 5 rope, 9 metal nuggets and 20 copper nails) all at once, then Place each kit to raise it. Everything can only be placed once.",你有备而来，准备就此安家落户。开局携带一个「奠基者套件」，已打包好方便携带。放到你想建立家园的地方，然后使用「放置」一次性拆开，取出一个小屋套件、两个集雨桶套件，以及一批建筑材料（15块木板、15块泥砖、20块石头、6块沉重石块、6根原木、10块黏土、5段绳子、9块金属块、20根铜钉），之后再对每个套件使用「放置」将其搭建起来。所有物品都只能放置一次。
 CMC_ProfessorGreeting_CourseAckArchitecture_Line,"Architecture, passed with a design I'll admit I stole a diagram from for next term's lecture. Water doesn't forgive a bad angle the way earth does, but you found the right one. With Water-Driven Infrastructure installed, a water-driven sawmill and grinding mill are within your skill now, real ones, not the toy models I sketch on the board, and with a Metallurgy degree beside it you'll be casting your own forge fittings before the season turns.",建筑学，通过了，我得承认，你的设计图我打算偷去用在下学期的讲课里。水流可不像土地那样，会原谅一个糟糕的角度，可你找对了那个角度。若已安装水力基础设施（Water-Driven Infrastructure），如今水力锯木厂和水力磨坊都在你的能力范围之内了，是真正的实物，不是我在黑板上画的那种玩具模型；再拿下一个冶金学学位，用不了一季，你就能自己铸造锻炉配件了。
-CMC_ProfessorGreeting_CourseAckArmorer_Line,"Armorer, passed, and passed properly, no student of mine gets a breastplate pattern without proving they understand why the rivets go where they go. Copper will do in a pinch, but iron will actually keep you alive out past the tree line, helm, greaves, gauntlets, the full set is yours to make now. I'd rather you never need it. I'd rather you have it anyway.",制甲，通过了，而且是货真价实地通过。我的学生想拿到胸甲的花样，就必须先证明自己明白铆钉为什么要钉在那些位置上。铜制的凑合一下还行，可真正能在林线之外保住你性命的是铁——头盔、护胫、护手，整套装备现在都在你的制作能力范围之内了。我宁愿你永远用不上它。我也宁愿你无论如何都拥有它。
+CMC_ProfessorGreeting_CourseAckArmorer_Line,"Armorer, passed, and passed properly, no student of mine gets a breastplate pattern without proving they understand why the rivets go where they go. Copper will do in a pinch, but iron will actually keep you alive out past the tree line, helm, greaves, gauntlets, the full set is yours to make now. I'd rather you never need it. I'd rather you have it anyway.",制甲，通过了，而且是货真价实地通过。我的学生想拿到胸甲的花样，就必须先证明自己明白铆钉为什么要钉在那些位置上。铜制的凑合一下还行，可真正能在林线之外保住你性命的是铁：头盔、护胫、护手，整套装备现在都在你的制作能力范围之内了。我宁愿你永远用不上它。我也宁愿你无论如何都拥有它。
 CMC_ProfessorGreeting_CourseAckFishing_Line,"You passed Fishing, and unlike most of my courses this one I actually enjoy grading, mostly because it involves an afternoon by the water instead of a stack of essays. The iron fittings for a proper rod are yours to build now, sturdier than anything whittled from green wood. My uncle's mythical river monster is still out there uncaught, incidentally, should you fancy a rematch on his behalf.",你通过了钓鱼课，跟我大多数课程不同，这门课的评分我是真心喜欢，主要是因为它意味着在水边度过一个下午，而不是批改一摞论文。如今你已经能制作一副像样鱼竿所需的铁制配件了，比任何用生木削出来的都结实。顺带一提，我叔叔那条传说中的河怪至今还没被钓上来过，你要是愿意替他打一场复仇之战，我不反对。
 CMC_ProfessorGreeting_CourseAckHerbalism_Line,"Herbalism, passed! That's the course I'm proudest to teach, truth be told, plants don't lecture back and neither do the students who love them. You've earned the plans for a proper apothecary's cabin now, and the knowledge to mix a real healing draught rather than just crushing leaves and hoping. Go build something with it. The forest's given you enough of itself; it's time you gave a little back.",药草学，通过了！说实话，这是我最引以为豪的一门课，植物不会顶嘴，喜爱植物的学生也一样不会。你如今已经赢得了一座像样的药剂师小屋的图纸，还有调配真正治疗药水的知识，而不再只是捣碎叶子碰运气了。拿它去建造点什么吧。这片森林已经给了你足够多的馈赠，是时候回馈一点了。
 CMC_ProfessorGreeting_CourseAckMedicine_Line,"Medicine, of all courses, is the one I can't fully teach from a lectern, and you passed it anyway. Most of it is watching someone shiver through a fever and knowing which of your remedies actually helps and which just makes you feel useful. You'll carry that instinct with you now whether you're tending yourself or anyone fool enough to get hurt near you. Don't let it go quiet from disuse.",医学，在所有课程里，是我最没法单靠讲台教全的一门，可你还是通过了。这门学问，大半在于看着一个人在高烧中颤抖，还要分辨出你手头的疗法哪个真正管用，哪个不过是让你自己感觉有用而已。从今往后，不论是照顾自己，还是照顾哪个傻乎乎在你身边受了伤的人，你都会带着这份直觉。别让它因为闲置而生疏。
@@ -2018,10 +2018,10 @@ CMC_GuardThorne_AgentDescription,"Town Square Watch, day shift. Holds the square
 CMC_GuardCorrin_AgentName,Guard Old Corrin,守卫老科林
 CMC_GuardCorrin_AgentDescription,"Town Square Watch, day shift. Walks the square alongside Thorne, a beat the village trusts him to hold quietly.",广场巡逻（白班）。与索恩一同巡视广场，村子信得过他能安安静静地守住这里。
 CMC_GuardVane_AgentName,Guard Iris Vane,守卫艾莉丝·韦恩
-CMC_GuardVane_AgentDescription,"Night Watch. Sleeps through the day and walks the village after dark, which is when she does her best noticing.",夜间巡逻。白天睡觉，天黑之后才在村里巡视——那正是她最能察觉异常的时候。
+CMC_GuardVane_AgentDescription,"Night Watch. Sleeps through the day and walks the village after dark, which is when she does her best noticing.",夜间巡逻。白天睡觉，天黑之后才在村里巡视，那正是她最能察觉异常的时候。
 CMC_GuardTell_Wound1,Barely marked.,几乎毫发无伤。
 CMC_GuardTell_Wound2,"Cut and bleeding, but still sure on their feet.",有几道伤口在流血，但步伐依旧稳健。
-CMC_GuardTell_Wound3,Bleeding badly — the wounds are starting to tell.,流血不止——伤势开始显现。
+CMC_GuardTell_Wound3,Bleeding badly - the wounds are starting to tell.,流血不止，伤势开始显现。
 CMC_GuardTell_Wound4,Barely standing; the next solid blow could be the last.,已经勉强站立；下一记重击可能就是最后一击。
 CMC_GuardTell_Nerve1,Nerve steady.,斗志稳固。
 CMC_GuardTell_Nerve2,"Rattled, but holding the line.",有些动摇，但仍守住阵脚。
@@ -2042,12 +2042,12 @@ CMC_GuardCorrin_Attack,Attack,攻击
 CMC_GuardVane_Attack,Attack,攻击
 CMC_NPCTag_TownGuard,Town Watch,村庄巡逻队
 CMC_CopperChestMiller_CardName,Miller's Copper Chest,磨坊主的铜制箱子
-CMC_CopperChestMiller_CardDescription,"The Miller keeps his savings and a little spare stock in this banded chest. Every week or so he adds to it, until it is as full as a miller's chest ever gets. Drag a valuable item onto the chest to sell it to him - he can only pay what is actually inside. There is nothing stopping you searching it yourself, either, if you are willing to risk being caught.",磨坊主把积蓄和一些多余的存货放在这只包铁箱子里。他大约每周都会往里添一些，直到装得像磨坊主的箱子通常那么满为止。把值钱的物品拖到箱子上即可卖给他——他只能用箱子里实际有的钱支付。当然，如果你愿意冒着被抓的风险，也没什么能阻止你自己动手翻找它。
+CMC_CopperChestMiller_CardDescription,"The Miller keeps his savings and a little spare stock in this banded chest. Every week or so he adds to it, until it is as full as a miller's chest ever gets. Drag a valuable item onto the chest to sell it to him - he can only pay what is actually inside. There is nothing stopping you searching it yourself, either, if you are willing to risk being caught.",磨坊主把积蓄和一些多余的存货放在这只包铁箱子里。他大约每周都会往里添一些，直到装得像磨坊主的箱子通常那么满为止。把值钱的物品拖到箱子上即可卖给他，他只能用箱子里实际有的钱支付。当然，如果你愿意冒着被抓的风险，也没什么能阻止你自己动手翻找它。
 CMC_CopperChestMiller_CardHelpSection,Copper Chest,铜制箱子
 CMC_CopperChestMiller_CI_Sell,Sell to the Miller,卖给磨坊主
-CMC_CopperChestMiller_CI_Sell_Desc,"Sell the dragged item to the Miller. He pays out of the chest's own coin, so he can only buy what he can currently afford - a freshly settled Miller cannot yet meet the price of anything expensive.",把拖动的物品卖给磨坊主。他用箱子里现有的钱付款，所以只能买他目前买得起的东西——刚安顿下来的磨坊主，暂时还付不起什么贵重的价钱。
+CMC_CopperChestMiller_CI_Sell_Desc,"Sell the dragged item to the Miller. He pays out of the chest's own coin, so he can only buy what he can currently afford - a freshly settled Miller cannot yet meet the price of anything expensive.",把拖动的物品卖给磨坊主。他用箱子里现有的钱付款，所以只能买他目前买得起的东西，刚安顿下来的磨坊主，暂时还付不起什么贵重的价钱。
 CMC_CopperChestMiller_DA_Search,Search for valuables,搜寻贵重物品
-CMC_CopperChestMiller_DA_Search_Desc,Go through the chest and take whatever is inside. Quick work when nobody is home - rather less so when the Miller is. If you are caught it costs Village Crime and the Miller's Trust; an amends errand can win it back.,翻找箱子，拿走里面的东西。没人在家时干这事很快——磨坊主在家时可就没那么容易了。被抓到会增加村庄犯罪度，并扣减磨坊主的信任；赔礼差事可以把信任挣回来。
+CMC_CopperChestMiller_DA_Search_Desc,Go through the chest and take whatever is inside. Quick work when nobody is home - rather less so when the Miller is. If you are caught it costs Village Crime and the Miller's Trust; an amends errand can win it back.,翻找箱子，拿走里面的东西。没人在家时干这事很快，磨坊主在家时可就没那么容易了。被抓到会增加村庄犯罪度，并扣减磨坊主的信任；赔礼差事可以把信任挣回来。
 CMC_MillerChestRestockDay_StatName,Miller's Chest Last Restock Day,磨坊主箱子上次补货日
 CMC_MillerChestRestockDay_StatDescription,Hidden tracker: the absolute day the Miller last added to his Copper Chest.,隐藏追踪器：记录磨坊主上次往他的铜制箱子里补充物品的绝对天数。
 CMC_MillerChestThefts_StatName,Miller's Chest Undetected Thefts,磨坊主箱子未被发现的盗窃次数
@@ -2073,15 +2073,15 @@ CMC_CaptainSummoned_StatDescription,Hidden marker: a Watch guard has beaten you 
 CMC_SterlingWarningGiven_StatName,Warned by the Captain,已受队长警告
 CMC_SterlingWarningGiven_StatDescription,Hidden 0/1 marker: 1 once Captain Sterling has given his one-time warning the first time cmcStatVillageCrime enters the Suspected band (Village_Master_Plan.md §10.8.1/§10.8.2). Latched permanently -- never cleared -- so the warning line is delivered exactly once per run.,隐藏 0/1 标记：当村庄罪案值首次进入“嫌疑”区间时，斯特林队长给予一次性警告后设为 1。永久锁定，绝不清除，确保警告台词每局只出现一次。
 CMC_SterlingTalk_SceneTitle,Captain Reeve Sterling,里夫·斯特林队长
-CMC_SterlingTalk_Start_Line,"Captain. Reeve Sterling, of the Town Watch. Hall, market, and the well -- that's my beat, most days. Village keeps quiet enough, and I'd like to keep it that way.",队长。村庄巡逻队的里夫·斯特林。村公所、市场和水井——大多数日子我都巡视这几处。村子还算安宁，我也想让它一直这样。
+CMC_SterlingTalk_Start_Line,"Captain. Reeve Sterling, of the Town Watch. Hall, market, and the well -- that's my beat, most days. Village keeps quiet enough, and I'd like to keep it that way.",队长。村庄巡逻队的里夫·斯特林。村公所、市场和水井，大多数日子我都巡视这几处。村子还算安宁，我也想让它一直这样。
 CMC_SterlingTalk_Start_Answer_Duties,How fares the Watch?,巡逻队近来如何？
 CMC_SterlingTalk_Start_Answer_Bye,"Just passing through, Captain.",只是路过，队长。
-CMC_SterlingTalk_Duties_Line,"Thorne and Corrin hold the square by day, Vane takes the night. We rotate the jail step between the four of us so it's never left unwatched. Quiet work, mostly -- and I intend to keep it that way.",索恩和科林白天守着广场，瓦恩负责夜班。我们四人轮流站监狱的岗，确保那里从不无人看守。大多时候都是些平静的差事——我也打算让它继续平静下去。
+CMC_SterlingTalk_Duties_Line,"Thorne and Corrin hold the square by day, Vane takes the night. We rotate the jail step between the four of us so it's never left unwatched. Quiet work, mostly -- and I intend to keep it that way.",索恩和科林白天守着广场，瓦恩负责夜班。我们四人轮流站监狱的岗，确保那里从不无人看守。大多时候都是些平静的差事，我也打算让它继续平静下去。
 CMC_SterlingTalk_Duties_Answer_Bye,"Good to know, Captain.",了解了，队长。
-CMC_SterlingTalk_Warning_Line,"A word, before we go any further. I've heard what's been said about you, and I'll not pretend I haven't. I'm not hauling you in over it -- not yet. But hear this once, because I won't say it twice: keep on, and the Watch stops giving you the benefit of the doubt. Keep on past that, and you're not welcome inside these walls at all. Mind yourself.",在我们继续之前，容我说一句。关于你的传言我都听说了，不会假装没这回事。我暂时不会把你抓起来——现在还不会。但这话我只说一次，听清楚了：再这样下去，巡逻队就不会再对你网开一面。再往下走，你在这城墙之内就不再受欢迎了。自己小心点。
+CMC_SterlingTalk_Warning_Line,"A word, before we go any further. I've heard what's been said about you, and I'll not pretend I haven't. I'm not hauling you in over it -- not yet. But hear this once, because I won't say it twice: keep on, and the Watch stops giving you the benefit of the doubt. Keep on past that, and you're not welcome inside these walls at all. Mind yourself.",在我们继续之前，容我说一句。关于你的传言我都听说了，不会假装没这回事。我暂时不会把你抓起来，现在还不会。但这话我只说一次，听清楚了：再这样下去，巡逻队就不会再对你网开一面。再往下走，你在这城墙之内就不再受欢迎了。自己小心点。
 CMC_SterlingTalk_Warning_Answer_Understood,"Understood, Captain.",明白了，队长。
 CMC_SterlingTalk_Warning_Answer_Deny,I haven't done anything wrong.,我什么都没做错。
-CMC_SterlingTalk_Wanted_Line,"You've had your warning, and you didn't heed it. The Watch has its eye on you now -- every one of us. I won't set the square on you standing here talking, but don't mistake that for welcome. Push this any further and it stops being a conversation.",你已经得到过警告，却没有听进去。现在巡逻队都在盯着你——我们所有人。我不会因为你站在这儿说话就召集广场上的人对付你，但别误会这是欢迎。再往前逼一步，这就不再是一场对话了。
+CMC_SterlingTalk_Wanted_Line,"You've had your warning, and you didn't heed it. The Watch has its eye on you now -- every one of us. I won't set the square on you standing here talking, but don't mistake that for welcome. Push this any further and it stops being a conversation.",你已经得到过警告，却没有听进去。现在巡逻队都在盯着你，我们所有人。我不会因为你站在这儿说话就召集广场上的人对付你，但别误会这是欢迎。再往前逼一步，这就不再是一场对话了。
 CMC_SterlingTalk_Wanted_Answer_Leave,"I'll watch myself, Captain.",我会小心的，队长。
 CMC_SterlingTalk_Wanted_Answer_Defiant,Noted.,知道了。
 CMC_GuardSterling_Talk,Talk,交谈
@@ -2116,7 +2116,7 @@ CMC_JailCellBed_CardName,Cell Bed,牢房床铺
 CMC_JailCellBed_CardDescription,A hard straw pallet against the wall. It scrapes easily across the stone floor.,一张靠墙的坚硬草垫，很容易在石地上被拖动。
 CMC_JailCellBed_DA_MoveBed,Move the bed,移开床铺
 CMC_JailCellTunnel_CardName,Hidden Tunnel,隐藏隧道
-CMC_JailCellTunnel_CardDescription,"The bed is shoved aside, and a rough dig into the foundation stone shows underneath. Anyone glancing through the door's grille would see it in a heartbeat -- best keep working only while the step outside is empty.",床铺被推到一旁，下面露出了一个粗糙挖出的地基石孔洞。任何人透过门上的铁栅一瞥都能立刻发现——最好只在门外无人时继续挖掘。
+CMC_JailCellTunnel_CardDescription,"The bed is shoved aside, and a rough dig into the foundation stone shows underneath. Anyone glancing through the door's grille would see it in a heartbeat -- best keep working only while the step outside is empty.",床铺被推到一旁，下面露出了一个粗糙挖出的地基石孔洞。任何人透过门上的铁栅一瞥都能立刻发现，最好只在门外无人时继续挖掘。
 CMC_JailCellTunnel_DA_MoveBedBack,Move the bed back,把床铺移回去
 CMC_JailCellTunnel_DA_Dig,Dig,挖掘
 CMC_JailCellTunnel_DA_Crawl,Crawl through the tunnel,爬过隧道
@@ -2131,7 +2131,7 @@ CMC_JailCellLocation_DA_Meditate_Desc,Sit still and let the hours pass.,静坐�
 CMC_JailCellLocation_DA_CountStones,Count the stones,数石头
 CMC_JailCellLocation_DA_CountStones_Desc,"One. Two. Three. You've lost count before, but not this time.",一、二、三。你以前数着数着就乱了，不过这次没有。
 CMC_JailCellLocation_DA_StonesMilestone,You know this cell by heart now,你已经把这间牢房记得滚瓜烂熟了
-CMC_JailCellLocation_DA_StonesMilestone_Desc,"One hundred and counting. Every crack, every stain, every stone in this floor -- you could draw it blind.",一百块，还在继续数。每一道裂缝、每一处污渍、地板上的每一块石头——你闭着眼睛都能把它画出来。
+CMC_JailCellLocation_DA_StonesMilestone_Desc,"One hundred and counting. Every crack, every stain, every stone in this floor -- you could draw it blind.",一百块，还在继续数。每一道裂缝、每一处污渍、地板上的每一块石头，你闭着眼睛都能把它画出来。
 CMC_JailRationDay_StatName,Jail Ration Day,监狱配给日
 CMC_JailRationDay_StatDescription,Hidden record: the day the daily ration was last placed in the cell.,隐藏记录：上次将每日口粮放入牢房的日期。
 CMC_JailStonesCounted_StatName,Stones Counted,数石头计数
@@ -2176,12 +2176,12 @@ CMC_HomesteadKit_CardDescription,"Everything you need to start a homestead, bund
 CMC_HomesteadKit_DA_Place,Place,放置
 CMC_HomesteadKit_DA_Place_Desc,"Unpack your Founders Kit here: cabin kit, rain cistern kits, and building materials all appear on the spot.",在此处拆开你的奠基者套件：小屋套件、集雨桶套件和建筑材料都会就地出现。
 CMC_CopperChestWeaver_CardName,Weaver's Copper Chest,织工的铜制箱子
-CMC_CopperChestWeaver_CardDescription,"The Weaver keeps what the dye pots and the loom have earned her in this banded chest, along with a little spare thread. She adds to it most weeks, until it holds about as much as a weaver's chest ever does. Drag a valuable item onto the chest to sell it to her - she can only pay what is actually inside. There is nothing stopping you searching it yourself, either, if you are willing to risk being caught.",织工把染缸和织机为她挣来的钱，连同一些多余的线，都放在这只包铁箱子里。她大多数时候每周都会往里添一些，直到装得像织工的箱子通常那么多为止。把值钱的物品拖到箱子上即可卖给她——她只能用箱子里实际有的钱支付。当然，如果你愿意冒着被抓的风险，也没什么能阻止你自己动手翻找它。
+CMC_CopperChestWeaver_CardDescription,"The Weaver keeps what the dye pots and the loom have earned her in this banded chest, along with a little spare thread. She adds to it most weeks, until it holds about as much as a weaver's chest ever does. Drag a valuable item onto the chest to sell it to her - she can only pay what is actually inside. There is nothing stopping you searching it yourself, either, if you are willing to risk being caught.",织工把染缸和织机为她挣来的钱，连同一些多余的线，都放在这只包铁箱子里。她大多数时候每周都会往里添一些，直到装得像织工的箱子通常那么多为止。把值钱的物品拖到箱子上即可卖给她，她只能用箱子里实际有的钱支付。当然，如果你愿意冒着被抓的风险，也没什么能阻止你自己动手翻找它。
 CMC_CopperChestWeaver_CardHelpSection,Copper Chest,铜制箱子
 CMC_CopperChestWeaver_CI_Sell,Sell to the Weaver,卖给织工
-CMC_CopperChestWeaver_CI_Sell_Desc,"Sell the dragged item to the Weaver. She pays out of the chest's own coin, so she can only buy what she can currently afford - a freshly settled Weaver cannot yet meet the price of anything expensive.",把拖动的物品卖给织工。她用箱子里现有的钱付款，所以只能买她目前买得起的东西——刚安顿下来的织工，暂时还付不起什么贵重的价钱。
+CMC_CopperChestWeaver_CI_Sell_Desc,"Sell the dragged item to the Weaver. She pays out of the chest's own coin, so she can only buy what she can currently afford - a freshly settled Weaver cannot yet meet the price of anything expensive.",把拖动的物品卖给织工。她用箱子里现有的钱付款，所以只能买她目前买得起的东西，刚安顿下来的织工，暂时还付不起什么贵重的价钱。
 CMC_CopperChestWeaver_DA_Search,Search for valuables,搜寻贵重物品
-CMC_CopperChestWeaver_DA_Search_Desc,Go through the chest and take whatever is inside. Quick work when nobody is home - rather less so when the Weaver is. If you are caught it costs Village Crime and the Weaver's Trust; an amends errand can win it back.,翻找箱子，拿走里面的东西。没人在家时干这事很快——织工在家时可就没那么容易了。被抓到会增加村庄犯罪度，并扣减织工的信任；赔礼差事可以把信任挣回来。
+CMC_CopperChestWeaver_DA_Search_Desc,Go through the chest and take whatever is inside. Quick work when nobody is home - rather less so when the Weaver is. If you are caught it costs Village Crime and the Weaver's Trust; an amends errand can win it back.,翻找箱子，拿走里面的东西。没人在家时干这事很快，织工在家时可就没那么容易了。被抓到会增加村庄犯罪度，并扣减织工的信任；赔礼差事可以把信任挣回来。
 CMC_WeaverChestRestockDay_StatName,Weaver's Chest Last Restock Day,织工箱子上次补货日
 CMC_WeaverChestRestockDay_StatDescription,Hidden tracker: the absolute day the Weaver last added to the Copper Chest.,隐藏追踪器：记录织工上次往铜制箱子里补充物品的绝对天数。
 CMC_WeaverChestThefts_StatName,Weaver's Chest Undetected Thefts,织工箱子未被发现的盗窃次数
@@ -2189,12 +2189,12 @@ CMC_WeaverChestThefts_StatDescription,Hidden heat counter: undetected robberies 
 CMC_WeaverChestTheftSeason_StatName,Weaver's Chest Theft Season,织工箱子盗窃季节
 CMC_WeaverChestTheftSeason_StatDescription,Hidden tracker: the season the Copper Chest heat counter was last written in.,隐藏追踪器：记录铜制箱子警觉计数器上次写入的季节。
 CMC_CopperChestApothecary_CardName,Apothecary's Copper Chest,药剂师的铜制箱子
-CMC_CopperChestApothecary_CardDescription,"The Apothecary keeps the coin her salves and teas have earned in this banded chest, along with a few specimens too good to sell across a market stall. She adds to it most weeks, though a herbalist's takings are never large. Drag a valuable item onto the chest to sell it to her - she can only pay what is actually inside. There is nothing stopping you searching it yourself, either, if you are willing to risk being caught.",药剂师把药膏和药茶为她挣来的钱放在这只包铁箱子里，还有一些舍不得摆到集市摊位上卖的标本。她大多数时候每周都会往里添一些，不过草药师的进项向来不多。把值钱的物品拖到箱子上即可卖给她——她只能用箱子里实际有的钱支付。当然，如果你愿意冒着被抓的风险，也没什么能阻止你自己动手翻找它。
+CMC_CopperChestApothecary_CardDescription,"The Apothecary keeps the coin her salves and teas have earned in this banded chest, along with a few specimens too good to sell across a market stall. She adds to it most weeks, though a herbalist's takings are never large. Drag a valuable item onto the chest to sell it to her - she can only pay what is actually inside. There is nothing stopping you searching it yourself, either, if you are willing to risk being caught.",药剂师把药膏和药茶为她挣来的钱放在这只包铁箱子里，还有一些舍不得摆到集市摊位上卖的标本。她大多数时候每周都会往里添一些，不过草药师的进项向来不多。把值钱的物品拖到箱子上即可卖给她，她只能用箱子里实际有的钱支付。当然，如果你愿意冒着被抓的风险，也没什么能阻止你自己动手翻找它。
 CMC_CopperChestApothecary_CardHelpSection,Copper Chest,铜制箱子
 CMC_CopperChestApothecary_CI_Sell,Sell to the Apothecary,卖给药剂师
-CMC_CopperChestApothecary_CI_Sell_Desc,"Sell the dragged item to the Apothecary. She pays out of the chest's own coin, so she can only buy what she can currently afford - herb money adds up slowly, and hers is the thinner purse.",把拖动的物品卖给药剂师。她用箱子里现有的钱付款，所以只能买她目前买得起的东西——草药生意积攒得慢，她的钱包也是几位卖家里最薄的。
+CMC_CopperChestApothecary_CI_Sell_Desc,"Sell the dragged item to the Apothecary. She pays out of the chest's own coin, so she can only buy what she can currently afford - herb money adds up slowly, and hers is the thinner purse.",把拖动的物品卖给药剂师。她用箱子里现有的钱付款，所以只能买她目前买得起的东西，草药生意积攒得慢，她的钱包也是几位卖家里最薄的。
 CMC_CopperChestApothecary_DA_Search,Search for valuables,搜寻贵重物品
-CMC_CopperChestApothecary_DA_Search_Desc,Go through the chest and take whatever is inside. Quick work when nobody is home - rather less so when the Apothecary is. If you are caught it costs Village Crime and the Apothecary's Trust; an amends errand can win it back.,翻找箱子，拿走里面的东西。没人在家时干这事很快——药剂师在家时可就没那么容易了。被抓到会增加村庄犯罪度，并扣减药剂师的信任；赔礼差事可以把信任挣回来。
+CMC_CopperChestApothecary_DA_Search_Desc,Go through the chest and take whatever is inside. Quick work when nobody is home - rather less so when the Apothecary is. If you are caught it costs Village Crime and the Apothecary's Trust; an amends errand can win it back.,翻找箱子，拿走里面的东西。没人在家时干这事很快，药剂师在家时可就没那么容易了。被抓到会增加村庄犯罪度，并扣减药剂师的信任；赔礼差事可以把信任挣回来。
 CMC_ApothecaryChestRestockDay_StatName,Apothecary's Chest Last Restock Day,药剂师箱子上次补货日
 CMC_ApothecaryChestRestockDay_StatDescription,Hidden tracker: the absolute day the Apothecary last added to the Copper Chest.,隐藏追踪器：记录药剂师上次往铜制箱子里补充物品的绝对天数。
 CMC_ApothecaryChestThefts_StatName,Apothecary's Chest Undetected Thefts,药剂师箱子未被发现的盗窃次数
@@ -2202,12 +2202,12 @@ CMC_ApothecaryChestThefts_StatDescription,Hidden heat counter: undetected robber
 CMC_ApothecaryChestTheftSeason_StatName,Apothecary's Chest Theft Season,药剂师箱子盗窃季节
 CMC_ApothecaryChestTheftSeason_StatDescription,Hidden tracker: the season the Copper Chest heat counter was last written in.,隐藏追踪器：记录铜制箱子警觉计数器上次写入的季节。
 CMC_CopperChestInnKeeper_CardName,Inn Keeper's Copper Chest,旅店老板的铜制箱子
-CMC_CopperChestInnKeeper_CardDescription,"The Inn Keeper's own savings, kept in a banded chest behind the counter - not the Inn's till, which is a separate account entirely. Beds and hot meals bring in more coin than any other trade in the village, and it shows. Drag a valuable item onto the chest to sell it to him - he pays with what is actually inside, and there is usually a good deal inside. There is nothing stopping you searching it yourself, either, if you are willing to risk being caught.",旅店老板自己的积蓄，放在柜台后面的一只包铁箱子里——这不是旅店的钱柜，那是完全独立的账目。床铺和热饭带来的收入比村里任何其他行当都多，箱子里的分量也看得出来。把值钱的物品拖到箱子上即可卖给他——他用箱子里实际有的钱支付，而箱子里通常都相当可观。当然，如果你愿意冒着被抓的风险，也没什么能阻止你自己动手翻找它。
+CMC_CopperChestInnKeeper_CardDescription,"The Inn Keeper's own savings, kept in a banded chest behind the counter - not the Inn's till, which is a separate account entirely. Beds and hot meals bring in more coin than any other trade in the village, and it shows. Drag a valuable item onto the chest to sell it to him - he pays with what is actually inside, and there is usually a good deal inside. There is nothing stopping you searching it yourself, either, if you are willing to risk being caught.",旅店老板自己的积蓄，放在柜台后面的一只包铁箱子里，这不是旅店的钱柜，那是完全独立的账目。床铺和热饭带来的收入比村里任何其他行当都多，箱子里的分量也看得出来。把值钱的物品拖到箱子上即可卖给他，他用箱子里实际有的钱支付，而箱子里通常都相当可观。当然，如果你愿意冒着被抓的风险，也没什么能阻止你自己动手翻找它。
 CMC_CopperChestInnKeeper_CardHelpSection,Copper Chest,铜制箱子
 CMC_CopperChestInnKeeper_CI_Sell,Sell to the Inn Keeper,卖给旅店老板
-CMC_CopperChestInnKeeper_CI_Sell_Desc,"Sell the dragged item to the Inn Keeper. He pays out of the chest's own coin - his personal savings, not the Inn's till - so he can only buy what he can currently afford. He is the richest buyer in the village.",把拖动的物品卖给旅店老板。他用箱子里现有的钱付款——那是他的私人积蓄，不是旅店的钱柜——所以只能买他目前买得起的东西。他是村里最富有的买家。
+CMC_CopperChestInnKeeper_CI_Sell_Desc,"Sell the dragged item to the Inn Keeper. He pays out of the chest's own coin - his personal savings, not the Inn's till - so he can only buy what he can currently afford. He is the richest buyer in the village.",把拖动的物品卖给旅店老板。他用箱子里现有的钱付款，那是他的私人积蓄，不是旅店的钱柜，所以只能买他目前买得起的东西。他是村里最富有的买家。
 CMC_CopperChestInnKeeper_DA_Search,Search for valuables,搜寻贵重物品
-CMC_CopperChestInnKeeper_DA_Search_Desc,Go through the chest and take whatever is inside. Quick work when nobody is home - rather less so when the Inn Keeper is. If you are caught it costs Village Crime and the Inn Keeper's Trust; an amends errand can win it back.,翻找箱子，拿走里面的东西。没人在家时干这事很快——旅店老板在家时可就没那么容易了。被抓到会增加村庄犯罪度，并扣减旅店老板的信任；赔礼差事可以把信任挣回来。
+CMC_CopperChestInnKeeper_DA_Search_Desc,Go through the chest and take whatever is inside. Quick work when nobody is home - rather less so when the Inn Keeper is. If you are caught it costs Village Crime and the Inn Keeper's Trust; an amends errand can win it back.,翻找箱子，拿走里面的东西。没人在家时干这事很快，旅店老板在家时可就没那么容易了。被抓到会增加村庄犯罪度，并扣减旅店老板的信任；赔礼差事可以把信任挣回来。
 CMC_InnKeeperChestRestockDay_StatName,Inn Keeper's Chest Last Restock Day,旅店老板箱子上次补货日
 CMC_InnKeeperChestRestockDay_StatDescription,Hidden tracker: the absolute day the Inn Keeper last added to the Copper Chest.,隐藏追踪器：记录旅店老板上次往铜制箱子里补充物品的绝对天数。
 CMC_InnKeeperChestThefts_StatName,Inn Keeper's Chest Undetected Thefts,旅店老板箱子未被发现的盗窃次数
@@ -2215,12 +2215,12 @@ CMC_InnKeeperChestThefts_StatDescription,Hidden heat counter: undetected robberi
 CMC_InnKeeperChestTheftSeason_StatName,Inn Keeper's Chest Theft Season,旅店老板箱子盗窃季节
 CMC_InnKeeperChestTheftSeason_StatDescription,Hidden tracker: the season the Copper Chest heat counter was last written in.,隐藏追踪器：记录铜制箱子警觉计数器上次写入的季节。
 CMC_CopperChestProfessor_CardName,Professor's Copper Chest,教授的铜制箱子
-CMC_CopperChestProfessor_CardDescription,"The Professor's own desk strongbox, kept in the Academy - not the tuition account at the lectern, which the Academy keeps its own books on. A scholar's private savings are modest, but the specimens he sets aside in here are not. Drag a valuable item onto the chest to sell it to him - he can only pay what is actually inside. There is nothing stopping you searching it yourself, either, if you are willing to risk being caught.",教授自己的书桌保险箱，放在学院里——这不是讲台上的学费账户，那是学院自行记账的。学者的私人积蓄并不多，但他在这里存放的标本可不少。把值钱的物品拖到箱子上即可卖给他——他只能用箱子里实际有的钱支付。当然，如果你愿意冒着被抓的风险，也没什么能阻止你自己动手翻找它。
+CMC_CopperChestProfessor_CardDescription,"The Professor's own desk strongbox, kept in the Academy - not the tuition account at the lectern, which the Academy keeps its own books on. A scholar's private savings are modest, but the specimens he sets aside in here are not. Drag a valuable item onto the chest to sell it to him - he can only pay what is actually inside. There is nothing stopping you searching it yourself, either, if you are willing to risk being caught.",教授自己的书桌保险箱，放在学院里，这不是讲台上的学费账户，那是学院自行记账的。学者的私人积蓄并不多，但他在这里存放的标本可不少。把值钱的物品拖到箱子上即可卖给他，他只能用箱子里实际有的钱支付。当然，如果你愿意冒着被抓的风险，也没什么能阻止你自己动手翻找它。
 CMC_CopperChestProfessor_CardHelpSection,Copper Chest,铜制箱子
 CMC_CopperChestProfessor_CI_Sell,Sell to the Professor,卖给教授
-CMC_CopperChestProfessor_CI_Sell_Desc,"Sell the dragged item to the Professor. He pays out of the chest's own coin - his own savings, not the Academy's tuition account - so he can only buy what he can currently afford.",把拖动的物品卖给教授。他用箱子里现有的钱付款——那是他自己的积蓄，不是学院的学费账户——所以只能买他目前买得起的东西。
+CMC_CopperChestProfessor_CI_Sell_Desc,"Sell the dragged item to the Professor. He pays out of the chest's own coin - his own savings, not the Academy's tuition account - so he can only buy what he can currently afford.",把拖动的物品卖给教授。他用箱子里现有的钱付款，那是他自己的积蓄，不是学院的学费账户，所以只能买他目前买得起的东西。
 CMC_CopperChestProfessor_DA_Search,Search for valuables,搜寻贵重物品
-CMC_CopperChestProfessor_DA_Search_Desc,Go through the chest and take whatever is inside. Quick work when nobody is home - rather less so when the Professor is. If you are caught it costs Village Crime and the Professor's Trust; an amends errand can win it back.,翻找箱子，拿走里面的东西。没人在家时干这事很快——教授在家时可就没那么容易了。被抓到会增加村庄犯罪度，并扣减教授的信任；赔礼差事可以把信任挣回来。
+CMC_CopperChestProfessor_DA_Search_Desc,Go through the chest and take whatever is inside. Quick work when nobody is home - rather less so when the Professor is. If you are caught it costs Village Crime and the Professor's Trust; an amends errand can win it back.,翻找箱子，拿走里面的东西。没人在家时干这事很快，教授在家时可就没那么容易了。被抓到会增加村庄犯罪度，并扣减教授的信任；赔礼差事可以把信任挣回来。
 CMC_ProfessorChestRestockDay_StatName,Professor's Chest Last Restock Day,教授箱子上次补货日
 CMC_ProfessorChestRestockDay_StatDescription,Hidden tracker: the absolute day the Professor last added to the Copper Chest.,隐藏追踪器：记录教授上次往铜制箱子里补充物品的绝对天数。
 CMC_ProfessorChestThefts_StatName,Professor's Chest Undetected Thefts,教授箱子未被发现的盗窃次数
@@ -2242,7 +2242,7 @@ CMC_SterlingConv_Desc,"The captain is not alone this time. The Watch has closed 
 CMC_SterlingConv_Fight,Fight your way out,杀出重围
 CMC_SterlingArr_Action,Sterling closes the distance and takes hold of you.,斯特林迅速逼近，一把将你擒住。
 CMC_SterlingArr_Success,"You are held fast. It is over, and he never drew the blade.",你被牢牢制住。一切都结束了，而他自始至终没有拔剑。
-CMC_SterlingArr_Failure,You wrench free for a heartbeat — and his hand closes on you again.,你挣脱了一瞬——随即他的手又一次扣住了你。
+CMC_SterlingArr_Failure,"You wrench free for a heartbeat, and his hand closes on you again.",你挣脱了一瞬，随即他的手又一次扣住了你。
 CMC_SterlingArr_Result,The captain walks you to the jail without another word. You are not hurt. You are simply no longer free.,队长一言不发地把你押往牢房。你毫发无伤，只是从此不再自由。
 CMC_SterlingArr_Title,Captain Sterling is done waiting.,斯特林队长不打算再等下去了。
 CMC_SterlingArr_Desc,"""I have given you every chance I have to give,"" the captain says, and this time he does not stop to argue. He takes hold of you and does not let go.",“我能给的机会，都已经给过你了。”队长说道，而这一次他没有停下来争辩。他擒住你，再不松手。
@@ -2250,8 +2250,8 @@ CMC_SterlingArr_Fight,Let him take you,束手就擒
 CMC_SterlingEscapeCount_StatName,Chances Given,已给出的机会
 CMC_SterlingEscapeCount_StatDescription,Hidden counter: how many times you have backed down from a fight with Captain Sterling.,隐藏计数器：你有多少次在与斯特林队长的冲突面前选择了退让。
 CharacterTraits_Perk_RainCisternKit_PerkName,Extra Rain Cistern Kit,额外雨水窖套件
-CharacterTraits_Perk_RainCisternKit_PerkDescription,Start with a rain cistern kit. Use Place to set up your cistern wherever you want it — it can only be placed once.,开局获得一套雨水窖套件。使用“放置”在任意地点安置你的雨水窖——只能放置一次。
-CMC_InnKeeperTalk_GuardsConfession_Line,"So it's done. All four of the Watch, down, and word of it reached my door before you did. I've heard how it went -- some of them got back up. Not all of them did. Blood on the village floor doesn't wash out just because the fighting's over, and I'll not pour you a drink and pretend otherwise. Before we go on as we always have, I want you to sit with it a moment -- what you did out there, and whether you can carry it.",这么说，事情办完了。巡逻队四个人全都倒下了，消息比你还先一步传到我这儿。我听说了经过——有些人又爬了起来，可不是每个人都能。血洒在村子的地上，不会因为打斗结束就自己冲干净，我也不会假装没这回事，倒上酒当什么都没发生。在我们照旧往下聊之前，我想让你先静下来想一想——你在外头做的事，还有你扛不扛得住。
+CharacterTraits_Perk_RainCisternKit_PerkDescription,Start with a rain cistern kit. Use Place to set up your cistern wherever you want it - it can only be placed once.,开局获得一套雨水窖套件。使用“放置”在任意地点安置你的雨水窖，只能放置一次。
+CMC_InnKeeperTalk_GuardsConfession_Line,"So it's done. All four of the Watch, down, and word of it reached my door before you did. I've heard how it went -- some of them got back up. Not all of them did. Blood on the village floor doesn't wash out just because the fighting's over, and I'll not pour you a drink and pretend otherwise. Before we go on as we always have, I want you to sit with it a moment -- what you did out there, and whether you can carry it.",这么说，事情办完了。巡逻队四个人全都倒下了，消息比你还先一步传到我这儿。我听说了经过：有些人又爬了起来，可不是每个人都能。血洒在村子的地上，不会因为打斗结束就自己冲干净，我也不会假装没这回事，倒上酒当什么都没发生。在我们照旧往下聊之前，我想让你先静下来想一想：你在外头做的事，还有你扛不扛得住。
 CMC_InnKeeperTalk_GuardsConfession_Answer_Contrite,I know what I did. I'll carry it.,我知道自己做了什么。我会扛下来的。
 CMC_InnKeeperTalk_GuardsConfession_Answer_Defiant,They came at me first. I did what I had to.,是他们先动的手。我别无选择。
 CMC_ClimbingRope_CardName,Climbing Rope,攀爬绳
@@ -2261,7 +2261,7 @@ Bp_CMC_ClimbingRope_CardDescription,"Knot and reinforce rope the way the Weaver 
 Bp_CMC_ClimbingRope_UnlockConditionsDesc,Taught by the Weaver once her errands are done,织工的差事全部完成后，她会教你这个
 CMC_Imp_ClimbingRope_CardName,Climbing Rope,攀爬绳
 CMC_Imp_ClimbingRope_CardDescription,"The Weaver's climbing rope, anchored fast to the cliff face. Fixing it here opens a way down to the village path, and back up again.",织工的攀爬绳，牢牢固定在崖壁上。将它固定在此处后，便打通了通往村路的下山之路，也能原路返回。
-CMC_WeaverTalk_RopeQuest_Line,"There's one more thing, and it isn't an errand. You've seen the cliff north past the meadow -- too sheer to climb, drops straight down on the far side to a place they call Greenfalls. I've been knotting a rope for it in my spare hours, the kind that holds a person's weight and not just a bucket. Let me show you how it's tied, so you can make your own and fix it to the rock. Once it's anchored, that path opens both ways -- village to falls, and back again.",还有一件事，不是差事。你见过草甸北边那道悬崖吧——太陡了爬不上去，另一边直直落到一个叫青瀑的地方。我闲暇时一直在为它打一根绳子，那种能吊住一个人、而不只是一只水桶的绳子。让我教你怎么打结，你就能自己做一根，把它固定在岩壁上。一旦绳子固定好，那条路两边都能走了——村子到瀑布，瀑布回村子。
+CMC_WeaverTalk_RopeQuest_Line,"There's one more thing, and it isn't an errand. You've seen the cliff north past the meadow -- too sheer to climb, drops straight down on the far side to a place they call Greenfalls. I've been knotting a rope for it in my spare hours, the kind that holds a person's weight and not just a bucket. Let me show you how it's tied, so you can make your own and fix it to the rock. Once it's anchored, that path opens both ways -- village to falls, and back again.",还有一件事，不是差事。你见过草甸北边那道悬崖吧，太陡了爬不上去，另一边直直落到一个叫青瀑的地方。我闲暇时一直在为它打一根绳子，那种能吊住一个人、而不只是一只水桶的绳子。让我教你怎么打结，你就能自己做一根，把它固定在岩壁上。一旦绳子固定好，那条路两边都能走了：村子到瀑布，瀑布回村子。
 CMC_WeaverTalk_RopeQuest_Answer_Accept,Show me.,教教我吧。
 CMC_WeaverTalk_RopeQuest_Answer_Decline,Not right now.,现在还不行。
 CMC_WeaverRopeEpilogueDone_StatName,Weaver's Climbing Rope Given,织工的攀爬绳已传授
@@ -2294,8 +2294,8 @@ CMC_WickerChair_Placed_CardHelpSection,"Take Apart: Splits the chair back into i
 CMC_WickerChair_Placed_DA_Sit,Sit,坐下
 CMC_WickerChair_Placed_DA_Sit_Desc,Take a seat for a moment.,坐下休息片刻。
 CMC_WickerChair_Placed_DA_TakeApart,Take Apart,拆解
-CMC_InnCat_CareLow_CardDescription,"Ash keeps well clear of you these days -- ears back, tail low, gone before you've crossed the yard. He hasn't forgotten the inn. He's just stopped trusting you to feed it.",阿什这些天对你避而远之——耳朵后贴，尾巴低垂，你还没穿过院子他就跑没影了。他没有忘记这家客栈，只是不再信任你会喂他了。
-CMC_InnCat_CareMid_CardDescription,"Ash tolerates you well enough -- a glance from across the room, maybe a slow blink if you're lucky -- but the easy affection of a well-kept cat isn't there anymore.",阿什还算能容忍你——从房间那头瞥你一眼，运气好的话眨一下眼——但一只养得好的猫那种轻松的亲昵已经不在了。
+CMC_InnCat_CareLow_CardDescription,"Ash keeps well clear of you these days -- ears back, tail low, gone before you've crossed the yard. He hasn't forgotten the inn. He's just stopped trusting you to feed it.",阿什这些天对你避而远之：耳朵后贴，尾巴低垂，你还没穿过院子他就跑没影了。他没有忘记这家客栈，只是不再信任你会喂他了。
+CMC_InnCat_CareMid_CardDescription,"Ash tolerates you well enough -- a glance from across the room, maybe a slow blink if you're lucky -- but the easy affection of a well-kept cat isn't there anymore.",阿什还算能容忍你：从房间那头瞥你一眼，运气好的话眨一下眼，但一只养得好的猫那种轻松的亲昵已经不在了。
 CMC_InnCat_CareHigh_CardDescription,"Ash follows at your heel like he's the one keeping watch over you, purring before you've even crouched down. Whatever he once was to the inn, he's yours now.",阿什如今寸步不离地跟着你，你还没蹲下他就已经开始呼噜了。不管他曾经是这家客栈的什么，如今他是你的了。
 CMC_InnCat_CareContent_CardDescription,"Ash has stopped keeping an eye on the door and keeps one on you instead: asleep in your lap before you have finished sitting, a slow blink for every look. Whatever he once was to the inn, he is content here.",阿什不再盯着门口，而是留意着你：你还没坐稳他就睡在你腿上，每看你一眼都慢慢眨眼。不管他曾经是这家客栈的什么，如今他在这里心满意足。
 CMC_InnCat_CI_Treat,Give a Treat,给点零食
@@ -2303,7 +2303,7 @@ CMC_InnCat_CI_Treat_Desc,"A little something extra, just because.",多给一点�
 CMC_InnCat_CI_Treat_Fail,He's thoroughly spoiled already.,他早就被宠坏了。
 CMC_OldGrowthBark_CI_TanHide,Tan Hide,鞣制兽皮
 CMC_OldGrowthBark_CI_TanHide_Desc,"Rub the bark's tannins into a fleshed hide to start the tanning (a quarter of the way). A hide can be rubbed once, before it is a fifth tanned.",将树皮中的单宁揉进去肉后的兽皮，开始鞣制（完成四分之一）。每张兽皮只能揉一次，且须在鞣制进度不到五分之一时进行。
-CMC_ShadowCatTamed_CareLow_CardDescription,"Shadow doesn't come when the music starts anymore. You catch him at the treeline sometimes, watching -- gone the moment you take a step toward him.",影子不再在音乐响起时靠近了。你有时会在林缘看见他，只是远远看着——你一迈步他就消失不见。
+CMC_ShadowCatTamed_CareLow_CardDescription,"Shadow doesn't come when the music starts anymore. You catch him at the treeline sometimes, watching -- gone the moment you take a step toward him.",影子不再在音乐响起时靠近了。你有时会在林缘看见他，只是远远看着，你一迈步他就消失不见。
 CMC_ShadowCatTamed_CareMid_CardDescription,"Shadow still lingers near the drying-racks when you're close, but he keeps more distance than he used to, and slips away sooner.",你在附近时，影子仍会在晾晒架旁徘徊，但他保持的距离比以前更远，也更快地溜走。
 CMC_ShadowCatTamed_CareHigh_CardDescription,"Shadow stays close now, closer than shadows are supposed to get, settling near the firelight until you turn in for the night.",如今影子总待在你身边，比影子该有的距离还要近，一直待到炉火旁，直到你就寝才离开。
 CMC_ShadowCatTamed_CareContent_CardDescription,"Shadow has stopped keeping to the edge of the light. He sleeps in plain sight by the fire, one ear turned your way, as easy in your camp as a shadow ever gets.",影子不再躲在光亮的边缘。他大大方方地睡在炉火旁，一只耳朵朝着你的方向，在你的营地里自在得像影子所能做到的那样。
@@ -2321,7 +2321,7 @@ CMC_ApothecaryCabinInteriorLocation_CardDescription,"Bundles of drying herbs swe
 CMC_BoardTown_DA_crime_clean_Name,Personal standing: no trouble noted,个人风评：未见异样
 CMC_BoardTown_DA_crime_clean_Desc,Nothing troubling has been said about you around the village.,村里没有人说起你有什么令人担忧的事。
 CMC_BoardTown_DA_crime_murmur_Name,Personal standing: some murmuring,个人风评：略有议论
-CMC_BoardTown_DA_crime_murmur_Desc,"A little talk has started to follow your name -- nothing serious, so far.",关于你的一些闲言碎语开始流传——目前还不算严重。
+CMC_BoardTown_DA_crime_murmur_Desc,"A little talk has started to follow your name -- nothing serious, so far.",关于你的一些闲言碎语开始流传，目前还不算严重。
 CMC_BoardTown_DA_crime_watched_Name,Personal standing: watched,个人风评：受到关注
 CMC_BoardTown_DA_crime_watched_Desc,Folk have noticed the Watch keeping half an eye on your comings and goings.,村民们注意到治安队在留意你的一举一动。
 CMC_BoardTown_DA_crime_warrant_Name,Personal standing: warrant talk,个人风评：传闻通缉
@@ -2346,25 +2346,25 @@ CMC_Bp_CatBowl_CardDescription,"Set a clay bowl aside for the cats, to be filled
 CMC_Bp_CatBowl_UnlockConditionsDesc,Clay Bowl Needed,需要黏土碗
 Bp_CMC_BoneDice_CardName,Bone Dice,骨骰
 Bp_CMC_BoneDice_CardDescription,Carve a matched pair of dice from bone and bind them with a length of twine.,用骨头雕刻出一对骰子，用一段细绳捆好。
-Bp_CMC_BoneDice_UnlockConditionsDesc,Basic bonecraft — no special training required,基础骨器工艺——无需特殊训练
+Bp_CMC_BoneDice_UnlockConditionsDesc,Basic bonecraft: no special training required,基础骨器工艺：无需特殊训练
 Bp_CMC_BurglarsKit_CardName,Burglar's Kit,盗贼工具包
 Bp_CMC_BurglarsKit_CardDescription,File a scrap nugget into a pick and lash it to a stick pry bar.,将一块废旧金属块锉成撬棍状，绑在一根撬棒上。
 Bp_CMC_BurglarsKit_UnlockConditionsDesc,Metal Nugget Needed,需要金属块
 Bp_CMC_ClayOcarina_CardName,Clay Ocarina,陶土陶笛
 Bp_CMC_ClayOcarina_CardDescription,"Shape a small ocarina from clay using a knife, then let it dry hard in the sun.",用小刀将陶土塑成一只小陶笛，再放在阳光下晒硬。
-Bp_CMC_ClayOcarina_UnlockConditionsDesc,Basic pottery — no special training required,基础陶艺——无需特殊训练
+Bp_CMC_ClayOcarina_UnlockConditionsDesc,Basic pottery: no special training required,基础陶艺：无需特殊训练
 CMC_Bp_HerbPoultice_CardName,Herb Poultice,草药敷剂
 CMC_Bp_HerbPoultice_CardDescription,Mash healer's moss and wild garlic together with a hammering tool until they bind into a wound dressing.,用锤击工具将愈疗苔藓和野蒜捣碎混合，制成伤口敷料。
 CMC_Bp_HerbPoultice_UnlockConditionsDesc,Graduate the Academy's Medicine course,完成学院的医学课程
 Bp_CMC_SpinningTop_CardName,Spinning Top,陀螺
 Bp_CMC_SpinningTop_CardDescription,Whittle a block of wood into a top and wind it with rope to give it spin.,将一块木头削成陀螺形状，缠上绳子使其能够旋转。
-Bp_CMC_SpinningTop_UnlockConditionsDesc,Basic woodworking — no special training required,基础木工——无需特殊训练
+Bp_CMC_SpinningTop_UnlockConditionsDesc,Basic woodworking: no special training required,基础木工：无需特殊训练
 CMC_Bp_Tincture_CardName,Herb Tincture,草药酊剂
 CMC_Bp_Tincture_CardDescription,"Crush dried willow bark and frostleaf down into a concentrated dose, a remedy the Academy's medicine course teaches by heart.",将干柳树皮和霜叶捣碎浓缩成一剂药方，这是学院医学课程传授的疗法。
 CMC_Bp_Tincture_UnlockConditionsDesc,Graduate the Academy's Medicine course,完成学院的医学课程
 Bp_CMC_WheeledHorse_CardName,Wheeled Horse,木轮小马
 Bp_CMC_WheeledHorse_CardDescription,"Carve a horse's body and wheels from wood, fit them to a stick axle, and tie on a pull cord.",用木头雕刻出马身和轮子，装上木棍车轴，再系上牵引绳。
-Bp_CMC_WheeledHorse_UnlockConditionsDesc,Basic woodworking — no special training required,基础木工——无需特殊训练
+Bp_CMC_WheeledHorse_UnlockConditionsDesc,Basic woodworking: no special training required,基础木工：无需特殊训练
 ScentedCandle_Bp_CardName,Scented Candle,香氛蜡烛
 ScentedCandle_Bp_CardDescription,"Wind a rope wick and dip it in soft beeswax to shape a slow-burning, sweetly scented candle.",缠一根绳芯，蘸上柔软的蜂蜡，塑成一支燃烧缓慢、香气宜人的蜡烛。
 ScentedCandle_Bp_UnlockConditionsDesc,Wax Needed,需要蜂蜡
@@ -2404,23 +2404,23 @@ CMC_SpinningTop_CardDescription,"A small wooden top whittled to a point and woun
 CMC_WheeledHorse_CardName,Wheeled Horse,木轮小马
 CMC_WheeledHorse_CardDescription,"A pull-toy horse whittled from wood, its wheels turning on a stick axle and a cord tied at its neck for towing. A cheerful little companion for a quiet homestead. A tamed cat will chase it, too.",一只木雕拖拉玩具马，轮子装在木棍车轴上转动，脖子上系着绳子供牵引。是宁静家园里一个欢快的小伙伴。驯服的猫也会追着它玩。
 apparel_chaperon_dyed_CardName,Soot-Black Chaperon,乌黑兜帽披肩
-apparel_chaperon_dyed_CardDescription,"A cloth hood with a short cape, rubbed through with charcoal pigment until it darkens to a deep soot-black. More coverage than a simple coif. The dye is purely cosmetic — it hides ash and grime well, but offers nothing the plain cloth doesn't.
+apparel_chaperon_dyed_CardDescription,"A cloth hood with a short cape, rubbed through with charcoal pigment until it darkens to a deep soot-black. More coverage than a simple coif. The dye is purely cosmetic: it hides ash and grime well, but offers nothing the plain cloth doesn't.
 
-<b>MUST BE EQUIPPED TO WORK</b>","一顶带短披肩的布兜帽，反复揉进炭黑颜料，直至染成深邃的乌黑色。比普通头巾遮盖范围更广。这层染色纯属装饰——很擅长遮掩灰尘污渍，但除此之外与普通布料并无区别。
+<b>MUST BE EQUIPPED TO WORK</b>","一顶带短披肩的布兜帽，反复揉进炭黑颜料，直至染成深邃的乌黑色。比普通头巾遮盖范围更广。这层染色纯属装饰，很擅长遮掩灰尘污渍，但除此之外与普通布料并无区别。
 
 <b>必须装备才能生效</b>"
 apparel_chaperon_dyed_DA_RipUp,Rip up,撕开
 apparel_cloth_coat_dyed_CardName,Charcoal-Grey Cloth Coat,炭灰色布外套
-apparel_cloth_coat_dyed_CardDescription,"A full-length coat of woven cloth, worked over with fine charcoal pigment until it takes on a deep charcoal-grey hue. Lighter than fur but provides decent protection from wind and light rain. The dye is purely for show — it hides dirt better than plain cloth, but it won't keep you any warmer.
+apparel_cloth_coat_dyed_CardDescription,"A full-length coat of woven cloth, worked over with fine charcoal pigment until it takes on a deep charcoal-grey hue. Lighter than fur but provides decent protection from wind and light rain. The dye is purely for show: it hides dirt better than plain cloth, but it won't keep you any warmer.
 
-<b>MUST BE EQUIPPED TO WORK</b>","一件织物长外套，反复涂抹上等炭黑颜料，呈现出深炭灰色的色泽。比毛皮更轻便，能提供一定的防风防小雨效果。这层染色纯粹是为了好看——比普通布料更耐脏，但并不会让你更暖和。
+<b>MUST BE EQUIPPED TO WORK</b>","一件织物长外套，反复涂抹上等炭黑颜料，呈现出深炭灰色的色泽。比毛皮更轻便，能提供一定的防风防小雨效果。这层染色纯粹是为了好看，比普通布料更耐脏，但并不会让你更暖和。
 
 <b>必须装备才能生效</b>"
 apparel_cloth_coat_dyed_DA_RipUp,Rip up,撕开
 apparel_cloth_scarf_dyed_CardName,Ash-Grey Cloth Scarf,灰白色布围巾
-apparel_cloth_scarf_dyed_CardDescription,"A cloth scarf worked over with fine charcoal pigment, settling to a soft ash-grey. Offers light protection from wind and cold. The dye is purely for looks — it won't keep you any warmer than the plain scarf.
+apparel_cloth_scarf_dyed_CardDescription,"A cloth scarf worked over with fine charcoal pigment, settling to a soft ash-grey. Offers light protection from wind and cold. The dye is purely for looks: it won't keep you any warmer than the plain scarf.
 
-<b>MUST BE EQUIPPED TO WORK</b>","一条布围巾，反复涂抹上等炭黑颜料，最终呈现柔和的灰白色。能提供轻微的防风防寒效果。这层染色纯粹是为了好看——不会比普通围巾更暖和。
+<b>MUST BE EQUIPPED TO WORK</b>","一条布围巾，反复涂抹上等炭黑颜料，最终呈现柔和的灰白色。能提供轻微的防风防寒效果。这层染色纯粹是为了好看，不会比普通围巾更暖和。
 
 <b>必须装备才能生效</b>"
 apparel_cloth_scarf_dyed_DA_RipUp,Rip up,撕开
@@ -2440,7 +2440,7 @@ ScentedCandleLit_FuelOut_ActionDescription,The wax has finished burning.,蜡已�
 ScentedCandleLit_Extinguish_ActionName,Extinguish,熄灭
 ScentedCandleLit_Extinguish_ActionDescription,Snuff out the candle's flame.,掐灭蜡烛的火焰。
 CMC_DeadfallSouth_CardName,Fallen Pine,倒伏的松树
-CMC_DeadfallSouth_CardDescription,"An autumn storm has toppled a huge pine across the trail between Pine Trail and Highland Pines, blocking the way. Chop through it with an axe to clear the path — once cleared, it stays open for the rest of autumn.",一场秋季风暴将一棵巨大的松树刮倒，横在松树小径与高地松林之间的小路上，挡住了去路。用斧头劈开它以清出道路——一旦清理干净，这条路在整个秋季都会保持畅通。
+CMC_DeadfallSouth_CardDescription,"An autumn storm has toppled a huge pine across the trail between Pine Trail and Highland Pines, blocking the way. Chop through it with an axe to clear the path - once cleared, it stays open for the rest of autumn.",一场秋季风暴将一棵巨大的松树刮倒，横在松树小径与高地松林之间的小路上，挡住了去路。用斧头劈开它以清出道路，一旦清理干净，这条路在整个秋季都会保持畅通。
 CMC_DeadfallSouth_CI_Chop_ActionName,Chop Through the Fallen Pine,劈开倒伏的松树
 CMC_DeadfallSouth_CI_Chop_ActionDescription,Chop through the fallen trunk blocking the trail. Clears the road between Pine Trail and Highland Pines once fully chopped through.,劈开挡住小路的倒伏树干。彻底劈开后即可清出松树小径与高地松林之间的道路。
 CMC_MarketStallDressed_CardName,Market Stall,集市摊位
@@ -2463,10 +2463,10 @@ CMC_ApothecaryTrustMirror_StatDescription,"Hidden player-side copy of the Apothe
 CMC_CorrinTalk_Start_Line,"Corrin. Been walking this square longer than most of the market stalls have stood here. Thorne likes to jump at things -- I'd rather watch a while first. Works out fine, between the two of us.",科林。在这广场上巡逻的年头，比不少集市摊位立在这儿的时间还长。索恩喜欢一见事就冲上去，我倒宁愿先多看一会儿。我俩搭档，配合得挺好。
 CMC_CorrinTalk_Start_Answer_Steady,Good to know someone's steady out here.,知道这儿有个沉得住气的人，真让人安心。
 CMC_CorrinTalk_Start_Answer_Bye,"Keep well, Corrin.",保重，科林。
-CMC_ThorneTalk_Start_Line,"Thorne. Town Square, day shift -- Corrin and I hold this ground while the market's open. I'd rather step in early than stand back and watch trouble build. Keep things honest and we'll get along fine.",索恩。镇广场，白班——集市开门的时候，我和科林一起守着这片地方。我宁愿早点介入，也不愿袖手旁观看着麻烦闹大。规矩点，我们就相安无事。
+CMC_ThorneTalk_Start_Line,"Thorne. Town Square, day shift -- Corrin and I hold this ground while the market's open. I'd rather step in early than stand back and watch trouble build. Keep things honest and we'll get along fine.",索恩。镇广场，白班，集市开门的时候，我和科林一起守着这片地方。我宁愿早点介入，也不愿袖手旁观看着麻烦闹大。规矩点，我们就相安无事。
 CMC_ThorneTalk_Start_Answer_Nerve,Wish more of the Watch had your nerve.,真希望治安队里多几个像你这么有胆量的人。
 CMC_ThorneTalk_Start_Answer_Bye,Understood.,明白了。
-CMC_VaneTalk_Start_Line,"Vane. Night Watch -- I keep to the dark hours, once the honest folk have gone in and the ones still about are worth a second look. Nothing much gets past me out here, not after dark.",维恩。夜班——老实人都回家歇下之后，我就守着这些黑夜时段，还在外面晃悠的人，都值得多留意一眼。在这儿，没什么能瞒过我，尤其是天黑以后。
+CMC_VaneTalk_Start_Line,"Vane. Night Watch -- I keep to the dark hours, once the honest folk have gone in and the ones still about are worth a second look. Nothing much gets past me out here, not after dark.",维恩。夜班，老实人都回家歇下之后，我就守着这些黑夜时段，还在外面晃悠的人，都值得多留意一眼。在这儿，没什么能瞒过我，尤其是天黑以后。
 CMC_VaneTalk_Start_Answer_Noted,I'll remember that.,我会记住的。
 CMC_VaneTalk_Start_Answer_Bye,"Quiet night to you, Vane.",祝你今晚平安，维恩。
 CMC_CorrinTalk_SceneTitle,Guard Old Corrin,老卫兵科林
@@ -2527,13 +2527,13 @@ CMC_BoardAchievements_DA_quarry_locked_Desc,"Bring down a lynx, a wisent and a m
 CMC_BoardAchievements_DA_quarry_earned_Name,Northern Quarry - earned,北境猎物-已达成
 CMC_BoardAchievements_DA_quarry_earned_Desc,"Lynx, wisent and musk ox: the Harsh Wilds have given up all three.",山猫、欧洲野牛、麝牛：严酷荒野的三种猎物，都已倒在你手下。
 CMC_Bp_OutfitWardrobe_CardName,Outfit Wardrobe,套装衣柜
-CMC_Bp_OutfitWardrobe_CardDescription,"A tall wardrobe built with three separate hanging sections, each one big enough for a full outfit — store three complete sets of gear and step into any of them in a moment.",一个高大的衣柜，内部分为三个独立的挂衣格，每一格都能容纳一整套装备——存放三套完整装束，随时切换穿上任意一套。
+CMC_Bp_OutfitWardrobe_CardDescription,"A tall wardrobe built with three separate hanging sections, each one big enough for a full outfit: store three complete sets of gear and step into any of them in a moment.",一个高大的衣柜，内部分为三个独立的挂衣格，每一格都能容纳一整套装备：存放三套完整装束，随时切换穿上任意一套。
 CMC_Bp_OutfitWardrobe_UnlockConditionsDesc,Graduate the Academy's Carpentry course,从学院的木工课程毕业
 CMC_OutfitWardrobe_Placed_CardName,Outfit Wardrobe,套装衣柜
-CMC_OutfitWardrobe_Placed_CardDescription,"A tall wardrobe built with three separate hanging sections, each one big enough for a full outfit — store three complete sets of gear and step into any of them in a moment.",一个高大的衣柜，内部分为三个独立的挂衣格，每一格都能容纳一整套装备——存放三套完整装束，随时切换穿上任意一套。
-CMC_OutfitWardrobe_Placed_CardHelpSection,"<b>Usage:</b> The wardrobe's storage is split into three 18-slot sections, one per outfit, each labeled right on the grid ('Outfit 1/2/3') so you can see where to drop things. Drag equippable gear into a section, then use that section's Equip button to put on everything hanging there in one motion — clicking Equip or Unequip also scrolls straight to that section. Use the matching Unequip button to hang your entire current outfit back in that same section, freeing your equipment slots.
+CMC_OutfitWardrobe_Placed_CardDescription,"A tall wardrobe built with three separate hanging sections, each one big enough for a full outfit: store three complete sets of gear and step into any of them in a moment.",一个高大的衣柜，内部分为三个独立的挂衣格，每一格都能容纳一整套装备：存放三套完整装束，随时切换穿上任意一套。
+CMC_OutfitWardrobe_Placed_CardHelpSection,"<b>Usage:</b> The wardrobe's storage is split into three 18-slot sections, one per outfit, each labeled right on the grid ('Outfit 1/2/3') so you can see where to drop things. Drag equippable gear into a section, then use that section's Equip button to put on everything hanging there in one motion - clicking Equip or Unequip also scrolls straight to that section. Use the matching Unequip button to hang your entire current outfit back in that same section, freeing your equipment slots.
 
-<b>Take Apart:</b> Splits the wardrobe back into its Plank and Rope.","用法：衣柜的储物空间分为三个18格的区域，每个区域对应一套装束，网格上直接标有“套装 1/2/3”标签，方便你看清该往哪里放东西。将可装备的物品拖入某个区域，然后使用该区域的“装备”按钮一键穿上挂在那里的所有物品——点击“装备”或“卸下”也会自动滚动到对应区域。使用对应的“卸下”按钮，可以把你当前穿戴的整套装备挂回同一区域，腾出装备栏位。
+<b>Take Apart:</b> Splits the wardrobe back into its Plank and Rope.","用法：衣柜的储物空间分为三个18格的区域，每个区域对应一套装束，网格上直接标有“套装 1/2/3”标签，方便你看清该往哪里放东西。将可装备的物品拖入某个区域，然后使用该区域的“装备”按钮一键穿上挂在那里的所有物品，点击“装备”或“卸下”也会自动滚动到对应区域。使用对应的“卸下”按钮，可以把你当前穿戴的整套装备挂回同一区域，腾出装备栏位。
 
 拆解：将衣柜拆解为木板和绳子。"
 CMC_OutfitWardrobe_Placed_DA_Equip1,Equip Outfit 1,装备套装 1
@@ -2553,21 +2553,21 @@ CMC_OutfitWardrobe_Section1,Outfit 1,套装 1
 CMC_OutfitWardrobe_Section2,Outfit 2,套装 2
 CMC_OutfitWardrobe_Section3,Outfit 3,套装 3
 CMC_MillerAcademyToday_StatName,Miller Academy Day,磨坊主学院日
-CMC_MillerAcademyToday_StatDescription,"Hidden tracker for whether today is the Miller's weekly Academy visit — 1 all day, 0 otherwise. Keeps his workplace duty from fighting his Academy commute.",隐藏追踪器：记录今天是否为磨坊主每周学院探访日——探访日全天为1，其余时间为0。用于防止他的工作日程与学院行程冲突。
+CMC_MillerAcademyToday_StatDescription,"Hidden tracker for whether today is the Miller's weekly Academy visit: 1 all day, 0 otherwise. Keeps his workplace duty from fighting his Academy commute.",隐藏追踪器：记录今天是否为磨坊主每周学院探访日：探访日全天为1，其余时间为0。用于防止他的工作日程与学院行程冲突。
 CMC_WeaverAcademyToday_StatName,Weaver Academy Day,织工学院日
-CMC_WeaverAcademyToday_StatDescription,"Hidden tracker for whether today is the Weaver's weekly Academy visit — 1 all day, 0 otherwise. Keeps her workplace duty from fighting her Academy commute.",隐藏追踪器：记录今天是否为织工每周学院探访日——探访日全天为1，其余时间为0。用于防止她的工作日程与学院行程冲突。
+CMC_WeaverAcademyToday_StatDescription,"Hidden tracker for whether today is the Weaver's weekly Academy visit: 1 all day, 0 otherwise. Keeps her workplace duty from fighting her Academy commute.",隐藏追踪器：记录今天是否为织工每周学院探访日：探访日全天为1，其余时间为0。用于防止她的工作日程与学院行程冲突。
 CMC_SilverwortBlossom_CardName,Silverwort Blossom,银草花
 CMC_SilverwortBlossom_CardDescription,"A pale, silver-petaled flower found only in the deepest, undisturbed corners of the Foraging Forest and the Highland Pines. Apothecaries prize it for its potency.",一种苍白、银色花瓣的花朵，只生长在觅食林和高地松林最深处未受打扰的角落。药剂师们珍视它的药效。
 CMC_HollowSage_CardName,Hollow Sage,幽谷鼠尾草
 CMC_HollowSage_CardDescription,"A hardy, silver-leafed sage that grows near old hollows and root-shadowed ground. Its bitter scent lingers on the hands long after picking.",一种耐寒的银叶鼠尾草，生长在古老树洞附近和树根阴蔽的地面上。采摘后，它的苦涩气味会在手上残留很久。
 CMC_ClayShoalFlood_CardName,Flooded Ford,被淹的渡口
-CMC_ClayShoalFlood_CardDescription,"The spring thaw has swollen the river over the shoal, drowning the ford between Clay Shoal and Sodden Hollow under fast brown water. Camp at the bank and wait for the floodwaters to fall, or lay a Plank Causeway across it and cross dry. Once the ford is open it stays open for the rest of the spring — but the next thaw scours it out again.",春季融雪使河水漫过沙洲，将粘土沙洲与泥泞洼地之间的渡口淹没在湍急的浑水之下。你可以在岸边扎营等待洪水退去，或者铺设一座木板堤道从上面干爽地通过。渡口一旦打通，整个春季都将保持畅通——但下一次融雪会再次把它冲毁。
+CMC_ClayShoalFlood_CardDescription,"The spring thaw has swollen the river over the shoal, drowning the ford between Clay Shoal and Sodden Hollow under fast brown water. Camp at the bank and wait for the floodwaters to fall, or lay a Plank Causeway across it and cross dry. Once the ford is open it stays open for the rest of the spring, but the next thaw scours it out again.",春季融雪使河水漫过沙洲，将粘土沙洲与泥泞洼地之间的渡口淹没在湍急的浑水之下。你可以在岸边扎营等待洪水退去，或者铺设一座木板堤道从上面干爽地通过。渡口一旦打通，整个春季都将保持畅通，但下一次融雪会再次把它冲毁。
 CMC_ClayShoalFlood_CI_Ford_Causeway_ActionName,Lay the Plank Causeway,铺设木板堤道
 CMC_ClayShoalFlood_CI_Ford_Causeway_ActionDescription,Drop the lashed plank sections across the flooded ford and pin them into the clay. Opens the road between Clay Shoal and Sodden Hollow at once. The causeway is used up doing it.,把捆扎好的木板节段架在被淹的渡口上，并钉入粘土中固定。可立即打通粘土沙洲与泥泞洼地之间的道路。堤道会在此过程中被消耗掉。
 CMC_ClayShoalFlood_CI_Ford_Wait_ActionName,Wait for the Floodwaters to Fall,等待洪水退去
-CMC_ClayShoalFlood_CI_Ford_Wait_ActionDescription,"Sit out the worst of the meltwater on the bank and watch the level drop. Slow — a full day of waiting in all — but it needs no planks, and it opens the road between Clay Shoal and Sodden Hollow all the same.",在岸边熔过融雪最猛的时段，看着水位下降。速度很慢——总共需要等待一整天——但无需任何木板，同样能打通粘土沙洲与泥泞洼地之间的道路。
+CMC_ClayShoalFlood_CI_Ford_Wait_ActionDescription,"Sit out the worst of the meltwater on the bank and watch the level drop. Slow: a full day of waiting in all, but it needs no planks, and it opens the road between Clay Shoal and Sodden Hollow all the same.",在岸边熔过融雪最猛的时段，看着水位下降。速度很慢：总共需要等待一整天，但无需任何木板，同样能打通粘土沙洲与泥泞洼地之间的道路。
 CMC_CausewayKit_CardName,Plank Causeway,木板堤道
-CMC_CausewayKit_CardDescription,"Heavy plank sections lashed into a roll, cut and drilled to span the ford at Clay Shoal. Drag it onto a Flooded Ford to lay it across and open the road at once. It can only be built at Clay Shoal, but it keeps indefinitely — build one in summer and have it ready for the next thaw.",捆扎成卷的厚重木板节段，已按粘土沙洲渡口的宽度切割钻孔。将其拖到被淹的渡口上即可铺设并立即打通道路。只能在粘土沙洲建造，但可以无限期保存——夏天造好一座，等下一次融雪时备用。
+CMC_CausewayKit_CardDescription,"Heavy plank sections lashed into a roll, cut and drilled to span the ford at Clay Shoal. Drag it onto a Flooded Ford to lay it across and open the road at once. It can only be built at Clay Shoal, but it keeps indefinitely - build one in summer and have it ready for the next thaw.",捆扎成卷的厚重木板节段，已按粘土沙洲渡口的宽度切割钻孔。将其拖到被淹的渡口上即可铺设并立即打通道路。只能在粘土沙洲建造，但可以无限期保存，夏天造好一座，等下一次融雪时备用。
 CMC_CausewayKit_Help,Plank Causeway,木板堤道
 CMC_PlankCauseway_BP_Name,Plank Causeway,木板堤道
 CMC_PlankCauseway_BP_Desc,"Cut and lash plank sections over a stone footing, sized to the ford at Clay Shoal. Can only be built at Clay Shoal. Drag the finished causeway onto a Flooded Ford to bridge the spring thaw and open the road to Sodden Hollow.",在石砌基座上切割并捆扎木板节段，尺寸按粘土沙洲的渡口定制。只能在粘土沙洲建造。将建成的堤道拖到被淹的渡口上，即可跨越春季洪水，打通通往泥泞洼地的道路。
@@ -2575,10 +2575,10 @@ CMC_PlankCauseway_BP_UnlockDesc,Be at the Clay Shoal,身处粘土沙洲
 CMC_VillageHomeSign_BP_Name,Village Home Sign,村居门牌
 CMC_VillageHomeSign_BP_Desc,"Hang a planked nameboard between two posts to mark a home as yours. It starts as a plain rustic board; once it is up, it can be carved with a decorative face and planed smooth again at any time.",在两根立柱之间挂上一块板制名牌，标明这处住所归你所有。初建时只是一块素朴的光板；立起后，随时可以在牌面上雕刻花饰，也可以重新创平。
 CMC_VillageHomeSignRustic_CardName,Village Home Sign,村居门牌
-CMC_VillageHomeSignRustic_CardDescription,"A plain planked nameboard slung between two posts. The wood is sound but the face is bare and unworked — honest, and a little anonymous. It can be carved with a decorative face whenever there is an afternoon to spare.",一块素朴的板制名牌，横挂在两根立柱之间。木料结实，牌面却光秃未经修饰——质朴，也略显无名。只要抽得出一个下午，就能在上面雕刻花饰。
+CMC_VillageHomeSignRustic_CardDescription,"A plain planked nameboard slung between two posts. The wood is sound but the face is bare and unworked: honest, and a little anonymous. It can be carved with a decorative face whenever there is an afternoon to spare.",一块素朴的板制名牌，横挂在两根立柱之间。木料结实，牌面却光秃未经修饰，质朴，也略显无名。只要抽得出一个下午，就能在上面雕刻花饰。
 CMC_VillageHomeSignRustic_CardHelpSection,Village Home Sign,村居门牌
 CMC_VillageHomeSignRustic_DA_Carve_ActionName,Carve the Face,雕刻牌面
-CMC_VillageHomeSignRustic_DA_Carve_ActionDescription,Cut a decorative face into the bare board — a bordered panel and a little relief work along the crossbar.,在光板上刻出花饰牌面——一圈边框，再在横梁上做些浮雕。
+CMC_VillageHomeSignRustic_DA_Carve_ActionDescription,Cut a decorative face into the bare board: a bordered panel and a little relief work along the crossbar.,在光板上刻出花饰牌面：一圈边框，再在横梁上做些浮雕。
 CMC_VillageHomeSignRustic_DA_Dismantle,Take Down Sign,拆下门牌
 CMC_VillageHomeSignCarved_CardName,Village Home Sign,村居门牌
 CMC_VillageHomeSignCarved_CardDescription,"The same planked nameboard, its face cut with a bordered panel and a run of relief work along the crossbar. It reads as a home someone is proud of rather than a plot someone happens to hold. The carving can be planed off again if the plain board is preferred.",同一块板制名牌，牌面已刻出边框，横梁上也排着一道浮雕。它看上去像一处主人引以为傲的家，而不只是一块碍事占着的地。若更喜欢素板，雕花也可以再创掉。
@@ -3482,9 +3482,9 @@ CMC_ShadowCatPresent_StatName,Shadow Is Here,影子在此
 CMC_ShadowCatPresent_StatDescription,"Hidden tracker: 1 = a Shadow (wild, tamed or out hunting) exists somewhere in this run, so no second one turns up; 0 = none, or he slipped into the dark. Clamped to 0..1.",隐藏追踪：1 = 本局中某处已有一只影子（野生、已驯服或外出打猎），所以不会再出现第二只；0 = 没有，或他已溜进黑暗。范围限制在0到1。
 CMC_FishingNet_NoLuck,No luck...,一无所获……
 CMC_FishingNet_IceNoLuck,Nothing under the ice...,冰下什么也没有……
-CMC_FishingNet_DA_CastIce,Cast Net Through the Ice,从冰窟擒网
+CMC_FishingNet_DA_CastIce,Cast Net Through the Ice,从冰窟撒网
 CMC_FishingNet_DA_CastIce_Description,"Lower the net through the ice hole. In a hard frost the twine stiffens and the net wears twice as fast.",把网从冰窟放下去。严寒中麻绳变硬，渔网的磨损加倍。
-CMC_FishingNet_DA_CastIceThaw,Cast Net Through the Ice,从冰窟擒网
+CMC_FishingNet_DA_CastIceThaw,Cast Net Through the Thawing Ice,从融冰的冰窟撒网
 CMC_FishingNet_DA_CastIceThaw_Description,Lower the net through the ice hole and haul it back.,把网从冰窟放下去，再拉回来。
 CMC_InnCounter_DA_Work_Desc,"Four hours of chores around the Inn (Energy -20, Stamina -15) for 4 to 8 Salt. One paid shift a day.",在旅店里干四小时杂活（精力 -20，体力 -15），报酬为4到8份盐。每天只有一班有报酬。
 CMC_InnCounter_DA_Service,Community Service,社区服务

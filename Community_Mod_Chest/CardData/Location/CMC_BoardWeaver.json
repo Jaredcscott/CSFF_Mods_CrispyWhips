@@ -556,7 +556,7 @@
       },
       "ActionDescription": {
         "LocalizationKey": "CMC_BoardWeaver_DA_Teaser1_Desc",
-        "DefaultText": "The Weaver may have another small errand in mind before long — something to do with flax for a pattern she's dying to try, if the timing's right."
+        "DefaultText": "The Weaver may have another small errand in mind before long: something to do with flax for a pattern she's dying to try, if the timing's right."
       },
       "DaytimeCost": 0,
       "UseMiniTicks": 0,
@@ -594,7 +594,7 @@
       },
       "ActionDescription": {
         "LocalizationKey": "CMC_BoardWeaver_DA_Teaser2_Desc",
-        "DefaultText": "The Weaver may have another small errand in mind before long — something to do with cloth made by your own hands, if the timing's right."
+        "DefaultText": "The Weaver may have another small errand in mind before long: something to do with cloth made by your own hands, if the timing's right."
       },
       "DaytimeCost": 0,
       "UseMiniTicks": 0,
@@ -632,7 +632,7 @@
       },
       "ActionDescription": {
         "LocalizationKey": "CMC_BoardWeaver_DA_Teaser3_Desc",
-        "DefaultText": "The Weaver may have another small errand in mind before long — something to do with a scarf sewn by your own hand, if the timing's right."
+        "DefaultText": "The Weaver may have another small errand in mind before long: something to do with a scarf sewn by your own hand, if the timing's right."
       },
       "DaytimeCost": 0,
       "UseMiniTicks": 0,
@@ -670,7 +670,7 @@
       },
       "ActionDescription": {
         "LocalizationKey": "CMC_BoardWeaver_DA_Teaser4_Desc",
-        "DefaultText": "The Weaver may have another small errand in mind before long — something to do with something warm for underneath, if the timing's right."
+        "DefaultText": "The Weaver may have another small errand in mind before long: something to do with something warm for underneath, if the timing's right."
       },
       "DaytimeCost": 0,
       "UseMiniTicks": 0,
@@ -708,7 +708,7 @@
       },
       "ActionDescription": {
         "LocalizationKey": "CMC_BoardWeaver_DA_Teaser5_Desc",
-        "DefaultText": "The Weaver may have another small errand in mind before long — something to do with cloth enough for a full coat pattern, if the timing's right."
+        "DefaultText": "The Weaver may have another small errand in mind before long: something to do with cloth enough for a full coat pattern, if the timing's right."
       },
       "DaytimeCost": 0,
       "UseMiniTicks": 0,
@@ -746,7 +746,7 @@
       },
       "ActionDescription": {
         "LocalizationKey": "CMC_BoardWeaver_DA_Teaser6_Desc",
-        "DefaultText": "The Weaver may have another small errand in mind before long — something to do with leather for an apron, if the timing's right."
+        "DefaultText": "The Weaver may have another small errand in mind before long: something to do with leather for an apron, if the timing's right."
       },
       "DaytimeCost": 0,
       "UseMiniTicks": 0,
@@ -784,7 +784,7 @@
       },
       "ActionDescription": {
         "LocalizationKey": "CMC_BoardWeaver_DA_Teaser7_Desc",
-        "DefaultText": "The Weaver may have another small errand in mind before long — something to do with leather for river-crossing sandals, if the timing's right."
+        "DefaultText": "The Weaver may have another small errand in mind before long: something to do with leather for river-crossing sandals, if the timing's right."
       },
       "DaytimeCost": 0,
       "UseMiniTicks": 0,
@@ -822,7 +822,7 @@
       },
       "ActionDescription": {
         "LocalizationKey": "CMC_BoardWeaver_DA_trust_low_Desc",
-        "DefaultText": "The Weaver is polite but reserved with you still — there's more trust to earn."
+        "DefaultText": "The Weaver is polite but reserved with you still - there's more trust to earn."
       },
       "DaytimeCost": 0,
       "UseMiniTicks": 0,
@@ -882,7 +882,7 @@
       },
       "ActionDescription": {
         "LocalizationKey": "CMC_BoardWeaver_DA_trust_high_Desc",
-        "DefaultText": "The Weaver trusts you as much as anyone in the village — you've more than proven yourself."
+        "DefaultText": "The Weaver trusts you as much as anyone in the village: you've more than proven yourself."
       },
       "DaytimeCost": 0,
       "UseMiniTicks": 0,
@@ -912,7 +912,7 @@
       },
       "ActionDescription": {
         "LocalizationKey": "CMC_BoardWeaver_DA_Log1_Desc",
-        "DefaultText": "You once helped the weaver with dried flax stems — and were thanked for it."
+        "DefaultText": "You once helped the weaver with dried flax stems, and were thanked for it."
       },
       "DaytimeCost": 0,
       "UseMiniTicks": 0,
@@ -942,7 +942,7 @@
       },
       "ActionDescription": {
         "LocalizationKey": "CMC_BoardWeaver_DA_Log2_Desc",
-        "DefaultText": "You once helped the weaver with a length of hand-woven cloth — and were thanked for it."
+        "DefaultText": "You once helped the weaver with a length of hand-woven cloth, and were thanked for it."
       },
       "DaytimeCost": 0,
       "UseMiniTicks": 0,
@@ -972,7 +972,7 @@
       },
       "ActionDescription": {
         "LocalizationKey": "CMC_BoardWeaver_DA_Log3_Desc",
-        "DefaultText": "You once helped the weaver with a cloth scarf you've sewn — and were thanked for it."
+        "DefaultText": "You once helped the weaver with a cloth scarf you've sewn, and were thanked for it."
       },
       "DaytimeCost": 0,
       "UseMiniTicks": 0,
@@ -1002,7 +1002,7 @@
       },
       "ActionDescription": {
         "LocalizationKey": "CMC_BoardWeaver_DA_Log4_Desc",
-        "DefaultText": "You once helped the weaver with wool or fiber — and were thanked for it."
+        "DefaultText": "You once helped the weaver with wool or fiber, and were thanked for it."
       },
       "DaytimeCost": 0,
       "UseMiniTicks": 0,
@@ -1032,7 +1032,7 @@
       },
       "ActionDescription": {
         "LocalizationKey": "CMC_BoardWeaver_DA_Log5_Desc",
-        "DefaultText": "You once helped the weaver with a large piece of cloth — and were thanked for it."
+        "DefaultText": "You once helped the weaver with a large piece of cloth, and were thanked for it."
       },
       "DaytimeCost": 0,
       "UseMiniTicks": 0,
@@ -1062,7 +1062,7 @@
       },
       "ActionDescription": {
         "LocalizationKey": "CMC_BoardWeaver_DA_Log6_Desc",
-        "DefaultText": "You once helped the weaver with a large piece of leather — and were thanked for it."
+        "DefaultText": "You once helped the weaver with a large piece of leather, and were thanked for it."
       },
       "DaytimeCost": 0,
       "UseMiniTicks": 0,
@@ -1092,7 +1092,7 @@
       },
       "ActionDescription": {
         "LocalizationKey": "CMC_BoardWeaver_DA_Log7_Desc",
-        "DefaultText": "You once helped the weaver with a small piece of leather — and were thanked for it."
+        "DefaultText": "You once helped the weaver with a small piece of leather, and were thanked for it."
       },
       "DaytimeCost": 0,
       "UseMiniTicks": 0,
@@ -1122,7 +1122,7 @@
       },
       "ActionDescription": {
         "LocalizationKey": "CMC_BoardWeaver_DA_InterlockS1_Desc",
-        "DefaultText": "You've heard whispers of some dye-work the Apothecary and the Weaver could do together — worth asking both of them about, once the time seems right."
+        "DefaultText": "You've heard whispers of some dye-work the Apothecary and the Weaver could do together - worth asking both of them about, once the time seems right."
       },
       "DaytimeCost": 0,
       "UseMiniTicks": 0,
@@ -1152,7 +1152,7 @@
       },
       "ActionDescription": {
         "LocalizationKey": "CMC_BoardWeaver_DA_InterlockS2_Desc",
-        "DefaultText": "You've heard whispers of a bit of protective gear the Weaver and the Apothecary have been discussing — worth asking both of them about, once the time seems right."
+        "DefaultText": "You've heard whispers of a bit of protective gear the Weaver and the Apothecary have been discussing - worth asking both of them about, once the time seems right."
       },
       "DaytimeCost": 0,
       "UseMiniTicks": 0,
@@ -1182,7 +1182,7 @@
       },
       "ActionDescription": {
         "LocalizationKey": "CMC_BoardWeaver_DA_InterlockS4_Desc",
-        "DefaultText": "You've heard whispers of a cold-weather favor the Professor's hoping the Weaver can help with — worth asking both of them about, once the time seems right."
+        "DefaultText": "You've heard whispers of a cold-weather favor the Professor's hoping the Weaver can help with - worth asking both of them about, once the time seems right."
       },
       "DaytimeCost": 0,
       "UseMiniTicks": 0,

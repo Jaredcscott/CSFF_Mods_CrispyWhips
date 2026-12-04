@@ -13,16 +13,16 @@ namespace CommunityModChest.Patcher
     /// cmcAcademyInterior env; the cmcAcademy entrance only has the "Enter" DA):
     ///   - The lectern holds a "Tuition Account" balance (SpecialDurability4, max 1000).
     ///     Drag Salt / a metal Nugget (any type) / a Duros Coin onto the lectern (the
-    ///     "Deposit Currency" CI) to add its value to the balance — see
+    ///     "Deposit Currency" CI) to add its value to the balance - see
     ///     <see cref="CurrencyValue"/>. A deposit is rejected outright (item untouched)
     ///     if the account has no headroom left at all.
     ///   - Courses run as 2-hour study sessions (DaytimeCost 8). Progress lives on
     ///     the lectern's SpecialDurability1/2/3/SpoilageTime/UsageDurability/FuelCapacity/
-    ///     Progress (hours studied per course, one course per stat slot — all 8 of
-    ///     CardData's durability slots are used) — persisted with the (non-instanced)
+    ///     Progress (hours studied per course, one course per stat slot - all 8 of
+    ///     CardData's durability slots are used) - persisted with the (non-instanced)
     ///     env's board. Carpentry (the 7th course) lives on the Progress slot; it
     ///     originally shipped on a separate "Carpentry Bench" card because the first 6
-    ///     courses already claimed every SpecialDurability/Spoilage/Usage/Fuel slot —
+    ///     courses already claimed every SpecialDurability/Spoilage/Usage/Fuel slot -
     ///     folded back onto the lectern once the previously-unused Progress slot (JSON
     ///     field "Progress", runtime "CurrentProgress", incremented via
     ///     ReceivingCardChanges.ChargesChange, gated via RequiredProgressPercent) was
@@ -43,8 +43,8 @@ namespace CommunityModChest.Patcher
     ///   - ReconcileCourseProgress (real-time interval, while the player stands in the
     ///     Academy interior) is a self-healing backstop: if a course's graduate perk is
     ///     held (AcademyCourseService.HasCourse) but the lectern's own progress stat for
-    ///     that course reads below its max — a desync reported in-game 2026-08-09 on a
-    ///     manually-studied save (perk survived, hours-studied read 0%) — it force-sets
+    ///     that course reads below its max - a desync reported in-game 2026-08-09 on a
+    ///     manually-studied save (perk survived, hours-studied read 0%) - it force-sets
     ///     the stat back to max. Perk possession is the authoritative "done" signal
     ///     everywhere else in this file (AlreadyGraduatedMessage, AcademyCourseService's
     ///     blueprint gate); this makes the displayed progress agree with it regardless of
@@ -98,7 +98,7 @@ namespace CommunityModChest.Patcher
             new CourseInfo { NameFragment = "Carpentry",    GradPerk = AcademyCourseService.GradCarpentry,    StatName = "Progress",           TotalHours = 24f }
         };
 
-        // Armorer's reward (ACT copper armor) only makes sense if ACT is installed —
+        // Armorer's reward (ACT copper armor) only makes sense if ACT is installed -
         // without it, the course is pruned entirely from the lectern's DismantleActions
         // rather than left as a dead-end study line with no payoff.
         private const string ActPluginGuid = "crispywhips.advanced_copper_tools";
@@ -122,17 +122,17 @@ namespace CommunityModChest.Patcher
 
             if (CardUtil.FindGameType("InGameCardBase") == null)
             {
-                Plugin.Logger.LogWarning("[AcademyPatch] InGameCardBase not found — academy account mechanics inactive.");
+                Plugin.Logger.LogWarning("[AcademyPatch] InGameCardBase not found - academy account mechanics inactive.");
                 return;
             }
 
             TryPatchBlockedMessage(harmony);
 
-            // Prune the Armorer course entirely if its payoff mod isn't installed —
+            // Prune the Armorer course entirely if its payoff mod isn't installed -
             // runs once, before any board/save exists, so no cache-divergence risk.
             FrameworkEvents.GameDataReady += PruneUnavailableCourses;
 
-            // Cancel gate — blocks a Study action without tuition or when already graduated
+            // Cancel gate - blocks a Study action without tuition or when already graduated
             ActionRouter.Register(new ActionHandler
             {
                 Name          = "AcademyStudyGate",
@@ -141,7 +141,7 @@ namespace CommunityModChest.Patcher
                 Before        = StudyGate,
             });
 
-            // AfterWrapped — perk grant + stat drain are native; this draws tuition
+            // AfterWrapped - perk grant + stat drain are native; this draws tuition
             // from the account and resyncs course-gated blueprint unlocks
             ActionRouter.Register(new ActionHandler
             {
@@ -151,7 +151,7 @@ namespace CommunityModChest.Patcher
                 After         = StudyCompleted,
             });
 
-            // Deposit CI — Cancel gate first (registration order matters: a full
+            // Deposit CI - Cancel gate first (registration order matters: a full
             // account must short-circuit before AcademyDepositApply ever runs, so the
             // dragged item is never consumed for zero value).
             ActionRouter.Register(new ActionHandler
@@ -164,9 +164,9 @@ namespace CommunityModChest.Patcher
 
             // Timing.Before (not AfterWrapped): the balance MUST be written before the
             // native routine's own MiniTicksCost advance runs (UseMiniTicks:CostsAMiniTick,
-            // 1 mini-tick = 3 in-game minutes) — writing it in AfterWrapped would apply the
+            // 1 mini-tick = 3 in-game minutes) - writing it in AfterWrapped would apply the
             // new balance only after that tick's refresh pass already read the stale value
-            // (memory: reference_givecard_postfix_stat_init — stat writes precede ticks).
+            // (memory: reference_givecard_postfix_stat_init - stat writes precede ticks).
             ActionRouter.Register(new ActionHandler
             {
                 Name          = "AcademyDepositApply",
@@ -191,9 +191,9 @@ namespace CommunityModChest.Patcher
                 Before        = RetiredBenchTransfer,
             });
 
-            // Self-healing progress display — see class doc. Only does work while the
+            // Self-healing progress display - see class doc. Only does work while the
             // player is standing in the Academy interior (the lectern's live instance is
-            // only findable in AllCards then — AllCards is current-env-scoped, same
+            // only findable in AllCards then - AllCards is current-env-scoped, same
             // reasoning as GraduatePerkPatch/VillageFounderPerkPatch's own env-arrival polls).
             TickEvents.Interval(5f, ReconcileCourseProgress, "AcademyCourseProgressReconcile");
 
@@ -203,22 +203,22 @@ namespace CommunityModChest.Patcher
         // ── Course-progress self-heal ──────────────────────────────────────────
 
         /// <summary>For each course whose graduate perk is already held, force the
-        /// lectern's own progress stat up to its max if it reads below that — repairs
+        /// lectern's own progress stat up to its max if it reads below that - repairs
         /// any desync between "perk held" (authoritative) and "hours studied" (display
         /// only), from whatever cause. Idempotent and cheap; safe to run on an interval.
         ///
         /// ROOT CAUSE FOUND (2026-08-09, round 2): a duplicate 'cmcAcademyLectern' can end
         /// up in AllCards (confirmed live: one instance held the player's real, completed
         /// progress; a second, empty-stats duplicate is the one the game's own click-routing
-        /// resolves the player's Study/Deposit actions to going forward — its Tuition Account
+        /// resolves the player's Study/Deposit actions to going forward - its Tuition Account
         /// balance climbed with the player's deposits while its course stats stayed at their
         /// JSON default of 0). The old single-target FindLiveLecternCard only ever grabbed the
-        /// FIRST AllCards match, which happened to be the already-complete ghost instance —
-        /// nothing to reconcile there — while the instance the player actually sees never got
+        /// FIRST AllCards match, which happened to be the already-complete ghost instance -
+        /// nothing to reconcile there - while the instance the player actually sees never got
         /// touched. Fix: reconcile EVERY 'cmcAcademyLectern' instance found on the board, not
         /// just the first, so whichever one the game renders ends up correct regardless of how
         /// many duplicates exist or which one is "live". Does not touch SpecialDurability4
-        /// (Tuition Account) — that's real player-managed currency, not a completion signal.</summary>
+        /// (Tuition Account) - that's real player-managed currency, not a completion signal.</summary>
         private static void ReconcileCourseProgress()
         {
             try
@@ -240,14 +240,14 @@ namespace CommunityModChest.Patcher
                     return;
                 }
 
-                // Diagnostic (2026-08-09, demoted to LogDebug 2026-08-11) — verifies the
+                // Diagnostic (2026-08-09, demoted to LogDebug 2026-08-11) - verifies the
                 // multi-instance reconcile fix lands on the duplicate the player sees.
                 DumpLecternInstanceIdentity(gm, lecterns[0]);
                 if (lecterns.Count > 1)
                 {
-                    // Demoted to LogDebug 2026-08-11 — the multi-instance reconcile fix has run
+                    // Demoted to LogDebug 2026-08-11 - the multi-instance reconcile fix has run
                     // stable across sessions; kept for diagnostic visibility, not startup noise.
-                    Plugin.Logger.LogDebug($"[AcademyPatch] ReconcileCourseProgress: {lecterns.Count} 'cmcAcademyLectern' instances on the board — reconciling all of them.");
+                    Plugin.Logger.LogDebug($"[AcademyPatch] ReconcileCourseProgress: {lecterns.Count} 'cmcAcademyLectern' instances on the board - reconciling all of them.");
                 }
 
                 foreach (var lectern in lecterns)
@@ -269,7 +269,7 @@ namespace CommunityModChest.Patcher
 
                         if (CardUtil.SetDurability(lectern, course.StatName, course.TotalHours))
                         {
-                            Plugin.Logger.LogInfo($"[AcademyPatch] Reconciled '{course.NameFragment}' progress to {course.TotalHours:0}h — graduate perk was already held but the lectern's own progress had desynced (was {hours:0}h).");
+                            Plugin.Logger.LogInfo($"[AcademyPatch] Reconciled '{course.NameFragment}' progress to {course.TotalHours:0}h - graduate perk was already held but the lectern's own progress had desynced (was {hours:0}h).");
                             CardVisualsRefresh.RefreshDurabilityVisuals(lectern);
                             CardVisualsRefresh.RefreshOpenInventoryPopup();
                         }
@@ -288,7 +288,7 @@ namespace CommunityModChest.Patcher
 
         // Returns every live in-game instance of the lectern on the CURRENT board (normally
         // exactly one; see the duplicate-instance note on ReconcileCourseProgress above for why
-        // this doesn't stop at the first match). AllCards is current-env-scoped — same idiom as
+        // this doesn't stop at the first match). AllCards is current-env-scoped - same idiom as
         // GraduatePerkPatch.FindLiveCard / VillageFounderPerkPatch.FindLiveCard.
         private static List<object> FindAllLiveLecternCards(object gm)
         {
@@ -369,7 +369,7 @@ namespace CommunityModChest.Patcher
         // ── Mod-presence course pruning ─────────────────────────────────────────
 
         /// <summary>Removes the Armorer course's Study/Final Exam actions from the
-        /// lectern if Advanced Copper Tools isn't installed — its whole payoff is
+        /// lectern if Advanced Copper Tools isn't installed - its whole payoff is
         /// ACT's copper armor, so without ACT it would be a study line that never
         /// pays off. Runs once at game-data-ready, before any board/save exists.</summary>
         private static void PruneUnavailableCourses()
@@ -377,7 +377,7 @@ namespace CommunityModChest.Patcher
             try
             {
                 if (BepInEx.Bootstrap.Chainloader.PluginInfos.ContainsKey(ActPluginGuid))
-                    return; // ACT installed — Armorer course stays
+                    return; // ACT installed - Armorer course stays
 
                 var lecternCard = UniqueIDScriptable.GetFromID<CardData>(LecternUid);
                 if (lecternCard?.DismantleActions == null)
@@ -401,7 +401,7 @@ namespace CommunityModChest.Patcher
                 if (removed > 0)
                 {
                     lecternCard.DismantleActions = kept;
-                    Plugin.Logger.LogInfo($"[AcademyPatch] Advanced Copper Tools not installed — removed {removed} Armorer course action(s) from the lectern.");
+                    Plugin.Logger.LogInfo($"[AcademyPatch] Advanced Copper Tools not installed - removed {removed} Armorer course action(s) from the lectern.");
                 }
             }
             catch (Exception ex)
@@ -461,14 +461,14 @@ namespace CommunityModChest.Patcher
                 var cardActionType = AccessTools.TypeByName("CardAction");
                 if (cardActionType == null)
                 {
-                    Plugin.Logger.LogWarning("[AcademyPatch] CardAction type not found — blocked-message tooltip inactive.");
+                    Plugin.Logger.LogWarning("[AcademyPatch] CardAction type not found - blocked-message tooltip inactive.");
                     return;
                 }
 
                 var method = AccessTools.Method(cardActionType, "CollectActionModifiers");
                 if (method == null)
                 {
-                    Plugin.Logger.LogWarning("[AcademyPatch] CollectActionModifiers not found — blocked-message tooltip inactive.");
+                    Plugin.Logger.LogWarning("[AcademyPatch] CollectActionModifiers not found - blocked-message tooltip inactive.");
                     return;
                 }
 
@@ -480,7 +480,7 @@ namespace CommunityModChest.Patcher
             }
         }
 
-        // __0 = _ReceivingCard (InGameCardBase) — the card the DismantleAction belongs to.
+        // __0 = _ReceivingCard (InGameCardBase) - the card the DismantleAction belongs to.
         private static void CollectActionModifiers_Postfix(object __instance, object __0)
         {
             try
@@ -492,7 +492,7 @@ namespace CommunityModChest.Patcher
                 if (!IsStudyAction(actionName)) return;
 
                 BlockedMessage message = BlockReason(actionName, __0);
-                if (message.IsNone) return; // course affordable and not yet taken — leave untouched
+                if (message.IsNone) return; // course affordable and not yet taken - leave untouched
 
                 // Don't clobber a message another mechanism may have already set this pass.
                 if (BlockedMessage.AlreadySetOn(__instance)) return;
@@ -508,7 +508,7 @@ namespace CommunityModChest.Patcher
         // ── Study gate ────────────────────────────────────────────────────────
 
         /// <summary>Why this Study/Final Exam action is blocked right now, or null if
-        /// allowed. Every session — including the final exam — draws 100 tuition.</summary>
+        /// allowed. Every session - including the final exam - draws 100 tuition.</summary>
         private static BlockedMessage BlockReason(string actionName, object lecternCard)
         {
             var course = CourseForAction(actionName);
@@ -519,7 +519,7 @@ namespace CommunityModChest.Patcher
                 return IntroductionsFirstMessage;
 
             if (AcademyCourseService.HasCourse(course.GradPerk))
-                return AlreadyGraduatedMessage; // safety net — the DAs hide natively at 100%
+                return AlreadyGraduatedMessage; // safety net - the DAs hide natively at 100%
 
             if (!HasTuition(lecternCard))
                 return NoTuitionMessageFor(VillagePricing.Apply(TuitionPrice));
@@ -531,7 +531,7 @@ namespace CommunityModChest.Patcher
         {
             BlockedMessage reason = BlockReason(ctx.ActionName, ctx.Card);
             if (!reason.IsNone)
-                Plugin.Logger.LogDebug($"[AcademyPatch] '{ctx.ActionName}' blocked — {reason.EnglishText}");
+                Plugin.Logger.LogDebug($"[AcademyPatch] '{ctx.ActionName}' blocked - {reason.EnglishText}");
             return !reason.IsNone; // return true = cancel
         }
 
@@ -550,7 +550,7 @@ namespace CommunityModChest.Patcher
 
             Plugin.Logger.LogDebug($"[AcademyPatch] StudyCompleted: action='{ctx.ActionName}' course={course?.NameFragment ?? "null"} hoursAfter={hours}");
 
-            // Every session — including the final exam — draws the tuition fee from the
+            // Every session - including the final exam - draws the tuition fee from the
             // account now (StudyGate already verified the balance covers it).
             if (course != null)
             {

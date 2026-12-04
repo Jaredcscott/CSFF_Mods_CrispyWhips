@@ -13,10 +13,10 @@ namespace CommunityModChest.Patcher
     /// hands-free Partner companion"). Debug-only: spawns cmcAshPartnerAgent unconditionally
     /// the first time the player's environment is known, so the Follow/Wander duty-switch
     /// built by AshPartnerDutyPatch can be verified in-game. NOT the real Phase 3 quest-gated
-    /// conversion trigger — that replaces this file once the spike is confirmed.
+    /// conversion trigger - that replaces this file once the spike is confirmed.
     ///
     /// Mirrors InnKeeperSpawnPatch's proven mid-session NPCAgent spawn idiom (CreateNPC ->
-    /// Init -> AssignOrCreateNPCCards, since CreateNPC/Init alone never spawn a board card —
+    /// Init -> AssignOrCreateNPCCards, since CreateNPC/Init alone never spawn a board card -
     /// see reference_npcagent_live_spawn_needs_assigncards) and its save/reload restore
     /// path (RestoreOnLoad_Postfix on GameManager.InitializeStatsAndActions), so a reload
     /// after the spike agent exists doesn't duplicate or lose him.
@@ -38,7 +38,7 @@ namespace CommunityModChest.Patcher
         private static Type _gameSaveDataByRefType;  // GameSaveDataByReference
         private static Type _savedNpcCharacterDataType; // SavedNPCCharacterData (CreateNPC's 2nd param, EA 0.66+)
         private static MethodInfo _getFromIdMethod;
-        private static MethodInfo _createNpcMethod; // GameManager.CreateNPC(NPCAgent, SavedNPCCharacterData, bool) — EA 0.66+ (was (NPCAgent) only pre-0.66)
+        private static MethodInfo _createNpcMethod; // GameManager.CreateNPC(NPCAgent, SavedNPCCharacterData, bool) - EA 0.66+ (was (NPCAgent) only pre-0.66)
         private static MethodInfo _initMethod;
         private static MethodInfo _getNpcDataMethod;
         private static MethodInfo _assignOrCreateCardsMethod;
@@ -57,7 +57,7 @@ namespace CommunityModChest.Patcher
 
             var initStatsMethod = AccessTools.Method(_gmType, "InitializeStatsAndActions");
             if (initStatsMethod != null)
-                harmony.Patch(initStatsMethod, postfix: new HarmonyMethod(typeof(AshPartnerSpawnPatch), nameof(RestoreOnLoad_Postfix)));
+                InitStatsHook.Register(harmony, initStatsMethod, "AshPartnerSpawnPatch", gm => RestoreOnLoad_Postfix(gm));
 
             TickEvents.Interval(3f, CheckAndSpawn, "AshPartnerSpikeSpawnCheck");
             Plugin.Logger.LogDebug("[AshPartnerSpawnPatch] initialized (Phase 0 spike).");
@@ -139,7 +139,7 @@ namespace CommunityModChest.Patcher
                 if (!_agentUnresolvedWarned)
                 {
                     _agentUnresolvedWarned = true;
-                    Plugin.Logger.LogWarning($"[AshPartnerSpawnPatch] Agent UID '{AgentUid}' did not resolve via GetFromID — Ash's Partner can never spawn until this is fixed.");
+                    Plugin.Logger.LogWarning($"[AshPartnerSpawnPatch] Agent UID '{AgentUid}' did not resolve via GetFromID - Ash's Partner can never spawn until this is fixed.");
                 }
                 return false;
             }
@@ -147,7 +147,7 @@ namespace CommunityModChest.Patcher
         }
 
         // Checks the cached reference first (O(1)) before falling back to a full AllNPCs
-        // scan — this runs every 3s forever, so once Ash is spawned and stable this avoids
+        // scan - this runs every 3s forever, so once Ash is spawned and stable this avoids
         // re-scanning the whole NPC roster every tick.
         private static object FindLiveNpc(object gm)
         {
@@ -168,7 +168,7 @@ namespace CommunityModChest.Patcher
             return null;
         }
 
-        // The 2nd/3rd CreateNPC params are unused inside its own body (confirmed via decompile) —
+        // The 2nd/3rd CreateNPC params are unused inside its own body (confirmed via decompile) -
         // null/false match the vanilla LoadNPC/boot-coroutine precedent for a first-time spawn with
         // no saved character data.
         private static object SpawnAndReturn(object gm)
@@ -176,7 +176,7 @@ namespace CommunityModChest.Patcher
             _createNpcMethod.Invoke(gm, new object[] { _agent, null, false });
             if (Reflect.GetMember(gm, "AllNPCs") is not IEnumerable allNpcs)
             {
-                Plugin.Logger.LogWarning("[AshPartnerSpawnPatch] SpawnAndReturn: CreateNPC invoked but GameManager.AllNPCs did not resolve — spawn cannot be confirmed.");
+                Plugin.Logger.LogWarning("[AshPartnerSpawnPatch] SpawnAndReturn: CreateNPC invoked but GameManager.AllNPCs did not resolve - spawn cannot be confirmed.");
                 return null;
             }
             object last = null;
@@ -184,7 +184,7 @@ namespace CommunityModChest.Patcher
                 if (ReferenceEquals(Reflect.GetMember(npc, "NPCModel"), _agent))
                     last = npc;
             if (last == null)
-                Plugin.Logger.LogWarning("[AshPartnerSpawnPatch] SpawnAndReturn: CreateNPC succeeded but the post-spawn AllNPCs identity lookup found no matching NPCModel — spawn effectively failed silently.");
+                Plugin.Logger.LogWarning("[AshPartnerSpawnPatch] SpawnAndReturn: CreateNPC succeeded but the post-spawn AllNPCs identity lookup found no matching NPCModel - spawn effectively failed silently.");
             return last;
         }
 
@@ -198,7 +198,7 @@ namespace CommunityModChest.Patcher
                 var saveData = Reflect.GetMember(__instance, "CurrentSaveData");
                 if (saveData == null) return;
                 var npcSaveData = _getNpcDataMethod.Invoke(saveData, new object[] { _agent });
-                if (npcSaveData == null) return; // never spawned yet — CheckAndSpawn handles first placement
+                if (npcSaveData == null) return; // never spawned yet - CheckAndSpawn handles first placement
 
                 var npc = SpawnAndReturn(__instance);
                 if (npc == null) return;
@@ -217,7 +217,7 @@ namespace CommunityModChest.Patcher
             {
                 if (!ResolveTypes()) return;
 
-                // Wait for AshPartnerDutyPatch to finish attaching AgentDuties — InGameNPC.Init
+                // Wait for AshPartnerDutyPatch to finish attaching AgentDuties - InGameNPC.Init
                 // snapshots AgentDuties once; spawning before it's populated would leave this
                 // NPC with no duties for the rest of the session (see class doc).
                 if (!AshPartnerDutyPatch.DutiesReady) return;

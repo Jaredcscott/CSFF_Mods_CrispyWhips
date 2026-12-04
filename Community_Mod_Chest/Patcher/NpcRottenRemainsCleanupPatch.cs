@@ -7,10 +7,10 @@ namespace CommunityModChest.Patcher
     /// <summary>
     /// Strips Rotten Remains out of every NPC's own inventory. Food NPCs are carrying
     /// (deliveries, foraged stock, restock items) spoils into Rotten Remains over time same as
-    /// it would for the player, but no NPC action ever clears it back out — left alone it piles
+    /// it would for the player, but no NPC action ever clears it back out - left alone it piles
     /// up in the NPC's inventory forever.
     ///
-    /// Subscribes to TickEvents.DtpTick (fires every 15 in-game minutes) — no new poll registered
+    /// Subscribes to TickEvents.DtpTick (fires every 15 in-game minutes) - no new poll registered
     /// (CLAUDE.md: no new polls).
     /// </summary>
     internal static class NpcRottenRemainsCleanupPatch
@@ -30,7 +30,7 @@ namespace CommunityModChest.Patcher
             _rottenRemainsUid = VanillaIds.Get("RottenRemains");
             if (string.IsNullOrEmpty(_rottenRemainsUid))
             {
-                Plugin.Logger.LogWarning("[NpcRottenRemainsCleanupPatch] RottenRemains GUID not found in VanillaIds — cleanup inactive.");
+                Plugin.Logger.LogWarning("[NpcRottenRemainsCleanupPatch] RottenRemains GUID not found in VanillaIds - cleanup inactive.");
                 return;
             }
 

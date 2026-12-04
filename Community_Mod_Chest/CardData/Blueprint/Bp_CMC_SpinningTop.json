@@ -11,7 +11,7 @@
     "CardType": 7,
     "UnlockConditionsDesc": {
         "LocalizationKey": "Bp_CMC_SpinningTop_UnlockConditionsDesc",
-        "DefaultText": "Basic woodworking — no special training required"
+        "DefaultText": "Basic woodworking: no special training required"
     },
     "StartUnlocked": true,
     "CardsOnBoard": [],

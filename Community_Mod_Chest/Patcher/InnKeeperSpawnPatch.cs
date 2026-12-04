@@ -9,29 +9,29 @@ using HarmonyLib;
 namespace CommunityModChest.Patcher
 {
     /// <summary>
-    /// Village Inn Keeper — Phase 1 acid test (Documentation/Design/Village_InnKeeper_Plan.md).
+    /// Village Inn Keeper - Phase 1 acid test (Documentation/Design/Village_InnKeeper_Plan.md).
     ///
     /// The Keeper is never registered in WorldSettings.NPCAgents (confirmed the ONLY reader of
-    /// that array — .decomp/GameManager.cs + .decomp/WorldSettings.cs). Instead:
+    /// that array - .decomp/GameManager.cs + .decomp/WorldSettings.cs). Instead:
     ///   - Boot (InitializeStatsAndActions postfix): if the Keeper already has NPC save data
-    ///     (a prior session placed it), restore it directly — InGameNPC.Init's _FromData path
+    ///     (a prior session placed it), restore it directly - InGameNPC.Init's _FromData path
     ///     rebuilds CurrentEnvironment from the SAVED STRING KEY (the EnvID(string) ctor).
     ///   - Polled arrival check (TickEvents, not an Update loop): the first time the player's
     ///     own CurrentEnvironment matches cmcInnInterior, spawn the Keeper there reusing that
     ///     EnvID verbatim.
     /// This predates the 1.44.x instancing fix, when cmcInnInterior was InstancedEnvironment:true
     /// and vanilla's boot loop / LoadNPC single-arg `EnvID(CardData)` ctor genuinely could not
-    /// place an NPC there (.decomp/EnvID.cs — that ctor rejects instanced cards outright). The
+    /// place an NPC there (.decomp/EnvID.cs - that ctor rejects instanced cards outright). The
     /// interior is InstancedEnvironment:false now, so that limitation is gone, but the mechanism
     /// is kept: it is proven, and it is also what places the Keeper mid-session on first arrival.
     ///
     /// ENVIRONMENT RECONCILIATION (1.46.2). An NPC's environment persists as a STRING KEY, and
     /// for an instanced env that key carries the parent chain ("cmcInnInterior_cmcEnvVillage").
     /// Flipping cmcInnInterior to InstancedEnvironment:false in 1.44.x changed the key the player
-    /// travels into to the bare "cmcInnInterior" — but did NOT rewrite keys already sitting in
+    /// travels into to the bare "cmcInnInterior" - but did NOT rewrite keys already sitting in
     /// saves. A Keeper placed before that flip therefore restores into an orphaned env instance
     /// the player can no longer reach, AssignOrCreateNPCCards dutifully builds his board card
-    /// THERE, and he is invisible forever — with zero errors logged. He was the only village NPC
+    /// THERE, and he is invisible forever - with zero errors logged. He was the only village NPC
     /// hit: the Professor/Apothecary/residents all get moved by their own schedulers, which
     /// rebuild the EnvID from the card each time and so self-corrected; the Keeper never moves.
     /// Both entry points below now reconcile his CurrentEnvironment against the canonical target
@@ -40,7 +40,7 @@ namespace CommunityModChest.Patcher
     ///
     /// BOARD PRESENCE (1.46.4). That reconcile was necessary but not sufficient: an InGameNPC and
     /// its board card hold SEPARATE EnvIDs, and correcting only the NPC's leaves a save where the
-    /// two disagree permanently — the reconcile then sees a matching NPC env and stands down every
+    /// two disagree permanently - the reconcile then sees a matching NPC env and stands down every
     /// load while the card stays in the unreachable env. EnsureKeeperPresent below closes that by
     /// asserting the CARD's env (and its existence) whenever the player is standing in the Inn.
     /// </summary>
@@ -94,22 +94,22 @@ namespace CommunityModChest.Patcher
         private static Type _savedNpcCharacterDataType; // SavedNPCCharacterData (CreateNPC's 2nd param, EA 0.66+)
         private static Type _cardDataType;          // CardData (EnvID's ctor param)
         private static MethodInfo _getFromIdMethod; // UniqueIDScriptable.GetFromID(string)
-        private static MethodInfo _createNpcMethod;  // GameManager.CreateNPC(NPCAgent, SavedNPCCharacterData, bool) — EA 0.66+ (was (NPCAgent) only pre-0.66)
+        private static MethodInfo _createNpcMethod;  // GameManager.CreateNPC(NPCAgent, SavedNPCCharacterData, bool) - EA 0.66+ (was (NPCAgent) only pre-0.66)
         private static MethodInfo _initMethod;       // InGameNPC.Init(NPCAgentSaveDataByReference, EnvID)
         private static MethodInfo _getNpcDataMethod; // GameSaveDataByReference.GetNPCData(NPCAgent) -> NPCAgentSaveDataByReference
         private static MethodInfo _assignOrCreateCardsMethod; // GameManager.AssignOrCreateNPCCards() (private, no args)
         private static MethodInfo _toActionMethod;   // NPCAction.ToAction(InGameNPC, InGameCardBase) -> CardAction
         private static MethodInfo _performActionMethod; // GameManager.PerformAction(CardAction, InGameCardBase, bool, InGameNPCOrPlayer) (static)
-        private static MethodInfo _moveNpcMethod;    // GameManager.MoveNPC(InGameNPC, EnvID) — relocates the NPC *and* its board card
-        private static MethodInfo _matchesEnvMethod; // EnvID.MatchesEnv(EnvID) — full key compare, parent chain included
-        private static MethodInfo _updatePlayerEnvMethod; // InGameCardBase.UpdatePlayerEnvironment(EnvID) — optional
-        private static MethodInfo _updateVisibilityMethod; // InGameCardBase.UpdateVisibility() — optional
+        private static MethodInfo _moveNpcMethod;    // GameManager.MoveNPC(InGameNPC, EnvID) - relocates the NPC *and* its board card
+        private static MethodInfo _matchesEnvMethod; // EnvID.MatchesEnv(EnvID) - full key compare, parent chain included
+        private static MethodInfo _updatePlayerEnvMethod; // InGameCardBase.UpdatePlayerEnvironment(EnvID) - optional
+        private static MethodInfo _updateVisibilityMethod; // InGameCardBase.UpdateVisibility() - optional
         private static ConstructorInfo _inGameNpcOrPlayerCtor; // InGameNPCOrPlayer(InGameNPC)
         private static ConstructorInfo _envIdFromCardCtor;     // EnvID(CardData, bool _IgnoreInstancedEnv)
         private static object _envIdEmpty;           // default(EnvID)
-        private static object _canonicalInnEnv;      // EnvID(cmcInnInterior) — resolved once refs exist
+        private static object _canonicalInnEnv;      // EnvID(cmcInnInterior) - resolved once refs exist
 
-        // Restock cadence state (in-memory; resets on process relaunch — acceptable for a
+        // Restock cadence state (in-memory; resets on process relaunch - acceptable for a
         // shop-stock timer, and self-heals an empty pantry immediately regardless).
         private static int _lastRestockDay = int.MinValue;
         private static bool _missingRestockActionWarned;
@@ -126,18 +126,18 @@ namespace CommunityModChest.Patcher
 
             if (!ResolveTypes())
             {
-                Plugin.Logger.LogWarning("[InnKeeperSpawnPatch] Required game types not found — Inn Keeper spawn inactive.");
+                Plugin.Logger.LogWarning("[InnKeeperSpawnPatch] Required game types not found - Inn Keeper spawn inactive.");
                 return;
             }
 
             var initStatsMethod = AccessTools.Method(_gmType, "InitializeStatsAndActions");
             if (initStatsMethod == null)
             {
-                Plugin.Logger.LogWarning("[InnKeeperSpawnPatch] GameManager.InitializeStatsAndActions not found — Inn Keeper reload restore inactive.");
+                Plugin.Logger.LogWarning("[InnKeeperSpawnPatch] GameManager.InitializeStatsAndActions not found - Inn Keeper reload restore inactive.");
             }
             else
             {
-                harmony.Patch(initStatsMethod, postfix: new HarmonyMethod(typeof(InnKeeperSpawnPatch), nameof(RestoreOnLoad_Postfix)));
+                InitStatsHook.Register(harmony, initStatsMethod, "InnKeeperSpawnPatch", gm => RestoreOnLoad_Postfix(gm));
             }
 
             TickEvents.Interval(1f, CheckAndSpawnOnArrival, "InnKeeperArrivalCheck");
@@ -182,7 +182,7 @@ namespace CommunityModChest.Patcher
                 .FirstOrDefault(m => m.Name == "PerformAction" && m.GetParameters().Length == 4);
             _moveNpcMethod = AccessTools.Method(_gmType, "MoveNPC", new[] { _inGameNpcType, _envIdType });
             _matchesEnvMethod = AccessTools.Method(_envIdType, "MatchesEnv", new[] { _envIdType });
-            // Optional (not part of the ResolveTypes success contract) — used only to nudge a
+            // Optional (not part of the ResolveTypes success contract) - used only to nudge a
             // repaired board card into refreshing itself; MoveNPC/AssignOrCreateNPCCards already
             // do this internally, so a signature change here degrades to a no-op, not a failure.
             _updatePlayerEnvMethod = AccessTools.Method(_inGameCardBaseType, "UpdatePlayerEnvironment", new[] { _envIdType });
@@ -206,7 +206,7 @@ namespace CommunityModChest.Patcher
         }
 
         // True if `model` (an NPCAgent instance) is our Inn Keeper. Checks both object identity
-        // AND UniqueID string — a mod-loading path that ends up with two distinct NPCAgent
+        // AND UniqueID string - a mod-loading path that ends up with two distinct NPCAgent
         // instances sharing the same UID (e.g. a third-party loader duplicating UniqueIDScriptable
         // registrations before the framework's ForeignInstanceReconciler runs) would make a
         // reference-only check silently and permanently fail to recognize an already-spawned or
@@ -217,20 +217,20 @@ namespace CommunityModChest.Patcher
         // Returns the live InGameNPC for our agent, or null if it hasn't been created yet.
         //
         // Prefers an instance with a non-null AssociatedCard (an actual board card) over one
-        // without, rather than just the first AllNPCs match — a card-less duplicate is exactly
+        // without, rather than just the first AllNPCs match - a card-less duplicate is exactly
         // the "orphaned ghost" shape that would otherwise get silently reconciled/accrued
         // against instead of the instance the player can actually see (CLAUDE.md § Runtime
         // Card State Caching, manifestation 4; the Academy lectern hit this exact class of bug,
         // 2026-08-09). Unlike AcademyPatch.FindAllLiveLecternCards's fix (safe to reconcile
-        // EVERY duplicate toward the same value-ceiling stat), this file's consumers — pantry
-        // restock and Copper Chest accrual — are ADDITIVE: running them against every duplicate
+        // EVERY duplicate toward the same value-ceiling stat), this file's consumers - pantry
+        // restock and Copper Chest accrual - are ADDITIVE: running them against every duplicate
         // would double-grant rewards, so this picks the single best instance instead of
         // operating on all matches.
         private static object FindLiveNpc(object gm)
         {
             // Fast path: the scan below always returns on the FIRST match with a live board
             // card, so if the cached instance is alive and already has one, a full rescan
-            // could never prefer anything different — skip it. This runs every 1s (arrival)
+            // could never prefer anything different - skip it. This runs every 1s (arrival)
             // and 30s (restock) forever, so once the Keeper is spawned and stable this avoids
             // re-scanning the whole NPC roster every tick. Falls through to the full scan
             // (with its duplicate-detection warning intact) for every less-certain state.
@@ -249,7 +249,7 @@ namespace CommunityModChest.Patcher
                 if (Alive(ReadOrWarn(npc, "AssociatedCard")) != null) { _liveNpc = npc; return npc; }
             }
             if (matchCount > 1)
-                Plugin.Logger.LogWarning($"[InnKeeperSpawnPatch] {matchCount} '{InnKeeperAgentUid}' NPC instances found in AllNPCs and none has a board card yet — falling back to the first found; this can desync from whichever instance the player actually sees once cards exist.");
+                Plugin.Logger.LogWarning($"[InnKeeperSpawnPatch] {matchCount} '{InnKeeperAgentUid}' NPC instances found in AllNPCs and none has a board card yet - falling back to the first found; this can desync from whichever instance the player actually sees once cards exist.");
             _liveNpc = firstMatch;
             return firstMatch;
         }
@@ -338,7 +338,7 @@ namespace CommunityModChest.Patcher
 
         // Moves the Keeper to <paramref name="targetEnv"/> if he isn't already there, and reports
         // whether it moved him. MatchesEnv compares the full dictionary key (parent chain
-        // included), so a legacy instanced key does NOT compare equal to the bare one — which is
+        // included), so a legacy instanced key does NOT compare equal to the bare one - which is
         // exactly the stale-save case this exists for. GameManager.MoveNPC is the vanilla mover:
         // it reseats CurrentEnvironment, refreshes distance-to-player, and re-parents an
         // already-created AssociatedCard into the new env (the same call ProfessorSchedulePatch
@@ -355,7 +355,7 @@ namespace CommunityModChest.Patcher
         }
 
         // Unity-aware null test for a reflected UnityEngine.Object. A DESTROYED card still comes
-        // back from reflection as a non-null boxed reference — Unity's null-masking `==` overload
+        // back from reflection as a non-null boxed reference - Unity's null-masking `==` overload
         // only applies when the static type is UnityEngine.Object, which it never is here. Vanilla
         // tests `if (!npc.AssociatedCard)` (typed, so masked); a bare `!= null` on the reflected
         // value disagrees with vanilla about whether the card exists. See root CLAUDE.md
@@ -375,9 +375,9 @@ namespace CommunityModChest.Patcher
         //
         //   * GameManager.MoveNPC early-returns when the target already matches the NPC's own env
         //     (.decomp/GameManager.cs), and only re-parents the board card INSIDE that guarded
-        //     block. A session that reconciled the NPC while his AssociatedCard was still null —
+        //     block. A session that reconciled the NPC while his AssociatedCard was still null -
         //     exactly what the boot-time reconcile does, since vanilla's AssignOrCreateNPCCards
-        //     runs later in the same coroutine — corrects and SAVES the NPC's env while leaving the
+        //     runs later in the same coroutine - corrects and SAVES the NPC's env while leaving the
         //     card wherever it was. On every later load the two keys disagree, ReconcileEnvironment
         //     sees a matching NPC env and stands down, and the Keeper is invisible forever with no
         //     error logged and no self-heal path.
@@ -386,7 +386,7 @@ namespace CommunityModChest.Patcher
         //     no card at all if nothing calls it again after boot.
         //
         // The Keeper never leaves the Inn, so the player standing in cmcInnInterior means this env
-        // is his by definition — which makes it safe to assert both his env AND his card's env
+        // is his by definition - which makes it safe to assert both his env AND his card's env
         // against it here and repair either. Blanking CurrentEnvironment before MoveNPC is what
         // gets past vanilla's early-return so the card relocation actually runs.
         private static void EnsureKeeperPresent(object gm, object npc, object playerEnv)
@@ -406,7 +406,7 @@ namespace CommunityModChest.Patcher
                 Plugin.Logger.LogDebug($"[InnKeeperSpawnPatch] presence check (player in the Inn, env='{EnvLabel(playerEnv)}'): {signature}");
             }
 
-            if (npcEnvOk && cardEnvOk) return; // he is here, with a card, in this env — nothing to do
+            if (npcEnvOk && cardEnvOk) return; // he is here, with a card, in this env - nothing to do
 
             // Only act on a state we haven't already tried to repair, and give up after a few
             // rounds rather than thrashing MoveNPC/AssignOrCreateNPCCards once a second forever.
@@ -416,7 +416,7 @@ namespace CommunityModChest.Patcher
                 if (!_presenceRepairCapWarned)
                 {
                     _presenceRepairCapWarned = true;
-                    Plugin.Logger.LogWarning($"[InnKeeperSpawnPatch] gave up repairing the Inn Keeper's board placement after {MaxPresenceRepairAttempts} attempts — last state: {signature}");
+                    Plugin.Logger.LogWarning($"[InnKeeperSpawnPatch] gave up repairing the Inn Keeper's board placement after {MaxPresenceRepairAttempts} attempts - last state: {signature}");
                 }
                 return;
             }
@@ -433,7 +433,7 @@ namespace CommunityModChest.Patcher
             {
                 // Mid-session, so IsInitializing is false and this really does create the card.
                 _assignOrCreateCardsMethod.Invoke(gm, null);
-                Plugin.Logger.LogInfo("[InnKeeperSpawnPatch] Inn Keeper had no board card — requested one via AssignOrCreateNPCCards.");
+                Plugin.Logger.LogInfo("[InnKeeperSpawnPatch] Inn Keeper had no board card - requested one via AssignOrCreateNPCCards.");
             }
             else
             {
@@ -442,7 +442,7 @@ namespace CommunityModChest.Patcher
             }
         }
 
-        // Full dictionary key (parent chain included) for logging — the whole point of these
+        // Full dictionary key (parent chain included) for logging - the whole point of these
         // messages is telling 'cmcInnInterior' apart from 'cmcInnInterior_cmcEnvVillage', so the
         // EnvCard UID alone would hide the very difference being reported.
         private static string EnvLabel(object env)
@@ -453,16 +453,16 @@ namespace CommunityModChest.Patcher
                 ?? "(unknown)";
         }
 
-        // Invokes the private GameManager.CreateNPC(NPCAgent, SavedNPCCharacterData, bool) (idempotent —
+        // Invokes the private GameManager.CreateNPC(NPCAgent, SavedNPCCharacterData, bool) (idempotent -
         // no-ops if AllNPCs already holds this agent) and returns the InGameNPC it just added. The 2nd/3rd
-        // params are unused inside CreateNPC's own body (confirmed via decompile) — null/false match the
+        // params are unused inside CreateNPC's own body (confirmed via decompile) - null/false match the
         // vanilla LoadNPC/boot-coroutine precedent for a first-time spawn with no saved character data.
         private static object SpawnAndReturn(object gm)
         {
             _createNpcMethod.Invoke(gm, new object[] { _agent, null, false });
             if (ReadOrWarn(gm, "AllNPCs") is not IEnumerable allNpcs)
             {
-                Plugin.Logger.LogWarning("[InnKeeperSpawnPatch] SpawnAndReturn: CreateNPC invoked but GameManager.AllNPCs did not resolve — spawn cannot be confirmed.");
+                Plugin.Logger.LogWarning("[InnKeeperSpawnPatch] SpawnAndReturn: CreateNPC invoked but GameManager.AllNPCs did not resolve - spawn cannot be confirmed.");
                 return null;
             }
             object last = null;
@@ -470,7 +470,7 @@ namespace CommunityModChest.Patcher
                 if (IsInnKeeperAgent(ReadOrWarn(npc, "NPCModel")))
                     last = npc;
             if (last == null)
-                Plugin.Logger.LogWarning("[InnKeeperSpawnPatch] SpawnAndReturn: CreateNPC succeeded but the post-spawn AllNPCs identity lookup found no matching NPCModel — Inn Keeper spawn effectively failed silently.");
+                Plugin.Logger.LogWarning("[InnKeeperSpawnPatch] SpawnAndReturn: CreateNPC succeeded but the post-spawn AllNPCs identity lookup found no matching NPCModel - Inn Keeper spawn effectively failed silently.");
             return last;
         }
 
@@ -484,7 +484,7 @@ namespace CommunityModChest.Patcher
                 var saveData = ReadOrWarn(__instance, "CurrentSaveData");
                 if (saveData == null) return;
                 var npcSaveData = _getNpcDataMethod.Invoke(saveData, new object[] { _agent });
-                if (npcSaveData == null) return; // never placed yet — the arrival check handles first placement
+                if (npcSaveData == null) return; // never placed yet - the arrival check handles first placement
 
                 var npc = SpawnAndReturn(__instance);
                 if (npc == null) return;
@@ -493,7 +493,7 @@ namespace CommunityModChest.Patcher
 
                 // Init has just rebuilt CurrentEnvironment from the saved string key, which on a
                 // pre-1.44.x save is the orphaned instanced key. Correct it HERE, before vanilla's
-                // own AssignOrCreateNPCCards runs later in the same boot coroutine — otherwise his
+                // own AssignOrCreateNPCCards runs later in the same boot coroutine - otherwise his
                 // board card is built into the unreachable env and only a later Inn visit fixes it.
                 ReconcileEnvironment(__instance, npc, CanonicalInnEnv(), "save restore");
 
@@ -523,7 +523,7 @@ namespace CommunityModChest.Patcher
                     if (!_missingRefsWarned)
                     {
                         _missingRefsWarned = true;
-                        Plugin.Logger.LogWarning($"[InnKeeperSpawnPatch] ResolveRefs failed (agent null={_agent == null}, innInterior null={_innInterior == null}) — '{InnKeeperAgentUid}'/'{InnInteriorUid}' did not resolve via GetFromID; Inn Keeper can never spawn until this succeeds.");
+                        Plugin.Logger.LogWarning($"[InnKeeperSpawnPatch] ResolveRefs failed (agent null={_agent == null}, innInterior null={_innInterior == null}) - '{InnKeeperAgentUid}'/'{InnInteriorUid}' did not resolve via GetFromID; Inn Keeper can never spawn until this succeeds.");
                     }
                     return;
                 }
@@ -535,14 +535,14 @@ namespace CommunityModChest.Patcher
                     _lastLoggedEnvUid = envUid;
                     Plugin.Logger.LogDebug($"[InnKeeperSpawnPatch] player env changed -> '{envUid ?? "(null)"}' (target='{InnInteriorUid}', refMatch={ReferenceEquals(envCard, _innInterior)})");
                 }
-                // Match by UID, not object reference — a duplicated CardData instance for the
+                // Match by UID, not object reference - a duplicated CardData instance for the
                 // same UID (see IsInnKeeperAgent above) would otherwise make this permanently and
                 // silently false even while the player is standing inside the Inn.
                 if (envUid != InnInteriorUid) return;
 
                 // Already placed: the only thing left to check is that he's placed in the env the
                 // player is actually standing in. The Keeper never leaves the Inn, so the player
-                // being here means this EnvID is his by definition — which makes this the backstop
+                // being here means this EnvID is his by definition - which makes this the backstop
                 // that repairs a stale saved env key even if the boot-time reconcile above didn't
                 // run (mod added mid-save, refs not resolved yet at boot, key stale for any other
                 // reason). MoveNPC carries his existing board card over; AssignOrCreateNPCCards
@@ -555,7 +555,7 @@ namespace CommunityModChest.Patcher
                         _assignOrCreateCardsMethod.Invoke(gm, null);
                     // ReconcileEnvironment only inspects the NPC's own env, which can agree with
                     // the player's while his board card sits in a different one (or doesn't exist
-                    // at all) — the actual "he is nowhere to be seen" state. Assert both.
+                    // at all) - the actual "he is nowhere to be seen" state. Assert both.
                     EnsureKeeperPresent(gm, existing, currentEnv);
                     return;
                 }
@@ -564,7 +564,7 @@ namespace CommunityModChest.Patcher
                 if (npc == null) return;
                 _initMethod.Invoke(npc, new object[] { null, currentEnv });
 
-                // CreateNPC/Init only build the InGameNPC data object (AllNPCs entry) — they never
+                // CreateNPC/Init only build the InGameNPC data object (AllNPCs entry) - they never
                 // spawn a board card. Vanilla only calls AssignOrCreateNPCCards() from the boot/load
                 // coroutine (.decomp/GameManager.cs:2375,2527); this arrival check runs mid-session,
                 // long after boot, so nothing else will ever give this NPC an AssociatedCard unless
@@ -573,7 +573,7 @@ namespace CommunityModChest.Patcher
                 Plugin.Logger.LogInfo("[InnKeeperSpawnPatch] Inn Keeper spawned inside the Village Inn.");
 
                 // Force the pantry to stock immediately rather than waiting for the next 30s
-                // CheckRestock poll — a player who opens Trade in the first half-minute after
+                // CheckRestock poll - a player who opens Trade in the first half-minute after
                 // first meeting the Keeper would otherwise see an empty popup (StartingInventory's
                 // ItemWarpData resolution is unproven for NPCInventoryElement; DropCardsInsideInventory
                 // is the confirmed-working mechanism, see reference_npc_inventory_card_creation).
@@ -586,14 +586,14 @@ namespace CommunityModChest.Patcher
         }
 
         // Pantry restock, driven entirely from C# rather than the JSON action's own Conditions
-        // (Agent_InnKeeper.json's InnKeeperMorningRestock is RepeatOptions:OnlyWhenTriggered —
+        // (Agent_InnKeeper.json's InnKeeperMorningRestock is RepeatOptions:OnlyWhenTriggered -
         // vanilla's own CheckForActions loop forces it permanently not-ready since we never set
         // InGameNPC.CurrentActionRequest; only this method ever fires it). Reasons for owning the
         // cadence here instead of via a second declarative NPCAction + counter stat: (1) no native
         // GeneralCondition supports "every N days" (InGameTimeCondition only compares against a
         // fixed day/hour, no modulo), and (2) two AgentActions evaluated in the same CheckForActions
         // pass previously caused a sibling-action race on this exact NPC system (see
-        // reference_npcaction_move_before_drop_race) — a single C#-owned trigger has no sibling to
+        // reference_npcaction_move_before_drop_race) - a single C#-owned trigger has no sibling to
         // race against.
         private static void CheckRestock()
         {
@@ -612,7 +612,7 @@ namespace CommunityModChest.Patcher
 
                 int currentDay = Reflect.GetInt(gm, "CurrentDay");
 
-                // Copper Chest accrual (Village_Master_Plan.md §10.8.3.3) — a genuinely NEW weekly
+                // Copper Chest accrual (Village_Master_Plan.md §10.8.3.3) - a genuinely NEW weekly
                 // tick, deliberately independent of the 4-day pantry restock below: the pantry is
                 // the Inn's TRADE STOCK and the chest is the Keeper's PERSONAL savings, two
                 // different pools on two different cadences (and neither is cmcInnCounter's till,
@@ -622,7 +622,7 @@ namespace CommunityModChest.Patcher
                 // CopperChestPatch.TryAccrue owns the env gate (no-ops unless the player is
                 // standing in cmcInnInterior), the persistent due-day stamp and both caps; this
                 // file contributes only its own already-proven FireAgentAction. This is the single
-                // caller for the Inn Keeper's chest — a second one anywhere would be R6's
+                // caller for the Inn Keeper's chest - a second one anywhere would be R6's
                 // double-drop.
                 _chestConfig ??= CopperChestPatch.ForAgent(InnKeeperAgentUid);
                 if (_chestConfig != null)
@@ -632,7 +632,7 @@ namespace CommunityModChest.Patcher
 
                 if (_lastRestockDay == int.MinValue)
                 {
-                    // First check this session — just take a baseline, don't force a restock onto
+                    // First check this session - just take a baseline, don't force a restock onto
                     // an already-stocked pantry every time the mod initializes. An empty pantry
                     // (the self-heal case) still falls through and restocks immediately below.
                     _lastRestockDay = currentDay;
@@ -652,7 +652,7 @@ namespace CommunityModChest.Patcher
 
         // Called immediately after the Keeper's board card is created (arrival spawn or reload
         // restore) so the pantry is never observed empty just because CheckRestock's own 30s poll
-        // hasn't fired yet. Safe to call unconditionally — PerformRestock's own drop mechanism
+        // hasn't fired yet. Safe to call unconditionally - PerformRestock's own drop mechanism
         // (DropCardsInsideInventory) simply adds more stock on top of whatever StartingInventory
         // already resolved, if anything.
         private static void ForceRestock(object gm, object npc)
@@ -676,7 +676,7 @@ namespace CommunityModChest.Patcher
             if (!FireAgentAction(npc, associatedCard, RestockActionId) && !_missingRestockActionWarned)
             {
                 _missingRestockActionWarned = true;
-                Plugin.Logger.LogWarning($"[InnKeeperSpawnPatch] '{RestockActionId}' not found on Agent_InnKeeper.json AgentActions — restock inactive.");
+                Plugin.Logger.LogWarning($"[InnKeeperSpawnPatch] '{RestockActionId}' not found on Agent_InnKeeper.json AgentActions - restock inactive.");
             }
 
             string seasonalActionId = SeasonalRestockActionId();
@@ -695,7 +695,7 @@ namespace CommunityModChest.Patcher
         // Seasonal pantry variety (Documentation/Design/Village_InnKeeper_Plan.md § Phase 7): each
         // restock also fires whichever "InnKeeperSeasonalRestock_<Season>" AgentAction matches
         // GameQuery.CurrentSeason, if one is shipped. Returns null (no-op) if the season string is
-        // unavailable — the base pantry restock above still runs regardless.
+        // unavailable - the base pantry restock above still runs regardless.
         private static string SeasonalRestockActionId()
         {
             string season = GameQuery.CurrentSeason;
@@ -704,7 +704,7 @@ namespace CommunityModChest.Patcher
 
         // Looks up an AgentAction by ActionID on the Keeper's own NPCAgent and fires it via the
         // same ToAction+PerformAction path CheckRestock/ForceRestock already use. Returns false if
-        // the action isn't found (harmless — not every seasonal action needs to exist).
+        // the action isn't found (harmless - not every seasonal action needs to exist).
         private static bool FireAgentAction(object npc, object associatedCard, string actionId)
         {
             var agentActions = ReadOrWarn(_agent, "AgentActions") as Array;

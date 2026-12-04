@@ -6,7 +6,7 @@
     },
     "Description": {
         "LocalizationKey": "CMC_WeaverAcademyToday_StatDescription",
-        "DefaultText": "Hidden tracker for whether today is the Weaver's weekly Academy visit — 1 all day, 0 otherwise. Keeps her workplace duty from fighting her Academy commute."
+        "DefaultText": "Hidden tracker for whether today is the Weaver's weekly Academy visit: 1 all day, 0 otherwise. Keeps her workplace duty from fighting her Academy commute."
     },
     "IsRuntimeOnly": false,
     "BaseValue": 0.0,

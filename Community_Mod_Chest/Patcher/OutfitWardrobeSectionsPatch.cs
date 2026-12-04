@@ -8,19 +8,19 @@ namespace CommunityModChest.Patcher
     /// Labels the Outfit Wardrobe's three 18-slot blocks ("Outfit 1/2/3") directly on the
     /// inventory grid so a player can see where to drop items for each outfit. Before this,
     /// the flat 54-slot grid gave no visual cue where one outfit's slots ended and the next
-    /// began — the page-arrow scroll width (CardLine.MoveToSection, viewport-pixel based)
+    /// began - the page-arrow scroll width (CardLine.MoveToSection, viewport-pixel based)
     /// doesn't land on the 18-slot boundaries either, so paging through never lined up with
     /// an outfit edge.
     ///
     /// Reuses the same per-slot TitleText mechanism the engine already uses for blueprint
-    /// ingredient labels (InspectionPopup.SetupSlotsWithBlueprintRequirements) — each
+    /// ingredient labels (InspectionPopup.SetupSlotsWithBlueprintRequirements) - each
     /// DynamicLayoutSlot owns its own SlotTitle text object (CardSlot.cs reads
     /// ParentSlotData.TitleText per-instance every LateUpdate), so this is NOT the
     /// shared-UI-object mutation hazard documented for InspectionPopup.DescriptionText
-    /// (CLAUDE.md § Harmony Patching Pitfalls) — nothing here is reused across cards.
+    /// (CLAUDE.md § Harmony Patching Pitfalls) - nothing here is reused across cards.
     /// DynamicLayoutSlot.ClearSlot (called every SetupInventory pass) does not touch
     /// TitleText, so the label sticks across drag/drop refreshes without needing to be
-    /// re-applied on every call — this postfix just keeps it correct regardless.
+    /// re-applied on every call - this postfix just keeps it correct regardless.
     /// </summary>
     internal static class OutfitWardrobeSectionsPatch
     {

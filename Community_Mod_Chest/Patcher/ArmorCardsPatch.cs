@@ -12,7 +12,7 @@ namespace CommunityModChest.Patcher;
 /// Registers CMC armor cards in GameManager.ArmorCards before each combat wound roll.
 ///
 /// ArmorValues + equipped-only PassiveEffects cover the STATS screen, but encounter
-/// damage reduction only consults GameManager.ArmorCards — a list vanilla populates
+/// damage reduction only consults GameManager.ArmorCards - a list vanilla populates
 /// for its own armor at load time. Modded armor never gets added, so without this
 /// repair the items display protection values that do nothing in combat.
 /// Same fix as ACT copper armor (GameLoadPatch.RepairCopperArmorCards).
