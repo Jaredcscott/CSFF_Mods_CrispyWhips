@@ -8,20 +8,20 @@ namespace CSFFModFramework.Injection;
 /// <c>WorldMap/MapNodes.json</c>. <c>WorldMapData</c> is an integer (x, z) grid; two nodes on
 /// the same cell produce undefined pathfinding and corrupt map rendering (CLAUDE.md §WorldMap
 /// Node Coordinates). This registry is the framework's <em>only</em> load-time mutual-exclusion
-/// constraint — portal anchor envs and vanilla-exit targets are explicitly NON-exclusive
+/// constraint - portal anchor envs and vanilla-exit targets are explicitly NON-exclusive
 /// (multiple mods may share them).
 ///
 /// <para><strong>Policy:</strong> first-registered coordinate wins. A mod with ANY cell that
-/// collides with a different, already-accepted mod — or with one of its own other nodes — is
+/// collides with a different, already-accepted mod - or with one of its own other nodes - is
 /// rejected <em>atomically</em> from map injection: none of its nodes are cloned or injected,
 /// and it claims no cells (so it cannot spuriously reject a later mod). A rejected mod's items,
-/// perks, blueprints, and quests still load normally — only its WorldMap injection is skipped
+/// perks, blueprints, and quests still load normally - only its WorldMap injection is skipped
 /// (see <see cref="WorldMapInjector.PrepareAll"/>, which consults <see cref="IsRejected"/>).
-/// The shared Portal Hub System does not consult this registry — every mod's portal button is
+/// The shared Portal Hub System does not consult this registry - every mod's portal button is
 /// non-exclusive regardless of coordinate collisions (see <see cref="Portal.PortalService"/>).</para>
 ///
 /// <para>Mods are processed in <c>ModDiscovery</c> order (framework first, then alphabetical by
-/// mod name), which is deterministic within a session — so collision outcomes are reproducible.
+/// mod name), which is deterministic within a session - so collision outcomes are reproducible.
 /// The node list passed to <see cref="RegisterAll"/> is already grouped per-mod in that order
 /// (<c>WorldMapLoader.LoadAll</c> appends each mod's nodes in turn).</para>
 /// </summary>
@@ -67,7 +67,7 @@ internal static class CoordRegistry
         {
             var nodes = byMod[mod];
 
-            // Phase 1 — validate WITHOUT claiming, so a rejected mod commits nothing.
+            // Phase 1 - validate WITHOUT claiming, so a rejected mod commits nothing.
             bool reject = false;
             var selfSeen = new HashSet<(int x, int z)>();
             foreach (var node in nodes)
@@ -76,16 +76,16 @@ internal static class CoordRegistry
 
                 if (_claimedCoords.TryGetValue(coord, out var owner))
                 {
-                    Log.Error($"[CoordRegistry] mod '{mod}' rejected from WorldMap injection — grid cell " +
+                    Log.Error($"[CoordRegistry] mod '{mod}' rejected from WorldMap injection - grid cell " +
                               $"({coord.Item1},{coord.Item2}) already claimed by '{owner}' (node '{node.EnvironmentUID}'). " +
                               $"Items/perks/blueprints still load; only this mod's map nodes are skipped. " +
-                              $"Fix: choose a free (x,z) cell — see CLAUDE.md §WorldMap Node Coordinates.");
+                              $"Fix: choose a free (x,z) cell - see CLAUDE.md §WorldMap Node Coordinates.");
                     reject = true;
                     break;
                 }
                 if (!selfSeen.Add(coord))
                 {
-                    Log.Error($"[CoordRegistry] mod '{mod}' rejected — two of its own nodes occupy grid cell " +
+                    Log.Error($"[CoordRegistry] mod '{mod}' rejected - two of its own nodes occupy grid cell " +
                               $"({coord.Item1},{coord.Item2}) (node '{node.EnvironmentUID}'). Each map node needs a unique (x,z).");
                     reject = true;
                     break;
@@ -94,7 +94,7 @@ internal static class CoordRegistry
 
             if (reject) { _rejectedMods.Add(mod); continue; }
 
-            // Phase 2 — commit (validated; no collisions possible now).
+            // Phase 2 - commit (validated; no collisions possible now).
             foreach (var node in nodes)
                 _claimedCoords[((int)Math.Round(node.CoordX), (int)Math.Round(node.CoordZ))] = mod;
         }

@@ -6,13 +6,13 @@ namespace CSFFModFramework.Patching.BugFixes;
 /// (e.g. a player-built cabin/mine/mud-hut construction site) both compute default map
 /// Coordinates (0,0,0,0) in the same session. GameManager.ChangeEnvironment calls
 /// AddInstancedEnv synchronously from its own IEnumerator MoveNext, so an unhandled throw
-/// there aborts the ChangeEnvironment coroutine mid-flight — which means it never reaches
+/// there aborts the ChangeEnvironment coroutine mid-flight - which means it never reaches
 /// the code that later clears GameManager.RootAction, so GameManager.PerformingAction stays
 /// true forever and every subsequent action shows "I can't do two things at once..."
 /// permanently, with no recovery short of quitting the app.
 ///
 /// A Harmony finalizer on ChangeEnvironment's compiler-generated MoveNext swallows this
-/// specific class of exception so the coroutine ends gracefully instead of throwing — the
+/// specific class of exception so the coroutine ends gracefully instead of throwing - the
 /// offending instanced env just doesn't get pre-registered this time (same graceful-skip
 /// outcome vanilla already uses elsewhere in WorldMapData, e.g. LoadInstancedEnvironment's
 /// "Root environment doesn't exist" early return), instead of permanently locking the player.
@@ -26,14 +26,14 @@ internal static class ChangeEnvironmentCrashGuard
             var original = AccessTools.Method(typeof(GameManager), "ChangeEnvironment");
             if (original == null)
             {
-                Util.Log.Warn("ChangeEnvironmentCrashGuard: GameManager.ChangeEnvironment not found — skipping.");
+                Util.Log.Warn("ChangeEnvironmentCrashGuard: GameManager.ChangeEnvironment not found - skipping.");
                 return;
             }
 
             var moveNext = AccessTools.EnumeratorMoveNext(original);
             if (moveNext == null)
             {
-                Util.Log.Warn("ChangeEnvironmentCrashGuard: could not resolve ChangeEnvironment's MoveNext — skipping.");
+                Util.Log.Warn("ChangeEnvironmentCrashGuard: could not resolve ChangeEnvironment's MoveNext - skipping.");
                 return;
             }
 

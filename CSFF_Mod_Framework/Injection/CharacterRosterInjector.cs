@@ -52,6 +52,12 @@ internal static class CharacterRosterInjector
 
         var characters = QuestInjector.CollectPlayerCharacters(allData);
 
+        // Collections.Append returns 0 with no log when the roster member is absent, and 0 is also what it returns
+        // for a character already on the roster, so a miss is detected here, on the member, once for each roster.
+        var gamemodeType = gamemodes[0].GetType();
+        var fatesMember = (MemberInfo)ReflectionHelpers.FindField(gamemodeType, "FatesCharacters") ?? ReflectionHelpers.FindProperty(gamemodeType, "FatesCharacters");
+        var waysMember = (MemberInfo)ReflectionHelpers.FindField(gamemodeType, "WaysCharacters") ?? ReflectionHelpers.FindProperty(gamemodeType, "WaysCharacters");
+
         int added = 0, entries = 0;
         foreach (var mod in mods)
         {
@@ -59,7 +65,7 @@ internal static class CharacterRosterInjector
             if (!File.Exists(manifestPath)) continue;
 
             List<RosterEntry> parsed;
-            try { parsed = ParseManifest(File.ReadAllText(manifestPath)); }
+            try { parsed = ParseManifest(File.ReadAllText(manifestPath), mod.Name); }
             catch (Exception ex)
             {
                 Log.Warn($"[CharacterRosterInjector] {mod.Name}: failed to parse Characters.json: {Log.ExceptionText(ex)}");
@@ -75,6 +81,11 @@ internal static class CharacterRosterInjector
                     Log.Warn($"[CharacterRosterInjector] {mod.Name}: PlayerCharacter '{entry.Character}' not found — skipped.");
                     continue;
                 }
+
+                if (entry.Fates && fatesMember == null)
+                    Log.Warn($"[CharacterRosterInjector] {mod.Name}: Gamemode.FatesCharacters not found - {QuestInjector.CharacterLabel(character)} not added to the Fates roster.");
+                if (entry.Ways && waysMember == null)
+                    Log.Warn($"[CharacterRosterInjector] {mod.Name}: Gamemode.WaysCharacters not found - {QuestInjector.CharacterLabel(character)} not added to the Ways roster.");
 
                 foreach (var gamemode in gamemodes)
                 {
@@ -103,18 +114,25 @@ internal static class CharacterRosterInjector
         public bool Ways;
     }
 
-    private static List<RosterEntry> ParseManifest(string json)
+    private static List<RosterEntry> ParseManifest(string json, string modName)
     {
         var result = new List<RosterEntry>();
         if (MiniJson.Parse(json) is not Dictionary<string, object> root) return result;
         if (!root.TryGetValue("Characters", out var c) || c is not List<object> list) return result;
 
+        var index = 0;
         foreach (var item in list)
         {
+            index++;
             if (item is not Dictionary<string, object> obj) continue;
             var entry = new RosterEntry();
             if (obj.TryGetValue("Character", out var ch) && ch is string s && !string.IsNullOrEmpty(s))
                 entry.Character = s;
+            if (entry.Character == null)
+            {
+                Log.Warn($"[CharacterRosterInjector] {modName}: Characters.json entry {index} has no Character (missing, empty or not a string), so it was skipped.");
+                continue;
+            }
 
             var roster = obj.TryGetValue("Roster", out var r) && r is string rs ? rs : "Fates";
             entry.Fates = roster.Equals("Fates", StringComparison.OrdinalIgnoreCase)
@@ -122,9 +140,9 @@ internal static class CharacterRosterInjector
             entry.Ways = roster.Equals("Ways", StringComparison.OrdinalIgnoreCase)
                       || roster.Equals("Both", StringComparison.OrdinalIgnoreCase);
 
-            if (entry.Character != null && (entry.Fates || entry.Ways)) result.Add(entry);
-            else if (entry.Character != null)
-                Log.Warn($"[CharacterRosterInjector] unknown Roster '{roster}' for '{entry.Character}' — use Fates, Ways, or Both.");
+            if (entry.Fates || entry.Ways) result.Add(entry);
+            else
+                Log.Warn($"[CharacterRosterInjector] {modName}: unknown Roster '{roster}' for '{entry.Character}' - use Fates, Ways, or Both.");
         }
         return result;
     }

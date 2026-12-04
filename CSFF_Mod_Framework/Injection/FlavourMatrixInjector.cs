@@ -166,13 +166,13 @@ internal static class FlavourMatrixInjector
 
         try
         {
-            var target = AccessTools.Method(typeof(GameManager), "InitializeStatsAndActions");
-            if (target == null)
+            // EA 0.70b: InitializeStatsAndActions is a coroutine, so the hook runs at the end of its body
+            // (Patching/InitStatsHook), where the void method's postfix used to run.
+            if (!Patching.InitStatsHook.Register(harmony, "FlavourMatrixInjector", InitStats_Postfix))
             {
-                Log.Warn("[FlavourMatrixInjector] GameManager.InitializeStatsAndActions not found — synergy pairs will not be injected.");
+                Log.Warn("[FlavourMatrixInjector] GameManager.InitializeStatsAndActions could not be hooked, so synergy pairs will not be injected.");
                 return;
             }
-            harmony.Patch(target, postfix: new HarmonyMethod(typeof(FlavourMatrixInjector), nameof(InitStats_Postfix)));
             Log.Debug($"[FlavourMatrixInjector] patched GameManager.InitializeStatsAndActions ({_pairs.Count} pair(s) queued).");
         }
         catch (Exception ex)

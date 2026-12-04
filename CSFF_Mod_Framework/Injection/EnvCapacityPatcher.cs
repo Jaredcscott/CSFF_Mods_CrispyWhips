@@ -15,7 +15,7 @@ namespace CSFFModFramework.Injection;
 ///
 /// <para>The env popup capacity bars are <c>DurabilityStat</c> instances on the CT8 CardData,
 /// NOT global GameStats. <c>StatModifier</c> / <c>PassiveStatEffects</c> cannot touch them.
-/// Three fields matter: <c>MaxValue</c> (cap), <c>FloatValue</c> (starting value — on the
+/// Three fields matter: <c>MaxValue</c> (cap), <c>FloatValue</c> (starting value - on the
 /// <c>OptionalFloatValue</c> base), and <c>RatePerDaytimePoint</c> (passive regen/drain per DTP).
 /// All are set via reflection. See CLAUDE.md §WorldMap Clone Node Env Capacity Stats.</para>
 /// </summary>
@@ -57,7 +57,7 @@ internal static class EnvCapacityPatcher
         if (applied > 0)
             Log.Debug($"EnvCapacityPatcher: applied {applied}/{overrides.Count} stat override(s) to CT8 '{locationCard.UniqueID}'");
         else if (overrides.Count > 0)
-            Log.Warn($"EnvCapacityPatcher: none of the {overrides.Count} CapacityStats key(s) matched any SD1-4 stat name on CT8 '{locationCard.UniqueID}' — check the key spelling against CardStatName.DefaultText");
+            Log.Warn($"EnvCapacityPatcher: none of the {overrides.Count} CapacityStats key(s) matched any SD1-4 stat name on CT8 '{locationCard.UniqueID}' - check the key spelling against CardStatName.DefaultText");
     }
 
     private static void ApplyOverride(CardData card, FieldInfo sdField, object sd,
@@ -68,7 +68,7 @@ internal static class EnvCapacityPatcher
         if (ov.MaxValue.HasValue)
             TrySet(sd, sdType, "MaxValue", ov.MaxValue.Value);
 
-        // FloatValue lives on the OptionalFloatValue base class — try both common names.
+        // FloatValue lives on the OptionalFloatValue base class - try both common names.
         float startVal = ov.InitialValue ?? ov.MaxValue ?? -1f;
         if (startVal >= 0f && !TrySet(sd, sdType, "FloatValue", startVal))
             TrySet(sd, sdType, "CurrentValue", startVal);
@@ -76,7 +76,7 @@ internal static class EnvCapacityPatcher
         if (ov.RatePerDTP.HasValue)
             TrySet(sd, sdType, "RatePerDaytimePoint", ov.RatePerDTP.Value);
 
-        // DurabilityStat is a struct — write the mutated boxed copy back to the field.
+        // DurabilityStat is a struct - write the mutated boxed copy back to the field.
         if (sdType.IsValueType)
             sdField.SetValue(card, sd);
 
@@ -110,7 +110,7 @@ internal static class EnvCapacityPatcher
         if (sd == null) return null;
         var sdType = sd.GetType();
 
-        // CardStatName field — may live on a base type
+        // CardStatName field - may live on a base type
         object statName = null;
         var nameField = FindField(sdType, "CardStatName");
         if (nameField != null) statName = nameField.GetValue(sd);
@@ -121,7 +121,7 @@ internal static class EnvCapacityPatcher
         }
         if (statName == null) return null;
 
-        // DefaultText on the LocalizedString — field or property
+        // DefaultText on the LocalizedString - field or property
         var lsType = statName.GetType();
         var dtField = FindField(lsType, "DefaultText");
         if (dtField != null) return dtField.GetValue(statName) as string;

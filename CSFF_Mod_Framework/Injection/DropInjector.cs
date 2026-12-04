@@ -141,6 +141,7 @@ internal static class DropInjector
             if (matchingRules.Count == 0) continue;
 
             var daField = CardUtil.GetCachedField(card.GetType(), "DismantleActions");
+            if (daField == null) WarnMemberMissing(card.GetType(), "DismantleActions");
             var dismantleActions = daField?.GetValue(card) as IList;
             if (dismantleActions == null || dismantleActions.Count == 0) continue;
 
@@ -159,6 +160,7 @@ internal static class DropInjector
                     if (!nameMatch) continue;
 
                     var pcField = CardUtil.GetCachedField(action.GetType(), "ProducedCards");
+                    if (pcField == null) WarnMemberMissing(action.GetType(), "ProducedCards");
                     var producedCards = pcField?.GetValue(action) as IList;
                     if (producedCards == null || producedCards.Count == 0) continue;
 
@@ -252,6 +254,7 @@ internal static class DropInjector
         if (rule.CardNameKeyContains.Count > 0)
         {
             var cardNameField = CardUtil.GetCachedField(card.GetType(), "CardName");
+            if (cardNameField == null) WarnMemberMissing(card.GetType(), "CardName");
             var nameObj = cardNameField?.GetValue(card);
             if (nameObj != null)
             {
@@ -267,6 +270,7 @@ internal static class DropInjector
         if (rule.Tags.Count > 0)
         {
             var tagsField = CardUtil.GetCachedField(card.GetType(), "CardTags");
+            if (tagsField == null) WarnMemberMissing(card.GetType(), "CardTags");
             if (tagsField?.GetValue(card) is Array tags)
                 for (int i = 0; i < tags.Length; i++)
                     if (tags.GetValue(i) is UnityEngine.Object tag && rule.Tags.Contains(tag.name))
@@ -323,15 +327,23 @@ internal static class DropInjector
             return AppendResult.Failed;
         }
 
+        // The three members written below went through "?.SetValue" until round 2 (audit W5): a renamed member skipped its write, so
+        // a drop was appended at 0 items, or with a chance that stayed inactive (drops every time) or at 0, and the summary still
+        // counted it. Look all three up first (each missing one warns once) and refuse the drop, before anything is created.
+        var quantityField = GetWriteField(dropType, "Quantity");
+        var activeField = GetWriteField(dcChanceField.FieldType, "Active");
+        var baseChanceField = GetWriteField(dcChanceField.FieldType, "BaseDropChance");
+        if (quantityField == null || activeField == null || baseChanceField == null) return AppendResult.Failed;
+
         // Create new drop struct (boxed for mutable field writes)
         object newDrop = Activator.CreateInstance(dropType);
         dcField.SetValue(newDrop, dropCard);
 
-        CardUtil.GetCachedField(dropType, "Quantity")?.SetValue(newDrop, new Vector2Int(drop.QuantityMin, drop.QuantityMax));
+        quantityField.SetValue(newDrop, new Vector2Int(drop.QuantityMin, drop.QuantityMax));
 
         object dcObj = Activator.CreateInstance(dcChanceField.FieldType);
-        CardUtil.GetCachedField(dcChanceField.FieldType, "Active")?.SetValue(dcObj, true);
-        CardUtil.GetCachedField(dcChanceField.FieldType, "BaseDropChance")?.SetValue(dcObj, drop.Chance);
+        activeField.SetValue(dcObj, true);
+        baseChanceField.SetValue(dcObj, drop.Chance);
         if ((drop.Seasons != null || drop.SeasonChance != null) && seasonStats != null)
             seasonEffect = ApplySeasons(dcObj, drop, seasonStats);
         dcChanceField.SetValue(newDrop, dcObj);
@@ -467,6 +479,58 @@ internal static class DropInjector
         if (_warned.Add(cause)) Log.Warn($"DropInjector: {message}");
     }
 
+    /// <summary>A game field this injector WRITES, looked up by name: null, with one warning naming the type and member
+    /// (through <see cref="WarnMemberMissing"/>), when it is missing. The caller refuses the drop on null.</summary>
+    private static FieldInfo GetWriteField(Type type, string memberName)
+    {
+        var member = CardUtil.GetCachedField(type, memberName);
+        if (member == null) WarnMemberMissing(type, memberName);
+        return member;
+    }
+
+    /// <summary>The member-missing case of the ten game members the injector reaches by name: seven on the location and
+    /// action read chain (CardData.DismantleActions, CardAction.ProducedCards, CardData.CardName, CardData.CardTags,
+    /// CardAction.ActionName, LocalizedString.LocalizationKey and .DefaultText) and three it writes (CardDrop.Quantity,
+    /// CardDropChance.Active and CardDropChance.BaseDropChance): CardUtil.GetCachedField and
+    /// GetStringMember return null for a member that does not exist and for one that holds null, so a renamed
+    /// member made every rule read "0 drop(s) appended" with nothing to say why, or appended every drop at 0 items.
+    /// Callers test the LOOKUP for
+    /// null, never the value: a member that is present and holds null or empty is normal on a real card and
+    /// stays silent. One warning per (type, member), through <see cref="WarnOnce"/>.</summary>
+    private static void WarnMemberMissing(Type type, string member)
+    {
+        WarnOnce("member:" + (type.FullName ?? type.Name) + "." + member,
+            $"{type.Name}.{member} is missing (a game update may have renamed it); {MissingEffect(member)}");
+    }
+
+    /// <summary>What stops working when the named member is missing, for the sentence of its warning.</summary>
+    private static string MissingEffect(string member)
+    {
+        switch (member)
+        {
+            case "DismantleActions":
+                return "no rule can reach a card's dismantle actions, so every rule appends 0 drop(s)";
+            case "ProducedCards":
+                return "no matched action's drop list can be read, so every rule appends 0 drop(s)";
+            case "ActionName":
+            case "DefaultText":
+                return "no action can be matched by its name, so every rule appends 0 drop(s)";
+            case "CardName":
+            case "LocalizationKey":
+                return "a rule with CardNameKeyContains cannot match a location";
+            case "CardTags":
+                return "a rule with Tags cannot match a location";
+            case "Quantity":
+                return "an injected drop would be appended at 0 items, so no rule appends a drop";
+            case "Active":
+                return "an injected drop's chance would stay inactive and drop every time, so no rule appends a drop";
+            case "BaseDropChance":
+                return "an injected drop's chance would be 0, so no rule appends a drop";
+            default:
+                return "a DropInjections.json rule may append nothing";
+        }
+    }
+
     // ── Helpers ──────────────────────────────────────────────────────────────
 
     private static Dictionary<string, object> BuildCardLookup(IEnumerable allData)
@@ -490,6 +554,7 @@ internal static class DropInjector
     private static string GetActionDefaultText(object action)
     {
         var nameField = CardUtil.GetCachedField(action.GetType(), "ActionName");
+        if (nameField == null) WarnMemberMissing(action.GetType(), "ActionName");
         var nameObj = nameField?.GetValue(action);
         return nameObj == null ? null : GetStringMember(nameObj, "DefaultText");
     }
@@ -504,6 +569,11 @@ internal static class DropInjector
         var key = (type, memberName);
         if (!_stringMemberCache.TryGetValue(key, out var member))
             _stringMemberCache[key] = member = (MemberInfo)type.GetField(memberName, BF) ?? type.GetProperty(memberName, BF);
+        if (member == null)
+        {
+            WarnMemberMissing(type, memberName);
+            return null;
+        }
         if (member is FieldInfo fi) return fi.GetValue(obj) as string;
         return (member as PropertyInfo)?.GetValue(obj) as string;
     }

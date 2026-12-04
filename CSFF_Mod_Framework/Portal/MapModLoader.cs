@@ -8,8 +8,9 @@ namespace CSFFModFramework.Portal;
 /// <see cref="PortalWorld"/> in <see cref="PortalRegistry"/>.
 ///
 /// <para>Schema (<c>MapMod.json</c> at the mod root) — the ONE supported portal registration
-/// path (2026-07-02): a mod ships this file and a build-anywhere Portal Kit (see
-/// <c>Documentation/Portal_Hub_System.md</c>) does the rest. No mod C# required.</para>
+/// path (2026-07-02): a mod ships this file and a build-anywhere Portal Kit does the rest (see
+/// <c>README.md</c> section "Portal worlds" and <c>Documentation/Design/Unified_Map_Expansion_Design.md</c>
+/// section 9; the older Portal_Hub_System.md was deleted in 7cf5243374). No mod C# required.</para>
 /// <code>
 /// {
 ///   "WorldName": "The Iron Wastes",

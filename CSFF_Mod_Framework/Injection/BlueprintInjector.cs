@@ -46,6 +46,50 @@ internal static class BlueprintInjector
     private static readonly Dictionary<string, CardTabGroup> _declaredSubTabs = new(StringComparer.OrdinalIgnoreCase);
     internal const string NewSubTabsKey = "NewSubTabs";
 
+    // [General] ShowMetalPartsBlueprints (default true), set by Plugin.Awake. rinpine (Nexus, 2026-12-01) plays
+    // the framework only for another mod and read the six shared-part blueprints as portal parts taking journal
+    // slots. False drops them from the tab queue, but ONLY when no other loaded mod's data names a part, a part
+    // group or a part tag: hiding an ingredient another mod builds with would strand its recipes (root
+    // CLAUDE.md, "A C# blueprint lock may only ever hide an END PRODUCT"). The scan sees framework-loaded JSON
+    // only, not C# or Pikachu-loaded mods. The part cards themselves are untouched.
+    internal static bool ShowMetalPartsBlueprints = true;
+
+    internal static readonly HashSet<string> MetalPartsBlueprintUids = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "advanced_copper_tools_bp_metal_sheet",
+        "advanced_copper_tools_bp_copper_nails",
+        "advanced_copper_tools_bp_cast_copper_nails",
+        "advanced_copper_tools_bp_tin_solder",
+        "act_bp_iron_sheet",
+        "advanced_copper_tools_bp_cast_metal_sheet",
+    };
+
+    // What marks another mod as a user of the parts: the three part cards, their three framework groups
+    // (TagGroups.json) and the three interop tags those groups gather.
+    internal static readonly string[] MetalPartsMarkers =
+    {
+        "advanced_copper_tools_metal_sheet", "advanced_copper_tools_copper_nails", "act_tin_solder",
+        "GpTag_FW_MetalSheet", "GpTag_FW_MetalNail", "GpTag_FW_Solder",
+        "tag_x_MetalSheet", "tag_x_MetalNail", "tag_x_Solder",
+    };
+
+    /// <summary>
+    /// The first mod other than the framework whose loaded JSON names a metal part, part group or part tag,
+    /// or null when none does. Ordinal search over the cached raw JSON; runs only when the option is false.
+    /// </summary>
+    internal static string FindMetalPartsUser(IDictionary<string, string> jsonByUid, IDictionary<string, string> uidToMod)
+    {
+        foreach (var kv in jsonByUid)
+        {
+            if (string.IsNullOrEmpty(kv.Value)) continue;
+            if (!uidToMod.TryGetValue(kv.Key, out var mod) || string.IsNullOrEmpty(mod)) continue;
+            if (string.Equals(mod, Discovery.ModDiscovery.FrameworkManifestName, StringComparison.Ordinal)) continue;
+            foreach (var marker in MetalPartsMarkers)
+                if (kv.Value.IndexOf(marker, StringComparison.Ordinal) >= 0) return mod;
+        }
+        return null;
+    }
+
     public static void InjectAll(IEnumerable allData, List<ModManifest> mods)
     {
         _queued.Clear();
@@ -91,6 +135,15 @@ internal static class BlueprintInjector
 
         if (_queued.RemoveAll(q => Portal.PortalService.IsPortalContentHidden(q.uniqueId)) > 0)
             Log.Info("[BlueprintInjector] Portal Kit blueprint and Arcane Wayfinder perk hidden: no installed mod registers a portal world (MapMod.json)");
+
+        if (!ShowMetalPartsBlueprints)
+        {
+            var user = FindMetalPartsUser(Loading.JsonDataLoader.JsonByUniqueId, Loading.JsonDataLoader.UniqueIdToModName);
+            if (user != null)
+                Log.Info($"[BlueprintInjector] metal parts blueprints kept: [General] ShowMetalPartsBlueprints is false, but {user} builds with the metal parts");
+            else if (_queued.RemoveAll(q => MetalPartsBlueprintUids.Contains(q.uniqueId)) > 0)
+                Log.Info("[BlueprintInjector] metal parts blueprints hidden: [General] ShowMetalPartsBlueprints is false and no installed mod builds with them");
+        }
 
         if (_queued.Count == 0) return;
 
@@ -546,32 +599,12 @@ internal static class BlueprintInjector
         // Always recurse into SubGroups even if this object is not a CardTabGroup —
         // wrapper types (e.g. ModCore BlueprintTab UI model) may contain CardTabGroup children.
         var subGroups = ReflectionHelpers.GetMemberValue(tab, "SubGroups") as IEnumerable;
-        bool foundAnySubGroup = false;
         if (subGroups != null)
         {
             foreach (var child in subGroups)
             {
                 if (child == null) continue;
-                foundAnySubGroup = true;
                 discovered += AddTabObjectRecursive(child, cardTabGroupType, lookup, tabGroups, seen, depth + 1);
-            }
-        }
-
-        // Fallback: when SubGroups is empty (not yet resolved by WarpResolver at scan time,
-        // or this is an early allData/Database scan), traverse SubGroupsWarpData via the
-        // allData lookup to find subtabs that ARE present but not yet linked.
-        if (!foundAnySubGroup && lookup != null)
-        {
-            var warpData = ReflectionHelpers.GetMemberValue(tab, "SubGroupsWarpData") as IEnumerable;
-            if (warpData != null)
-            {
-                foreach (var entry in warpData)
-                {
-                    if (entry == null) continue;
-                    var uid = entry as string ?? entry.ToString();
-                    if (!string.IsNullOrEmpty(uid) && lookup.TryGetValue(uid, out var subTab) && subTab != null)
-                        discovered += AddTabObjectRecursive(subTab, cardTabGroupType, lookup, tabGroups, seen, depth + 1);
-                }
             }
         }
 

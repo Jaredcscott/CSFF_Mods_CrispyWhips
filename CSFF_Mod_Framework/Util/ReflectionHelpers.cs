@@ -308,4 +308,52 @@ internal static class ReflectionHelpers
         if (t.IsValueType || t == typeof(string) || typeof(UnityEngine.Object).IsAssignableFrom(t)) return true;
         return t.IsSerializable; // true for [Serializable] classes; false for e.g. TransferedDurabilities
     }
+
+    /// <summary>
+    /// The instance method <paramref name="name"/> on <paramref name="type"/> (public or not, declared or
+    /// inherited) whose first parameters are exactly <paramref name="leading"/> and whose remaining parameters
+    /// are all optional; null when there is none. A game update that appends a defaulted parameter (EA 0.70b
+    /// added <c>TemporaryStatApplication _Application = null</c> to <c>GameManager.ChangeStatValue</c>) breaks
+    /// an exact-types lookup but not this one. Call it with <see cref="PadOptionalArgs"/>.
+    /// </summary>
+    public static MethodInfo FindMethodWithOptionalTail(Type type, string name, params Type[] leading)
+    {
+        if (type == null || string.IsNullOrEmpty(name)) return null;
+        leading ??= Type.EmptyTypes;
+        MethodInfo exact = null, tailed = null;
+        foreach (var m in AccessTools.GetDeclaredMethods(type).Concat(type.GetMethods(InstanceFlags)))
+        {
+            if (m.Name != name || m.IsStatic) continue;
+            var ps = m.GetParameters();
+            if (ps.Length < leading.Length) continue;
+            bool match = true;
+            for (int i = 0; i < leading.Length && match; i++) match = ps[i].ParameterType == leading[i];
+            for (int i = leading.Length; i < ps.Length && match; i++) match = ps[i].IsOptional;
+            if (!match) continue;
+            if (ps.Length == leading.Length) exact ??= m;
+            else tailed ??= m;
+        }
+        return exact ?? tailed;
+    }
+
+    /// <summary>
+    /// <paramref name="leading"/> followed by the default value of each further parameter of
+    /// <paramref name="method"/>, so <c>MethodInfo.Invoke</c> receives the full argument count it requires
+    /// (it never fills optional parameters itself). A default with no recorded value is passed as null,
+    /// which Invoke turns into the type's default for a value type.
+    /// </summary>
+    public static object[] PadOptionalArgs(MethodInfo method, params object[] leading)
+    {
+        leading ??= Array.Empty<object>();
+        var ps = method.GetParameters();
+        if (ps.Length <= leading.Length) return leading;
+        var args = new object[ps.Length];
+        Array.Copy(leading, args, leading.Length);
+        for (int i = leading.Length; i < ps.Length; i++)
+        {
+            var d = ps[i].DefaultValue;
+            args[i] = d == null || d is DBNull || d == Type.Missing ? null : d;
+        }
+        return args;
+    }
 }

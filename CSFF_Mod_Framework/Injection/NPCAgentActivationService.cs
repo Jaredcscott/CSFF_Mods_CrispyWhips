@@ -163,10 +163,6 @@ internal static class NPCAgentActivationService
                 Log.Debug("NPCAgentActivation: [DIAGNOSTICS] Surveying GameManager for NPC agent registries...");
                 SurveyNpcFields(gmType, gm);
 
-                // Also look for an NPCManager or WorldNPCManager component the game
-                // might delegate agent management to.
-                SurveyNpcManagerComponent();
-
                 // Check if mod agents appear in any discovered list.
                 CheckModAgentsInNpcLists(gmType, gm);
 
@@ -258,36 +254,6 @@ internal static class NPCAgentActivationService
         if (val == null) return "= null";
         if (val is IList list) return $"count={list.Count}";
         return "= (non-list value)";
-    }
-
-    /// <summary>
-    /// Looks for a MonoBehaviour or component named "NPCManager", "WorldNPCManager",
-    /// "AgentManager" etc. — in case GameManager delegates to a separate component.
-    /// </summary>
-    private static void SurveyNpcManagerComponent()
-    {
-        foreach (var candidateName in new[] { "NPCManager", "WorldNPCManager", "AgentManager", "NPCScheduler" })
-        {
-            var t = AccessTools.TypeByName(candidateName);
-            if (t == null) continue;
-            if (!typeof(UnityEngine.Object).IsAssignableFrom(t)) continue;
-            try
-            {
-                var allComponents = UnityEngine.Resources.FindObjectsOfTypeAll(t);
-                Log.Debug($"NPCAgentActivation: [DIAGNOSTICS] Found {allComponents.Length} instance(s) of {candidateName}");
-                if (allComponents.Length > 0)
-                {
-                    // Log fields on first instance that look like agent lists
-                    var inst = allComponents[0];
-                    foreach (var f in t.GetFields(BF))
-                    {
-                        if (!IsNpcCollectionType(f.FieldType, typeof(NPCAgent))) continue;
-                        Log.Debug($"NPCAgentActivation: [DIAGNOSTICS]  {candidateName}.{f.Name} ({f.FieldType.Name}) {ReadCountStr(f.GetValue(inst))}");
-                    }
-                }
-            }
-            catch (Exception ex) { Log.Debug($"NPCAgentActivation: SurveyNpcManagerComponent failed for {candidateName}: {ex.GetType().Name} {ex.Message}"); }
-        }
     }
 
     /// <summary>

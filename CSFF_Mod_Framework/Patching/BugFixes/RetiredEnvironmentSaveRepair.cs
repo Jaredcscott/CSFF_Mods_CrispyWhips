@@ -18,6 +18,11 @@ namespace CSFFModFramework.Patching.BugFixes;
 /// removed location still loaded with their cards there (the current board travels in
 /// <c>CurrentCardsData</c>), so "loads as a fresh board" is NOT the failure; lost boards are.</para>
 ///
+/// <para>EA 0.70b made <c>LoadCards</c> a coroutine (<c>private IEnumerator</c>, started by
+/// <c>InitializeGame</c>). A prefix on an iterator method runs when the enumerator is built, which is still
+/// before its body reads the save (the body runs from the first <c>MoveNext</c>), so this prefix keeps its
+/// timing; <c>__instance</c> is the GameManager either way.</para>
+///
 /// <para><strong>What this prefix does</strong>, before <c>LoadCards</c> reads the save: every saved
 /// board whose key names a removed environment is folded into the target's board (its cards are
 /// appended, nested-inventory indices offset to match) or, when the save holds no board for the

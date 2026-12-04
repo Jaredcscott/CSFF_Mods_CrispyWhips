@@ -20,7 +20,7 @@ namespace CSFFModFramework.Loading;
 ///   "GuardEnvironmentUids": ["myEnvVillage"],      // OR: player standing in any of these envs
 ///   "EncounterUids": [],                          // Encounter UniqueIDs; empty = every null-NPC start
 ///   "AgentUids": [],                              // NPCAgent UniqueIDs whose OWN attacks it stops (2.28.0)
-///   "SuppressChance": 100                         // percent, 0-100 (default 100)
+///   "SuppressChance": 100                         // percent, 0-100 (default 100); "40" is read too (P10-24)
 /// }
 /// </code>
 /// <para>At least one of <c>GuardCardUids</c> or <c>GuardEnvironmentUids</c> must be present.
@@ -42,7 +42,7 @@ namespace CSFFModFramework.Loading;
 /// suppressed by any guard.</item>
 /// <item>A save that resumes a fight in progress is never cancelled.</item>
 /// </list>
-/// <para>A percent guard is rolled once per (agent, encounter, tick) on an agent attack, so against
+/// <para>A percent guard is rolled once per (agent, start source, encounter, tick) on an agent attack, so against
 /// an attack that repeats every tick it rolls again each time.</para>
 /// </summary>
 internal static class EncounterGuardLoader
@@ -57,6 +57,9 @@ internal static class EncounterGuardLoader
         public readonly HashSet<string> EncounterUids = new(StringComparer.OrdinalIgnoreCase);
         public readonly HashSet<string> AgentUids = new(StringComparer.OrdinalIgnoreCase);
         public float SuppressChance = 100f;
+        // A SuppressChance that is present but neither a number nor a numeric string, as DescribeJsonValue wrote it, for
+        // LoadAll's warning (null when the value was read or absent). The guard keeps the default of 100.
+        public string UnreadSuppressChance;
 
         /// <summary>The scope rule: only a guard that NAMES an agent or an encounter reaches agent attacks.</summary>
         public bool ReachesAgentAttacks => AgentUids.Count > 0 || EncounterUids.Count > 0;
@@ -76,11 +79,18 @@ internal static class EncounterGuardLoader
                 try
                 {
                     var def = ParseGuard(File.ReadAllText(file));
-                    if (def == null || (def.GuardCardUids.Count == 0 && def.GuardEnvironmentUids.Count == 0))
+                    if (def == null)
+                    {
+                        Log.Warn($"[EncounterGuardLoader] {mod.Name}/{Path.GetFileName(file)}: the file's root is not a JSON object (a guard file holds one object), skipped.");
+                        continue;
+                    }
+                    if (def.GuardCardUids.Count == 0 && def.GuardEnvironmentUids.Count == 0)
                     {
                         Log.Warn($"[EncounterGuardLoader] {mod.Name}/{Path.GetFileName(file)}: missing GuardCardUids and GuardEnvironmentUids, skipped.");
                         continue;
                     }
+                    if (def.UnreadSuppressChance != null)
+                        Log.Warn($"[EncounterGuardLoader] {mod.Name}/{Path.GetFileName(file)}: SuppressChance {def.UnreadSuppressChance} is not a number or a numeric string, so the guard suppresses at the default 100.");
                     def.Name ??= Path.GetFileNameWithoutExtension(file);
                     unresolved += LogUnresolved(mod.Name, def);
                     RegisterJsonGuard(def);
@@ -151,10 +161,39 @@ internal static class EncounterGuardLoader
         if (root.TryGetValue("AgentUids", out var a) && a is List<object> agentList)
             foreach (var item in agentList)
                 if (item is string s && !string.IsNullOrEmpty(s)) def.AgentUids.Add(s);
-        if (root.TryGetValue("SuppressChance", out var c) && c is double chance)
-            def.SuppressChance = Mathf.Clamp((float)chance, 0f, 100f);
+        if (root.TryGetValue("SuppressChance", out var c))
+        {
+            if (TryReadChance(c, out var chance)) def.SuppressChance = Mathf.Clamp((float)chance, 0f, 100f);
+            else def.UnreadSuppressChance = DescribeJsonValue(c);
+        }
         return def;
     }
+
+    /// <summary>
+    /// A SuppressChance as a number (plan row P10-24). MiniJson hands back every JSON number as a double, a whole
+    /// number such as 40 included (MiniJson.Num parses with double.Parse), so a double is the one numeric shape and
+    /// no int or long can arrive. A string such as "40" is read as a number with the invariant culture. NaN and
+    /// infinity are not chances.
+    /// </summary>
+    private static bool TryReadChance(object value, out double chance)
+    {
+        chance = 0;
+        if (value is double d) chance = d;
+        else if (value is string s && double.TryParse(s, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var parsed)) chance = parsed;
+        else return false;
+        return !double.IsNaN(chance) && !double.IsInfinity(chance);
+    }
+
+    /// <summary>A parsed JSON value as an author would recognise it, for a warning.</summary>
+    private static string DescribeJsonValue(object value) => value switch
+    {
+        null => "null",
+        string s => "\"" + s + "\"",
+        bool b => b ? "true" : "false",
+        List<object> => "a list",
+        Dictionary<string, object> => "an object",
+        _ => Convert.ToString(value, System.Globalization.CultureInfo.InvariantCulture),
+    };
 
     private static void RegisterJsonGuard(GuardDef def)
     {

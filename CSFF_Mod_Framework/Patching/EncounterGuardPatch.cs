@@ -32,7 +32,7 @@ internal static class EncounterGuardPatch
             var popupType = Reflection.ReflectionCache.FindType("EncounterPopup");
             if (popupType == null)
             {
-                Log.Debug("[EncounterGuardPatch] EncounterPopup type not found, guard patch skipped.");
+                Log.Warn("[EncounterGuardPatch] EncounterPopup type not found, guard patch skipped.");
                 return;
             }
 
@@ -42,7 +42,7 @@ internal static class EncounterGuardPatch
                 .FirstOrDefault(m => m.Name == "StartEncounter" && m.GetParameters().Length == 3);
             if (startEncounter == null)
             {
-                Log.Debug("[EncounterGuardPatch] StartEncounter(3-param) not found, guard patch skipped.");
+                Log.Warn("[EncounterGuardPatch] StartEncounter(3-param) not found, guard patch skipped.");
                 return;
             }
 

@@ -21,14 +21,14 @@ internal static class MoveGuardPatch
             var envIdType = Reflection.ReflectionCache.FindType("EnvID");
             if (gmType == null || npcType == null || envIdType == null)
             {
-                Log.Debug("[MoveGuardPatch] Required game types not found, move-guard patch skipped.");
+                Log.Warn("[MoveGuardPatch] Required game types not found, move-guard patch skipped: every Api.Npc.RegisterMoveGuard guard is off this session.");
                 return;
             }
 
             var moveNpc = AccessTools.Method(gmType, "MoveNPC", new[] { npcType, envIdType });
             if (moveNpc == null)
             {
-                Log.Debug("[MoveGuardPatch] GameManager.MoveNPC(InGameNPC, EnvID) not found, move-guard patch skipped.");
+                Log.Warn("[MoveGuardPatch] GameManager.MoveNPC(InGameNPC, EnvID) not found, move-guard patch skipped: every Api.Npc.RegisterMoveGuard guard is off this session.");
                 return;
             }
 

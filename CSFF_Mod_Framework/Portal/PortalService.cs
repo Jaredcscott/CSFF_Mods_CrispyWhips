@@ -6,8 +6,10 @@ using CSFFModFramework.Util;
 namespace CSFFModFramework.Portal;
 
 /// <summary>
-/// Runtime service for the Portal Hub System — the ONE supported portal mechanism (2026-07-02;
-/// see <c>Documentation/Portal_Hub_System.md</c>). A player crafts a Portal Kit and places the
+/// Runtime service for the Portal Hub System - the ONE supported portal mechanism (2026-07-02).
+/// The player-facing description is <c>README.md</c> section "Portal worlds"; the design record is
+/// <c>Documentation/Design/Unified_Map_Expansion_Design.md</c> section 9 (the older Portal_Hub_System.md
+/// was deleted in 7cf5243374). A player crafts a Portal Kit and places the
 /// Portal Hub CT2 (<c>csffmfwportalplaced</c>) anywhere on the board; it shows one "Travel to
 /// [WorldName]" button per mod that ships <c>MapMod.json</c>. Responsibilities:
 /// <list type="bullet">
@@ -255,6 +257,9 @@ internal static class PortalService
 
         Log.Info($"[PortalService] hub travel button clicked: '{worldName}' -> '{cardData.UniqueID}'");
 
+        // No patch takes part in travel: adding the environment card hands the move to the game's own
+        // ChangeEnvironment, so slot items (hand, equipment) travel with the player and floor and placed
+        // items stay at the source.
         // GameManager.GiveCard(card, false) uses the cheat/no-source AddCard path. For CT4
         // environment travel that can leave CurrentEnvironment unset when the action started from
         // a portal card, which then nullrefs in CalculateEnvironmentWeight. Starting the private
@@ -319,6 +324,9 @@ internal static class PortalService
             int currentTick = 0;
             if (CardUtil.GetMemberValue(gmInstance, "CurrentTickInfo") is Vector3Int tickInfo)
                 currentTick = tickInfo.z;
+            else
+                WarnMemberMissOnce("GameManager.CurrentTickInfo",
+                    "the AddCard start tick stays 0");
 
             var args = new object[parameters.Length];
             args[0] = cardData;
@@ -399,7 +407,18 @@ internal static class PortalService
             if (gmInstance != null)
                 PrepareNextEnvironment(gmInstance, gmInstance.GetType(), cardData, presetEnvId);
 
-            _giveCardMethod.Invoke(null, new object[] { cardData, false });
+            // GiveCard is `public static void` on EA 0.69e, so the result is null and the card is placed as a
+            // side effect. The lookup is by name and parameter count, so a later overload returning an
+            // IEnumerator would only build its state machine here: start it, as the AddCard path above does.
+            if (_giveCardMethod.Invoke(null, new object[] { cardData, false }) is IEnumerator enumerator)
+            {
+                if (gmInstance is not MonoBehaviour host)
+                {
+                    Log.Warn("[PortalService] GameManager.GiveCard returned an IEnumerator but the GameManager instance is not a MonoBehaviour; the card was not given");
+                    return false;
+                }
+                host.StartCoroutine(Patching.BugFixes.PortalArrivalNextEnvGuard.Track(enumerator));
+            }
             return true;
         }
         catch (Exception ex)
@@ -513,9 +532,22 @@ internal static class PortalService
         }
 
         // Clear ReceivingCardChanges (travel DAs must NOT destroy the portal).
+        // Each travel DA is a copy of "Pack Up Portal" (destroy the hub, hand back a kit), so both clears below
+        // are what keep a travel button from also packing the hub up. Fail closed: if a game update renamed
+        // either field, inject no travel DA at all rather than DAs that destroy the hub (audit W1, plan P10-1).
         var rcField       = AccessTools.Field(daType, "ReceivingCardChanges");
         var rcDefault     = rcField != null ? Activator.CreateInstance(rcField.FieldType) : null;
+        if (rcField == null || rcDefault == null)
+        {
+            Log.Error($"[PortalService.InjectHubTravelDAs] CardAction.ReceivingCardChanges field not found on {daType.FullName} (or it has no default value) - Portal Hub System disabled this session (a travel button would also destroy the hub; unexpected game-version field-shape change).");
+            return;
+        }
         var pcField       = AccessTools.Field(daType, "ProducedCards");
+        if (pcField == null)
+        {
+            Log.Error($"[PortalService.InjectHubTravelDAs] CardAction.ProducedCards field not found on {daType.FullName} - Portal Hub System disabled this session (a travel button would also hand back a portal kit; unexpected game-version field-shape change).");
+            return;
+        }
         var fieldIsList   = typeof(IList).IsAssignableFrom(daField.FieldType) && !daField.FieldType.IsArray;
 
         var allDas = new List<object>();
@@ -527,6 +559,17 @@ internal static class PortalService
         var dayCostFI   = AccessTools.Field(daType, "DaytimeCost");
         var miniTicksFI = daType.GetField("UseMiniTicks",
             BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+        // Each of the three is used below through "?.", a null test or SetIntOrFloat, which pass a null silently:
+        // a game-side rename would change the action's name data or its timing with nothing in the log.
+        if (pidFieldLS == null)
+            WarnMemberMissOnce("LocalizedString.ParentObjectID",
+                "the travel action names are created without ParentObjectID set");
+        if (dayCostFI == null)
+            WarnMemberMissOnce("CardAction.DaytimeCost",
+                "the travel actions keep the Pack Up Portal time cost instead of the 2 DTP travel cost");
+        if (miniTicksFI == null)
+            WarnMemberMissOnce("CardAction.UseMiniTicks",
+                "the travel actions keep the Pack Up Portal timing mode instead of UseMiniTicks = 2");
         // Read once: the same field list is copied onto every world's new action below.
         var daFields    = daType.GetFields(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
 
@@ -556,11 +599,9 @@ internal static class PortalService
             if (miniTicksFI != null)
                 SetIntOrFloat(miniTicksFI, newDa, 2);
 
-            // Clear portal-destroying behavior from the cloned Pack-Up DA.
-            if (rcField != null && rcDefault != null)
-                rcField.SetValue(newDa, rcDefault);
-            if (pcField != null)
-                pcField.SetValue(newDa, null);
+            // Clear portal-destroying behavior from the cloned Pack-Up DA (both fields resolved above).
+            rcField.SetValue(newDa, rcDefault);
+            pcField.SetValue(newDa, null);
 
             allDas.Add(newDa);
         }
@@ -815,6 +856,17 @@ internal static class PortalService
     }
 
     // ─── Misc helpers ────────────────────────────────────────────────────────
+
+    // Members the portal reaches by name whose loss changes nothing at once, so nothing else would say it. Kept here
+    // and not in CardUtil: CardUtil.RequiredMember is private, and it warns only when the member does not exist,
+    // not when it exists with another type (CurrentTickInfo read as something other than a Vector3Int).
+    private static readonly HashSet<string> _memberMissWarned = new();
+
+    private static void WarnMemberMissOnce(string member, string effect)
+    {
+        if (_memberMissWarned.Add(member))
+            Log.Warn($"[PortalService] {member} was not found or is not the expected type (a game update may have renamed or retyped it): {effect}.");
+    }
 
     private static void SetIntOrFloat(FieldInfo field, object obj, int value)
     {

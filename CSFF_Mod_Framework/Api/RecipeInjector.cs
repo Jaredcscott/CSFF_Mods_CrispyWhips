@@ -47,7 +47,8 @@ public static class RecipeInjector
     /// Clones <paramref name="stationCard"/>'s first CookingRecipe as a structural
     /// template, overwrites it per <paramref name="spec"/>, and appends it to
     /// <c>CookingRecipes</c>. Idempotent: skipped if an existing recipe already has
-    /// the same CompatibleCards set. Returns true if a recipe was injected.
+    /// the same CompatibleCards set (for a tags-only spec: no card and the same
+    /// CompatibleTags set). Returns true if a recipe was injected.
     /// </summary>
     public static bool InjectCookingRecipe(object stationCard, RecipeSpec spec, string label = null)
     {
@@ -86,7 +87,8 @@ public static class RecipeInjector
                 return false;
             }
 
-            if (compatCardsField != null && AlreadyInjected(recipeArr, compatCardsField, cards))
+            var compatTagsField = recipeType.GetField("CompatibleTags", Flags);
+            if (compatCardsField != null && AlreadyInjected(recipeArr, compatCardsField, cards, compatTagsField, tags))
             {
                 Log.Debug($"[RecipeInjector] {label}: recipe already injected; skipped.");
                 return false;
@@ -98,8 +100,8 @@ public static class RecipeInjector
             foreach (var fi in recipeType.GetFields(Flags))
                 fi.SetValue(newRecipe, fi.GetValue(template));
 
-            SetObjectArray(compatCardsField, newRecipe, cards);
-            SetObjectArray(recipeType.GetField("CompatibleTags", Flags), newRecipe, tags);
+            SetObjectArray(compatCardsField, newRecipe, cards, label);
+            SetObjectArray(compatTagsField, newRecipe, tags, label);
 
             recipeType.GetField("ConditionsCard", Flags)?.SetValue(newRecipe, spec.ConditionsCard);
             recipeType.GetField("Duration", Flags)?.SetValue(newRecipe, spec.Duration);
@@ -149,23 +151,37 @@ public static class RecipeInjector
         }
     }
 
-    // True if any existing recipe's CompatibleCards is the same set as targetCards.
-    private static bool AlreadyInjected(Array recipeArr, FieldInfo compatCardsField, IReadOnlyList<object> targetCards)
+    // True if any existing recipe's CompatibleCards is the same set as targetCards. A tags-only spec (no card)
+    // is matched on the CompatibleTags set instead, with an empty CompatibleCards, so it is not re-appended on
+    // every load pass (2026-11-22 api audit, finding 5).
+    private static bool AlreadyInjected(Array recipeArr, FieldInfo compatCardsField, IReadOnlyList<object> targetCards,
+                                        FieldInfo tagsField, IReadOnlyList<object> targetTags)
     {
-        if (targetCards == null || targetCards.Count == 0) return false;
+        if (targetCards != null && targetCards.Count > 0)
+        {
+            foreach (var recipe in recipeArr)
+                if (SameSet(compatCardsField.GetValue(recipe) as Array, targetCards)) return true;
+            return false;
+        }
+
+        if (tagsField == null || targetTags == null || targetTags.Count == 0) return false;
         foreach (var recipe in recipeArr)
         {
-            if (compatCardsField.GetValue(recipe) is not Array existing) continue;
-            if (existing.Length != targetCards.Count) continue;
-
-            int matches = 0;
-            foreach (var target in targetCards)
-                foreach (var c in existing)
-                    if (Equals(c, target)) { matches++; break; }
-
-            if (matches == targetCards.Count) return true;
+            var cards = compatCardsField?.GetValue(recipe) as Array;
+            if (cards != null && cards.Length > 0) continue;
+            if (SameSet(tagsField.GetValue(recipe) as Array, targetTags)) return true;
         }
         return false;
+    }
+
+    private static bool SameSet(Array existing, IReadOnlyList<object> targets)
+    {
+        if (existing == null || existing.Length != targets.Count) return false;
+        int matches = 0;
+        foreach (var target in targets)
+            foreach (var c in existing)
+                if (Equals(c, target)) { matches++; break; }
+        return matches == targets.Count;
     }
 
     // The non-null entries of values, in order (a destroyed UnityEngine.Object counts as null).
@@ -183,8 +199,9 @@ public static class RecipeInjector
     }
 
     // Writes values into the array field, skipping any entry the element type cannot hold, so the
-    // array never carries a null slot.
-    private static void SetObjectArray(FieldInfo field, object target, IReadOnlyList<object> values)
+    // array never carries a null slot. An entry of the wrong type (a UID string where a card is wanted) is
+    // reported, since the recipe it was meant for will not match it (2026-11-22 api audit, finding 5).
+    private static void SetObjectArray(FieldInfo field, object target, IReadOnlyList<object> values, string label)
     {
         if (field == null || !field.FieldType.IsArray) return;
         var elementType = field.FieldType.GetElementType() ?? typeof(object);
@@ -192,7 +209,11 @@ public static class RecipeInjector
         var kept = new List<object>();
         if (values != null)
             foreach (var v in values)
-                if (v != null && elementType.IsInstanceOfType(v)) kept.Add(v);
+            {
+                if (v == null) continue;
+                if (elementType.IsInstanceOfType(v)) kept.Add(v);
+                else Log.Warn($"[RecipeInjector] {label}: a {field.Name} entry is a {v.GetType().Name}, not a {elementType.Name}; dropped (pass the resolved object, not its UID or name).");
+            }
 
         var arr = Array.CreateInstance(elementType, kept.Count);
         for (int i = 0; i < kept.Count; i++) arr.SetValue(kept[i], i);

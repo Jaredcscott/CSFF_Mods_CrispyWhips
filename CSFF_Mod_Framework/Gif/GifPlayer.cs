@@ -18,6 +18,9 @@ public class GifPlayer : MonoBehaviour
 
     private Image _image;
     private GifFrameSet _current;
+    // The Loop of the play definition that chose _current, for this card only. _current is shared by every card that
+    // names the GIF, so its own Loop field is only the decode-time default and is never read here (plan row P10-21).
+    private bool _loop;
     private Coroutine _coroutine;
     private Coroutine _watch;
     private int _index;
@@ -26,7 +29,7 @@ public class GifPlayer : MonoBehaviour
     // so a card whose conditions stop matching shows its still art again rather than freezing
     // on whichever GIF frame was showing.
     private Sprite _staticSprite;
-    private System.Func<GifFrameSet> _resolver;
+    private System.Func<GifSelection> _resolver;
 
     public bool IsPlaying => _coroutine != null;
     public GifFrameSet Current => _current;
@@ -68,7 +71,7 @@ public class GifPlayer : MonoBehaviour
     /// Re-select the GIF every ConditionRecheckSeconds through <paramref name="resolver"/>
     /// (null stops watching). Used only for definitions with ConditionSets.
     /// </summary>
-    public void SetResolver(System.Func<GifFrameSet> resolver)
+    public void SetResolver(System.Func<GifSelection> resolver)
     {
         _resolver = resolver;
         if (_watch != null) { StopCoroutine(_watch); _watch = null; }
@@ -76,16 +79,19 @@ public class GifPlayer : MonoBehaviour
     }
 
     /// <summary>
-    /// Assign a new frame set and start playing it.
+    /// Assign a new frame set and start playing it, looping or once as <paramref name="loop"/> says.
     /// Pass null to stop animation and put the still art back.
+    /// The frame set already playing is not restarted: only its loop value is taken, and the running loop reads it at
+    /// its next wrap (a one-shot already holding its last frame stays there).
     /// </summary>
-    public void SetFrameSet(GifFrameSet frameSet)
+    public void SetFrameSet(GifFrameSet frameSet, bool loop)
     {
-        if (_current == frameSet) return;
+        if (_current == frameSet) { _loop = loop; return; }
         if (frameSet == null) { Stop(); return; }
 
         StopAnimation();
         _current = frameSet;
+        _loop = loop;
 
         if (isActiveAndEnabled)
             _coroutine = StartCoroutine(PlayLoop());
@@ -133,7 +139,7 @@ public class GifPlayer : MonoBehaviour
         while (_resolver != null)
         {
             yield return new WaitForSecondsRealtime(ConditionRecheckSeconds);
-            GifFrameSet next;
+            GifSelection next;
             try { next = _resolver(); }
             catch (System.Exception ex)
             {
@@ -141,7 +147,7 @@ public class GifPlayer : MonoBehaviour
                 _resolver = null;
                 yield break;
             }
-            if (next != _current) SetFrameSet(next);
+            if (next.FrameSet != _current || next.Loop != _loop) SetFrameSet(next.FrameSet, next.Loop);
         }
         _watch = null;
     }
@@ -165,7 +171,7 @@ public class GifPlayer : MonoBehaviour
             _index++;
             if (_index >= _current.Frames.Length)
             {
-                if (!_current.Loop) { _index = _current.Frames.Length - 1; yield break; }
+                if (!_loop) { _index = _current.Frames.Length - 1; yield break; }
                 _index = 0;
             }
         }

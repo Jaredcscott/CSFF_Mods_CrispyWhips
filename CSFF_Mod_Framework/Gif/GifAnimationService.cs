@@ -121,10 +121,10 @@ internal static class GifAnimationService
     private static void ShowFrameSet(Image image, object inGameCard, bool isCooking)
     {
         var def = DefinitionFor(inGameCard);
-        var frameSet = def == null ? null : ResolveFrameSet(def, inGameCard, isCooking);
+        var selection = def == null ? default : ResolveFrameSet(def, inGameCard, isCooking);
         var player = image.GetComponent<GifPlayer>();
         bool watch = def != null && def.ConditionSets.Count > 0;
-        if (frameSet == null && !watch)
+        if (selection.FrameSet == null && !watch)
         {
             if (player != null) { player.SetResolver(null); player.Stop(); }
             return;
@@ -132,15 +132,15 @@ internal static class GifAnimationService
         if (player == null) player = image.gameObject.AddComponent<GifPlayer>();
         player.CaptureStatic();
         player.SetResolver(watch ? () => ResolveLive(def, inGameCard) : null);
-        if (frameSet != null) ApplyGif(image, frameSet, frameSet.Loop);
+        if (selection.FrameSet != null) ApplyGif(image, selection.FrameSet, selection.Loop);
         else player.Stop();
         player.ReapplyCurrentFrame();
     }
 
-    // The watch loop's resolver: null once the card is gone, which shows the still art.
-    private static GifFrameSet ResolveLive(GifCardDefinition def, object inGameCard)
+    // The watch loop's resolver: no frames once the card is gone, which shows the still art.
+    private static GifSelection ResolveLive(GifCardDefinition def, object inGameCard)
     {
-        if (inGameCard is not InGameCardBase card || !card) return null;
+        if (inGameCard is not InGameCardBase card || !card) return default;
         return ResolveFrameSet(def, card, card.IsCooking());
     }
 
@@ -148,14 +148,16 @@ internal static class GifAnimationService
     // Internal helpers
     // -------------------------------------------------------------------------
 
-    private static GifFrameSet ResolveFrameSet(GifCardDefinition def, object inGameCard, bool isCooking)
+    // Each branch returns the shared frames with the Loop of the play definition that matched beside them. The frame
+    // set is shared by every card that names the GIF, so it is never written here (plan row P10-21: each branch used to
+    // stamp its Loop on it, and the card resolved last decided for every card showing that GIF).
+    private static GifSelection ResolveFrameSet(GifCardDefinition def, object inGameCard, bool isCooking)
     {
         // Cooking override takes highest priority
         if (isCooking && def.CookingGif != null &&
             GifLoader.GifFrameSets.TryGetValue(def.CookingGif.GifName, out var cookFs))
         {
-            cookFs.Loop = def.CookingGif.Loop;
-            return cookFs;
+            return new GifSelection(cookFs, def.CookingGif.Loop);
         }
 
         // Evaluate condition sets in order — first matching set wins
@@ -164,19 +166,17 @@ internal static class GifAnimationService
             if (cs.Gif == null || !GifLoader.GifFrameSets.TryGetValue(cs.Gif.GifName, out var csFs)) continue;
             if (ConditionsPass(cs, inGameCard))
             {
-                csFs.Loop = cs.Gif.Loop;
-                return csFs;
+                return new GifSelection(csFs, cs.Gif.Loop);
             }
         }
 
         // Fall back to base CardGif
         if (def.CardGif != null && GifLoader.GifFrameSets.TryGetValue(def.CardGif.GifName, out var baseFs))
         {
-            baseFs.Loop = def.CardGif.Loop;
-            return baseFs;
+            return new GifSelection(baseFs, def.CardGif.Loop);
         }
 
-        return null;
+        return default;
     }
 
     private static bool ConditionsPass(ConditionSetDef cs, object inGameCard)
@@ -192,6 +192,10 @@ internal static class GifAnimationService
         return true;
     }
 
+    // False when the condition's own range test fails, and also when it cannot be judged: every other exit warns once
+    // (a member the game no longer has, a slot whose stat is inactive or has no maximum), because the card would otherwise
+    // stay on its base GIF with nothing in the log. The warning keys on card and slot, since the watch loop asks again
+    // about once a second. An Active that cannot be read as a bool stays fail-open.
     private static bool DurabilityConditionPasses(DurabilityConditionDef dc, object inGameCard)
     {
         int idx = dc.DurabilityType;
@@ -208,7 +212,12 @@ internal static class GifAnimationService
         var statName = DurabilityStatNames[idx];
         if (statName == null)
         {
-            max = Reflect.GetFloat(model, "MaxLiquidCapacity");
+            if (!Reflect.TryGetMember(model, "MaxLiquidCapacity", out var capacity))
+            {
+                WarnOnce("MaxLiquidCapacity-missing", $"{model.GetType().Name}.MaxLiquidCapacity not found; GIF condition on slot {idx} inactive.");
+                return false;
+            }
+            max = capacity == null ? 0f : CardUtil.ToFloat(capacity);
         }
         else
         {
@@ -217,10 +226,30 @@ internal static class GifAnimationService
                 WarnOnce(statName + "-missing", $"{model.GetType().Name}.{statName} not found; GIF condition on slot {idx} inactive.");
                 return false;
             }
-            if (Reflect.GetMember(stat, "Active") is bool active && !active) return false;
-            max = Reflect.GetFloat(stat, "MaxValue");
+            if (!Reflect.TryGetMember(stat, "Active", out var activeValue) || activeValue is not bool isActive)
+            {
+                // Fail open, as before: a stat whose Active flag cannot be read is treated as active.
+                WarnOnce("Active-missing", $"{stat.GetType().Name}.Active not found or not a bool; GIF condition on slot {idx} treats the stat as active.");
+            }
+            else if (!isActive)
+            {
+                var inactiveUid = GetCardUniqueId(inGameCard);
+                WarnOnce("slot-off:" + inactiveUid + ":" + idx, $"card {inactiveUid} GIF condition slot {idx} reads a stat that is not active; the condition never passes.");
+                return false;
+            }
+            if (!Reflect.TryGetMember(stat, "MaxValue", out var statMax))
+            {
+                WarnOnce("MaxValue-missing", $"{stat.GetType().Name}.MaxValue not found; GIF condition on slot {idx} inactive.");
+                return false;
+            }
+            max = statMax == null ? 0f : CardUtil.ToFloat(statMax);
         }
-        if (max <= 0f) return false;
+        if (max <= 0f)
+        {
+            var noMaxUid = GetCardUniqueId(inGameCard);
+            WarnOnce("slot-off:" + noMaxUid + ":" + idx, $"card {noMaxUid} GIF condition slot {idx} reads a stat with no maximum (0 or less); the condition never passes.");
+            return false;
+        }
 
         var currentName = CurrentValueNames[idx];
         if (!Reflect.TryGetMember(inGameCard, currentName, out var current) || current == null)
@@ -315,7 +344,6 @@ internal static class GifAnimationService
         var player = image.GetComponent<GifPlayer>();
         if (player == null) player = image.gameObject.AddComponent<GifPlayer>();
 
-        frameSet.Loop = loop;
-        player.SetFrameSet(frameSet);
+        player.SetFrameSet(frameSet, loop);
     }
 }

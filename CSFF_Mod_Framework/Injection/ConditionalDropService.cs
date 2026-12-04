@@ -15,7 +15,7 @@ namespace CSFFModFramework.Injection;
 ///
 /// <para>Use cases: seasonal crop fields, perk-unlocked NPCs, quest items, first-visit
 /// rewards, day-range limited content. Do NOT use for resource cards that need to persist
-/// their depletion state across sessions — use <c>ExtraDropUIDs</c> for those.</para>
+/// their depletion state across sessions - use <c>ExtraDropUIDs</c> for those.</para>
 ///
 /// <para>Called from <see cref="WorldMapInjector.OnGameManagerInitialized"/> and from
 /// <see cref="WorldMapInjector.OnEnvWatchTick"/>.</para>
@@ -33,11 +33,11 @@ internal static class ConditionalDropService
     private static readonly Dictionary<string, List<CardData>>
         _cardsByEnv = new(StringComparer.OrdinalIgnoreCase);
 
-    // FirstVisit tracking: envs the player has entered this run (reset by OnRunStart —
+    // FirstVisit tracking: envs the player has entered this run (reset by OnRunStart -
     // a previous save's visits must not suppress FirstVisit drops in a newly loaded one)
     private static readonly HashSet<string> _visitedEnvs = new(StringComparer.OrdinalIgnoreCase);
 
-    // Nodes already registered — OnGMInitialized fires on every run start with the same
+    // Nodes already registered - OnGMInitialized fires on every run start with the same
     // persistent MapNodeDefinition instances; re-registering would AddRange the same drops
     // again and evaluate (and spawn) each one N times after N save loads.
     private static readonly HashSet<MapNodeDefinition> _registeredNodes = new();
@@ -95,7 +95,7 @@ internal static class ConditionalDropService
     /// <summary>
     /// Registers one node's ConditionalDrops and patches <c>AlwaysUpdate=false</c> on any
     /// ForceStay=true card whose CardData has AlwaysUpdate=true (prevents CT2 board cards
-    /// from following the player on environment transitions — CLAUDE.md §AlwaysUpdate).
+    /// from following the player on environment transitions - CLAUDE.md §AlwaysUpdate).
     /// </summary>
     internal static void RegisterNode(MapNodeDefinition def)
     {
@@ -116,7 +116,7 @@ internal static class ConditionalDropService
             var card = GameRegistry.GetByUid(drop.UID) as CardData;
             if (card == null)
             {
-                Log.Warn($"ConditionalDropService: UID '{drop.UID}' not found in registry (mod {def.SourceMod}) — skipping drop");
+                Log.Warn($"ConditionalDropService: UID '{drop.UID}' not found in registry (mod {def.SourceMod}) - skipping drop");
                 skipped++;
                 continue;
             }
@@ -189,12 +189,12 @@ internal static class ConditionalDropService
         if (string.IsNullOrEmpty(envUID)) return;
         if (!_dropsByEnv.ContainsKey(envUID))
         {
-            Log.Debug($"ConditionalDropService: OnEnvArrival('{envUID}') — no registered drops for this env (known: {string.Join(",", _dropsByEnv.Keys)})");
+            Log.Debug($"ConditionalDropService: OnEnvArrival('{envUID}') - no registered drops for this env (known: {string.Join(",", _dropsByEnv.Keys)})");
             return;
         }
 
         bool firstVisit = _visitedEnvs.Add(envUID);  // returns true on first insert
-        Log.Debug($"ConditionalDropService: OnEnvArrival('{envUID}') firstVisit={firstVisit} — evaluating {_dropsByEnv[envUID].Count} drop(s)");
+        Log.Debug($"ConditionalDropService: OnEnvArrival('{envUID}') firstVisit={firstVisit} - evaluating {_dropsByEnv[envUID].Count} drop(s)");
         EvaluateEnv(envUID, firstVisit);
     }
 
@@ -313,7 +313,7 @@ internal static class ConditionalDropService
                 return IsQuestActive(cond.QuestUID);
 
             default:
-                Log.Warn($"ConditionalDropService: unknown condition type '{cond.Type}' — treating as true");
+                Log.Warn($"ConditionalDropService: unknown condition type '{cond.Type}' - treating as true");
                 return true;
         }
     }
@@ -339,7 +339,7 @@ internal static class ConditionalDropService
     /// True when the quest identified by <paramref name="questUID"/> has started but not yet
     /// completed. <c>QuestLog</c> (a <c>UniqueIDScriptable</c>, resolvable via
     /// <see cref="GameRegistry.GetByUid"/> like any other) exposes <c>QuestStarted</c> and
-    /// <c>QuestComplete(bool)</c> — reflected here since QuestLog is not a compile-time type in
+    /// <c>QuestComplete(bool)</c> - reflected here since QuestLog is not a compile-time type in
     /// this project (matches the existing reflection pattern in <c>QuestInjector.cs</c>).
     /// </summary>
     private static bool IsQuestActive(string questUID)
@@ -349,29 +349,74 @@ internal static class ConditionalDropService
         {
             var quest = GameRegistry.GetByUid(questUID);
             if (quest == null) return false;
-            var qt = quest.GetType();
-            if (qt.Name != "QuestLog")
-            {
-                Log.Warn($"ConditionalDropService: QuestActive UID '{questUID}' resolves to a {qt.Name}, not a QuestLog");
-                return false;
-            }
-
-            if (CardUtil.GetMemberValue(quest, "QuestStarted") is not true) return false;
-
-            if (!_questCompleteMethodCache.TryGetValue(qt, out var completeMethod))
-                _questCompleteMethodCache[qt] = completeMethod = qt.GetMethod("QuestComplete",
-                    BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
-
-            // QuestComplete(_AndValidated: false) — an unvalidated-complete quest should still
-            // count as "no longer active" for a board-drop gate.
-            var complete = completeMethod?.Invoke(quest, new object[] { false });
-            return complete is not true;
+            return QuestReadsActive(quest, questUID);
         }
         catch (Exception ex)
         {
             Log.Warn($"ConditionalDropService: IsQuestActive('{questUID}') failed: {Log.ExceptionText(ex)}");
             return false;
         }
+    }
+
+    /// <summary>
+    /// The decision half of <see cref="IsQuestActive"/>, on the resolved quest object, so the
+    /// warning sweep suite can drive it with a stand-in (plan row P10-15). Exceptions reach the
+    /// caller's catch.
+    /// </summary>
+    private static bool QuestReadsActive(object quest, string questUID)
+    {
+        var qt = quest.GetType();
+        if (qt.Name != "QuestLog")
+        {
+            Log.Warn($"ConditionalDropService: QuestActive UID '{questUID}' resolves to a {qt.Name}, not a QuestLog");
+            return false;
+        }
+
+        if (CardUtil.GetMemberValue(quest, "QuestStarted") is not true)
+        {
+            // GetMemberValue returns null for a member that does not exist and for one that
+            // holds null, so a renamed QuestStarted is told apart by the LOOKUP: a quest that has
+            // simply not started is normal and stays silent.
+            if (CardUtil.FindProperty(qt, "QuestStarted") == null && CardUtil.FindField(qt, "QuestStarted") == null)
+                WarnOnce("QuestStarted-missing:" + qt.FullName,
+                    $"{qt.FullName}.QuestStarted not found (a game update may have renamed it), so QuestActive conditional drops are off.");
+            return false;
+        }
+
+        if (!_questCompleteMethodCache.TryGetValue(qt, out var completeMethod))
+            _questCompleteMethodCache[qt] = completeMethod = qt.GetMethod("QuestComplete",
+                BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+
+        // A missing QuestComplete used to read as "not complete" (null is not true), so every
+        // QuestActive drop spawned up to its MaxOnBoard on every arrival and day rollover. Fail
+        // closed instead, and say so once per quest type (plan row P10-15).
+        if (completeMethod == null)
+        {
+            WarnOnce("QuestComplete-missing:" + qt.FullName,
+                $"QuestLog.QuestComplete(bool) not found on {qt.FullName} (a game update may have renamed it), so QuestActive conditional drops are off.");
+            return false;
+        }
+
+        // QuestComplete(_AndValidated: false) - an unvalidated-complete quest should still
+        // count as "no longer active" for a board-drop gate. A result that is not a bool is the
+        // same miss as a missing method.
+        var complete = completeMethod.Invoke(quest, new object[] { false });
+        if (complete is not bool isComplete)
+        {
+            WarnOnce("QuestComplete-not-bool:" + qt.FullName,
+                $"QuestLog.QuestComplete(bool) on {qt.FullName} did not return a bool (got '{complete}'), so QuestActive conditional drops are off.");
+            return false;
+        }
+        return !isComplete;
+    }
+
+    // Warn-once latch for the QuestActive reads (plan row P10-15): one line per cause for the
+    // process. Not cleared per run: a renamed game member stays renamed until the next update.
+    private static readonly HashSet<string> _warned = new(StringComparer.Ordinal);
+
+    private static void WarnOnce(string cause, string message)
+    {
+        if (_warned.Add(cause)) Log.Warn($"ConditionalDropService: {message}");
     }
 
 }

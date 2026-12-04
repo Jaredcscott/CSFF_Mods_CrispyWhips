@@ -8,8 +8,9 @@ namespace CSFFModFramework.Animals;
 /// `WorldSettings.NPCAgents` so `GameManager.Awake` creates a live InGameNPC for them
 /// (saved runs route through LoadNPC with the same registry entry).
 ///
-/// <para>Mechanism: a compile-time Harmony postfix on `GameManager.InitializeStatsAndActions`
-/// appends queued agents to `GameManager.CurrentGamemode.World.NPCAgents` — gamemode-correct,
+/// <para>Mechanism: a run-start hook at the END of `GameManager.InitializeStatsAndActions`
+/// (`Patching/InitStatsHook`: since EA 0.70b the method is a coroutine, so the hook sits on its
+/// compiled MoveNext; a postfix on the method itself would now run before its body) appends queued agents to `GameManager.CurrentGamemode.World.NPCAgents` — gamemode-correct,
 /// pre-`CreateNPC`/`CreateDutiesDict`, and re-applied idempotently every run start. StartingEnv
 /// is always Env_SpiritWorld; the agent's own lifecycle actions move it on-stage (vanilla
 /// registry pattern: 28 of 29 entries start in the Spirit World).</para>
@@ -71,13 +72,11 @@ internal static class SpawnRegistrar
         if (!SpawnedAgentFieldPresent()) return;
         try
         {
-            var target = AccessTools.Method(typeof(GameManager), "InitializeStatsAndActions");
-            if (target == null)
+            if (!Patching.InitStatsHook.Register(harmony, "Animals.SpawnRegistrar", _ => InitStatsPostfix()))
             {
-                Log.Error("Animals: GameManager.InitializeStatsAndActions not found — spawn registration unavailable");
+                Log.Error("Animals: GameManager.InitializeStatsAndActions could not be hooked, so spawn registration is unavailable");
                 return;
             }
-            harmony.Patch(target, postfix: new HarmonyMethod(typeof(SpawnRegistrar), nameof(InitStatsPostfix)));
             _patched = true;
             Log.Debug("Animals: GameManager.InitializeStatsAndActions spawn-registration postfix armed");
         }

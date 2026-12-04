@@ -6,7 +6,7 @@ public class Plugin : BaseUnityPlugin
 {
     public const string PluginGuid = "crispywhips.CSFFModFramework";
     public const string PluginName = "CSFF Mod Framework";
-    public const string PluginVersion = "2.29.3";
+    public const string PluginVersion = "2.29.4";
 
     public static Plugin Instance { get; private set; }
     internal new static ManualLogSource Logger { get; private set; }
@@ -46,6 +46,15 @@ public class Plugin : BaseUnityPlugin
             + "Takes effect at the next launch.",
             "在蓝图列表（魔法 > 灵具）中显示传送门套件蓝图。如果你不使用传送门，设为 false 可将其从列表中移除。只移除蓝图：已建成的传送门枢纽和已持有的传送门套件仍可正常使用，奥术引路者特质仍会给予套件。下次启动时生效。");
         Portal.PortalService.ShowPortalBlueprint = showPortalBlueprint.Value;
+
+        // Config: shared metal parts blueprints in the journal (default shown). rinpine, Nexus follow-up 2026-12-01.
+        var showMetalPartsBlueprints = Config.Bind("General", "ShowMetalPartsBlueprints", true,
+            "Show the six Metal Sheet, Metal Nail and Tin Solder blueprints in Metal & Clay > Metal Crafts. "
+            + "Set false to leave them out if no mod you play builds with them. They stay whenever an installed mod "
+            + "does (Advanced Copper Tools, Water-Driven Infrastructure, Community Mod Chest), and the log names it. "
+            + "Parts you already hold keep working. Takes effect at the next launch.",
+            "在蓝图列表（金属与陶土 > 金属工艺）中显示金属片、金属钉和锡焊料的六张蓝图。如果你玩的模组都不使用这些零件，设为 false 可将其从列表中移除。只要已安装的模组用到它们（高级铜器、水力设施、社区模组箱），它们就会保留，日志会写明是哪个模组。已持有的零件仍可正常使用。下次启动时生效。");
+        Injection.BlueprintInjector.ShowMetalPartsBlueprints = showMetalPartsBlueprints.Value;
 
         // Config: load-time authoring lint (default on: one Warn per affected mod, silent otherwise).
         Loading.AuthoringLint.Configure(Config);
@@ -289,10 +298,6 @@ public class Plugin : BaseUnityPlugin
         // GameManager.CheckForMissingDefaultCardsInEnv re-runs the same trim immediately after
         // every arrival, so a mid-session duplicate is corrected in the same visit it appeared.
         Injection.WorldMapInjector.ApplyLiveTrimPatch(Harmony);
-
-        // No-op — portal travel now uses game-default ChangeEnvironment behavior:
-        // slot items travel with the player; floor/placed items stay at source.
-        Portal.PortalTravelPatch.ApplyPatch(Harmony);
 
         // Wildlife: bear raid on encounter - fires WildlifeRaidService.OnBearEncounter() when a
         // bear fight (Combat_EncounterBear, started by Agent_Bear) begins. Self-no-ops when raids

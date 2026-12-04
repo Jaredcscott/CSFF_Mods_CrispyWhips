@@ -471,13 +471,14 @@ internal static class WildlifeRaidService
         return CardUtil.TransformCardInPlace(card, RottenRemainsUID);
     }
 
-    // GameManager.ChangeStatValue(InGameStat, float, StatModification) is the private coroutine
+    // GameManager.ChangeStatValue(InGameStat, float, StatModification[, TemporaryStatApplication = null]: the
+    // optional fourth parameter is EA 0.70b's, and an exact three-type lookup found nothing there) is the private coroutine
     // vanilla itself starts for a permanent stat change (stat transfers, EA 0.68b GameManager.cs
     // 6914-6915): it clamps, updates statuses and fires the stat's triggers. Before 2.26.8 this
     // looked for GameManager.GetStat / FindStat, which do not exist, so the raid's stress penalty
     // was never applied and nothing said so.
-    private static readonly MethodInfo _changeStatValue = AccessTools.Method(typeof(GameManager), "ChangeStatValue",
-        new[] { typeof(InGameStat), typeof(float), typeof(StatModification) });
+    private static readonly MethodInfo _changeStatValue = ReflectionHelpers.FindMethodWithOptionalTail(typeof(GameManager), "ChangeStatValue",
+        typeof(InGameStat), typeof(float), typeof(StatModification));
     private static readonly HashSet<string> _stressWarned = new();
 
     private static void ApplyStress(float amount)
@@ -503,7 +504,7 @@ internal static class WildlifeRaidService
         try
         {
             // An IEnumerator method does nothing until it is started: a bare Invoke only builds it.
-            var routine = (IEnumerator)_changeStatValue.Invoke(gm, new object[] { stress, amount, StatModification.Permanent });
+            var routine = (IEnumerator)_changeStatValue.Invoke(gm, ReflectionHelpers.PadOptionalArgs(_changeStatValue, stress, amount, StatModification.Permanent));
             gm.StartCoroutine(routine);
         }
         catch (Exception ex) { WarnStressOnce("invoke", $"ChangeStatValue failed: {Log.ExceptionText(ex)}"); }

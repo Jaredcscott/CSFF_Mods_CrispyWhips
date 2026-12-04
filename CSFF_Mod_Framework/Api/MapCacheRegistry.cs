@@ -9,12 +9,18 @@ namespace CSFFModFramework.Api;
 /// </summary>
 public static class MapCacheRegistry
 {
+    // Warn once per session: LoadSucceeded stays false for the rest of the session after one failed phase.
+    private static bool _incompleteLoadWarned;
+
     public static IReadOnlyList<MapCacheInfo> All
     {
         get
         {
-            if (!LoadOrchestrator.LoadSucceeded)
-                FrameworkLog.Warn("MapCacheRegistry.All queried before framework load completed — returning current partial cache list");
+            if (!LoadOrchestrator.LoadSucceeded && !_incompleteLoadWarned)
+            {
+                _incompleteLoadWarned = true;
+                FrameworkLog.Warn("MapCacheRegistry.All queried while framework load has not completed successfully (still loading, or a load phase failed) - returning the caches loaded so far");
+            }
 
             var src = MapCacheLoader.Records;
             if (src == null || src.Count == 0)

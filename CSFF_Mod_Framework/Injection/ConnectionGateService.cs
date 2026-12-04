@@ -12,8 +12,8 @@ namespace CSFFModFramework.Injection;
 /// <summary>
 /// Evaluates declarative <c>ConnectionGates</c> from <c>WorldMap/MapNodes.json</c> and
 /// C#-registered gates at run start, on every improvement construction-stage change
-/// (2.23.0 — <c>SetBlueprintStage</c> covers hand-builds; <c>CompleteImprovement</c> alone
-/// only covers insta-completes), and on a 5 s periodic re-check (2.20.0 —
+/// (2.23.0 - <c>SetBlueprintStage</c> covers hand-builds; <c>CompleteImprovement</c> alone
+/// only covers insta-completes), and on a 5 s periodic re-check (2.20.0 -
 /// state-change-guarded, so mid-run stat/season/perk changes take effect without a reload)
 /// to show or hide world-map connections and their travel DAs.
 ///
@@ -70,7 +70,7 @@ internal static class ConnectionGateService
         public string NeighborCt8UID;   // null = auto-detect from InjectedEdges (bidirectional)
         public bool RestoreDAOnUnlock;   // true = re-add DA when gate opens; false = permanent strip
         public bool? LastState;          // null = never evaluated
-        public string Granularity = "Env";  // "Env" (default) or "Edge" — see RegisterEdgeGate
+        public string Granularity = "Env";  // "Env" (default) or "Edge" - see RegisterEdgeGate
         public string OwnerEnvUID;          // Edge granularity only: the near side of the edge
     }
 
@@ -120,13 +120,13 @@ internal static class ConnectionGateService
     }
 
     /// <summary>
-    /// Registers a gate scoped to a single connection rather than the whole target env —
+    /// Registers a gate scoped to a single connection rather than the whole target env -
     /// use when the target env has other connections that must stay unaffected (e.g. ACT's
     /// Waterfall↔Tin edge, where Tin Cave also has separate Copper/Iron connections that a
     /// whole-env <see cref="RegisterGate"/> would incorrectly hide too).
     /// </summary>
     /// <param name="ownerEnvUID">The near side of the edge (the node registering this gate).</param>
-    /// <param name="neighborEnvUID">The far side of the edge — the connection this gate controls.</param>
+    /// <param name="neighborEnvUID">The far side of the edge - the connection this gate controls.</param>
     /// <param name="condition">Returns true when the connection should be shown.</param>
     /// <param name="restoreOnUnlock">If true, stripped travel DAs are re-added when the gate opens.</param>
     /// <param name="ownCt8UID">Optional override for the CT8 that carries the DA on the owner side.
@@ -155,7 +155,7 @@ internal static class ConnectionGateService
     /// </summary>
     internal static void Initialize(IEnumerable<MapNodeDefinition> defs)
     {
-        // OnGMInitialized fires on every run start — the JSON gates are already registered
+        // OnGMInitialized fires on every run start - the JSON gates are already registered
         // after the first call; re-adding them would duplicate every GateEntry. Re-evaluate
         // instead: the newly loaded save's marker/improvement state can differ from the
         // previous run's.
@@ -232,7 +232,7 @@ internal static class ConnectionGateService
 
     // Process-lifetime periodic re-evaluation (2.20.0). Gate conditions read live game
     // state (StatThreshold stats, seasons, perks) that changes mid-run, but gates were
-    // previously re-evaluated only at run start and on improvement completion — a
+    // previously re-evaluated only at run start and on improvement completion - a
     // StatThreshold crossing mid-run (e.g. CMC's crime stat reaching Banished) would not
     // take effect until reload. EvaluateAll is state-change-guarded per gate, so the
     // periodic call is a no-op unless a gate actually flips.
@@ -270,7 +270,7 @@ internal static class ConnectionGateService
         var worldMapSo = WorldMapInjector.GetWorldMapSo();
         if (worldMapSo == null)
         {
-            if (!quiet) Log.Warn("ConnectionGateService.EvaluateAll: WorldMapData not available — gates deferred");
+            if (!quiet) Log.Warn("ConnectionGateService.EvaluateAll: WorldMapData not available - gates deferred");
             return;
         }
 
@@ -292,13 +292,13 @@ internal static class ConnectionGateService
         }
 
         if (unlockedCount > 0 || lockedCount > 0)
-            Log.Debug($"ConnectionGateService: evaluated {_gates.Count} gate(s) — {unlockedCount} unlocked, {lockedCount} locked");
+            Log.Debug($"ConnectionGateService: evaluated {_gates.Count} gate(s) - {unlockedCount} unlocked, {lockedCount} locked");
     }
 
     /// <summary>
     /// Hides or shows only the specific bidirectional edge between two environments.
     /// Unlike <c>ToggleConnection</c>, this does NOT hide the target node icon or other
-    /// connections — it affects only the A↔B connection in WorldMapData.
+    /// connections - it affects only the A↔B connection in WorldMapData.
     /// </summary>
     internal static void ToggleEdgeBidirectional(string envA, string envB, bool hidden, object worldMapSo)
     {
@@ -399,7 +399,7 @@ internal static class ConnectionGateService
 
         return () =>
         {
-            // Any met LockCondition forces the gate LOCKED regardless of GateConditions —
+            // Any met LockCondition forces the gate LOCKED regardless of GateConditions -
             // a negative axis (e.g. a crime-stat StatThreshold) closing a connection the
             // positive conditions would otherwise hold open. One gate entry, no second
             // GateEntry fighting over the same node/DA cache.
@@ -422,7 +422,7 @@ internal static class ConnectionGateService
 
     /// <summary>
     /// Evaluates one gate condition. Shared with <see cref="SealableGateService"/>'s
-    /// <c>SealTrigger</c> evaluation — both use the same <see cref="GateConditionDefinition"/>
+    /// <c>SealTrigger</c> evaluation - both use the same <see cref="GateConditionDefinition"/>
     /// shape.
     /// </summary>
     internal static bool EvalSingleGateCond(GateConditionDefinition cond)
@@ -431,7 +431,7 @@ internal static class ConnectionGateService
         switch (cond.Type?.Trim().ToLowerInvariant())
         {
             case "always":
-                // Unconditionally true — for a SealTrigger, this means "sealed by default for
+                // Unconditionally true - for a SealTrigger, this means "sealed by default for
                 // every player, regardless of perk/build state" (e.g. ACT's cave walls, H&F's
                 // forest trail: the perk only used to gate whether the wall existed at all,
                 // which meant older saves that install the mod without taking that perk got
@@ -448,10 +448,10 @@ internal static class ConnectionGateService
             case "statthreshold":
                 return EvalStatThreshold(cond);
             case "season":
-                // cond.UID holds a season name ("Spring"|"Summer"|"Autumn"|"Winter"), case-insensitive —
+                // cond.UID holds a season name ("Spring"|"Summer"|"Autumn"|"Winter"), case-insensitive -
                 // compared directly against GameQuery.CurrentSeason (the same string IsWinter/IsSpring/
                 // etc. already use). Deliberately NOT the numeric 1-4 index ConditionalDropDefinition's
-                // "SeasonRange" uses — different JSON context, no reason to force the two to match.
+                // "SeasonRange" uses - different JSON context, no reason to force the two to match.
                 return string.Equals(cond.UID, GameQuery.CurrentSeason, StringComparison.OrdinalIgnoreCase);
             default:
                 Log.Warn($"ConnectionGateService: unknown gate condition type '{cond.Type}'");
@@ -461,7 +461,7 @@ internal static class ConnectionGateService
 
     /// <summary>
     /// Compares a <c>GameStat</c>'s current value (<c>GameManager.StatsDict[stat].SimpleCurrentValue</c>,
-    /// the same read path <c>StatValueTrigger.IsInRange</c> uses for vanilla travel DA gating —
+    /// the same read path <c>StatValueTrigger.IsInRange</c> uses for vanilla travel DA gating -
     /// CLAUDE.md §No first-class travel-cost gating) against <see cref="GateConditionDefinition.Value"/>.
     /// </summary>
     private static bool EvalStatThreshold(GateConditionDefinition cond)
@@ -518,9 +518,9 @@ internal static class ConnectionGateService
         else if (unlocked && gate.HideTravelDA
                  && _strippedDas.TryGetValue(CacheKeyFor(gate), out var orphaned) && orphaned.Count > 0)
             // The connection is now shown on the map but its travel DA(s) stay stripped for the
-            // rest of the process — the compass renders a red X (slot exists, no action). Almost
+            // rest of the process - the compass renders a red X (slot exists, no action). Almost
             // always a MapNodes.json authoring error (CMC village path, 2026-07-21).
-            Log.Warn($"ConnectionGateService: gate '{gate.ConnectionUID}' unlocked but RestoreDAOnUnlock=false — " +
+            Log.Warn($"ConnectionGateService: gate '{gate.ConnectionUID}' unlocked but RestoreDAOnUnlock=false - " +
                      $"{orphaned.Count} stripped travel DA(s) will NOT be restored (red-X compass slot). " +
                      "Set \"RestoreDAOnUnlock\": true unless the strip is intentionally permanent.");
     }
@@ -649,9 +649,9 @@ internal static class ConnectionGateService
         if (isEdge)
         {
             // Edge granularity: strip BOTH directed edges directly between OwnerEnvUID and
-            // ConnectionUID (and only those) — never the env-wide "all edges touching
+            // ConnectionUID (and only those) - never the env-wide "all edges touching
             // ConnectionUID" sweep, which would also strip unrelated connections on a
-            // multi-connection env (e.g. ACT's Tin Cave also connects to Copper/Iron — gating
+            // multi-connection env (e.g. ACT's Tin Cave also connects to Copper/Iron - gating
             // Waterfall↔Tin must not touch those). NeighborCt8UID does not apply here: a true
             // edge gate always strips symmetrically on both sides.
             foreach (var edge in edges)
@@ -828,7 +828,7 @@ internal static class ConnectionGateService
     }
 
     /// <summary>Gets the CardModel's <c>List&lt;DismantleCardAction&gt;</c> field (not the
-    /// engine's separately-cached array — see <see cref="ResyncInGameDaCacheIfPresent"/>).
+    /// engine's separately-cached array - see <see cref="ResyncInGameDaCacheIfPresent"/>).
     /// Shared with <see cref="SealableGateService"/>'s CardPresence-model DA control.</summary>
     internal static IList GetDaList(CardData ct8)
     {

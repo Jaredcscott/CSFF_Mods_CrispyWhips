@@ -8,19 +8,19 @@ namespace CSFFModFramework.Patching;
 /// <summary>
 /// Triggers a <see cref="ConnectionGateService.EvaluateAll"/> pass the moment an environment
 /// improvement's completion state can change, so <c>ImprovementBuilt</c>-gated map connections
-/// open in the same tick — the player can build a gating improvement (e.g. CMC's River Bridge)
+/// open in the same tick - the player can build a gating improvement (e.g. CMC's River Bridge)
 /// and immediately travel through the connection it opens, with no walk-away-and-back and no
 /// wait for the 5 s periodic re-check.
 ///
 /// Two vanilla paths mutate improvement completion, and BOTH must be hooked:
 /// <list type="bullet">
-///   <item><c>InGameCardBase.CompleteImprovement()</c> — the insta-complete path only (the
+///   <item><c>InGameCardBase.CompleteImprovement()</c> - the insta-complete path only (the
 ///     auto-complete queue consumed by <c>SpawnCard</c>, perk pre-builds).</item>
-///   <item><c>InGameCardBase.SetBlueprintStage(int)</c> — the HAND-BUILD path: every
+///   <item><c>InGameCardBase.SetBlueprintStage(int)</c> - the HAND-BUILD path: every
 ///     construction stage advance (<c>BlueprintConstructionPopup</c> →
 ///     <c>IncreaseBlueprintStage</c>) and every stage decrease funnel through here. A hand-built
 ///     final stage never calls <c>CompleteImprovement</c>, so patching that alone (the
-///     pre-2.23.0 state) never fired for a player-built improvement — root cause of "built the
+///     pre-2.23.0 state) never fired for a player-built improvement - root cause of "built the
 ///     River Bridge but East travel stayed locked until I walked away and came back"
 ///     (Documentation/Retrospectives/river-bridge.md).</item>
 /// </list>
@@ -35,18 +35,26 @@ internal static class ConnectionGatePatch
     private const BindingFlags BF =
         BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
 
-    // CardTypes.EnvImprovement — framework convention is the reflected-int compare (no
+    // CardTypes.EnvImprovement - framework convention is the reflected-int compare (no
     // compile-time CardTypes reference), matching WorldMapInjector's CT8 filter.
     private const int CardTypeEnvImprovement = 10;
 
     private static MethodInfo _startBuildingImprovement;
+
+    // One Warning per cause, however many construction stages complete. Never cleared: a renamed member stays renamed.
+    private static readonly HashSet<string> _warned = new(StringComparer.Ordinal);
+
+    private static void WarnOnce(string cause, string message)
+    {
+        if (_warned.Add(cause)) Log.Warn($"ConnectionGatePatch: {message}");
+    }
 
     internal static void ApplyPatch(Harmony harmony)
     {
         var targetType = AccessTools.TypeByName("InGameCardBase");
         if (targetType == null)
         {
-            Log.Warn("ConnectionGatePatch: InGameCardBase not found — improvement-gated connections will only update at run start");
+            Log.Warn("ConnectionGatePatch: InGameCardBase not found - improvement-gated connections will only update at run start");
             return;
         }
 
@@ -66,7 +74,7 @@ internal static class ConnectionGatePatch
             : targetType.GetMethods(BF).FirstOrDefault(m => m.Name == methodName);
         if (method == null)
         {
-            Log.Warn($"ConnectionGatePatch: InGameCardBase.{methodName} not found — improvement-gated connections may not update until run start");
+            Log.Warn($"ConnectionGatePatch: InGameCardBase.{methodName} not found - improvement-gated connections may not update until run start");
             return;
         }
 
@@ -114,11 +122,30 @@ internal static class ConnectionGatePatch
 
         var gm = CardUtil.GetGameManagerInstance();
         if (gm == null) return;
+        if (!TryStartBuildingImprovement(gm, card, model)) return;
+        Log.Debug($"ConnectionGatePatch: improvement '{CardUtil.GetCardUniqueId(card)}' completed - registered in CurrentlyBuiltImprovements");
+    }
+
+    // The call itself, taking the manager so a stand-in can drive it (the sweep suite's P10-16 Context).
+    private static bool TryStartBuildingImprovement(object gm, object card, object model)
+    {
         _startBuildingImprovement ??= gm.GetType().GetMethod("StartBuildingImprovement", BF);
+        if (_startBuildingImprovement == null)
+        {
+            WarnOnce("StartBuildingImprovement-missing:" + gm.GetType().FullName,
+                $"GameManager.StartBuildingImprovement not found on {gm.GetType().FullName} (a game update may have renamed it), so a hand-built improvement is no longer written into CurrentlyBuiltImprovements the moment it completes: a save and quit straight after its final stage can lose it (the connection gate still opens in the same tick).");
+            return false;
+        }
+        // EnvID is a struct, so this read is null only when InGameCardBase.CardEnvironment itself is missing.
         var cardEnv = CardUtil.GetMemberValue(card, "CardEnvironment");
-        if (_startBuildingImprovement == null || cardEnv == null) return;
+        if (cardEnv == null)
+        {
+            WarnOnce("CardEnvironment-missing:" + card.GetType().FullName,
+                $"InGameCardBase.CardEnvironment not found on {card.GetType().FullName} (a game update may have renamed it), so a hand-built improvement is not written into CurrentlyBuiltImprovements the moment it completes: a save and quit straight after its final stage can lose it (the connection gate still opens in the same tick).");
+            return false;
+        }
 
         _startBuildingImprovement.Invoke(gm, new[] { model, cardEnv, (object)false });
-        Log.Debug($"ConnectionGatePatch: improvement '{CardUtil.GetCardUniqueId(card)}' completed — registered in CurrentlyBuiltImprovements");
+        return true;
     }
 }

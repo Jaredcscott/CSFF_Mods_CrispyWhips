@@ -524,7 +524,7 @@ public static class GameQuery
 
     /// <summary>
     /// Cards in the player's current environment with a given CardType value
-    /// (0=Item, 2=Structure, 7=Blueprint, 4=Buff).
+    /// (0=Item, 2=Structure, 4=Environment, 7=Blueprint, 8=Location, 9=Liquid).
     /// </summary>
     public static IReadOnlyList<object> CardsInPlayerEnvOfType(int cardType)
     {

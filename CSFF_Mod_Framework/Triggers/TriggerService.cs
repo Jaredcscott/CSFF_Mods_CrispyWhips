@@ -54,13 +54,27 @@ internal static class TriggerService
             if (!TryCompleteOneTimeSetup()) return;
         }
 
-        // Drain deferred spawns the moment the player steps back onto a plain outdoor board.
-        bool isInstanced = !Api.GameQuery.IsOutdoors;
-        if (_wasInstanced && !isInstanced && _pendingSpawns.Count > 0)
+        // No run is live (the main menu, a load): a deferred spawn belongs to the run that ended, so drop it here with no line and
+        // no spawn attempt. The signal is the one Gate.DaysRolledOver reads below (GameQuery.DayTimePoints is -1 with no
+        // GameManager). Without this the menu reads as outdoors (GameQuery.IsOutdoors is true with no GameManager), the drain below
+        // took the step "indoors to outdoors", and every queued trigger went through TrySpawn at the menu (plan row P10-24).
+        // No return: the day gate must still run, so that it forgets this run's last day. During a run the else branch is
+        // unchanged: a step from indoors to outdoors drains exactly as before.
+        if (Api.GameQuery.DayTimePoints < 0)
         {
-            DrainPendingSpawns();
+            _pendingSpawns.Clear();
+            _wasInstanced = false;
         }
-        _wasInstanced = isInstanced;
+        else
+        {
+            // Drain deferred spawns the moment the player steps back onto a plain outdoor board.
+            bool isInstanced = !Api.GameQuery.IsOutdoors;
+            if (_wasInstanced && !isInstanced && _pendingSpawns.Count > 0)
+            {
+                DrainPendingSpawns();
+            }
+            _wasInstanced = isInstanced;
+        }
 
         // Gate.DaysRolledOver reads GameManager.CurrentDay and resets itself when no run is loaded,
         // so the next run primes instead of comparing with this run's last value.

@@ -10,28 +10,28 @@ using static CSFFModFramework.Loading.WorldMapLoader;
 namespace CSFFModFramework.Injection;
 
 /// <summary>
-/// WorldMap injection — adds mod-defined environment nodes to the vanilla
+/// WorldMap injection - adds mod-defined environment nodes to the vanilla
 /// WorldMapData singleton. Runs in two stages because the data the injector
 /// produces has two different consumers with two different timings.
 ///
-/// <para><strong>Stage 1 — <see cref="PrepareAll"/> (data-load time, LoadMainGameData
+/// <para><strong>Stage 1 - <see cref="PrepareAll"/> (data-load time, LoadMainGameData
 /// postfix):</strong> clones the CT4+CT8 environment pair (registering the clones in
 /// <c>DataBase.AllData</c>) and records the travel edges in <see cref="Api.WorldMap"/>.
 /// Both must happen at load time: map-consuming mods (e.g. WDI's mill-race system)
 /// scan AllData for the cloned location card and read <see cref="Api.WorldMap"/> from
 /// their OWN LoadMainGameData postfix, which runs after the framework's.</para>
 ///
-/// <para><strong>Stage 2 — <see cref="InjectIntoWorldMap"/> (deferred to run start,
+/// <para><strong>Stage 2 - <see cref="InjectIntoWorldMap"/> (deferred to run start,
 /// GameManager.OnGMInitialized):</strong> appends the MapEnvData node and wires its
 /// connections into <c>WorldMapData.Environments[]</c>. This is deferred because the
 /// <c>WorldMapData</c> ScriptableObject is NOT loaded into memory at data-load time
 /// (verified EA 0.64f: <c>Resources.FindObjectsOfTypeAll(WorldMapData)</c> returns
 /// empty during the framework's LoadMainGameData postfix; the SO is loaded later,
 /// around GameManager initialization). Injecting the node before WorldMapData exists
-/// silently did nothing — the original single-stage injector bailed out entirely, so
+/// silently did nothing - the original single-stage injector bailed out entirely, so
 /// no clone, no edge, and no travel node were produced.</para>
 ///
-/// <para>Stage 2 is idempotent (WorldMapData is session-static — injecting once per
+/// <para>Stage 2 is idempotent (WorldMapData is session-static - injecting once per
 /// process suffices) and exposed publicly via <see cref="Api.WorldMap.EnsureInjected"/>
 /// so a perk-gating patch that also runs at OnGMInitialized can guarantee the node
 /// exists before it toggles visibility, regardless of OnGMInitialized subscription
@@ -39,7 +39,7 @@ namespace CSFFModFramework.Injection;
 ///
 /// <para><strong>Vanilla node anatomy</strong> (verified against the EA 0.64f
 /// DefaultWorldMap export): each MapEnvData entry carries Environment (EnvID →
-/// MainEnvCard CT4), Coords (Coordinates — integer grid, 10 units per step), HideFromInGameMap,
+/// MainEnvCard CT4), Coords (Coordinates - integer grid, 10 units per step), HideFromInGameMap,
 /// Icon (Sprite), SpatialAmbientSounds, and ConnectedEnvironments[] where every
 /// connection has PathCard (the node's OWN CT8 location card), InitialPathCost (10),
 /// TravelDirection (unit vector: z=+1 North, x=+1 East), TravelActionTags, and
@@ -49,7 +49,7 @@ namespace CSFFModFramework.Injection;
 /// <para><strong>Bidirectionality:</strong> For each connection A→B, a reverse
 /// connection B→A is automatically added to the existing environment's
 /// ConnectedEnvironments list with the travel direction negated (the mill-race
-/// lesson — single-direction edges must not create one-way travel on the world
+/// lesson - single-direction edges must not create one-way travel on the world
 /// map). Per the vanilla convention, the reverse connection uses B's own existing
 /// PathCard, not A's.</para>
 /// </summary>
@@ -78,7 +78,7 @@ internal static class WorldMapInjector
     private static FieldInfo _travelDirField;      // ConnEnv.TravelDirection (Coordinates)
     private static FieldInfo _travelTagsField;     // ConnEnv.TravelActionTags (ActionTag[])
     // Coordinates is the game's integer {x,y,z,w} struct used by BOTH MapEnvData.Coords
-    // and TravelLink.TravelDirection — NOT UnityEngine.Vector4 (verified EA 0.64f
+    // and TravelLink.TravelDirection - NOT UnityEngine.Vector4 (verified EA 0.64f
     // ScriptableObjectTypeJsonData/Coordinates.json). Writing a Vector4 into either field
     // throws ArgumentException, so we convert through these.
     private static Type _coordinatesType;
@@ -154,12 +154,12 @@ internal static class WorldMapInjector
 
         if (!TryResolveTypes())
         {
-            Log.Warn("WorldMapInjector: could not resolve WorldMapData types — map injection skipped. " +
+            Log.Warn("WorldMapInjector: could not resolve WorldMapData types - map injection skipped. " +
                      "This is expected if the game version changed WorldMapData's type name.");
             return;
         }
 
-        // P3 — grid-cell uniqueness across all mods. Runs BEFORE any clone work so a mod with a
+        // P3 - grid-cell uniqueness across all mods. Runs BEFORE any clone work so a mod with a
         // colliding (x,z) is rejected atomically and skipped below (its items/perks still load).
         CoordRegistry.RegisterAll(allNodes);
 
@@ -176,7 +176,7 @@ internal static class WorldMapInjector
         {
             if (CoordRegistry.IsRejected(node.SourceMod))
             {
-                Log.Debug($"WorldMapInjector: skipping node '{node.EnvironmentUID}' — mod '{node.SourceMod}' rejected by CoordRegistry (grid-cell collision)");
+                Log.Debug($"WorldMapInjector: skipping node '{node.EnvironmentUID}' - mod '{node.SourceMod}' rejected by CoordRegistry (grid-cell collision)");
                 continue;
             }
             try
@@ -199,7 +199,7 @@ internal static class WorldMapInjector
         GuardCloneLocationCreators();
 
         // Record travel edges now so map-consuming mods (WDI) that read Api.WorldMap
-        // during their own LoadMainGameData postfix — which runs after ours — see them.
+        // during their own LoadMainGameData postfix - which runs after ours - see them.
         foreach (var prep in _prepared)
             foreach (var conn in prep.Def.Connections)
             {
@@ -210,7 +210,7 @@ internal static class WorldMapInjector
                 }
             }
 
-        // VanillaExits: record the FORWARD edge only (mod node → vanilla env). No reverse edge —
+        // VanillaExits: record the FORWARD edge only (mod node → vanilla env). No reverse edge -
         // a mod map space is reachable only via its portal, never by routing in from vanilla (P2),
         // so map consumers must not see a vanilla → mod adjacency.
         foreach (var prep in _prepared)
@@ -230,7 +230,7 @@ internal static class WorldMapInjector
         // InGameCardBase is created from them and before any game code caches the
         // DismantleActions array reference. Doing this at OnGMInitialized (run start)
         // was too late: the game may have already cached the old array, causing the East
-        // DA to disappear after the player left River Clearing and returned — the
+        // DA to disappear after the player left River Clearing and returned - the
         // InGameCardBase was recreated from a pre-injection-cached source, not the SO.
         // WarpResolver has already run at this point (Phase 5), so DefaultEnvCardDrops
         // on target CT4s is resolved and CardCloneService.FindLocationCardFor works.
@@ -245,11 +245,11 @@ internal static class WorldMapInjector
             //
             // TryResolveActionTypes MUST run first: StripTravelDAsFromCard silently no-ops
             // while the DA reflection fields are null, and on a fresh process nothing has
-            // resolved them yet at this point (the 2.16.1 regression — every clone CT8 kept
+            // resolved them yet at this point (the 2.16.1 regression - every clone CT8 kept
             // its template's vanilla travel buttons, e.g. Village Path East → River Clearing).
             if (!TryResolveActionTypes())
             {
-                Log.Warn("WorldMapInjector: could not resolve DismantleAction types — inherited travel DAs NOT stripped; clone nodes will keep their template's vanilla travel buttons");
+                Log.Warn("WorldMapInjector: could not resolve DismantleAction types - inherited travel DAs NOT stripped; clone nodes will keep their template's vanilla travel buttons");
             }
             else
             {
@@ -302,11 +302,11 @@ internal static class WorldMapInjector
     /// <summary>
     /// Re-resolve mod-card <c>*WarpData</c> references that point at a clone node's env/location
     /// UID. Clone CardData (e.g. <c>cmcLocVillage</c>) is created and registered by
-    /// <see cref="PrepareAll"/> — LoadOrchestrator phase 5i — which runs AFTER
+    /// <see cref="PrepareAll"/> - LoadOrchestrator phase 5i - which runs AFTER
     /// <see cref="Data.WarpResolver.ResolveAll"/> (phase 5). So any mod JSON that references a
     /// clone UID resolved to <c>null</c> on the main pass. The confirmed casualty is a construction
     /// blueprint gate: <c>CardsOnBoard[].CardWarpData: "cmcLocVillage"</c> left the unlock
-    /// objective's <c>Card</c> null — the "Have :" tooltip shows no card name, and
+    /// objective's <c>Card</c> null - the "Have :" tooltip shows no card name, and
     /// <see cref="CardOnBoardSubObjective.CheckForCompletion"/> can never complete a null-card
     /// objective, so the blueprint never unlocks even when the player is standing in the cloned
     /// environment (CMC Miller's/Weaver's Cottage + Village Hall).
@@ -315,8 +315,8 @@ internal static class WorldMapInjector
     /// scalar ref is filled only when it currently needs resolving (null); an already-populated
     /// list ref is skipped. Re-walking therefore fills exactly the previously-unresolvable clone
     /// refs and re-sets everything else to the same value. The single exception is WarpType 4/6
-    /// (Add), which APPENDS — re-walking a card that uses an Add-warp would duplicate its
-    /// already-added entries — so such cards are skipped here. No current clone-ref use case needs
+    /// (Add), which APPENDS - re-walking a card that uses an Add-warp would duplicate its
+    /// already-added entries - so such cards are skipped here. No current clone-ref use case needs
     /// Add (adding a clone card to a list, e.g. EnvironmentImprovements, is handled by the
     /// dedicated <see cref="ImprovementInjector"/>, which already runs after PrepareAll).</para>
     ///
@@ -341,7 +341,7 @@ internal static class WorldMapInjector
 
         // Lower both sides once and compare Ordinal: Mono's OrdinalIgnoreCase IndexOf is
         // char-by-char (~20x slower), and this prefilter scans the whole mod JSON corpus per
-        // clone UID — the IgnoreCase version alone cost ~8.5s of load time (2026-08-14).
+        // clone UID - the IgnoreCase version alone cost ~8.5s of load time (2026-08-14).
         // UIDs are ASCII, so lowered-Ordinal is equivalent.
         var cloneUidsLower = new string[cloneUids.Count];
         int lu = 0;
@@ -369,7 +369,7 @@ internal static class WorldMapInjector
             }
 
             // Re-walking a card with an Add-type warp (WarpType 4/6) would re-append its
-            // already-resolved entries. Skip those — no clone-ref use case needs Add.
+            // already-resolved entries. Skip those - no clone-ref use case needs Add.
             if (TreeHasAddWarp(tree))
             {
                 skippedAdd++;
@@ -392,12 +392,12 @@ internal static class WorldMapInjector
         }
 
         // Non-UID ScriptableObjects (DialogLine, DialogScene, WeaponMove, ...) are walked from a
-        // SEPARATE work list (JsonDataLoader.NonUidWarpObjects — see WarpResolver.ResolveAll) because
+        // SEPARATE work list (JsonDataLoader.NonUidWarpObjects - see WarpResolver.ResolveAll) because
         // they have no UniqueID to key jsonByUid/GetByUid by. The UID loop above therefore never
         // reaches them, so a DialogAnswer.Conditions.RequiredEnvironmentWarpData pointing at a
         // WorldMap clone env UID (e.g. the CMC Professor's per-node "What is this place?" answers,
         // gated on cmcEnvVillageFarm/cmcEnvVillage/cmcEnvForagingForest/cmcEnvVillagePath) stayed
-        // permanently null — GeneralCondition.ConditionsValid treats a null RequiredEnvironment as
+        // permanently null - GeneralCondition.ConditionsValid treats a null RequiredEnvironment as
         // "no gate", so ALL such answers show at once regardless of the player's actual location.
         // Re-walk them here too, same Add-skip rule, using the parsed tree directly (no raw JSON
         // string is cached for non-UID SOs, so the pre-filter scans the tree's string values instead).
@@ -430,7 +430,7 @@ internal static class WorldMapInjector
         skippedAdd += nonUidSkippedAdd;
 
         if (cardsTouched > 0 || skippedAdd > 0)
-            Log.Info($"WorldMapInjector: deferred clone-ref resolve — {refsFilled} reference(s) filled across {cardsTouched} mod card(s)" +
+            Log.Info($"WorldMapInjector: deferred clone-ref resolve - {refsFilled} reference(s) filled across {cardsTouched} mod card(s)" +
                      (skippedAdd > 0 ? $"; {skippedAdd} card(s) skipped (Add-type warp)" : ""));
     }
 
@@ -522,11 +522,11 @@ internal static class WorldMapInjector
 
         if (!string.IsNullOrEmpty(node.CloneOfEnvironmentUID))
         {
-            // Already cloned this session (duplicate load / re-prepare)? Reuse — never re-clone.
+            // Already cloned this session (duplicate load / re-prepare)? Reuse - never re-clone.
             var existing = GameRegistry.GetByUid(node.EnvironmentUID);
             if (existing != null)
             {
-                Log.Debug($"WorldMapInjector: clone '{node.EnvironmentUID}' already registered — reusing");
+                Log.Debug($"WorldMapInjector: clone '{node.EnvironmentUID}' already registered - reusing");
                 return new PreparedNode
                 {
                     Def = node,
@@ -538,7 +538,7 @@ internal static class WorldMapInjector
             var templateEnv = GameRegistry.GetByUid(node.CloneOfEnvironmentUID);
             if (templateEnv == null)
             {
-                Log.Warn($"WorldMapInjector: CloneOfEnvironmentUID '{node.CloneOfEnvironmentUID}' (mod {node.SourceMod}) not found — skipping node '{node.EnvironmentUID}'");
+                Log.Warn($"WorldMapInjector: CloneOfEnvironmentUID '{node.CloneOfEnvironmentUID}' (mod {node.SourceMod}) not found - skipping node '{node.EnvironmentUID}'");
                 _loadUnresolved++;
                 return null;
             }
@@ -548,13 +548,13 @@ internal static class WorldMapInjector
             // EnvID is built with empty ParentEnvs, so EnvID.GetRootEnv() self-loops; WorldMapData
             // distance/path calc (RecalculateDistancesToPlayer → GetDistance/GetPath) then recurses
             // forever → a SILENT stack-overflow crash on a later environment transition. Refuse the
-            // node loudly instead (decompile-verified EA 0.64f; cost a multi-session retrospective —
+            // node loudly instead (decompile-verified EA 0.64f; cost a multi-session retrospective -
             // see Documentation/Retrospectives/cmc-quest-injection-crash.md).
             if (IsInstancedEnvironment(templateEnv))
             {
                 Log.Error($"WorldMapInjector: CloneOfEnvironmentUID '{node.CloneOfEnvironmentUID}' (mod {node.SourceMod}) is an INSTANCED " +
                           $"environment (interior/instanced map such as a cabin or cave interior). Instanced environments cannot be world-map " +
-                          $"travel nodes — their EnvID.GetRootEnv() self-loops and WorldMapData distance/path calculation recurses infinitely, " +
+                          $"travel nodes - their EnvID.GetRootEnv() self-loops and WorldMapData distance/path calculation recurses infinitely, " +
                           $"causing a silent stack-overflow crash on a later environment transition. Use a non-instanced OUTDOOR environment as " +
                           $"the CloneOfEnvironmentUID template. Skipping node '{node.EnvironmentUID}'.");
                 return null;
@@ -581,7 +581,7 @@ internal static class WorldMapInjector
             // Register the CT8 location UID ONLY for the run-start / mid-game backup spawn.
             //
             // ⚠ NEVER add ExtraDropUIDs (veins etc.) to this list. The CT8 location card is NOT a
-            // persisted board card — it is the env's location card, re-derived on every entry — so
+            // persisted board card - it is the env's location card, re-derived on every entry - so
             // the watch's "is CT8 present?" guard fires on EVERY entry. Anything in this list is
             // therefore re-spawned every entry. Veins piggy-backed here accumulate +N per entry on
             // top of the LoadCardSet-restored copies (confirmed 2026-06-20: 3-per-entry → 9 veins
@@ -597,7 +597,7 @@ internal static class WorldMapInjector
 
             // Append ExtraDropUIDs into DefaultEnvCardDrops so the vanilla env save/load system
             // seeds and restores them exactly like other env-specific cards. Once seeded, they are
-            // saved on env-leave and restored by LoadCardSet on re-entry as normal board cards — so
+            // saved on env-leave and restored by LoadCardSet on re-entry as normal board cards - so
             // the mid-game env watch must NOT re-spawn them. (It used to: that put one extra copy on
             // the board every session, because the in-memory session guard reset on each process
             // restart. See Documentation/Retrospectives/act-cave-mining-drops.md.)
@@ -612,7 +612,7 @@ internal static class WorldMapInjector
             // Strip inherited "create X if missing" maintenance actions on the clone CT8 that
             // re-spawn any StripLegacyBoardUIDs card EVERY env entry (e.g. Caves_WaterfallCaves'
             // OnStatsChangeActions "Create a Cave Exit" → d65ae569, "Create a Flint Vein" → 977cc7d7).
-            // Without this, the DefaultEnvCardDrops strip above is undone at runtime — the Exit/Flint
+            // Without this, the DefaultEnvCardDrops strip above is undone at runtime - the Exit/Flint
             // Vein reappear on every cave board (all 3 caves), and the action firing mid env-transition
             // is the prime suspect for the portal-entry NRE crash in GameManager.CalculateEnvironmentWeight.
             // Scoped to nodes declaring StripLegacyBoardUIDs (ACT caves only). See
@@ -631,7 +631,7 @@ internal static class WorldMapInjector
             envCard = GameRegistry.GetByUid(node.EnvironmentUID);
             if (envCard == null)
             {
-                Log.Warn($"WorldMapInjector: EnvironmentUID '{node.EnvironmentUID}' (mod {node.SourceMod}) not found in registry — skipping");
+                Log.Warn($"WorldMapInjector: EnvironmentUID '{node.EnvironmentUID}' (mod {node.SourceMod}) not found in registry - skipping");
                 _loadUnresolved++;
                 return null;
             }
@@ -654,7 +654,7 @@ internal static class WorldMapInjector
 
     /// <summary>
     /// Stage 2 (run start / on demand): appends prepared nodes into the live
-    /// WorldMapData singleton and wires their bidirectional connections. Idempotent —
+    /// WorldMapData singleton and wires their bidirectional connections. Idempotent -
     /// safe to call repeatedly; nodes already present are skipped. Public entry point
     /// is <see cref="Api.WorldMap.EnsureInjected"/>.
     ///
@@ -672,7 +672,7 @@ internal static class WorldMapInjector
         var worldMapSo = FindWorldMapData();
         if (worldMapSo == null)
         {
-            Log.Warn("WorldMapInjector: WorldMapData singleton not found at run start — map nodes cannot be injected this run (will retry next run start)");
+            Log.Warn("WorldMapInjector: WorldMapData singleton not found at run start - map nodes cannot be injected this run (will retry next run start)");
             return;
         }
 
@@ -687,14 +687,14 @@ internal static class WorldMapInjector
 
         // Two-pass injection: register all node entries first, then link connections.
         // Single-pass caused "ONE-WAY" warnings when node A declared a connection to node B
-        // that hadn't been registered yet — the reverse link couldn't be added (B not found).
+        // that hadn't been registered yet - the reverse link couldn't be added (B not found).
         // Pass 1 puts every MapEnvData into WorldMapData.Environments; pass 2 links connections
         // when all nodes are guaranteed to be findable.
         int injected = 0, already = 0, skipped = 0;
         _linkUnresolved = 0;
         var registered = new System.Collections.Generic.List<(PreparedNode Prep, object MapEnvData, object TemplateNode)>();
 
-        // Pass 1 — register node entries (no connections yet).
+        // Pass 1 - register node entries (no connections yet).
         foreach (var prep in _prepared)
         {
             try
@@ -713,7 +713,7 @@ internal static class WorldMapInjector
                     if (templateEnv != null)
                         templateNode = FindNodeByEnvCard(environments, templateEnv);
                     if (templateNode == null)
-                        Log.Debug($"WorldMapInjector: template env '{prep.Def.CloneOfEnvironmentUID}' has no map node — icon/travel-tag inheritance unavailable");
+                        Log.Debug($"WorldMapInjector: template env '{prep.Def.CloneOfEnvironmentUID}' has no map node - icon/travel-tag inheritance unavailable");
                 }
 
                 var mapEnvData = CreateMapEnvData(prep.EnvCard, prep.Def, templateNode);
@@ -730,7 +730,7 @@ internal static class WorldMapInjector
             }
         }
 
-        // Pass 2 — link connections (all mod nodes are now in WorldMapData.Environments).
+        // Pass 2 - link connections (all mod nodes are now in WorldMapData.Environments).
         foreach (var (prep, mapEnvData, templateNode) in registered)
         {
             try
@@ -743,7 +743,7 @@ internal static class WorldMapInjector
                         linked++;
                 }
 
-                // VanillaExits — forward-only connections to vanilla envs (P2). The vanilla node
+                // VanillaExits - forward-only connections to vanilla envs (P2). The vanilla node
                 // gains NO reverse link (isVanillaExit:true), so pathfinding cannot route from
                 // vanilla into the mod space. Skips instanced targets (stack-overflow hazard).
                 // Exception: Bidirectional=true explicitly opts in to a reverse edge + DA.
@@ -779,7 +779,7 @@ internal static class WorldMapInjector
                             var (vanillaNode, vanillaIdx) = FindNodeWithIndex(environments, vanillaTarget);
                             if (vanillaNode == null)
                             {
-                                Log.Warn($"WorldMapInjector: Bidirectional reverse edge — vanilla node '{exit.TargetVanillaEnvUID}' not in WorldMapData — skipped");
+                                Log.Warn($"WorldMapInjector: Bidirectional reverse edge - vanilla node '{exit.TargetVanillaEnvUID}' not in WorldMapData - skipped");
                             }
                             else
                             {
@@ -804,7 +804,7 @@ internal static class WorldMapInjector
                 }
 
                 // Struct safety: if MapEnvData is a value type, the array holds a copy made at
-                // append time — write the mutated boxed instance back over its array slot.
+                // append time - write the mutated boxed instance back over its array slot.
                 if (_mapEnvDataType.IsValueType)
                 {
                     var envsFinal = _environmentsField.GetValue(worldMapSo);
@@ -841,42 +841,42 @@ internal static class WorldMapInjector
         // NOTE: CheckAndSpawnMissingLocationCards() is started from OnGameManagerInitialized()
         // (not here) so it runs on EVERY run start, not just the first injection. If it were
         // started here, the idempotency gate (_injectedIntoWorldMap) would prevent it from
-        // running on runs 2+ within the same process — exactly the case where a player who
+        // running on runs 2+ within the same process - exactly the case where a player who
         // saved inside a clone env needs it most.
     }
 
     /// <summary>
-    /// <c>WorldMapData.MapDict</c> — the dictionary <c>Pathfinder.GetAStarNonAlloc</c> actually
-    /// queries via <c>WorldMapData.GetEnvData</c>/<c>GetPathNonAlloc</c> — is built ONCE by
+    /// <c>WorldMapData.MapDict</c> - the dictionary <c>Pathfinder.GetAStarNonAlloc</c> actually
+    /// queries via <c>WorldMapData.GetEnvData</c>/<c>GetPathNonAlloc</c> - is built ONCE by
     /// <c>GameManager.FinishInitializing</c> calling <c>InitializeMapDictionnary()</c> EARLY in
     /// that method (immediately after loading save data, well before <c>CurrentGamemode</c> is
     /// even set), purely from <c>WorldMapData.Environments</c> at that moment. This injector
-    /// only appends mod nodes/edges to <c>Environments</c> LATE, at <c>OnGMInitialized</c> — per
+    /// only appends mod nodes/edges to <c>Environments</c> LATE, at <c>OnGMInitialized</c> - per
     /// this class's own doc comment, <c>WorldMapData</c> isn't loaded into memory any earlier.
     /// The result: every mod-injected node lands in <c>Environments</c> AFTER the lookup
     /// dictionary was already snapshotted from the vanilla-only list, so <c>MapDict</c> never
     /// contains a single modded environment for the rest of that process's first session.
     /// Player-driven travel is unaffected (a travel DA click reads
-    /// <c>CardData.DismantleActions</c>/<c>GetTravelDestination</c> directly — no A* involved),
+    /// <c>CardData.DismantleActions</c>/<c>GetTravelDestination</c> directly - no A* involved),
     /// but ANY <c>NPCDuty</c> using <c>MoveDutyAction</c>'s A* pathfinding
     /// (<c>MoveToPlayer</c>/<c>MoveToSpecificEnvironment</c>) can never route into, out of, or
     /// through a modded node. Confirmed root cause of CMC's long-open "Partner never crosses
     /// into a mod WorldMap node" report (recruited companions refusing to cross a just-built
-    /// river bridge into modded village territory — see CMC's <c>CompanionFollowDiagnostics</c>
+    /// river bridge into modded village territory - see CMC's <c>CompanionFollowDiagnostics</c>
     /// and <c>PartnerIndoorFollowPatch</c> doc comments) and equally affects any other mod's
     /// NPCDuty-driven movement onto/through a modded node (e.g. WDI's <c>MillDutyPatch</c>).
     ///
-    /// Fix: re-run <c>InitializeMapDictionnary()</c> now that <c>Environments</c> is complete —
-    /// safe because the method derives the lookup purely, deterministically from that list —
+    /// Fix: re-run <c>InitializeMapDictionnary()</c> now that <c>Environments</c> is complete -
+    /// safe because the method derives the lookup purely, deterministically from that list -
     /// then replay <c>LoadInstancedEnvironments</c> with the current save's data. Instanced envs
     /// (cabin/cave interiors) load BEFORE <c>OnGMInitialized</c>
     /// (<c>GameManager.FinishInitializing</c> calls <c>LoadInstancedEnvironments</c> before
     /// firing <c>OnGMInitialized</c>) and are NOT part of the base <c>Environments</c> list, so a
     /// bare <c>InitializeMapDictionnary()</c> re-run would silently drop them from the lookup;
-    /// replaying the load restores them without side effects — <c>LoadInstancedEnvironment</c>
+    /// replaying the load restores them without side effects - <c>LoadInstancedEnvironment</c>
     /// is itself idempotent, skipping any env already present in <c>MapDict</c>. Only runs once
     /// per process (guarded by the <c>injected &gt; 0</c> caller check, itself gated by the
-    /// session-once <c>_injectedIntoWorldMap</c> fast path) — subsequent same-process game loads
+    /// session-once <c>_injectedIntoWorldMap</c> fast path) - subsequent same-process game loads
     /// re-run the vanilla <c>InitializeMapDictionnary()</c> against an <c>Environments</c> list
     /// that already carries the mod nodes permanently, so no further rebuild is needed.
     /// </summary>
@@ -887,7 +887,7 @@ internal static class WorldMapInjector
             var initMethod = _initMapDictMethod ??= AccessTools.Method(_worldMapDataType, "InitializeMapDictionnary");
             if (initMethod == null)
             {
-                Log.Warn("WorldMapInjector: WorldMapData.InitializeMapDictionnary not found — modded nodes will be unreachable by NPCDuty pathfinding this session.");
+                Log.Warn("WorldMapInjector: WorldMapData.InitializeMapDictionnary not found - modded nodes will be unreachable by NPCDuty pathfinding this session.");
                 return;
             }
             initMethod.Invoke(worldMapSo, null);
@@ -903,10 +903,10 @@ internal static class WorldMapInjector
             }
             else if (loadInstancedMethod == null)
             {
-                Log.Debug("WorldMapInjector: WorldMapData.LoadInstancedEnvironments not found — instanced-env pathfinding entries not replayed after rebuild.");
+                Log.Debug("WorldMapInjector: WorldMapData.LoadInstancedEnvironments not found - instanced-env pathfinding entries not replayed after rebuild.");
             }
 
-            Log.Info("WorldMapInjector: rebuilt WorldMapData pathfinding lookup (MapDict) to include injected node(s) — NPCDuty pathfinding can now reach modded environments this session.");
+            Log.Info("WorldMapInjector: rebuilt WorldMapData pathfinding lookup (MapDict) to include injected node(s) - NPCDuty pathfinding can now reach modded environments this session.");
         }
         catch (Exception ex)
         {
@@ -918,7 +918,7 @@ internal static class WorldMapInjector
     /// Backup for the "loaded a save already inside a clone env" case:
     /// <c>DefaultEnvCardDrops</c> seeding via <see cref="PreCreateCloneEnvSaveData"/> should
     /// handle CT8 restoration on load, but this coroutine fires one frame after
-    /// <c>OnGMInitialized</c> and directly spawns the CT8 if it is missing from the board —
+    /// <c>OnGMInitialized</c> and directly spawns the CT8 if it is missing from the board -
     /// ensuring the location card always appears.
     /// </summary>
     private static IEnumerator CheckAndSpawnMissingLocationCards()
@@ -929,7 +929,7 @@ internal static class WorldMapInjector
         // On save-load the game initially sets CurrentEnvironment to the default start area
         // (GrovePine, ~5fb1552d) and then overwrites it with the save-restored env a few frames
         // later. The old loop exited on the FIRST non-null value (GrovePine), which meant saves
-        // made while at Village Path were never detected — the backup logged GrovePine, saw it
+        // made while at Village Path were never detected - the backup logged GrovePine, saw it
         // wasn't a clone env, and skipped the spawn. Fix: poll all 120 frames unconditionally,
         // always keeping the LATEST non-null value so save restoration gets 2s to apply.
         string curEnv = null;
@@ -938,10 +938,10 @@ internal static class WorldMapInjector
             yield return null;
             var candidate = Api.GameQuery.CurrentEnvironmentUniqueId;
             if (candidate != null) curEnv = candidate;
-            // Early exit once we've settled on a clone env — no need to wait the full 120 frames.
+            // Early exit once we've settled on a clone env - no need to wait the full 120 frames.
             if (curEnv != null && _cloneEnvSpawnList.ContainsKey(curEnv)) break;
         }
-        Log.Debug($"WorldMapInjector: run-start env resolved — current='{curEnv ?? "null"}'");
+        Log.Debug($"WorldMapInjector: run-start env resolved - current='{curEnv ?? "null"}'");
 
         foreach (var kvp in _cloneEnvSpawnList)
         {
@@ -963,11 +963,11 @@ internal static class WorldMapInjector
 
             if (found)
             {
-                Log.Debug($"WorldMapInjector: CT8 '{locUid}' already on board at run start — OK");
+                Log.Debug($"WorldMapInjector: CT8 '{locUid}' already on board at run start - OK");
                 break;
             }
 
-            Log.Info($"WorldMapInjector: run-start spawn — CT8 '{locUid}' missing in '{envUid}', spawning {spawnList.Count} item(s)");
+            Log.Info($"WorldMapInjector: run-start spawn - CT8 '{locUid}' missing in '{envUid}', spawning {spawnList.Count} item(s)");
             foreach (var uid in spawnList)
                 Api.SpawnService.Spawn(uid);
             break;  // Only one environment is current at a time
@@ -1002,7 +1002,7 @@ internal static class WorldMapInjector
         try { ConditionalDropService.OnEnvArrival(curEnv); }
         catch (Exception ex) { Log.Warn($"WorldMapInjector: ConditionalDropService.OnEnvArrival failed: {ex.GetType().Name}: {ex.Message}"); }
 
-        // Portal hub_exit recovery — independent of the clone-env CT8 guard below, since a
+        // Portal hub_exit recovery - independent of the clone-env CT8 guard below, since a
         // registered portal world's board can already be fully seeded (no CT8 recovery needed)
         // while still missing csffmfw_hub_exit from before PortalService always-injected it.
         try { PortalService.EnsureHubExitOnArrival(curEnv); }
@@ -1028,21 +1028,21 @@ internal static class WorldMapInjector
         {
             // CT8 missing after a mid-game env transition → spawn ONLY the location card.
             //
-            // ExtraDropUIDs (vein cards etc.) are deliberately NOT spawned here — spawnList contains
+            // ExtraDropUIDs (vein cards etc.) are deliberately NOT spawned here - spawnList contains
             // only the CT8 UID (see PrepareNode). The CT8 is not a persisted board card, so this
             // guard fires on every entry; anything spawned here is re-spawned every entry and
             // accumulates (3-per-entry → 9 veins after 3 visits, confirmed 2026-06-20). The CT8 has
             // no Pack Up / Dismantle action and is presence-guarded, so it can never duplicate.
             // Veins are seeded once via the persistent EnvironmentsData path, never here.
             // See Documentation/Retrospectives/act-cave-mining-drops.md.
-            Log.Info($"WorldMapInjector: mid-game env watch — CT8 '{locUid}' missing in '{curEnv}' (entered from '{prevEnv ?? "?"}') — spawning");
+            Log.Info($"WorldMapInjector: mid-game env watch - CT8 '{locUid}' missing in '{curEnv}' (entered from '{prevEnv ?? "?"}') - spawning");
             foreach (var uid in spawnList)
                 Api.SpawnService.Spawn(uid);
             return;
         }
 
-        // CT8 present — LoadCardSet restored the saved board. Nothing to do.
-        Log.Debug($"WorldMapInjector: mid-game env watch — CT8 '{locUid}' confirmed present in '{curEnv}' (entered from '{prevEnv ?? "?"}')");
+        // CT8 present - LoadCardSet restored the saved board. Nothing to do.
+        Log.Debug($"WorldMapInjector: mid-game env watch - CT8 '{locUid}' confirmed present in '{curEnv}' (entered from '{prevEnv ?? "?"}')");
     }
 
     // -------------------------------------------------- run-start hook ---
@@ -1057,7 +1057,7 @@ internal static class WorldMapInjector
                 BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
             if (field == null || field.FieldType != typeof(Action))
             {
-                Log.Warn("WorldMapInjector: GameManager.OnGMInitialized not found — map nodes cannot be injected (run-start deferral unavailable)");
+                Log.Warn("WorldMapInjector: GameManager.OnGMInitialized not found - map nodes cannot be injected (run-start deferral unavailable)");
                 return;
             }
 
@@ -1079,20 +1079,20 @@ internal static class WorldMapInjector
 
         // csffmfw_hub_exit is deliberately NOT seeded into any world's DefaultEnvCardDrops here.
         // It is spawned on demand, gated on actual portal use, by PortalService.EnsureHubExitOnArrival
-        // (see the mid-game env watch below) — see CHANGELOG "exit card appeared without ever using
+        // (see the mid-game env watch below) - see CHANGELOG "exit card appeared without ever using
         // a portal" fix.
 
-        // Register shared Portal Hub travel handlers — one per mod world registered via MapMod.json
+        // Register shared Portal Hub travel handlers - one per mod world registered via MapMod.json
         // SacredSiteUID/EnvironmentUID. Requires clone CT4 envs to exist in the registry first.
         PortalService.RegisterHubTravelHandlers();
 
-        // Register the shared "Return to Portal" handler (csffmfw_hub_exit) — drives the return
+        // Register the shared "Return to Portal" handler (csffmfw_hub_exit) - drives the return
         // trip explicitly since vanilla TravelToPreviousEnv never fires on non-instanced hub envs.
         PortalService.RegisterHubExitHandler();
 
         // Pre-create EnvironmentsData entries for all clone envs. Without this, clone envs
         // have no entry in EnvironmentsData on first visit and ChangeEnvironment skips its
-        // LoadCardSet block entirely — the board is empty and DefaultEnvCardDrops (trees) are
+        // LoadCardSet block entirely - the board is empty and DefaultEnvCardDrops (trees) are
         // never seeded. Vanilla envs are pre-populated at game start; this gives clone envs
         // the same treatment. Idempotent: if the entry already exists (saved game), returns early.
         PreCreateCloneEnvSaveData();
@@ -1102,7 +1102,7 @@ internal static class WorldMapInjector
         try { ConnectionGateService.Initialize(_prepared.Select(p => p.Def)); }
         catch (Exception ex) { Log.Warn($"WorldMapInjector: ConnectionGateService.Initialize failed: {Log.ExceptionText(ex)}"); }
 
-        // Initialize sealable (negative/challenge) gates — must run after ConnectionGateService
+        // Initialize sealable (negative/challenge) gates - must run after ConnectionGateService
         // so Marker-model gates can register into its Env/Edge machinery immediately.
         try { SealableGateService.Initialize(_prepared.Select(p => p.Def)); }
         catch (Exception ex) { Log.Warn($"WorldMapInjector: SealableGateService.Initialize failed: {Log.ExceptionText(ex)}"); }
@@ -1132,7 +1132,7 @@ internal static class WorldMapInjector
             }
         }
 
-        // Also diagnose the VANILLA (non-prepared) side of every injected edge — e.g. River
+        // Also diagnose the VANILLA (non-prepared) side of every injected edge - e.g. River
         // Clearing, which only receives a reverse travel DA and is never itself a prepared
         // node, so the loop above never covers it. Without this, a reverse DA injected onto a
         // pre-existing vanilla CT8 has zero post-injection confirmation that it's still present.
@@ -1144,7 +1144,7 @@ internal static class WorldMapInjector
                 DiagnoseTravelDAs(srcCard);
         }
 
-        // Backup spawn — runs on EVERY OnGMInitialized (ungated). Checks whether the current env
+        // Backup spawn - runs on EVERY OnGMInitialized (ungated). Checks whether the current env
         // is a clone env missing its CT8 and spawns it if so. Handles the save-load case where the
         // player saves inside a clone env: DefaultEnvCardDrops seeding in PreCreateCloneEnvSaveData
         // is idempotent and ChangeEnvironment restores the saved state, but this is the safety net.
@@ -1157,7 +1157,7 @@ internal static class WorldMapInjector
         // Mid-game env watch: 1s real-time poll catches env changes after portal travel that
         // CheckAndSpawnMissingLocationCards (run-start only) cannot cover. Also drives
         // ConditionalDropService.OnEnvArrival for any env with ConditionalDrops, and
-        // PortalService.EnsureHubExitOnArrival for any registered portal world (Index > 0) —
+        // PortalService.EnsureHubExitOnArrival for any registered portal world (Index > 0) -
         // the latter must not be gated on _cloneEnvSpawnList/HasDrops alone, since a portal
         // world's hub_exit gap can exist independent of both.
         if (_cloneEnvSpawnList.Count > 0 || ConditionalDropService.HasDrops || PortalRegistry.Worlds.Count > 1)
@@ -1172,7 +1172,7 @@ internal static class WorldMapInjector
     ///
     /// <para>Root cause without this call: vanilla envs are pre-populated in
     /// <c>EnvironmentsData</c> at game start via <c>GetEnvSaveData(_CreateIfNull:true)</c>.
-    /// Clone envs are not — so their first visit skips the if-block entirely, the board is
+    /// Clone envs are not - so their first visit skips the if-block entirely, the board is
     /// empty, and trees never appear (they would only go into save-data-in-memory via
     /// <c>CreateCardAsSaveData</c>, then get wiped when <c>ChangeEnvironment</c> saves the
     /// leaving env with <c>new EnvironmentSaveDataByReference(...)</c>). This call gives
@@ -1192,14 +1192,14 @@ internal static class WorldMapInjector
             // Resolve GameManager from Assembly-CSharp explicitly to avoid ModCore's shadowing
             // type (AccessTools.TypeByName is not deterministic when multiple assemblies define
             // "GameManager"; it may return ModCore's proxy which has no usable Instance getter).
-            // Same pattern as SpawnService — scan by assembly name, then type name.
+            // Same pattern as SpawnService - scan by assembly name, then type name.
             if (_gmType == null)
             {
                 var asmCSharp = AppDomain.CurrentDomain.GetAssemblies()
                     .FirstOrDefault(a => a.GetName().Name == "Assembly-CSharp");
                 if (asmCSharp == null)
                 {
-                    Log.Warn("WorldMapInjector: PreCreateCloneEnvSaveData — Assembly-CSharp not found");
+                    Log.Warn("WorldMapInjector: PreCreateCloneEnvSaveData - Assembly-CSharp not found");
                     return;
                 }
                 try
@@ -1228,14 +1228,14 @@ internal static class WorldMapInjector
                 }
                 if (_gmType == null)
                 {
-                    Log.Warn("WorldMapInjector: PreCreateCloneEnvSaveData — GameManager not found in Assembly-CSharp");
+                    Log.Warn("WorldMapInjector: PreCreateCloneEnvSaveData - GameManager not found in Assembly-CSharp");
                     return;
                 }
             }
 
             var gmType = _gmType;
 
-            // Instance is on MBSingleton<T> base — requires FlattenHierarchy or base-type walk.
+            // Instance is on MBSingleton<T> base - requires FlattenHierarchy or base-type walk.
             var instanceProp = gmType.GetProperty("Instance", BindingFlags.Static | BindingFlags.Public | BindingFlags.FlattenHierarchy);
             if (instanceProp == null)
             {
@@ -1246,11 +1246,11 @@ internal static class WorldMapInjector
                 }
             }
             var gmInstance = instanceProp?.GetValue(null);
-            if (gmInstance == null) { Log.Warn("WorldMapInjector: PreCreateCloneEnvSaveData — GameManager.Instance is null at OnGMInitialized"); return; }
+            if (gmInstance == null) { Log.Warn("WorldMapInjector: PreCreateCloneEnvSaveData - GameManager.Instance is null at OnGMInitialized"); return; }
 
             var getEnvSaveData = gmType.GetMethods(BF)
                 .FirstOrDefault(m => m.Name == "GetEnvSaveData" && m.GetParameters().Length == 2);
-            if (getEnvSaveData == null) { Log.Warn("WorldMapInjector: PreCreateCloneEnvSaveData — GetEnvSaveData(EnvID,bool) not found"); return; }
+            if (getEnvSaveData == null) { Log.Warn("WorldMapInjector: PreCreateCloneEnvSaveData - GetEnvSaveData(EnvID,bool) not found"); return; }
 
             // Resolve EnvironmentsData dictionary field for remove-and-reseed on empty entries.
             // Old-save contamination: if the player visited a clone env on a pre-fix run they got an
@@ -1263,7 +1263,7 @@ internal static class WorldMapInjector
                 BindingFlags.Instance | BindingFlags.Public, null, new[] { typeof(bool) }, null);
             // RegularCardsCount: property (no args) that counts only regular board cards, excluding
             // improvements, inventory cards, and other non-board items. Used as a more conservative
-            // zero-card check alongside AllCardsCount(false) — if AllCardsCount > 0 but
+            // zero-card check alongside AllCardsCount(false) - if AllCardsCount > 0 but
             // RegularCardsCount == 0, the entry is effectively an empty board (Unknown 2 safety net).
             var regularCardsCountProp = envSaveDataType?.GetProperty("RegularCardsCount",
                 BindingFlags.Instance | BindingFlags.Public);
@@ -1285,7 +1285,7 @@ internal static class WorldMapInjector
                     // Snapshot CurrentlyBuiltImprovements BEFORE any of the four contamination checks
                     // below can dict.Remove() this entry. That field is where SealableGateService's
                     // Marker model stores "cleared" state for every gate whose MarkerEnvUID is this env
-                    // (e.g. ACT's Tin Cave hub) — none of the checks below are actually about improvement
+                    // (e.g. ACT's Tin Cave hub) - none of the checks below are actually about improvement
                     // state, so wiping it as collateral is what makes an already-dug passage collapse
                     // again on the next load. Restored onto the recreated entry further down.
                     List<string> savedImprovements = null;
@@ -1309,7 +1309,7 @@ internal static class WorldMapInjector
                             int regularCount = (int)(regularCardsCountProp.GetValue(existingEntry) ?? 0);
                             if (regularCount == 0)
                             {
-                                Log.Debug($"WorldMapInjector: '{prep.Def.EnvironmentUID}' — AllCardsCount={cardCount} but RegularCardsCount=0 — treating as empty board (improvements/inventory only, no regular cards); re-seeding");
+                                Log.Debug($"WorldMapInjector: '{prep.Def.EnvironmentUID}' - AllCardsCount={cardCount} but RegularCardsCount=0 - treating as empty board (improvements/inventory only, no regular cards); re-seeding");
                                 cardCount = 0;
                             }
                         }
@@ -1322,7 +1322,7 @@ internal static class WorldMapInjector
                             {
                                 dict.Remove(entryKey);
                                 existingEntry = null;
-                                Log.Debug($"WorldMapInjector: removed empty EnvironmentsData entry for '{prep.Def.EnvironmentUID}' — will re-seed from DefaultEnvCardDrops (old-save fix)");
+                                Log.Debug($"WorldMapInjector: removed empty EnvironmentsData entry for '{prep.Def.EnvironmentUID}' - will re-seed from DefaultEnvCardDrops (old-save fix)");
                                 reseeded++;
                             }
                         }
@@ -1400,7 +1400,7 @@ internal static class WorldMapInjector
                                         {
                                             dict.Remove(entryKey);
                                             existingEntry = null;
-                                            Log.Debug($"WorldMapInjector: '{prep.Def.EnvironmentUID}' — EnvironmentsData exists (cards={cardCount}) but none of the {uniqueExtraUids.Count} expected ExtraDrop(s) present and stale Exit card(s) detected — re-seeding to clear stale Exit card");
+                                            Log.Debug($"WorldMapInjector: '{prep.Def.EnvironmentUID}' - EnvironmentsData exists (cards={cardCount}) but none of the {uniqueExtraUids.Count} expected ExtraDrop(s) present and stale Exit card(s) detected - re-seeding to clear stale Exit card");
                                             reseeded++;
                                         }
                                     }
@@ -1435,7 +1435,7 @@ internal static class WorldMapInjector
                                             {
                                                 dict.Remove(entryKey);
                                                 existingEntry = null;
-                                                Log.Debug($"WorldMapInjector: '{prep.Def.EnvironmentUID}' — EnvironmentsData contains legacy card '{legacyUid}' (StripLegacyBoardUIDs) — re-seeding to clear stale card");
+                                                Log.Debug($"WorldMapInjector: '{prep.Def.EnvironmentUID}' - EnvironmentsData contains legacy card '{legacyUid}' (StripLegacyBoardUIDs) - re-seeding to clear stale card");
                                                 reseeded++;
                                             }
                                             break;
@@ -1490,7 +1490,7 @@ internal static class WorldMapInjector
                                 {
                                     dict.Remove(entryKey);
                                     existingEntry = null;
-                                    Log.Debug($"WorldMapInjector: '{prep.Def.EnvironmentUID}' — saved board ({cardCount} cards) holds {wipeReason} — re-seeding to clear accumulation/cross-cave contamination");
+                                    Log.Debug($"WorldMapInjector: '{prep.Def.EnvironmentUID}' - saved board ({cardCount} cards) holds {wipeReason} - re-seeding to clear accumulation/cross-cave contamination");
                                     reseeded++;
                                 }
                             }
@@ -1517,23 +1517,23 @@ internal static class WorldMapInjector
                                 }
                                 foreach (var uid in savedImprovements)
                                     if (!newBuilt.Contains(uid)) newBuilt.Add(uid);
-                                Log.Info($"WorldMapInjector: '{prep.Def.EnvironmentUID}' — restored {savedImprovements.Count} CurrentlyBuiltImprovements marker(s) across old-save reseed");
+                                Log.Info($"WorldMapInjector: '{prep.Def.EnvironmentUID}' - restored {savedImprovements.Count} CurrentlyBuiltImprovements marker(s) across old-save reseed");
                             }
                             else
                             {
-                                Log.Warn($"WorldMapInjector: '{prep.Def.EnvironmentUID}' — reseed DROPPED {savedImprovements.Count} CurrentlyBuiltImprovements marker(s) ({string.Join(", ", savedImprovements)}) — new entry or field unavailable");
+                                Log.Warn($"WorldMapInjector: '{prep.Def.EnvironmentUID}' - reseed DROPPED {savedImprovements.Count} CurrentlyBuiltImprovements marker(s) ({string.Join(", ", savedImprovements)}) - new entry or field unavailable");
                             }
                         }
                     }
                 }
                 catch (Exception ex)
                 {
-                    Log.Warn($"WorldMapInjector: PreCreateCloneEnvSaveData — '{prep.Def.EnvironmentUID}' failed: {Log.ExceptionText(ex)}");
+                    Log.Warn($"WorldMapInjector: PreCreateCloneEnvSaveData - '{prep.Def.EnvironmentUID}' failed: {Log.ExceptionText(ex)}");
                 }
             }
 
             if (created > 0 || reseeded > 0)
-                Log.Info($"WorldMapInjector: pre-created EnvironmentsData for {created} clone env(s) — DefaultEnvCardDrops seeded for first visit" +
+                Log.Info($"WorldMapInjector: pre-created EnvironmentsData for {created} clone env(s) - DefaultEnvCardDrops seeded for first visit" +
                          (reseeded > 0 ? $"; re-seeded {reseeded} stale entry/entries (old-save fix)" : ""));
 
             // Trim duplicate DefaultEnvCardDrops cards (Pond, Pine Tree, etc.) beyond their declared
@@ -1552,7 +1552,7 @@ internal static class WorldMapInjector
                 }
                 catch (Exception ex)
                 {
-                    Log.Warn($"WorldMapInjector: TrimExcessDefaultDrops — '{prep.Def.EnvironmentUID}' failed: {Log.ExceptionText(ex)}");
+                    Log.Warn($"WorldMapInjector: TrimExcessDefaultDrops - '{prep.Def.EnvironmentUID}' failed: {Log.ExceptionText(ex)}");
                 }
             }
             // Report unconditionally, not just when something was trimmed. This is the ONLY pass that
@@ -1575,7 +1575,7 @@ internal static class WorldMapInjector
 
     /// <summary>
     /// Trims a clone env's SAVED board down to the declared max quantity for each of its own
-    /// (post-clone, post-ExtraDropUIDs-append) <c>DefaultEnvCardDrops</c> UIDs — e.g. Pond / Pine
+    /// (post-clone, post-ExtraDropUIDs-append) <c>DefaultEnvCardDrops</c> UIDs - e.g. Pond / Pine
     /// Tree / Small Pine Tree, all vanilla <c>UniqueOnBoard:true</c> terrain features that should
     /// only ever have one live copy per board.
     ///
@@ -1583,22 +1583,22 @@ internal static class WorldMapInjector
     /// CheckForMissingDefaultCardsInEnv</c> (fires on every environment arrival) re-adds any
     /// <c>UniqueOnBoard</c> default-drop card it believes is missing from the board. Its "is the
     /// location card already present" early-out reads <c>GetExplorableCard</c>, which matches by
-    /// <c>EnvID</c> — the same environment-identity machinery documented as fragile for clone envs
+    /// <c>EnvID</c> - the same environment-identity machinery documented as fragile for clone envs
     /// elsewhere in this class (see <see cref="PrepareNode"/> and
     /// [[reference_gamemanager_nextenvironment_travel_invariant]]). When that early-out
     /// mis-fires once on a clone env's first visit, vanilla adds a second, independently-tagged
     /// copy of every <c>UniqueOnBoard</c> default drop; because the fresh copy IS correctly tagged,
-    /// later visits pass the check and no further copies accumulate — the board is left with
+    /// later visits pass the check and no further copies accumulate - the board is left with
     /// permanently exactly double (never triple+) of Pond/Pine Tree/Small Pine Tree, which matches
     /// the reported symptom exactly. This trim is a self-healing safety net independent of whatever
-    /// combination of engine timing produced the initial duplicate — it runs every boot and simply
+    /// combination of engine timing produced the initial duplicate - it runs every boot and simply
     /// caps each UID at its authored quantity, so it also protects against any other future source
     /// of the same over-count.</para>
     ///
     /// <para>Only removes cards whose UID matches one of this env's own DefaultEnvCardDrops entries
-    /// (never the CT8 location card itself — <c>CardTypes.Explorable</c> entries are skipped, they
+    /// (never the CT8 location card itself - <c>CardTypes.Explorable</c> entries are skipped, they
     /// are presence-deduped by design, see the <c>_cloneEnvSpawnList</c> doc comment above) and only
-    /// the count in excess of the declared <c>Quantity.y</c> max — everything else on the board
+    /// the count in excess of the declared <c>Quantity.y</c> max - everything else on the board
     /// (improvements, player-dropped items, other terrain) is left untouched.</para>
     /// </summary>
     /// <returns>Number of excess cards removed.</returns>
@@ -1631,7 +1631,7 @@ internal static class WorldMapInjector
         try { entry = getEnvSaveData.Invoke(gmInstance, new object[] { envId, false }); }
         catch (Exception ex)
         {
-            Log.Debug($"WorldMapInjector: TrimExcessDefaultDrops — GetEnvSaveData failed for '{prep.Def.EnvironmentUID}': {Log.ExceptionText(ex)}");
+            Log.Debug($"WorldMapInjector: TrimExcessDefaultDrops - GetEnvSaveData failed for '{prep.Def.EnvironmentUID}': {Log.ExceptionText(ex)}");
             return 0;
         }
         if (entry == null) return 0;
@@ -1707,27 +1707,27 @@ internal static class WorldMapInjector
     // TrimExcessDefaultDrops above is only invoked from PreCreateCloneEnvSaveData, which runs
     // once per boot (OnGMInitialized). Its own doc comment identifies the root cause as vanilla's
     // GameManager.CheckForMissingDefaultCardsInEnv over-adding a UniqueOnBoard DefaultEnvCardDrops
-    // card (Pond/Pine Tree/Small Pine Tree) on a clone env's first-ever visit — which, for most
+    // card (Pond/Pine Tree/Small Pine Tree) on a clone env's first-ever visit - which, for most
     // players, happens mid-session rather than at the exact moment of a fresh boot. The doubled
     // trees are real on the board from that point on and the boot-time trim can't reach them until
     // the NEXT launch (player report 2026-08-25: "when you travel from a tile for the first time a
     // second set of trees spawns"). This postfix closes that gap by re-running the same trim
     // immediately after CheckForMissingDefaultCardsInEnv finishes, scoped to whatever clone env the
-    // player is now standing in — so the duplicate is corrected within the same visit it appeared.
+    // player is now standing in - so the duplicate is corrected within the same visit it appeared.
     //
     // FOLLOW-UP FIX (player report 2026-08-27, still doubling after 2.25.19): the first cut of this
-    // postfix called TrimExcessDefaultDrops — the SAME function PreCreateCloneEnvSaveData uses — but
+    // postfix called TrimExcessDefaultDrops - the SAME function PreCreateCloneEnvSaveData uses - but
     // that function reads/writes the env's SAVED EnvironmentSaveDataByReference entry via
     // GetEnvSaveData. That is correct for PreCreateCloneEnvSaveData's boot-time caller (the player
     // isn't standing in the env yet, so the saved entry IS what LoadCardSet will restore on first
     // visit), but wrong here: CheckForMissingDefaultCardsInEnv's over-add runs through GameManager.
-    // AddCard, which mutates the LIVE board (GameManager.AllCards) directly — decompile-confirmed,
+    // AddCard, which mutates the LIVE board (GameManager.AllCards) directly - decompile-confirmed,
     // GameManager.cs ~8303-8320. The CURRENT env's EnvironmentSaveDataByReference entry is a stale
     // snapshot that only gets resynced FROM the live board when ChangeEnvironment saves it on LEAVE
     // (see the RC-12/RC-13 notes above). So the original live-trim postfix was editing a copy that
     // doesn't contain the new duplicate and gets overwritten (duplicate and all) the moment the
-    // player leaves anyway — the visible extra tree on screen was never touched. Fixed by trimming
-    // GameQuery.CardsInPlayerEnv() directly (the same live collection AddCard populates) instead —
+    // player leaves anyway - the visible extra tree on screen was never touched. Fixed by trimming
+    // GameQuery.CardsInPlayerEnv() directly (the same live collection AddCard populates) instead -
     // see TrimExcessDefaultDropsLive below.
 
     /// <summary>
@@ -1755,14 +1755,14 @@ internal static class WorldMapInjector
             var original = AccessTools.Method(typeof(GameManager), "CheckForMissingDefaultCardsInEnv");
             if (original == null)
             {
-                Log.Warn("WorldMapInjector: GameManager.CheckForMissingDefaultCardsInEnv not found — live duplicate-drop trim unavailable (boot-time trim in PreCreateCloneEnvSaveData still applies).");
+                Log.Warn("WorldMapInjector: GameManager.CheckForMissingDefaultCardsInEnv not found - live duplicate-drop trim unavailable (boot-time trim in PreCreateCloneEnvSaveData still applies).");
                 return;
             }
 
             var moveNext = AccessTools.EnumeratorMoveNext(original);
             if (moveNext == null)
             {
-                Log.Warn("WorldMapInjector: could not resolve CheckForMissingDefaultCardsInEnv's MoveNext — live duplicate-drop trim unavailable (boot-time trim in PreCreateCloneEnvSaveData still applies).");
+                Log.Warn("WorldMapInjector: could not resolve CheckForMissingDefaultCardsInEnv's MoveNext - live duplicate-drop trim unavailable (boot-time trim in PreCreateCloneEnvSaveData still applies).");
                 return;
             }
 
@@ -1816,9 +1816,9 @@ internal static class WorldMapInjector
         if (match == null) return;   // not currently standing in one of our clone envs
 
         int trimmed = TrimExcessDefaultDropsLive(match, out var census);
-        // Info-level (not Debug — BepInEx suppresses Debug by default) breadcrumb on EVERY
+        // Info-level (not Debug - BepInEx suppresses Debug by default) breadcrumb on EVERY
         // arrival at one of our clone envs, not just when trimmed > 0, so a live session can
-        // directly confirm this postfix fires and scopes correctly — see Open Unknowns #1 in
+        // directly confirm this postfix fires and scopes correctly - see Open Unknowns #1 in
         // Documentation/Retrospectives/worldmap-clone-duplicate-terrain.md. Scoped to clone-env
         // arrivals only (not every env transition) to avoid spamming the log on vanilla travel.
         //
@@ -1828,14 +1828,14 @@ internal static class WorldMapInjector
         // Five consecutive fix attempts on this bug were each evaluated against that ambiguous
         // signal, and attempt 5 found the removal primitive had been inert the whole time. The
         // census makes the three cases distinguishable from one log line: see BuildLiveTrimCensus.
-        Log.Info($"WorldMapInjector: live trim arrival check — env='{match.Def.EnvironmentUID}' trimmed={trimmed} {census}");
+        Log.Info($"WorldMapInjector: live trim arrival check - env='{match.Def.EnvironmentUID}' trimmed={trimmed} {census}");
     }
 
     /// <summary>
-    /// Live-board counterpart to <see cref="TrimExcessDefaultDrops"/> — trims excess
+    /// Live-board counterpart to <see cref="TrimExcessDefaultDrops"/> - trims excess
     /// <c>DefaultEnvCardDrops</c> copies straight off <see cref="Api.GameQuery.CardsInPlayerEnv"/>
     /// (the same live <c>GameManager.AllCards</c>-backed collection <c>GameManager.AddCard</c>
-    /// populates), instead of the saved <c>EnvironmentSaveDataByReference</c> entry — see the class
+    /// populates), instead of the saved <c>EnvironmentSaveDataByReference</c> entry - see the class
     /// comment above the live-trim section for why the saved entry is the wrong target while the
     /// player is currently standing in the env.
     /// </summary>
@@ -1966,7 +1966,7 @@ internal static class WorldMapInjector
             Log.Info($"WorldMapInjector: env-local heal: '{prep.Def.EnvironmentUID}' removed {healed.Count} vanilla-UID " +
                      $"cop{(healed.Count == 1 ? "y" : "ies")} standing beside the env's own env-local card: [{string.Join(", ", healed)}]");
         if (removed > 0)
-            Log.Debug($"WorldMapInjector: '{prep.Def.EnvironmentUID}' — live-trimmed {removed} duplicate default-drop card(s) off the board.");
+            Log.Debug($"WorldMapInjector: '{prep.Def.EnvironmentUID}' - live-trimmed {removed} duplicate default-drop card(s) off the board.");
         return removed;
     }
 
@@ -2175,14 +2175,14 @@ internal static class WorldMapInjector
     /// (a) the DismantleActions written at load time are still on the live SO instance,
     /// (b) each travel DA's DroppedCard destination is non-null, and
     /// (c) the runtime GetHashCode matches the load-time hash logged by InjectTravelActionsForPrepared.
-    /// All output at Log.Debug — enable BepInEx verbose logging to surface it when diagnosing travel.
+    /// All output at Log.Debug - enable BepInEx verbose logging to surface it when diagnosing travel.
     /// </summary>
     private static void DiagnoseTravelDAs(CardData locCard)
     {
         if (!TryResolveActionTypes()) return;
         Log.Debug($"WorldMapInjector: DIAG CT8='{locCard.UniqueID}' hash={locCard.GetHashCode()}");
         var daCollection = _daField_DismantleActions?.GetValue(locCard) as IEnumerable;
-        if (daCollection == null) { Log.Debug($"WorldMapInjector: DIAG '{locCard.UniqueID}' — DismantleActions is null"); return; }
+        if (daCollection == null) { Log.Debug($"WorldMapInjector: DIAG '{locCard.UniqueID}' - DismantleActions is null"); return; }
         int idx = 0;
         foreach (var da in daCollection)
         {
@@ -2260,7 +2260,7 @@ internal static class WorldMapInjector
             _coordWField = FindField(_coordinatesType, "w");
         }
 
-        Log.Debug($"WorldMapInjector: types resolved — MapEnvData={_mapEnvDataType.Name}, EnvID={_envIdType?.Name}, ConnEnv={_connEnvType?.Name}, Coordinates={_coordinatesType?.Name}");
+        Log.Debug($"WorldMapInjector: types resolved - MapEnvData={_mapEnvDataType.Name}, EnvID={_envIdType?.Name}, ConnEnv={_connEnvType?.Name}, Coordinates={_coordinatesType?.Name}");
         return true;
     }
 
@@ -2301,7 +2301,7 @@ internal static class WorldMapInjector
         return null;
     }
 
-    // CardData.InstancedEnvironment (bool) — true for interior/instanced map envs (cabin, cave
+    // CardData.InstancedEnvironment (bool) - true for interior/instanced map envs (cabin, cave
     // interiors). Resolved against the card's runtime type so it works regardless of how the
     // framework's CardData reference is stripped. Cached after first resolution.
     private static FieldInfo _instancedEnvField;
@@ -2315,7 +2315,7 @@ internal static class WorldMapInjector
             _instancedEnvFieldResolved = true;
             _instancedEnvField = FindField(envCard.GetType(), "InstancedEnvironment");
             if (_instancedEnvField == null)
-                Log.Debug("WorldMapInjector: CardData.InstancedEnvironment field not found — instanced-env guard inactive");
+                Log.Debug("WorldMapInjector: CardData.InstancedEnvironment field not found - instanced-env guard inactive");
         }
         return _instancedEnvField?.GetValue(envCard) is true;
     }
@@ -2334,13 +2334,13 @@ internal static class WorldMapInjector
         if (_worldMapCached != null) return _worldMapCached;
 
         // The name-keyed dict is built at data-load time, when WorldMapData usually
-        // isn't loaded yet — check anyway in case a warm reload captured it.
+        // isn't loaded yet - check anyway in case a warm reload captured it.
         if (Database.AllScriptableObjectDict.TryGetValue("DefaultWorldMap", out var so)
             && _worldMapDataType.IsInstanceOfType(so))
             return _worldMapCached = so;
 
         // Scan loaded objects (one call; WorldMapData isn't a UniqueIDScriptable so it's
-        // not in AllData). Prefer the instance with the most Environments — the real
+        // not in AllData). Prefer the instance with the most Environments - the real
         // vanilla map (123 nodes), not an empty stub another loader may have registered.
         try
         {
@@ -2376,7 +2376,7 @@ internal static class WorldMapInjector
         // Set Environment (EnvID): MainEnvCard = resolved CT4 card, ParentEnvs = empty.
         _envField.SetValue(mapEnvData, CreateEnvId(envCard));
 
-        // Coords (Coordinates — integer grid, NOT Vector4)
+        // Coords (Coordinates - integer grid, NOT Vector4)
         if (_coordsField != null)
         {
             var coord = MakeCoordinates(
@@ -2396,7 +2396,7 @@ internal static class WorldMapInjector
                 if (Database.SpriteDict.TryGetValue(node.Icon, out var sprite))
                     _iconField.SetValue(mapEnvData, sprite);
                 else
-                    Log.Debug($"WorldMapInjector: icon sprite '{node.Icon}' not found — node will use default icon");
+                    Log.Debug($"WorldMapInjector: icon sprite '{node.Icon}' not found - node will use default icon");
             }
             else if (templateNode != null)
             {
@@ -2404,11 +2404,11 @@ internal static class WorldMapInjector
             }
         }
 
-        // Empty connections container — populated by LinkConnection.
+        // Empty connections container - populated by LinkConnection.
         if (_connEnvType != null)
             _connEnvsField.SetValue(mapEnvData, EmptyCollection(_connEnvsField));
 
-        // Never leave null arrays on an entry we created — the map UI iterates
+        // Never leave null arrays on an entry we created - the map UI iterates
         // SpatialAmbientSounds and friends without null checks. (This is OUR object,
         // not a vanilla one, so initializing defaults is allowed.)
         InitNullArrayFields(mapEnvData);
@@ -2442,14 +2442,14 @@ internal static class WorldMapInjector
         var targetCard = GameRegistry.GetByUid(conn.EnvironmentUID);
         if (targetCard == null)
         {
-            Log.Warn($"WorldMapInjector: connection EnvironmentUID '{conn.EnvironmentUID}' not found — skipping connection");
+            Log.Warn($"WorldMapInjector: connection EnvironmentUID '{conn.EnvironmentUID}' not found - skipping connection");
             _linkUnresolved++;
             return false;
         }
 
         var (targetNode, targetIndex) = FindNodeWithIndex(environments, targetCard);
         if (targetNode == null)
-            Log.Warn($"WorldMapInjector: env '{conn.EnvironmentUID}' has no map node — connection from '{node.EnvironmentUID}' will be ONE-WAY (no reverse link)");
+            Log.Warn($"WorldMapInjector: env '{conn.EnvironmentUID}' has no map node - connection from '{node.EnvironmentUID}' will be ONE-WAY (no reverse link)");
 
         // Travel direction: explicit, else derived from the two nodes' coordinates.
         var dir = conn.TravelDirection ?? DeriveDirection(mapEnvData, targetNode);
@@ -2473,7 +2473,7 @@ internal static class WorldMapInjector
             fwdPathCard = CardCloneService.FindLocationCardFor(envCd);
 
         // Travel action tags: explicit names, else inherited from the template node's
-        // connections (clone case), else from the target node's existing connections —
+        // connections (clone case), else from the target node's existing connections -
         // so mod travel actions carry the same tags as vanilla travel.
         var fwdTags = ResolveTravelTags(conn.TravelActionTags)
             ?? CopyTravelTags(FirstConnection(templateNode))
@@ -2484,13 +2484,13 @@ internal static class WorldMapInjector
         AppendConnection(mapEnvData, fwd);
 
         // VanillaExit: forward-only (P2). The vanilla target node must NOT gain a reverse
-        // connection back into the mod space — the player returns to mod space only via a portal.
+        // connection back into the mod space - the player returns to mod space only via a portal.
         if (isVanillaExit) return true;
 
         if (targetNode == null) return true; // forward-only; already warned above
 
         // Reverse connection on the existing node: negated direction, the target's OWN
-        // PathCard (vanilla convention — each side travels via its own location card),
+        // PathCard (vanilla convention - each side travels via its own location card),
         // and the target's own travel tags.
         var targetFirstConn   = FirstConnection(targetNode);
         var revPathCard       = targetFirstConn != null ? _pathCardField?.GetValue(targetFirstConn) : null;
@@ -2521,7 +2521,7 @@ internal static class WorldMapInjector
         _hiddenConnField?.SetValue(entry, hidden);
         if (_travelDirField != null)
         {
-            // TravelDirection is Coordinates (int), not Vector4 — convert the unit vector.
+            // TravelDirection is Coordinates (int), not Vector4 - convert the unit vector.
             var coord = MakeCoordinates(
                 (int)Math.Round(direction.x), (int)Math.Round(direction.y),
                 (int)Math.Round(direction.z), (int)Math.Round(direction.w));
@@ -2550,7 +2550,7 @@ internal static class WorldMapInjector
         if (fromNode == null || toNode == null || _coordsField == null)
             return UnityEngine.Vector4.zero;
 
-        // Coords are Coordinates (int), not Vector4 — read through the converter.
+        // Coords are Coordinates (int), not Vector4 - read through the converter.
         var from = CoordinatesToVector4(_coordsField.GetValue(fromNode));
         var to   = CoordinatesToVector4(_coordsField.GetValue(toNode));
         float dx = to.x - from.x, dz = to.z - from.z;
@@ -2579,7 +2579,7 @@ internal static class WorldMapInjector
                 && elemType.IsInstanceOfType(so))
                 resolved.Add(so);
             else
-                Log.Warn($"WorldMapInjector: TravelActionTag '{name}' not found as a runtime {elemType.Name} — skipping tag");
+                Log.Warn($"WorldMapInjector: TravelActionTag '{name}' not found as a runtime {elemType.Name} - skipping tag");
         }
         if (resolved.Count == 0) return null;
 
@@ -2609,7 +2609,7 @@ internal static class WorldMapInjector
     /// <summary>
     /// Creates a collection of the same declared type as <paramref name="fieldType"/>
     /// (array or generic List) populated with <paramref name="items"/>. This ensures
-    /// <c>FieldInfo.SetValue</c> receives a compatible object — SetValue throws
+    /// <c>FieldInfo.SetValue</c> receives a compatible object - SetValue throws
     /// ArgumentException when given an <c>ActionTag[]</c> for a <c>List&lt;ActionTag&gt;</c>
     /// field, which is the exact failure observed in EA 0.64f (2026-06-13 log).
     /// </summary>
@@ -2642,7 +2642,7 @@ internal static class WorldMapInjector
     /// map-consuming mods, at load time (before WorldMapData exists). Source and
     /// destination CT8 location UIDs are resolved from each environment's
     /// DefaultEnvCardDrops (the same CT4→CT8 pairing CardCloneService uses), so no live
-    /// WorldMapData is required. Skipped (with a log — no silent caps) when the travel
+    /// WorldMapData is required. Skipped (with a log - no silent caps) when the travel
     /// direction is not an explicit cardinal or a location card cannot be resolved.
     /// </summary>
     private static void RecordEdgeLoadTime(PreparedNode prep, ConnectionDefinition conn)
@@ -2650,7 +2650,7 @@ internal static class WorldMapInjector
         var targetCard = GameRegistry.GetByUid(conn.EnvironmentUID) as CardData;
         if (targetCard == null)
         {
-            Log.Warn($"WorldMapInjector: connection EnvironmentUID '{conn.EnvironmentUID}' not found — edge not recorded for map consumers");
+            Log.Warn($"WorldMapInjector: connection EnvironmentUID '{conn.EnvironmentUID}' not found - edge not recorded for map consumers");
             _loadUnresolved++;
             return;
         }
@@ -2665,7 +2665,7 @@ internal static class WorldMapInjector
 
         // srcLoc == dstLoc / unresolved UID / non-cardinal direction would corrupt a
         // consumer's adjacency graph. An omitted TravelDirection cannot be derived here
-        // (the target node's coords live in WorldMapData, not yet loaded) — supply an
+        // (the target node's coords live in WorldMapData, not yet loaded) - supply an
         // explicit TravelDirection to record the edge for map consumers.
         if (string.IsNullOrEmpty(srcLocUid) || string.IsNullOrEmpty(dstLocUid)
             || srcLocUid == dstLocUid || direction < 0)
@@ -2702,7 +2702,7 @@ internal static class WorldMapInjector
     /// <summary>
     /// Records the FORWARD-only edge for a <see cref="VanillaExitDefinition"/> (mod node →
     /// vanilla env) in <see cref="Api.WorldMap"/> for map-consuming mods. No reverse edge is
-    /// recorded (P2 — vanilla must not route into mod space). Skipped (with a Debug log, never a
+    /// recorded (P2 - vanilla must not route into mod space). Skipped (with a Debug log, never a
     /// silent cap) when a location card can't be resolved or the direction is non-cardinal.
     /// </summary>
     private static void RecordVanillaExitEdge(PreparedNode prep, VanillaExitDefinition exit)
@@ -2710,7 +2710,7 @@ internal static class WorldMapInjector
         var targetCard = GameRegistry.GetByUid(exit.TargetVanillaEnvUID) as CardData;
         if (targetCard == null)
         {
-            Log.Warn($"WorldMapInjector: VanillaExit target '{exit.TargetVanillaEnvUID}' not found — edge not recorded for map consumers");
+            Log.Warn($"WorldMapInjector: VanillaExit target '{exit.TargetVanillaEnvUID}' not found - edge not recorded for map consumers");
             _loadUnresolved++;
             return;
         }
@@ -2821,7 +2821,7 @@ internal static class WorldMapInjector
                 else if (f.FieldType.IsGenericType && typeof(IList).IsAssignableFrom(f.FieldType))
                     f.SetValue(obj, Activator.CreateInstance(f.FieldType));
             }
-            catch (Exception ex) { Log.Debug($"WorldMapInjector: InitNullArrayFields — SetValue failed for field '{f.Name}' on {obj.GetType().Name} (read-only or incompatible): {ex.GetType().Name} {ex.Message}"); }
+            catch (Exception ex) { Log.Debug($"WorldMapInjector: InitNullArrayFields - SetValue failed for field '{f.Name}' on {obj.GetType().Name} (read-only or incompatible): {ex.GetType().Name} {ex.Message}"); }
         }
     }
 
@@ -2852,7 +2852,7 @@ internal static class WorldMapInjector
             try { list.Add(item); return list; }
             catch (Exception ex)
             {
-                Log.Debug($"WorldMapInjector: IList.Add failed ({ex.GetType().Name}) — trying array resize");
+                Log.Debug($"WorldMapInjector: IList.Add failed ({ex.GetType().Name}) - trying array resize");
             }
         }
 
@@ -2878,21 +2878,21 @@ internal static class WorldMapInjector
 
     /// <summary>
     /// Sets the <c>CardImage</c> (Sprite) field on a cloned card from <see cref="Database.SpriteDict"/>.
-    /// Only called on cards WE created (clones) — never on vanilla cards (CLAUDE.md §Vanilla Data Protection).
+    /// Only called on cards WE created (clones) - never on vanilla cards (CLAUDE.md §Vanilla Data Protection).
     /// </summary>
     private static void ApplyCardImage(CardData card, string spriteName)
     {
         if (card == null || string.IsNullOrEmpty(spriteName)) return;
         if (!Database.SpriteDict.TryGetValue(spriteName, out var sprite))
         {
-            Log.Debug($"WorldMapInjector: CardImage sprite '{spriteName}' not found in SpriteDict for '{card.name}' — art not applied");
+            Log.Debug($"WorldMapInjector: CardImage sprite '{spriteName}' not found in SpriteDict for '{card.name}' - art not applied");
             return;
         }
         var fi = FindField(typeof(CardData), "CardImage")
               ?? FindField(typeof(CardData), "cardImage");
         if (fi == null)
         {
-            Log.Warn($"WorldMapInjector: CardImage field not found on CardData — card art not applied for '{card.name}'");
+            Log.Warn($"WorldMapInjector: CardImage field not found on CardData - card art not applied for '{card.name}'");
             return;
         }
         fi.SetValue(card, sprite);
@@ -2923,7 +2923,7 @@ internal static class WorldMapInjector
     //   0 = North, 1 = South, 2 = East, 3 = West
     // These match Api.WorldMap.DirectionNorth/South/East/West exactly.
 
-    // — cached types/fields for DA injection —
+    // - cached types/fields for DA injection -
     private static bool   _actionTypesResolved;
     private static Type   _dismantleActionType;
     private static FieldInfo _daField_DismantleActions;  // CardData.DismantleActions
@@ -2940,7 +2940,6 @@ internal static class WorldMapInjector
     private static FieldInfo _pcField_DroppedCards;       // <ProducedCardsEntry>.DroppedCards
     private static Type   _cdType;                        // element type of DroppedCards (CardDrop)
     private static FieldInfo _cdField_DroppedCard;        // CardDrop.DroppedCard
-    private static FieldInfo _cdField_WarpData;           // CardDrop.DroppedCardWarpData
 
     private static readonly string[] _dirNames  = { "North", "South", "East",  "West"  };
     private static readonly string[] _dirFades  = { "Travelling North...", "Travelling South...",
@@ -2989,13 +2988,12 @@ internal static class WorldMapInjector
                     if (_cdType != null)
                     {
                         _cdField_DroppedCard = FindField(_cdType, "DroppedCard");
-                        _cdField_WarpData    = FindField(_cdType, "DroppedCardWarpData");
                     }
                 }
             }
         }
 
-        Log.Debug($"WorldMapInjector: travel-DA types resolved — DismantleAction={_dismantleActionType.Name}, " +
+        Log.Debug($"WorldMapInjector: travel-DA types resolved - DismantleAction={_dismantleActionType.Name}, " +
                  $"CardDrop={_cdType?.Name ?? "null"}, DroppedCardField={_cdField_DroppedCard?.Name ?? "NULL(ProducedCards will not produce)"}");
         return true;
     }
@@ -3036,14 +3034,14 @@ internal static class WorldMapInjector
             var fwdVec = conn.TravelDirection;
             if (!fwdVec.HasValue)
             {
-                Log.Warn($"WorldMapInjector: skipping travel DAs for {prep.Def.EnvironmentUID}→{conn.EnvironmentUID}: no explicit TravelDirection (derive-from-coords not yet supported for DA injection) — the map connection is added but no button will appear");
+                Log.Warn($"WorldMapInjector: skipping travel DAs for {prep.Def.EnvironmentUID}→{conn.EnvironmentUID}: no explicit TravelDirection (derive-from-coords not yet supported for DA injection) - the map connection is added but no button will appear");
                 continue;
             }
 
             int fwdDir = Api.WorldMap.DirectionFromVector(fwdVec.Value.x, fwdVec.Value.z);
             if (fwdDir < 0)
             {
-                Log.Warn($"WorldMapInjector: TravelDirection {fwdVec} is not cardinal — travel DAs not injected for {conn.EnvironmentUID}");
+                Log.Warn($"WorldMapInjector: TravelDirection {fwdVec} is not cardinal - travel DAs not injected for {conn.EnvironmentUID}");
                 continue;
             }
             int revDir = fwdDir ^ 1; // N↔S (0↔1), E↔W (2↔3)
@@ -3051,20 +3049,20 @@ internal static class WorldMapInjector
             var targetEnvCard = GameRegistry.GetByUid(conn.EnvironmentUID) as CardData;
             if (targetEnvCard == null)
             {
-                Log.Debug($"WorldMapInjector: target env '{conn.EnvironmentUID}' not found as CardData — skipping travel DAs");
+                Log.Debug($"WorldMapInjector: target env '{conn.EnvironmentUID}' not found as CardData - skipping travel DAs");
                 continue;
             }
 
             if (destEnvCard == null)
             {
-                Log.Warn($"WorldMapInjector: new env '{prep.Def.EnvironmentUID}' is not a CardData instance — travel DAs not injected");
+                Log.Warn($"WorldMapInjector: new env '{prep.Def.EnvironmentUID}' is not a CardData instance - travel DAs not injected");
                 continue;
             }
 
             // Forward DA: new node CT8 → target CT4 env (player leaves the new location heading fwdDir)
             if (prep.LocationCard != null)
             {
-                Log.Debug($"WorldMapInjector: forward DA — CT8='{prep.LocationCard.UniqueID}' hash={prep.LocationCard.GetHashCode()} → dest='{conn.EnvironmentUID}' dir={_dirNames[fwdDir]}");
+                Log.Debug($"WorldMapInjector: forward DA - CT8='{prep.LocationCard.UniqueID}' hash={prep.LocationCard.GetHashCode()} → dest='{conn.EnvironmentUID}' dir={_dirNames[fwdDir]}");
                 if (InjectTravelDA(prep.LocationCard, targetEnvCard, fwdDir, conn.EnvironmentUID))
                     count++;
             }
@@ -3073,15 +3071,15 @@ internal static class WorldMapInjector
             var targetLocCard = CardCloneService.FindLocationCardFor(targetEnvCard);
             if (targetLocCard == null)
             {
-                Log.Warn($"WorldMapInjector: no CT8 location card for target env '{conn.EnvironmentUID}' — reverse travel DA not injected");
+                Log.Warn($"WorldMapInjector: no CT8 location card for target env '{conn.EnvironmentUID}' - reverse travel DA not injected");
                 continue;
             }
-            Log.Debug($"WorldMapInjector: reverse DA — CT8='{targetLocCard.UniqueID}' hash={targetLocCard.GetHashCode()} → dest='{prep.Def.EnvironmentUID}' dir={_dirNames[revDir]}");
+            Log.Debug($"WorldMapInjector: reverse DA - CT8='{targetLocCard.UniqueID}' hash={targetLocCard.GetHashCode()} → dest='{prep.Def.EnvironmentUID}' dir={_dirNames[revDir]}");
             if (InjectTravelDA(targetLocCard, destEnvCard, revDir, prep.Def.EnvironmentUID))
                 count++;
         }
 
-        // VanillaExits — FORWARD-only travel DAs from this mod node's CT8 to a vanilla env.
+        // VanillaExits - FORWARD-only travel DAs from this mod node's CT8 to a vanilla env.
         // NEVER inject a reverse DA on the vanilla CT8 (P2): the mod space is portal-only entry.
         if (prep.Def.VanillaExits != null && prep.Def.VanillaExits.Count > 0)
         {
@@ -3090,7 +3088,7 @@ internal static class WorldMapInjector
             var modCt8 = prep.LocationCard ?? CardCloneService.FindLocationCardFor(destEnvCard);
             if (modCt8 == null)
             {
-                Log.Warn($"WorldMapInjector: node '{prep.Def.EnvironmentUID}' declares VanillaExits but has no CT8 location card — exits not injected");
+                Log.Warn($"WorldMapInjector: node '{prep.Def.EnvironmentUID}' declares VanillaExits but has no CT8 location card - exits not injected");
             }
             else
             {
@@ -3098,30 +3096,30 @@ internal static class WorldMapInjector
                 {
                     if (!exit.DirectionVector.HasValue)
                     {
-                        Log.Warn($"WorldMapInjector: VanillaExit on '{prep.Def.EnvironmentUID}' → '{exit.TargetVanillaEnvUID}' has no parsed direction — skipped");
+                        Log.Warn($"WorldMapInjector: VanillaExit on '{prep.Def.EnvironmentUID}' → '{exit.TargetVanillaEnvUID}' has no parsed direction - skipped");
                         continue;
                     }
                     int exitDir = Api.WorldMap.DirectionFromVector(exit.DirectionVector.Value.x, exit.DirectionVector.Value.z);
                     if (exitDir < 0)
                     {
-                        Log.Warn($"WorldMapInjector: VanillaExit on '{prep.Def.EnvironmentUID}' has non-cardinal direction '{exit.Direction}' — skipped");
+                        Log.Warn($"WorldMapInjector: VanillaExit on '{prep.Def.EnvironmentUID}' has non-cardinal direction '{exit.Direction}' - skipped");
                         continue;
                     }
 
                     var vanillaTarget = GameRegistry.GetByUid(exit.TargetVanillaEnvUID) as CardData;
                     if (vanillaTarget == null)
                     {
-                        Log.Warn($"WorldMapInjector: VanillaExit target env '{exit.TargetVanillaEnvUID}' not found as CardData — exit not injected from '{prep.Def.EnvironmentUID}'");
+                        Log.Warn($"WorldMapInjector: VanillaExit target env '{exit.TargetVanillaEnvUID}' not found as CardData - exit not injected from '{prep.Def.EnvironmentUID}'");
                         continue;
                     }
                     if (IsInstancedEnvironment(vanillaTarget))
                     {
                         Log.Error($"WorldMapInjector: VanillaExit target '{exit.TargetVanillaEnvUID}' (from '{prep.Def.EnvironmentUID}', mod {prep.Def.SourceMod}) is an INSTANCED " +
-                                  $"environment — cannot be a travel target (EnvID.GetRootEnv() self-loops → infinite recursion in WorldMapData pathfinding). Use a non-instanced OUTDOOR env. Exit skipped.");
+                                  $"environment - cannot be a travel target (EnvID.GetRootEnv() self-loops → infinite recursion in WorldMapData pathfinding). Use a non-instanced OUTDOOR env. Exit skipped.");
                         continue;
                     }
 
-                    Log.Debug($"WorldMapInjector: vanilla-exit DA — CT8='{modCt8.UniqueID}' → vanilla env '{exit.TargetVanillaEnvUID}' dir={_dirNames[exitDir]}");
+                    Log.Debug($"WorldMapInjector: vanilla-exit DA - CT8='{modCt8.UniqueID}' → vanilla env '{exit.TargetVanillaEnvUID}' dir={_dirNames[exitDir]}");
                     if (InjectTravelDA(modCt8, vanillaTarget, exitDir, exit.TargetVanillaEnvUID))
                         count++;
 
@@ -3133,13 +3131,13 @@ internal static class WorldMapInjector
                             : CardCloneService.FindLocationCardFor(vanillaTarget);
                         if (vanillaCt8 == null)
                         {
-                            Log.Warn($"WorldMapInjector: Bidirectional reverse DA — vanilla CT8 not found for '{exit.TargetVanillaEnvUID}' " +
-                                     $"(TargetVanillaLocUID='{exit.TargetVanillaLocUID ?? "null"}') — skipped");
+                            Log.Warn($"WorldMapInjector: Bidirectional reverse DA - vanilla CT8 not found for '{exit.TargetVanillaEnvUID}' " +
+                                     $"(TargetVanillaLocUID='{exit.TargetVanillaLocUID ?? "null"}') - skipped");
                         }
                         else
                         {
                             int revDir = exitDir ^ 1; // N(0)↔S(1), E(2)↔W(3)
-                            Log.Debug($"WorldMapInjector: bidirectional reverse DA — vanilla CT8='{vanillaCt8.UniqueID}' → mod env '{prep.Def.EnvironmentUID}' dir={_dirNames[revDir]}" +
+                            Log.Debug($"WorldMapInjector: bidirectional reverse DA - vanilla CT8='{vanillaCt8.UniqueID}' → mod env '{prep.Def.EnvironmentUID}' dir={_dirNames[revDir]}" +
                                       (string.IsNullOrEmpty(exit.ReverseActionName) ? "" : $" label='{exit.ReverseActionName}'"));
                             if (InjectTravelDA(vanillaCt8, destEnvCard, revDir, prep.Def.EnvironmentUID, exit.ReverseActionName))
                                 count++;
@@ -3157,7 +3155,7 @@ internal static class WorldMapInjector
     /// Used before injecting correct travel DAs on clone nodes so inherited template DAs
     /// (pointing to the template's vanilla neighbours) don't conflict with the correct ones.
     /// Non-travel DAs (Forage, Clear, etc.) are preserved. Returns the number stripped.
-    /// Caller must have run <see cref="TryResolveActionTypes"/> — with the DA reflection
+    /// Caller must have run <see cref="TryResolveActionTypes"/> - with the DA reflection
     /// fields unresolved this method cannot see any DAs and returns 0.
     /// </summary>
     private static int StripTravelDAsFromCard(CardData card)
@@ -3240,16 +3238,16 @@ internal static class WorldMapInjector
                     int existingDir = _daField_ExpDir != null ? ToInt(_daField_ExpDir.GetValue(da)) : -1;
                     if (existingDir == dirCode)
                     {
-                        // Same direction — is it already pointing to our new env?
+                        // Same direction - is it already pointing to our new env?
                         var existingDest = GetTravelDest(da);
                         if (ReferenceEquals(existingDest, destEnvCard))
                         {
-                            Log.Debug($"WorldMapInjector: {targetLocCard.UniqueID} already has {dirName} travel DA → '{destEnvUid}' — skipping");
+                            Log.Debug($"WorldMapInjector: {targetLocCard.UniqueID} already has {dirName} travel DA → '{destEnvUid}' - skipping");
                             return false;
                         }
-                        // Different destination for the same direction — vanilla owns it;
+                        // Different destination for the same direction - vanilla owns it;
                         // cannot add a second cardinal button without UI conflicts.
-                        Log.Debug($"WorldMapInjector: {targetLocCard.UniqueID} already has a {dirName} travel DA pointing elsewhere — cannot inject reverse for '{destEnvUid}'");
+                        Log.Debug($"WorldMapInjector: {targetLocCard.UniqueID} already has a {dirName} travel DA pointing elsewhere - cannot inject reverse for '{destEnvUid}'");
                         return false;
                     }
                     template ??= da; // use first travel DA as template
@@ -3257,14 +3255,14 @@ internal static class WorldMapInjector
             }
         }
 
-        // No travel DA on this card — use a global travel DA from AllData rather than a
+        // No travel DA on this card - use a global travel DA from AllData rather than a
         // non-travel DA (e.g. Forage), which would clone the wrong description, stat changes,
         // and empty ProducedCards (Produced: Nothing in-game). This is the common path for
         // clone CT8s after StripTravelDAsFromCard removes their inherited travel DAs.
         if (template == null)
             template = FindGlobalTravelDaTemplate();
 
-        // Absolute last resort: any DA on this card (should not happen in practice — every
+        // Absolute last resort: any DA on this card (should not happen in practice - every
         // CT8 should have at least one travel DA found by FindGlobalTravelDaTemplate above).
         if (template == null)
         {
@@ -3276,12 +3274,12 @@ internal static class WorldMapInjector
 
         if (template == null)
         {
-            Log.Warn($"WorldMapInjector: {targetLocCard.UniqueID} has no DismantleActions at all — cannot inject {dirName} travel DA for '{destEnvUid}'");
+            Log.Warn($"WorldMapInjector: {targetLocCard.UniqueID} has no DismantleActions at all - cannot inject {dirName} travel DA for '{destEnvUid}'");
             return false;
         }
 
         // Diagnostic: identify which template is being used and confirm RequiredStatValues strip.
-        // Log.Debug — enable BepInEx verbose logging to surface it when diagnosing travel DA injection.
+        // Log.Debug - enable BepInEx verbose logging to surface it when diagnosing travel DA injection.
         {
             var tName = _daField_ActionName?.GetValue(template);
             var tText = tName != null ? (FindField(tName.GetType(), "DefaultText")?.GetValue(tName) as string ?? "?") : "?";
@@ -3298,12 +3296,12 @@ internal static class WorldMapInjector
         foreach (var fi in daType.GetFields(BF))
         {
             try { fi.SetValue(newDA, fi.GetValue(template)); }
-            catch (Exception ex) { Log.Debug($"WorldMapInjector: InjectTravelDA — field copy failed for '{fi.Name}' on {daType.Name}: {ex.GetType().Name} {ex.Message}"); }
+            catch (Exception ex) { Log.Debug($"WorldMapInjector: InjectTravelDA - field copy failed for '{fi.Name}' on {daType.Name}: {ex.GetType().Name} {ex.Message}"); }
         }
 
         // Strip inherited stat gates. The template DA (e.g. River Clearing's West DA) may carry
         // HideAllWhenNotMet=true on its Light gate, which would hide the injected travel DA until
-        // dawn — causing a red-X in the compass all night. Injected mod travel DAs should always
+        // dawn - causing a red-X in the compass all night. Injected mod travel DAs should always
         // be accessible regardless of light or stamina levels.
         try
         {
@@ -3325,7 +3323,7 @@ internal static class WorldMapInjector
         }
         catch (Exception stripEx)
         {
-            Log.Warn($"WorldMapInjector: InjectTravelDA RequiredStatValues strip FAILED on '{targetLocCard.UniqueID}' {dirName}: {stripEx.GetType().Name}: {stripEx.Message} — gate may remain active");
+            Log.Warn($"WorldMapInjector: InjectTravelDA RequiredStatValues strip FAILED on '{targetLocCard.UniqueID}' {dirName}: {stripEx.GetType().Name}: {stripEx.Message} - gate may remain active");
         }
 
         // Fresh ActionName so we don't mutate the template's LocalizedString.
@@ -3342,7 +3340,7 @@ internal static class WorldMapInjector
         _daField_NotBaseAction?.SetValue(newDA, true);
 
         // DaytimeCost drives the displayed travel time (TickToHours), NOT PathCost (a separate
-        // pathfinding weight) — the cloned template's own DaytimeCost is whatever that template
+        // pathfinding weight) - the cloned template's own DaytimeCost is whatever that template
         // happens to use and is not derived from PathCost. Match vanilla's standard single-hop
         // cost (1 tick = 15 real minutes at DailyPoints=96) so injected mod travel buttons pace
         // like vanilla instead of inheriting an arbitrary template value.
@@ -3378,7 +3376,7 @@ internal static class WorldMapInjector
         foreach (var fi in strType.GetFields(BF))
         {
             try { fi.SetValue(fresh, fi.GetValue(templateStr)); }
-            catch (Exception ex) { Log.Debug($"WorldMapInjector: ReplaceLocalizedString — field copy failed for '{fi.Name}' on {strType.Name}: {ex.GetType().Name} {ex.Message}"); }
+            catch (Exception ex) { Log.Debug($"WorldMapInjector: ReplaceLocalizedString - field copy failed for '{fi.Name}' on {strType.Name}: {ex.GetType().Name} {ex.Message}"); }
         }
         FindField(strType, "ParentObjectID")?.SetValue(fresh, "");
         FindField(strType, "LocalizationKey")?.SetValue(fresh, "");
@@ -3411,7 +3409,7 @@ internal static class WorldMapInjector
         foreach (var fi in _pcEntryType.GetFields(BF))
         {
             try { fi.SetValue(freshPC, fi.GetValue(templatePC)); }
-            catch (Exception ex) { Log.Debug($"WorldMapInjector: BuildTravelProducedCards — ProducedCards field copy failed for '{fi.Name}': {ex.GetType().Name} {ex.Message}"); }
+            catch (Exception ex) { Log.Debug($"WorldMapInjector: BuildTravelProducedCards - ProducedCards field copy failed for '{fi.Name}': {ex.GetType().Name} {ex.Message}"); }
         }
 
         // Clone the first CardDrop and swap its DroppedCard.
@@ -3427,10 +3425,9 @@ internal static class WorldMapInjector
             foreach (var fi in _cdType.GetFields(BF))
             {
                 try { fi.SetValue(freshDC, fi.GetValue(templateDC)); }
-                catch (Exception ex) { Log.Debug($"WorldMapInjector: BuildTravelProducedCards — CardDrop field copy failed for '{fi.Name}': {ex.GetType().Name} {ex.Message}"); }
+                catch (Exception ex) { Log.Debug($"WorldMapInjector: BuildTravelProducedCards - CardDrop field copy failed for '{fi.Name}': {ex.GetType().Name} {ex.Message}"); }
             }
             _cdField_DroppedCard.SetValue(freshDC, destEnvCard);
-            _cdField_WarpData?.SetValue(freshDC, ""); // WarpData is stale post-WarpResolver
         }
         else
         {
@@ -3514,7 +3511,7 @@ internal static class WorldMapInjector
             if (_daField_CardType != null)
             {
                 try { if (Convert.ToInt32(_daField_CardType.GetValue(card)) != 8) continue; }
-                catch (Exception ex) { Log.Debug($"WorldMapInjector: StripOrphanedTravelDAs — CardType read failed for '{card.UniqueID}': {ex.GetType().Name} {ex.Message}"); continue; }
+                catch (Exception ex) { Log.Debug($"WorldMapInjector: StripOrphanedTravelDAs - CardType read failed for '{card.UniqueID}': {ex.GetType().Name} {ex.Message}"); continue; }
             }
 
             var daCollection = _daField_DismantleActions?.GetValue(card);
@@ -3532,7 +3529,7 @@ internal static class WorldMapInjector
                 var destCard = GetTravelDest(da) as CardData;
                 if (destCard == null || validEnvUids.Contains(destCard.UniqueID))
                 {
-                    toKeep.Add(da); // destination valid or unresolvable — keep
+                    toKeep.Add(da); // destination valid or unresolvable - keep
                 }
                 else
                 {

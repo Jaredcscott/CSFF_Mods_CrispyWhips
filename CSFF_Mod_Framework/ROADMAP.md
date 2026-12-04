@@ -1,7 +1,7 @@
 # Roadmap: CSFF Mod Framework
-Version at time of writing: 2.29.2
-Date: 2026-11-15 (refreshed by `/consolidate-audit`)
-Audit score: 10/10 - PASS (2026-11-15: re-consolidated after the worldmap and animation code-quality module runs (`a64164847` / `73f9d2464`) landed, promoting both from `7adc233c6` seeds to real CURRENT code-quality runs; 17 per-module trios, all SOLID / 10-10; 0 CRITICAL, 0 DESIGN GAP. Every actionable warning and minor the 2026-11-13 pass carried (W1-W4, M1-M5) shipped FIXED or REFUTED on 2026-11-14 (`511cad10e` + `Framework-WarningSweep-2026-11-14.Tests.ps1`) - all closed. The prior 2026-11-15 re-consolidation surfaced seven latent/coverage warnings (W1-W7: portal travel-DA destroy clears, encounters `EncounterGuardPatch` skip, injection `DropInjector` read chain, encounters `CharacterRosterInjector` miss, portal `CurrentTickInfo` miss, portal template overwrites, encounters test-coverage gap). This pass's worldmap code-quality run was clean; animation code-quality surfaced two NEW open warnings - W8 (`GifAnimationService.DurabilityConditionPasses` breadcrumb gap, latent B6/G5) and W9 (`CardMotionLoader` boot-log hygiene). Nine open warnings total, all latent / log-hygiene / coverage with no current EA 0.69e gameplay symptom. Three D17 silent-catch WARNINGs are adjudicated false positives; 0 MINOR open. summary.md is authoritative at 10/10 PASS.)
+Version at time of writing: 2.29.3
+Date: 2026-12-02 (refreshed by `/consolidate-audit`)
+Audit score: 6/10 - FAIL: 1 CRITICAL (2026-12-02 re-consolidation at HEAD `a34146416`. The two api `StatAccess` CRITICALs that drove the 2026-11-22 7/10 FAIL are now FIXED (2026-12-01, AF1/AF2), re-verified against the decompile by the 2026-12-02 api re-audit; 13 warnings fixed in the same batch (AF3-AF17). The new FAIL is worldmap C1: `CoordRegistry` never checks a mod node's cell against vanilla's own map, and the committed EA 0.70b data refresh puts 8 shipped FarTerritory/ForestLore nodes on visible vanilla cells (verified against `DefaultWorldMap.json`, 8 collisions). The worldmap auditor filed C1 as latent-until-bump; the bump is now committed (`CURRENT_VERSION.txt` reads `CSFF-JsonData_EA_0-70b`), so C1 is LIVE at HEAD and unfixed (`CoordRegistry.cs`/`WorldMapInjector.cs` unchanged since the audit). The worldmap re-read also filed W3-W11 + M2-M5 (all latent); discovery's two standing warnings surfaced (missed by the 2026-11-22 pass). summary.md is authoritative at 6/10 FAIL.)
 
 > **This is the framework, not a content mod.** The content-mod roadmap template (Tier 2 migration,
 > theme expansion, art) mostly does not apply: the framework DEFINES Tier 2, and its own content is a
@@ -10,41 +10,32 @@ Audit score: 10/10 - PASS (2026-11-15: re-consolidated after the worldmap and an
 > Oil / Stearin Cake. "Expansion" here means new ENGINE surfaces that downstream mods consume, and
 > "polish" means removing the last dead API and boilerplate. Player-facing content, recipes and balance
 > belong in downstream mods, not here. The round-2 engine MASTER_PLAN drained and was removed 2026-10-12;
-> the small Nexus-player-request plan drained too (its one item, hide the Portal Kit blueprint, is BUILT
-> and verified - harness T2.2140 PASSED 2026-11-03). An LTS hardening plan now lives at
-> `Documentation/Plans/CSFFModFramework/MASTER_PLAN.md` (created 2026-11-15 by `/generate-ideas
-> CSFFModFramework lts`), holding the open latent/coverage warnings as FIX/GATE rows - no player-facing
-> feature; the earlier "no plan folder on disk" prose is superseded. The framework is feature-complete. The owner chose 2026-10-12 to keep it at the repo
-> root rather than move it to `Stable/`.
+> the small Nexus-player-request plan drained too (hide the Portal Kit blueprint, harness T2.2140 PASSED
+> 2026-11-03). An LTS hardening plan lives at `Documentation/Plans/CSFFModFramework/MASTER_PLAN.md`,
+> holding the open FIX/GATE rows - no player-facing feature. The framework is feature-complete. The owner
+> chose 2026-10-12 to keep it at the repo root rather than move it to `Stable/`.
 
 ## Current State
 
 **Theme**: The shared engine for Card Survival: Fantasy Forest mods - JSON-driven content loading, WarpData
 resolution, sprite/localization loading, perk/blueprint/improvement/drop injection, declarative WorldMap,
 Portal Hub, the declarative Animal System, encounter guards, GameModifierPackage and flavour-synergy
-injection, a shared GpTag vocabulary (`TagGroups.json`), the 2.29.1 API grafts (`Api.NpcDuties`,
-`Api.Npc.RegisterMoveGuard`, `FrameworkEvents.RunStarted`, `Api.Localized`, `EnvPreCreate.json`), the 2.29.2
-`Spawn.AlsoSuppressWhileCardsOnBoard` animal-suppression key, plus a set of base-game bug fixes and shared
-hosted content. 17 content mods (2,635 UIDs) load through it.
+injection, a shared GpTag vocabulary (`TagGroups.json`), the public `Api.*` facade content mods compile
+against, plus a set of base-game bug fixes and shared hosted content. 17 content mods load through it.
 
 **Content** (framework-hosted, not player-expansion): Portal Hub (kit item + placed hub + exit + 2 GIF cards)
 / 1 perk (Wayfinder) / Metal parts (Metal Sheet, Copper Nails, Tin Solder + blueprints) / Brine cure chain
 (Salt-Cured Meat & Fish + brine intermediates + 2 liquids) / Lamp Oil (Stearin Cake + blueprint + liquid) /
-custom images / ~203 `.cs` source files / 17 audited modules.
+custom images / ~203 `.cs` source files / 18 audited modules.
 
-**Stability**: 10/10 - PASS. Build clean (Release, 0/0), versions synchronized at 2.29.2 across
-ModInfo.json / Plugin.cs / CHANGELOG.md / README.md, localization and Chinese parity CLEAN (157/157),
-bin/Release in sync, 0 cross-mod structural refs or tag collisions across the dependent mods. No advertised
-dead code and no open item with a current EA 0.69e symptom: the prior cycle's release-hygiene item
-(`AmbienceArrayReuse` inert on 0.69e) and every other actionable W/M (W1-W4, M1-M5) shipped FIXED or REFUTED
-2026-11-14 (`511cad10e`), each with a `Framework-WarningSweep-2026-11-14.Tests.ps1` gate, verified landed in
-the 2026-11-15 module re-audits. Nine latent / log-hygiene / coverage warnings remain, all in Phase 4 below; every one is a
-future-game-rename detectability gap (quiet-AND-unpinned string reflection), a benign boot-log line, or
-test-coverage debt, none affecting EA 0.69e gameplay. W8 (animation `GifAnimationService` breadcrumb gap)
-and W9 (animation `CardMotionLoader` boot-log hygiene) are the two new this pass, from the animation
-code-quality run. Two silent-miss findings stay closed and
-verified in source: the assets module's asymmetric card-image miss (`SpriteResolver.cs`) and the api module's
-two G5 null-return reflection paths (`10a450ce0e`).
+**Stability**: 6/10 - FAIL: 1 CRITICAL (worldmap C1, LIVE). Build clean (Release, 0/0), versions synchronized
+at 2.29.3 across ModInfo.json / Plugin.cs / CHANGELOG.md / README.md, localization and Chinese parity CLEAN
+(157/157), every vanilla reference re-verified against the now-current EA 0.70b game data. The two api
+`StatAccess` CRITICALs that drove the prior FAIL are FIXED (AF1/AF2) and re-verified; the FAIL is now worldmap
+C1 - the framework's only coord guard (`CoordRegistry`) checks mod-vs-mod only, and the committed EA 0.70b
+refresh drops 8 shipped FarTerritory/ForestLore nodes onto visible vanilla cells (corrupt map rendering +
+undefined pathfinding, zero log). Seventeen of eighteen modules are 0-finding SOLID / 10-10 or materially
+improved since 2026-12-01; the FAIL is one subsystem's coord guard with a concrete two-part fix.
 
 **Open work**: 0 red (Open) retrospectives. 2 yellow debts: `wikimod-old-save-load-crash` (2.25.25/26 rescue
 patches not re-verified in-game) and `questinjector-blueprint-reset-risk` / `RETRO_CLOSURE_PLAN_2026-07-23`
@@ -58,112 +49,103 @@ target for every content mod.
 
 ## Phase 0: Stabilize
 
-> Skipped - audit score is 10/10 and there are no red retrospectives. The two yellow retro debts are
-> carried as verification work in Phase 1, not blockers.
+> Fix before any new content lands. Active this pass: the audit score is FAIL on one LIVE CRITICAL in the
+> worldmap coord guard. It corrupts the vanilla map for a player running FarTerritory or ForestLore on EA
+> 0.70b, so it must land before any 0.70b release of those mods or the framework.
+
+| Item | Type | Priority | Complexity |
+|------|------|----------|------------|
+| **C1** `Injection/CoordRegistry.cs:45-100` seed `_claimedCoords` from `DefaultWorldMap.json`'s vanilla cells (resolve the export path from `CURRENT_VERSION.txt`) before the mod pass; reject/relocate a mod node on a visible vanilla cell with the Error the mod-vs-mod path emits | CRITICAL fix (framework half) | P0 | Medium |
+| **C1** fix preflight `F21` (`Development_Tools/Audit-Mod-Preflight.ps1:1104-1117`) to perform the vanilla-cell check its own fix text describes; red on a planted colliding node, green on the shipped maps | CRITICAL gate | P0 | Medium |
+| **C1** relocate the 8 colliding FarTerritory (`ftEnvScreeSlope`/`ftEnvSteamingShelf`/`ftEnvWindgapCol`/`ftEnvFjordHead`/`ftEnvSealSkerry`/`ftEnvPuffinCliffs`) and ForestLore (`flEnvOldBattlefield`/`flEnvRockShelter`) nodes off the vanilla cells | CRITICAL fix (downstream, FT/FL repos) | P0 | Medium |
 
 ---
 
 ## Phase 1: Foundation / Close-out
 
-> The framework is feature-complete. "Foundation" here is the release tail and the open verification debts.
-> No release-hygiene item gates the batch any more: the prior cycle's W1 (`AmbienceArrayReuse` boot-Warn +
-> stale README/config claim) was fixed and gated 2026-11-14.
+> Table-stakes hardening and honesty. The worldmap fail-direction and crash-guard families, the one deferred
+> api contract defect, the untested discovery module, and the doc/style tidies. All latent today, no live
+> symptom except C1.
 
 | Item | Type | Priority | Complexity |
 |------|------|----------|------------|
-| Nexus release batch: framework 2.29.2 is ahead of Nexus 2.26.12; ship with the dependent-mod batch (`/nexus-publish upload --behind`) | Release tail | P1 | Medium |
-| `/package-mod-suite` + Mod_Update_Manager repack per the MUM-last rule | Release tail | P1 | Quick |
-| Verify `wikimod-old-save-load-crash` fix in-game on an old WikiMod save, then `/resolve-retro` | Retro close | P2 | Medium |
-| Refresh the two remaining seed module dimensions (worldmap + animation mod-report and critical-analysis) to real runs when next touched; both modules' code-quality dimensions were promoted 2026-11-15 (worldmap clean; animation surfaced W8/W9) | Tidiness | P3 | Quick |
+| **W-wm9/W-wm10/W-wm11** make `LockConditions`, a missing `ConditionalDrops` `Type`, and a missing `Coords` key all fail CLOSED with a Warn (match the gate system's convention) | Fail-direction hardening | P1 | Medium |
+| **W-wm5** narrow `ChangeEnvironmentCrashGuard`'s finalizer to the exception shape it exists for (or flag the save on any other) | Crash-guard hardening | P1 | Medium |
+| **W-wm6** add vanilla's "no links" rollback to `AddInstancedEnvCrashGuard` so a collision does not permanently block a re-registration | Crash-guard hardening | P1 | Medium |
+| **W-wm7** add the `IsTransitioning` guard to `WorldMapInjector.OnEnvWatchTick` (after the in-game race check) and resolve the CT8-persistence comment contradiction | Race hardening | P1 | Medium |
+| **W-wm3/W-wm8/M-wm3** diagnostic breadcrumbs: a once-per-gate Warn on a non-prefixed `SealableGates` clear; count only successful writes in `EnvCapacityPatcher`; a breadcrumb on the `elemType == null` reflection miss in `TravelDaCacheResync` | Diagnostics | P1 | Quick |
+| **W-api2** `RecipeInjector.InjectCookingRecipe` stop carrying the template's player-facing fields (`Special*Change`, `ActionName`, `CustomCookingText`), without disturbing ACT/H&F recipe text (deferred AF4) | API contract | P1 | Medium |
+| **W-inj8** `SmeltingRecipeInjector` correct the template-recipe doc (after a harness read of the live `CompatibleTags`) and set `Destroy` by name | Robustness + doc | P1 | Medium |
+| **W-disc1** add a unit suite for `ModTag.Derive` and the `HasFrameworkOnlyMarkers` chain (pure, Unity-free C#, zero coverage today) | Test coverage | P1 | Medium |
 
 ---
 
 ## Phase 2: Core Expansion (engine surfaces)
 
-> Only built when a downstream consumer needs the surface - the framework does not grow speculative engine
-> features. Each item below is blocked on a consumer mod, not on engine work.
+> The framework is feature-complete; there is no missing engine surface a current finding points at.
+> The open LTS gate/investigate rows (`Documentation/Plans/CSFFModFramework/MASTER_PLAN.md`) are the only
+> forward engine work, and they are hardening, not features.
 
-### Generalize `WildlifeRaidService` (Api.Raid / Raids.json)
-**What**: Promote the one hardcoded bear-spoils-food rule to a registration surface so a mod can declare raid rules in JSON.
-**Why**: Removes the last hardcoded content rule from the engine. Currently a Considered row, not open.
-**Requires**: A second raid rule to exist (Sirus23 or a future HostileEncounters mod). Do not build on spec.
-**Complexity**: Medium
-
-### Re-enable `QuestInjector` (after root-cause diagnosis)
-**What**: Diagnose why `QuestInjector` resets blueprint research on save load, then re-enable behind a flag.
-**Why**: Unblocks any quest-chain downstream mod (TradersAndNPCs, MagicAndSpirits).
-**Requires**: A scripted save-compat harness (add-content -> save -> remove-mod -> load); re-author the deleted `fwHarnessTestCharacter` fixture first.
-**Complexity**: Complex (spans sessions; root cause undiagnosed since 2026-06-17)
+### Harness coverage for the two no-consumer author-facing paths (W-wm1, W-wm2)
+**What**: add framework harness scenarios under `TestHarness/client/scenarios/FW/` - one exercising
+`CardPresence`'s env-save read (two-sided `DirectionalGates`: seal, clear from side A, travel to side B,
+save, reload, assert the DA stays open) and one exercising `QuestActive` (start a quest, assert the drop
+spawns, complete, assert it is removed), each with a tracker row.
+**Why**: both model paths have had no shipped consumer since 2026-10-15 and no runtime confirmation since
+2026-08-14; the next mod that adopts either inherits a path no game has run. The doc halves are already fixed
+(AF11/AF12); this is the harness half.
+**Requires**: folds into plan row IN2 (which also plans the quest harness).
+**Complexity**: Complex (spans sessions; IN2 also covers the `QuestInjector` root-cause diagnosis).
 
 ---
 
 ## Phase 3: Integration & Depth
 
-> Dormant surfaces that already ship and only need a consumer to exercise them (no engine work).
+> Downstream-mod uptake of dormant framework surfaces belongs to each consuming mod's plan, not here. The
+> framework's job is to keep the shared seams honest and gated.
 
-### `ConstructionCardGroup` / `CookingRecipeGroup` / `BookmarkGroup` content
-**What**: Downstream mods ship `ScriptableObject/<Type>/*.json` for these types.
-**Why**: These self-activate from `DataBase.AllData` in `InitializeStatsAndActions` - **do NOT write a thin injector** (memory `reference_dirtotypename_types_self_activate`).
-**Requires**: A consumer mod (DecorationAndComfort, CookingExpanded idea mods).
-**Complexity**: Medium (in the consumer, not here)
-
-### `DropInjections.json` biome-conditional parity
-**What**: H&F still carries hand-rolled biome forage C#; the declarative drop path could replace it.
-**Why**: Removes a large hand-rolled surface from a downstream mod onto the shared engine.
-**Requires**: Coordination with HerbsAndFungi.
-**Complexity**: Complex
-
-### Shared Brine / Salt-Cure chain uptake
-**What**: The framework now hosts Brine, Salt-Cured Meat and Salt-Cured Fish (dissolve salt in water, cure raw meat/fish in a clay bowl) with no per-mod C#.
-**Why**: Any food or preservation mod can lean on the shared cure chain instead of re-authoring it.
-**Requires**: A consuming food/preservation mod to reference it.
-**Complexity**: Quick (in the consumer)
+### Published-UID contract gate (plan row CT1)
+**What**: `Framework-PublicUids.Tests.ps1` pinning the shared Metal Sheet / Nail / Tin Solder, Brine /
+Salt-Cured, Lamp Oil / Stearin UIDs; red by removing one pinned UID, green on the full set.
+**Why**: every downstream recipe builds on these UIDs; a rename would silently break them.
+**Requires**: none.
+**Complexity**: Medium.
 
 ---
 
 ## Phase 4: Polish
 
-> Tooling niceties and latent version-drift / author-time guards only - the framework's own content is
-> minimal and already shipped with art. None is live-breaking on EA 0.69e; every W row is a future-game-
-> rename detectability gap (quiet-AND-unpinned string reflection) or test-coverage debt. Best folded into
-> the next source-touching pass; none warrants its own release.
+> Docs, fleet-rule tidies, and log hygiene that make the framework read as finished.
 
 | Item | What | Complexity |
 |------|------|------------|
-| W1: `PortalService` travel-DA destroy clears (highest blast radius) | `Portal/PortalService.cs:516-518,:560-563` clears `ReceivingCardChanges`/`ProducedCards` on each travel-DA copy under a `!= null` guard; a rename of either `CardAction` field would make every "Travel to X" button also pack up the portal (destroy the hub, hand back a kit). Fail-closed: `Log.Error` naming `CardAction.<member>` + skip the travel DA, like the sibling `DismantleActions` guard. Latent (members present) | Quick |
-| W2: `EncounterGuardPatch` StartEncounter skip | `Patching/EncounterGuardPatch.cs:32-47` is the framework's single `EncounterPopup.StartEncounter` prefix; a rename skips the install on a Debug-only line and silently disables every wildlife encounter guard. Add a `Framework-ReflectedSignatures.Tests.ps1` row for `EncounterPopup.StartEncounter(Encounter, InGameNPC, bool)` and/or raise the two skip lines to Warn | Quick |
-| W3: `DropInjector` read chain | `Injection/DropInjector.cs:143-508` reaches seven game members through `CardUtil.GetCachedField` (silent null on a miss) beside a WarnOnce covering only the drop half; a rename makes every `DropInjections.json` forage/dig rule match nothing, traced only by `0 drop(s) appended`. Add the seven member rows to the signatures test; route the member-missing case through the existing WarnOnce | Quick |
-| W4: `CharacterRosterInjector` roster-append miss | `Injection/CharacterRosterInjector.cs:81,86` appends to `Gamemode.FatesCharacters`/`WaysCharacters` through a silent `FindField`; a rename drops every mod character from the roster with no log. Warn-once + pin the two fields. No live consumer today | Quick |
-| W5: `PortalService` `CurrentTickInfo` miss | `Portal/PortalService.cs:320` raw read; a miss leaves the AddCard `_Tick` silently 0. Warn-once via `RequiredMember`. Low consequence | Quick |
-| W6: `PortalService` template-overwrite lookups | `Portal/PortalService.cs:526-529,:819-828` (`ParentObjectID`, `DaytimeCost`, `UseMiniTicks`) miss quietly; a drift changes nothing unless Pack Up timing is edited. Warn-once only if the template is ever changed. Lowest consequence | Quick |
-| W7: encounters test-coverage gap | `CharacterRosterInjector`, `NPCActionRowOverflowFix`, `NPCButtonTextFit` and `MoveGuardPatch` have no dedicated suite asserting their early-out / exception-isolation paths; `TriggerService`'s day-rollover/outdoor-defer logic also has no gate. A `Framework-WarningSweep` style test over the four files | Medium |
-| W8: `GifAnimationService` condition-read breadcrumb gap (new 2026-11-15) | `Gif/GifAnimationService.cs:211,220,223` - three reads in `DurabilityConditionPasses` (`MaxLiquidCapacity`, `MaxValue`, `Active`) lack the per-cause `WarnOnce` their siblings carry; a rename of `DurabilityStat.MaxValue`/`Active` or `CardData.MaxLiquidCapacity`, or a condition on an unconfigured slot, silently disables that GIF condition set. Add a per-cause warn-once on the `MaxValue <= 0` and non-bool `Active` branches, reusing the `_warned` latch. Latent | Quick |
-| W9: `CardMotionLoader` boot-log hygiene (new 2026-11-15) | `Motion/CardMotionLoader.cs:54` logs `0 moving sprite(s) from 0 file(s)` at Info on every content-free boot; gate on a nonzero count or emit at Debug, matching `GifLoader`. Minor log noise | Quick |
-| Remaining reflected-signature rows (framework-wide B6 debt) | The highest-risk string-reflection sites this cycle are W1-W6 and W8; the residual is table-coverage debt on loud-on-null or inert files. Add a row per highest-risk member when the framework is next touched. Framework-wide ~83 uncovered files / 413 sites (`lts_signals.py`) | Medium |
-| D17 / V6 false-positive shapes | Teach the preflight D17 check the caller-logs-the-catch (`Fail`/`Issue` indirection), `cause=` out-param, and finalizer-guard patterns, and V6 the `yield return <x>.Current` pass-through, so they stop re-flagging `StatResetsTable.cs`, `WorldMapInjector.cs:2082`, `DragStartCrashGuard.cs:65` and `PortalArrivalNextEnvGuard.cs:78` | Quick |
-| Author-time gate-misconfig detection | Fold a `LockConditions`/`GateConditions` mutual-exclusion check into the F21-F27 WorldMap validators | Medium |
-| Foreign-plugin PatchAll isolation seam | Only if a second plugin (beyond WikiMod) exhibits the abort-cascade; general `Api`-level seam | Complex |
+| **W-core2** README game-version header | Update `README.md:8` from "EA 0.69c" to whatever `CURRENT_VERSION.txt` reads (now `CSFF-JsonData_EA_0-70b`) | Quick |
+| **W-core1** core em-dash sweep | ASCII the 73 U+2014 across 10 core files (`CLAUDE.md`, `Plugin.cs`, `Util/CardUtil.cs`, ...); `Count-EmDashes.py ratchet` afterwards | Quick |
+| **W-portal1** portal em-dash sweep | ASCII the em-dash in `Portal/MapModLoader.cs`, `Portal/PortalRegistry.cs`, `Portal/PortalService.cs` (incl. two log strings) | Quick |
+| **M-wm4** stale comment | Fix `EnvCapacityPatcher.cs:79` "DurabilityStat is a struct" (it is a class) | Quick |
+| **M-wm5** preflight A8 tooling | Tighten `Audit-Mod-Preflight.ps1` A8 to not match `JsonUtility.FromJson` in comments | Quick |
+| **M-anim-G3** CardMotionLoader log | Demote `Motion/CardMotionLoader.cs:54` zero-content summary to Debug (LTS row) | Quick |
 
 ---
 
 ## Long-term Vision
 
-> At v3.0 the framework is a fully declarative content engine: every subsystem a content mod needs
-> (content, drops, blueprints, perks, WorldMap, animals, encounters, quests, modifiers, flavour) is
-> authorable from JSON with no mod-side C#, and the remaining hand-rolled C# in downstream mods (H&F's
-> biome forage, any quest chains) has migrated onto shared declarative surfaces. The engine grows only
-> when a real consumer needs a surface; it never carries a speculative or dead API - and a version-targeted
-> optimization like `AmbienceArrayReuse` either self-checks its own applicability or is retired once the
-> game version it targeted passes.
+> Where the framework should be at v2.30.
 
-**Potential major additions** (not yet justified - revisit when a consumer appears):
-- `Api.Raid` / `Raids.json` generalization - fits once a second raid rule exists.
-- `QuestInjector` re-enable - fits once the blueprint-reset root cause is diagnosed.
-- A general foreign-plugin PatchAll isolation seam - fits once a second plugin shows the abort-cascade.
+The framework is feature-complete at 2.29.3; its long-term job is to stay drift-proof and contract-honest as
+the game updates, and to keep its public `Api.*` facade and its WorldMap coord model matching the live game
+data. v2.30 is the version that ships the C1 vanilla-cell coord guard (so a game-data update can never again
+silently drop a mod node onto a vanilla cell), clears the worldmap fail-direction and crash-guard hardening,
+and finishes the deferred `RecipeInjector` template-clone fix. Beyond that, the engine surfaces are complete;
+new work is downstream uptake (each consuming mod's plan) and the standing LTS gate rows.
 
-These live in the framework's archived as-built docs (`Documentation/Design/CSFFModFramework_*_As_Built.md`)
-and the dormant-surface dispositions in `.audit/ideas.md`; the open latent/coverage warnings are promoted in the LTS hardening plan at `Documentation/Plans/CSFFModFramework/MASTER_PLAN.md` (created 2026-11-15).
-Never create a stub under `Documentation/Ideas/`, which keeps no backlog since 2026-10-01.
+**Potential major additions** (not yet justified - revisit only on a concrete second instance):
+- `Api.Raid` / `Raids.json` generalization - only on a SECOND raid rule (one today: bear-spoils-food).
+- Foreign-plugin `PatchAll` isolation seam - only if a SECOND plugin shows WikiMod's abort cascade.
+- `QuestInjector` re-enable - blocked on the IN2 blueprint-reset root-cause diagnosis; a feature, not LTS.
+
+Settled dispositions (do not re-propose): keep `Api.ContainerSort` though it has zero call sites (owner
+decision 2026-09-17); do NOT build a `DirToTypeName` thin injector (the types self-activate).
 
 ---
 
@@ -171,10 +153,10 @@ Never create a stub under `Documentation/Ideas/`, which keeps no backlog since 2
 
 | Trigger | Action |
 |---------|--------|
-| After any engine-surface change | Run `/audit-mod CSFFModFramework` and update this roadmap |
-| Game version update | Run `/update-mod-version`, refresh every content mod's `lib/Assembly-CSharp.dll`, re-run `/diagnose-log`; re-check version-targeted patches (`AmbienceArrayReuse`) for inertness against the new decompile |
-| After fixing a framework bug | Run `/critical-analysis CSFFModFramework` to verify the fix; add a watched-red gate |
-| Before a release batch | Confirm every dependent mod's build resolves against the framework version Nexus will serve (RefCheck in `nexus_publish.py`) |
+| After any source-touching hardening pass | Run `/audit-mod CSFFModFramework` (or the per-module re-audit) and update this roadmap |
+| Game version update | Run `/update-mod-version`, refresh every content mod's `lib/Assembly-CSharp.dll`, re-run the LTS reflected-name manifest check, AND re-run the worldmap audit's C1 cross-reference (a game-data update can move vanilla cells under mod nodes) |
+| After fixing a CRITICAL | Run `/critical-analysis CSFFModFramework` (full module scope) to verify the fix and guard against the next scope gap |
+| After a module re-audit batch | Run `/consolidate-audit CSFFModFramework` to re-fold the module reports and re-stamp the banners |
 
 ---
 
@@ -182,10 +164,11 @@ Never create a stub under `Documentation/Ideas/`, which keeps no backlog since 2
 
 ```
 /audit-mod CSFFModFramework         - full health check, updates .audit/
-/critical-analysis CSFFModFramework - adversarial review
+/critical-analysis CSFFModFramework - adversarial review (use full module scope)
+/consolidate-audit CSFFModFramework - re-fold module reports into summary.md/ideas.md, re-stamp banners
 /build-mod CSFFModFramework         - build Release DLL
-/deploy-mods CSFFMFW                - build + deploy to game (CSFF_Mod_Framework/)
-/nexus-publish upload --behind      - ship the release batch when mods are ahead of Nexus
+/deploy-mods -CSFFMFW               - build + deploy the framework to the game
+/export-to-repo CSFFModFramework    - push to public repo
 /package-mod-suite                  - repack the suite into Mod Update Manager (MUM-last rule)
 ```
 

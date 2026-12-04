@@ -7,16 +7,16 @@ namespace CSFFModFramework.Patching.BugFixes;
 /// compute the default map Coordinates (0,0,0,0) in the same session (CoordsDict.Add).
 ///
 /// ChangeEnvironmentCrashGuard only covers the GameManager.ChangeEnvironment call path.
-/// AddInstancedEnv has several other unguarded call sites in vanilla — confirmed in the wild via
+/// AddInstancedEnv has several other unguarded call sites in vanilla - confirmed in the wild via
 /// GameManager.ProduceCards (fired while crafting/placing any card, e.g. building a kit into a
 /// placed structure; 2026-08-14 player report of a permanent lock while placing a Rain Cistern
-/// Kit) — and any of them leaves GameManager.RootAction stuck, showing "I can't do two things
+/// Kit) - and any of them leaves GameManager.RootAction stuck, showing "I can't do two things
 /// at once..." on every action forever, same failure shape as the ChangeEnvironment case.
 ///
 /// Patching AddInstancedEnv itself instead of each caller covers every current AND future call
 /// site in one place. Harmony finalizers only fire at the outermost patched frame, so before this
 /// patch the exception already propagated all the way up to ChangeEnvironmentCrashGuard's
-/// finalizer for that one path — this patch produces the identical "colliding env doesn't get
+/// finalizer for that one path - this patch produces the identical "colliding env doesn't get
 /// registered this time" outcome, just from the correct location for every path.
 /// </summary>
 internal static class AddInstancedEnvCrashGuard
@@ -28,7 +28,7 @@ internal static class AddInstancedEnvCrashGuard
             var original = AccessTools.Method(typeof(WorldMapData), "AddInstancedEnv");
             if (original == null)
             {
-                Util.Log.Warn("AddInstancedEnvCrashGuard: WorldMapData.AddInstancedEnv not found — skipping.");
+                Util.Log.Warn("AddInstancedEnvCrashGuard: WorldMapData.AddInstancedEnv not found - skipping.");
                 return;
             }
 
@@ -42,7 +42,7 @@ internal static class AddInstancedEnvCrashGuard
         }
     }
 
-    // object[] __args over named EnvID param — safer against parameter-name drift across game
+    // object[] __args over named EnvID param - safer against parameter-name drift across game
     // updates (see CLAUDE.md § CardInteraction Action Handlers for the same convention).
     static Exception Finalizer(object[] __args, Exception __exception)
     {

@@ -104,7 +104,8 @@ internal static class TrackingTimingDiagnostics
         bool b = SafePatcher.TryPatch(harmony, "GameManager", "ChangeEnvironment", postfix: changeEnvPost);
         bool c = SafePatcher.TryPatch(harmony, "GameManager", "GiveCard", prefix: giveCardPre);
         bool d = SafePatcher.TryPatch(harmony, "GameManager", "ApplyRates", prefix: applyRatesPre);
-        // LoadCardSet is private (5-param overload, unambiguous); UpdatePassiveEffects is public.
+        // LoadCardSet is private (one overload, so the name is unambiguous; EA 0.70b gave it a seventh,
+        // optional List<SavedCardLoad> parameter, which this postfix does not read); UpdatePassiveEffects is public.
         bool e = SafePatcher.TryPatch(harmony, "GameManager", "LoadCardSet", postfix: loadCardSetPost);
         bool f = SafePatcher.TryPatch(harmony, typeof(GameManager), "UpdatePassiveEffects", postfix: updatePassiveEffectsPost);
 

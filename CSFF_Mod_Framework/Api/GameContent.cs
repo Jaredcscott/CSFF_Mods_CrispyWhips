@@ -85,26 +85,28 @@ public static class GameContent
     }
 
     /// <summary>
-    /// All loaded objects of the given type. Snapshot — safe to enumerate without
-    /// holding a framework lock.
+    /// All loaded objects of the given type, copied into a new list when called:
+    /// safe to enumerate while registering or removing objects of that type.
     /// </summary>
     public static IEnumerable<T> All<T>() where T : UnityEngine.Object
     {
+        var result = new List<T>();
         if (typeof(UniqueIDScriptable).IsAssignableFrom(typeof(T)))
         {
             var dict = GameRegistry.AllUniqueObjects;
             if (dict != null)
             {
                 foreach (DictionaryEntry entry in dict)
-                    if (entry.Value is T t) yield return t;
+                    if (entry.Value is T t) result.Add(t);
             }
-            yield break;
+            return result;
         }
 
         if (typeof(ScriptableObject).IsAssignableFrom(typeof(T)))
         {
             foreach (var kv in Database.AllScriptableObjectDict)
-                if (kv.Value is T t) yield return t;
+                if (kv.Value is T t) result.Add(t);
         }
+        return result;
     }
 }

@@ -4,7 +4,7 @@ The shared base for Card Survival: Fantasy Forest mods. It loads mod content fro
 
 It also fixes several base-game bugs and speeds up travel to long-unvisited places.
 
-- **Version:** 2.29.3
+- **Version:** 2.29.4
 - **Game version:** EA 0.69c
 - **Requires:** BepInEx 5.x
 - **Languages:** English and Simplified Chinese
@@ -44,7 +44,7 @@ Arriving through the Hub puts an Exit card on the board that takes you back. It 
 
 After a reload or restart, the Exit returns you to where your placed Portal Hub stands, or to the one you left most recently if you built several.
 
-The **Arcane Wayfinder** perk starts a character with a Portal Kit. The perk and the Portal Kit blueprint are hidden when no installed mod adds a portal world. Advanced Copper Tools, Community Mod Chest and Herbs and Fungi each add one.
+The **Arcane Wayfinder** perk starts a character with a Portal Kit. The perk and the Portal Kit blueprint are hidden when no installed mod adds a portal world. Community Mod Chest adds one.
 
 **Shared metal parts.** The Metal Sheet (named Copper, Ghost Bronze, Tin, Tin Bronze, White Bronze or Iron Sheet by its metal), the Metal Nail and Tin Solder.
 
@@ -121,6 +121,7 @@ Settings live in `BepInEx/config/crispywhips.CSFFModFramework.cfg`, created on f
 | General | `ForceChineseMode` | `false` | Loads the Chinese text whatever the game language, for testing translations |
 | General | `EnableLoadDiagnostics` | `false` | Two extra scans at load, for investigating research-timer problems |
 | General | `ShowPortalBlueprint` | `true` | `false` leaves the Portal Kit blueprint out of the blueprint list; built Portal Hubs and a kit you hold keep working |
+| General | `ShowMetalPartsBlueprints` | `true` | `false` leaves the six Metal Sheet, Metal Nail and Tin Solder blueprints out of Metal & Clay > Metal Crafts, but only when no installed mod builds with those parts (Advanced Copper Tools, Water-Driven Infrastructure and Community Mod Chest do, so with any of them the blueprints stay and the log names the mod); parts you hold keep working |
 | Performance | `OffScreenCardThrottleEnabled` | `false` | Updates off-screen, still cards less often. Off by default: no measured gain on 0.69c, and a player saw less stutter over time with it off |
 | Performance | `OffScreenCardThrottleFrames` | `3` | Throttled cards update once every N frames (2 to 10) |
 | Performance | `DOTweenTweenerCapacity` / `DOTweenSequenceCapacity` | `1000` / `200` | Pre-sizes the animation pool to avoid stutter mid-session |
@@ -410,7 +411,7 @@ Every connection is mirrored: declaring A to B also creates B to A in the opposi
 | `CapacityStats` | Overrides SpecialDurability1 to 4 on the cloned CT8: the caps and regrowth of Trees, Overgrowth, Foraging and Fertility |
 | `ConnectionGates` | Shows or hides a connection and its travel button by condition. `HideTravelDA` strips the button while locked; `RestoreDAOnUnlock` puts it back |
 | `SealableGates` | Seals a passage on a `SealTrigger` and reopens it when the `ChallengeCardUID` card is cleared. `ResealCondition: {"Type":"TimerRegrowth"}` seals it again later |
-| `ConditionalDrops` | Spawns and removes board cards at runtime by condition: `AlwaysTrue`, `HasPerk`, `ImprovementBuilt`, `SeasonRange`, `DayRange`, `FirstVisit`, `QuestActive` |
+| `ConditionalDrops` | Spawns and removes board cards at runtime by condition: `AlwaysTrue`, `HasPerk`, `ImprovementBuilt`, `SeasonRange`, `DayRange`, `FirstVisit`, `QuestActive` (no shipped mod uses `QuestActive`, and it was never confirmed in game; quests are off by default) |
 | `ExtraDropUIDs` | Extra cards (trees, resource piles) placed on the board on the first visit; they keep their state across saves |
 | `CardImage` | Card art for both clones; without it they keep the template's art |
 | `VanillaExits` | One-way travel buttons from this node to vanilla locations |
@@ -470,6 +471,14 @@ A blueprint can require that the cards in several of its slots share one stat va
 
 `Stat` is `Spoilage`, `Usage`, `Fuel`, `Progress` or `Special1` to `Special4`. Each element is `"<stage>.<element>"` (zero-based positions in `BlueprintStages` and its `RequiredElements`) or `"<stage>.<uid>"` (the element's required card UID or tab group name). A card whose stat differs from a card already in a listed slot is refused the way the game refuses any card that does not fit. An earlier stage counts only through an element with `"Remember": true`. The full rules are in the CHANGELOG (2.29.0, For mod authors).
 
+### Gold, silver and lead in any-metal slots (2.29.4)
+
+EA 0.70 put Gold (Metal Type 150), Silver (160) and Lead (170) on the Metal Nugget card beside copper (100) to iron (200). A slot's `Special4` range is one interval, so a slot meant for any metal (`Special4` off, or a range such as 0 to 200) cannot keep iron and leave the three out. The framework does it: in a mod blueprint, a spent slot whose `Special4` admits a value in 150-170 and one outside it refuses a card whose SpecialDurability4 is named "Metal Type" and reads 150-170 (nuggets, bars, sheets, crucibles). A slot for one of the three (`170` to `170`, as vanilla's lead crucible) is not touched, nor is a `DontSpend` tool slot, nor any vanilla blueprint. To let a blueprint take them, add the key to its JSON:
+
+```json
+"AllowPreciousMetals": true
+```
+
 ### NPC agents
 
 Mod `NPCAgent/*.json` files are loaded and checked at load: null `AgentStats`, `AgentDuties`, `Interactions` and `AgentActions` arrays become empty, and an empty `AgentName.DefaultText` warns.
@@ -491,8 +500,7 @@ With `VerboseLogging` on, each run start logs `[DIAGNOSTICS]` lines that change 
 
 | Line | Meaning |
 |---|---|
-| `No NPCAgent-typed fields/props found on GameManager` | Look for the `NPCManager` / `WorldNPCManager` lines that follow |
-| `Found N instance(s) of NPCManager` | The game keeps NPCs on a separate component; the following lines show its fields |
+| `No NPCAgent-typed fields/props found on GameManager` | GameManager holds no agent list under such a member; read the lines below to see whether your agent is listed and spawned |
 | `N/M mod NPCAgent(s) confirmed in <list>` / `Not listed (informational)` | Whether your agent is in a GameManager list. Being listed neither spawns an agent nor is needed for spawning |
 | `live InGameNPC confirmed for <agent>` | The agent is spawned |
 | `NO live InGameNPC for <agent>` | Nothing spawned it; use an `Animals/*.json` `Ref` or C# |

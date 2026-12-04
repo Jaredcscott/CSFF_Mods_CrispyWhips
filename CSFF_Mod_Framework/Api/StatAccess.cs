@@ -56,8 +56,15 @@ public static class StatAccess
     }
 
     /// <summary>
-    /// Writes a live stat's current value directly (tries CurrentValue then
-    /// CurrentBaseValue). Callers that need to route by ChangeStatValue's
+    /// Writes a live stat's current value directly, so that <see cref="GetCurrentValue"/> reads
+    /// <paramref name="value"/> afterwards. On a live <c>InGameStat</c> the reading is the base plus the
+    /// active modifiers (perks, passives, statuses, composites), so the base is written as
+    /// <paramref name="value"/> minus their sum (<see cref="StatValueMath.BaseForReading"/>). Through 2.29.3 this
+    /// wrote the raw value into <c>CurrentBaseValue</c> (<c>CurrentValue</c>, tried first, is a method there),
+    /// so the reading came out as value plus the modifiers and <see cref="ModifyCurrentValue"/> folded the
+    /// modifiers into the base on every call (plan row AF2). Not clamped and no statuses update: this is the
+    /// raw write; <see cref="Set"/> is the game's own permanent change. Any other object shape still gets
+    /// CurrentValue then CurrentBaseValue. Callers that need to route by ChangeStatValue's
     /// modification-type argument (GlobalModifier/AtBaseModifier/...) still own that
     /// dispatch themselves: it's patch-specific, not a general stat-access concern.
     /// Returns true on success; false when handed a <c>GameStat</c> definition, which warns once.
@@ -75,8 +82,23 @@ public static class StatAccess
     {
         if (stat == null) return false;
         if (IsDefinition(stat, nameof(SetCurrentValue), "false and wrote nothing")) return false;
+        if (stat is InGameStat live)
+        {
+            // Mirrors SimpleCurrentValue: out of base only while a run's GameManager says so.
+            var gm = CardUtil.GetGameManagerInstance() as GameManager;
+            bool notAtBase = gm != null && gm.NotInBase;
+            return Reflect.SetMember(stat, "CurrentBaseValue", StatValueMath.BaseForReading(value, ModifierSum(live, notAtBase)));
+        }
         return Reflect.SetMemberAny(stat, value, "CurrentValue", "CurrentBaseValue") != null;
     }
+
+    /// <summary>
+    /// The live stat's non-base terms of its reading (<see cref="StatValueMath.ModifierSum"/>), read from the
+    /// same public fields <c>InGameStat.CurrentValue</c> sums (<c>.decomp/InGameStat.cs</c>, EA 0.69e).
+    /// </summary>
+    private static float ModifierSum(InGameStat live, bool notAtBase)
+        => StatValueMath.ModifierSum(live.GlobalModifiedValue, live.AtBaseModifiedValue, live.CurrentCompositeValue,
+            live.TemporaryModifiedValue, notAtBase);
 
     // The InGameStat members a stat condition reads its value from.
     private static readonly HashSet<string> _statValueMembers = new(StringComparer.Ordinal)
@@ -270,9 +292,13 @@ public static class StatAccess
     /// game's own permanent stat change (the private <c>GameManager.ChangeStatValue</c> with
     /// <c>StatModification.Permanent</c>, started as a coroutine). So vanilla's rules apply, not ours: the
     /// result is clamped to the stat's live min/max (a value past the top lands ON the top), the stat's
-    /// statuses update, and its listeners and triggers fire. The base value moves by (value minus the
-    /// current value), which is what the test harness's own stat cheat does; a modifier that later ends
-    /// (a perk, a card's passive effect) moves the reading by its amount, as it would for any stat.
+    /// statuses update, and its listeners and triggers fire. The base value moves to (value minus the stat's
+    /// active modifiers: <see cref="StatValueMath.PermanentDeltaForReading"/>), so <see cref="Get"/> reads the
+    /// value even when a modifier pushes the reading against its clamp (max 100, base 95, +20 modifier:
+    /// Set(50) puts the base at 30). Through 2.29.3 it moved by (value minus the clamped reading), which read 65
+    /// there (plan row AF1). Vanilla clamps the base into the live range as well as the reading, so a value
+    /// the base cannot reach (a -10 base for Set(10) under a +20 modifier, min 0) reads as near as the clamps allow. A modifier that
+    /// later ends (a perk, a card's passive effect) moves the reading by its amount, as it would for any stat.
     /// The base changes before this call returns, so <see cref="Get"/> right after reads the new value.
     /// Returns true when the change was applied (or the stat already read that value), false on failure,
     /// with one warning per stat and cause. Never throws.
@@ -456,8 +482,8 @@ public static class StatAccess
 
     /// <summary>
     /// Applies a permanent change through vanilla's own <c>GameManager.ChangeStatValue</c>. When
-    /// <paramref name="absolute"/> is true <paramref name="amount"/> is the TARGET value (the change is
-    /// target minus the current value), otherwise it is the delta. Every false return has warned once.
+    /// <paramref name="absolute"/> is true <paramref name="amount"/> is the TARGET value (the change moves
+    /// the base to target minus the active modifiers), otherwise it is the delta. Every false return has warned once.
     /// </summary>
     private static bool TryChange(string statUid, GameManager gm, InGameStat live, float amount, bool absolute, string caller)
     {
@@ -470,13 +496,19 @@ public static class StatAccess
                 WarnOnce("content-filtered", statUid, $"StatAccess.{caller}('{statUid}'): the stat is hidden by a content filter, so vanilla ignores permanent changes to it and nothing was written.");
                 return false;
             }
-            float delta = absolute ? amount - live.SimpleCurrentValue : amount;
+            // A Set already read: nothing to write (and no base move that leaves the reading where it is).
+            if (absolute && live.SimpleCurrentValue == amount) return true;
+            // Set: move the base to (target minus the active modifiers), never by (target minus the reading),
+            // which is wrong whenever the modifiers push the reading against its clamp (plan row AF1).
+            float delta = absolute
+                ? StatValueMath.PermanentDeltaForReading(amount, live.CurrentBaseValue, ModifierSum(live, gm.NotInBase))
+                : amount;
             if (delta == 0f) return true;
             if (!EnsureChangeMethod(out var method)) return false;
 
             // An IEnumerator method does nothing until it is started: a bare Invoke only builds it. Started
             // here, it runs to its first yield at once, and the base value is changed before that yield.
-            var routine = method.Invoke(gm, new object[] { live, delta, StatModification.Permanent }) as IEnumerator;
+            var routine = method.Invoke(gm, ReflectionHelpers.PadOptionalArgs(method, live, delta, StatModification.Permanent)) as IEnumerator;
             if (routine == null)
             {
                 WarnOnce("change-null", statUid, $"StatAccess.{caller}('{statUid}'): GameManager.ChangeStatValue returned no coroutine, so nothing was written.");
@@ -498,10 +530,13 @@ public static class StatAccess
 
     /// <summary>
     /// Resolves vanilla <c>GameManager.ChangeStatValue</c>, once per process. Decompile reference
-    /// (EA 0.68b): <c>private IEnumerator ChangeStatValue(InGameStat _Stat, float _Value, StatModification
-    /// _Modification)</c>, <c>.decomp/GameManager.cs</c>. It is private, hence <c>AccessTools.Method</c>,
-    /// and it returns an <c>IEnumerator</c>, hence <c>StartCoroutine</c> (a bare <c>Invoke</c> would only
-    /// build it). Pinned by Framework-ReflectedSignatures.Tests.ps1.
+    /// (EA 0.70b): <c>private IEnumerator ChangeStatValue(InGameStat _Stat, float _Value, StatModification
+    /// _Modification, TemporaryStatApplication _Application = null)</c>, <c>.decomp/GameManager.cs</c>; through
+    /// EA 0.69e it had no fourth parameter. It is private, hence a non-public lookup, and it returns an
+    /// <c>IEnumerator</c>, hence <c>StartCoroutine</c> (a bare <c>Invoke</c> would only build it). The lookup
+    /// takes the three leading types with any optional tail and the call pads the tail with its defaults
+    /// (<see cref="ReflectionHelpers.PadOptionalArgs"/>): before 2.29.4 the exact three-type lookup found
+    /// nothing on 0.70b and every Set and Modify wrote nothing. Pinned by Framework-ReflectedSignatures.Tests.ps1.
     /// </summary>
     private static bool EnsureChangeMethod(out MethodInfo method)
     {
@@ -527,9 +562,9 @@ public static class StatAccess
         if (gameManagerType == null) return "GameManager type unavailable";
 
         MethodInfo m;
-        try { m = AccessTools.Method(gameManagerType, "ChangeStatValue", new[] { typeof(InGameStat), typeof(float), typeof(StatModification) }); }
+        try { m = ReflectionHelpers.FindMethodWithOptionalTail(gameManagerType, "ChangeStatValue", typeof(InGameStat), typeof(float), typeof(StatModification)); }
         catch (Exception ex) { return $"the lookup threw {ex.GetType().Name}: {ex.Message}"; }
-        if (m == null) return "no ChangeStatValue(InGameStat, float, StatModification) method";
+        if (m == null) return "no ChangeStatValue(InGameStat, float, StatModification[, optional ...]) method";
         if (m.ReturnType != typeof(IEnumerator))
             return $"ChangeStatValue returns {m.ReturnType.Name}, not IEnumerator";
 

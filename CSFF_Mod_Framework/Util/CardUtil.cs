@@ -453,9 +453,10 @@ public static class CardUtil
     /// what did not match, in which case <paramref name="method"/> is null and the caller must not
     /// grant.
     ///
-    /// <para>Decompile reference (EA 0.68b): <c>private void ApplyPerk(CharacterPerk _Perk, bool
-    /// _ApplyStartingStatMods, List&lt;GameStat&gt; _AlreadyModifiedStats)</c>, <c>.decomp/GameManager.cs</c>
-    /// line 3633. It is PRIVATE, which is why the lookup is <c>AccessTools.Method</c>: a
+    /// <para>Decompile reference (EA 0.70b): <c>private void ApplyPerk(CharacterPerk _Perk, bool
+    /// _ApplyStartingStatMods, List&lt;CoroutineController&gt; _WaitFor)</c>, <c>.decomp/GameManager.cs</c>
+    /// (through EA 0.69e the third parameter was <c>List&lt;GameStat&gt; _AlreadyModifiedStats</c>; vanilla's
+    /// own in-run grant passes null for it in both, as the grant below does). It is PRIVATE, which is why the lookup is <c>AccessTools.Method</c>: a
     /// <c>GetMethod</c> or <c>GetMethods</c> call restricted to <c>BindingFlags.Public</c> returns null
     /// and the grant then skips the apply with no log line (the defect CMC GraduatePerkPatch and
     /// Sirus23 CompanionHuntPatch shipped until 1.69.3 / 1.22.0). It returns <c>void</c>, so a bare
@@ -823,7 +824,9 @@ public static class CardUtil
         {
             var gm = GetGameManagerInstance();
             if (gm == null) return false;
-            var method = gm.GetType().GetMethod("AddImprovementToBuild", All);
+            // nameof binds the member at compile time against lib/Assembly-CSharp.dll (a rename breaks the build);
+            // RequiredMethod warns once if the running game lacks it, like the two sibling improvement helpers.
+            var method = RequiredMethod(gm.GetType(), nameof(GameManager.AddImprovementToBuild), nameof(QueueImprovementAutoComplete));
             if (method == null) return false;
             method.Invoke(gm, new object[] { improvement });
             return true;

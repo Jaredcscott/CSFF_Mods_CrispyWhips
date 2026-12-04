@@ -12,9 +12,6 @@ namespace CSFFModFramework.Loading;
 /// </summary>
 internal static class ProducedCardService
 {
-    private static readonly BindingFlags AllInstance =
-        BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
-
     // Cache field lookups by (type, fieldName) — avoids thousands of repeated reflection calls
     private static readonly Dictionary<(Type, string), FieldInfo> _fieldCache = new();
 
@@ -25,22 +22,6 @@ internal static class ProducedCardService
         {
             field = AccessTools.Field(type, name);
             _fieldCache[key] = field;
-        }
-        return field;
-    }
-
-    // Silent (Type,name)→FieldInfo cache using native GetField — no AccessTools warning log.
-    // Used for optional/legacy field names (e.g. CardWarpData) that won't exist on modern types,
-    // where the warning AccessTools.Field emits on a miss would just pollute the log.
-    private static readonly Dictionary<(Type, string), FieldInfo> _nativeFieldCache = new();
-
-    private static FieldInfo CachedFieldNative(Type type, string name)
-    {
-        var key = (type, name);
-        if (!_nativeFieldCache.TryGetValue(key, out var field))
-        {
-            field = type.GetField(name, AllInstance);
-            _nativeFieldCache[key] = field;
         }
         return field;
     }
@@ -280,28 +261,16 @@ internal static class ProducedCardService
 
         object legacyCard = ReflectionHelpers.GetFieldValue(collection, "DroppedCard")
                          ?? ReflectionHelpers.GetFieldValue(collection, "Card");
-        string legacyWarpData = ReflectionHelpers.GetFieldValue(collection, "DroppedCardWarpData") as string
-                             ?? ReflectionHelpers.GetFieldValue(collection, "CardWarpData") as string;
 
-        if (legacyCard == null && string.IsNullOrWhiteSpace(legacyWarpData)) return false;
+        if (legacyCard == null) return false;
 
         object drop;
         try { drop = Activator.CreateInstance(dropType); }
         catch (Exception ex) { Log.Debug($"ProducedCardService: could not create drop instance of {dropType.Name}: {ex.GetType().Name} {ex.Message}"); return false; }
 
         var droppedCardField = CachedField(dropType, "DroppedCard");
-        if (legacyCard == null && !string.IsNullOrWhiteSpace(legacyWarpData) && droppedCardField != null)
-            legacyCard = UniqueIDScriptable.GetFromID<CardData>(legacyWarpData);
-
-        if (droppedCardField != null && legacyCard != null && droppedCardField.FieldType.IsInstanceOfType(legacyCard))
+        if (droppedCardField != null && droppedCardField.FieldType.IsInstanceOfType(legacyCard))
             droppedCardField.SetValue(drop, legacyCard);
-
-        ReflectionHelpers.SetFieldValueIfPresent(dropType, drop, "DroppedCardWarpData", legacyWarpData);
-
-        int legacyWarpType = 3;
-        if (ReflectionHelpers.TryGetIntFieldValue(collection, "DroppedCardWarpType", out int dwt)) legacyWarpType = dwt;
-        else if (ReflectionHelpers.TryGetIntFieldValue(collection, "CardWarpType", out int cwt)) legacyWarpType = cwt;
-        ReflectionHelpers.SetNumericFieldIfPresent(dropType, drop, "DroppedCardWarpType", legacyWarpType);
 
         var quantityField = CachedField(dropType, "Quantity");
         var quantityValue = ReflectionHelpers.GetFieldValue(collection, "Quantity");
@@ -365,11 +334,7 @@ internal static class ProducedCardService
             var droppedCardFieldInfo = elemType != null ? CachedField(elemType, "DroppedCard") : null;
             if (droppedCardFieldInfo == null) continue;
 
-            var warpFieldInfo = CachedFieldNative(elemType, "DroppedCardWarpData")
-                             ?? CachedFieldNative(elemType, "CardWarpData");
-
             var validDrops = new List<object>();
-            bool anyModified = false;
 
             for (int d = 0; d < drops.Length; d++)
             {
@@ -377,30 +342,14 @@ internal static class ProducedCardService
                 if (drop == null) continue;
 
                 var card = droppedCardFieldInfo.GetValue(drop);
-                var warpData = warpFieldInfo?.GetValue(drop) as string;
-
-                // Try to resolve unresolved references
-                if ((card == null || (card is UnityEngine.Object uo && uo == null))
-                    && !string.IsNullOrWhiteSpace(warpData))
-                {
-                    var resolved = UniqueIDScriptable.GetFromID<CardData>(warpData);
-                    if (resolved != null && droppedCardFieldInfo.FieldType.IsInstanceOfType(resolved))
-                    {
-                        droppedCardFieldInfo.SetValue(drop, resolved);
-                        card = resolved;
-                        anyModified = true;
-                    }
-                }
-
                 bool hasCard = card != null && !(card is UnityEngine.Object nullCard && nullCard == null);
-                bool hasWarp = !string.IsNullOrWhiteSpace(warpData);
-                if (hasCard || hasWarp)
+                if (hasCard)
                     validDrops.Add(drop);
                 else
                     total++;
             }
 
-            if (validDrops.Count < drops.Length || anyModified)
+            if (validDrops.Count < drops.Length)
             {
                 var newArr = Array.CreateInstance(elemType, validDrops.Count);
                 for (int d = 0; d < validDrops.Count; d++)

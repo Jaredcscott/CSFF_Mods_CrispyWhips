@@ -87,8 +87,12 @@ public static class ContentRegistry
     /// Register a non-UID <see cref="ScriptableObject"/> (CardTag, ActionTag,
     /// CardTabGroup, etc.) by name into the framework's per-type and flat
     /// indexes. Returns <c>true</c> if the name was new in the framework's
-    /// indexes (vanilla SOs of the same type are read by name anyway, so a
-    /// duplicate name will not shadow vanilla — it is dropped).
+    /// indexes. A name another object of the same type already holds (a vanilla
+    /// SO or an earlier mod's) is taken over: <paramref name="so"/> takes the name
+    /// in the per-type index, so <c>Database.GetTypedSO</c> and WarpData lookups by
+    /// that name resolve to it from then on, and <c>false</c> is returned. The
+    /// framework's non-UID loader relies on this; pick a unique name unless you
+    /// mean to shadow the earlier object.
     /// </summary>
     public static bool Register(ScriptableObject so)
     {

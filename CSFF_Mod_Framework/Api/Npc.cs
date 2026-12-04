@@ -91,7 +91,10 @@ public static class Npc
             }
             catch (Exception ex)
             {
-                WarnOnce("move-guard-threw", guard.Method?.Name ?? "?", $"Npc.RegisterMoveGuard: a guard ('{guard.Method?.Name ?? "?"}') threw, so it was treated as not refusing this move: {ex.GetType().Name}: {Log.ExceptionText(ex)}");
+                // Keyed on the declaring type's full name AND the method name: two guards whose methods share a name (a lambda, a Check)
+                // must not share one latch, or the second thrower is silent.
+                var guardName = (guard.Method?.DeclaringType?.FullName ?? "?") + "." + (guard.Method?.Name ?? "?");
+                WarnOnce("move-guard-threw", guardName, $"Npc.RegisterMoveGuard: a guard ('{guardName}') threw, so it was treated as not refusing this move: {ex.GetType().Name}: {Log.ExceptionText(ex)}");
             }
         }
         // silent-ok: no registered guard refused this move, the ordinary case for almost every call.

@@ -36,7 +36,7 @@ namespace CSFFModFramework.Patching;
 /// explore-event path that starts a guard-named encounter, so no named-start extension of the
 /// <c>StartEncounter</c> layer ships.
 ///
-/// <para><strong>Verdict cache.</strong> One verdict per (agent instance, encounter UID, game tick), so a
+/// <para><strong>Verdict cache.</strong> One verdict per (agent instance, start source, encounter UID, game tick), so a
 /// percent guard rolls once per attempt even though <c>CanBePerformed</c> is asked from duty selection,
 /// the step run and the inspection UI. Cleared on every <c>GameManager.OnGMInitialized</c> (it re-fires
 /// on every save-reload: root CLAUDE.md "Per-Run Event Registration"; subscribed once per process with
@@ -199,7 +199,12 @@ internal static class AgentEncounterGuardPatch
         string encUid = encounter.UniqueID;
         var gm = MBSingleton<GameManager>.Instance;
         int tick = gm != null ? gm.CurrentTickInfo.z : int.MinValue;
-        string key = npc.GetInstanceID() + "|" + (encUid ?? encounter.name);
+        // The start source is part of the key (plan row P10-24): the action hook and the duty hook never judge the same start.
+        // A duty's encounter is dropped by the CardAction StartEncounterDutyAction.StartDutyAction builds itself, never through
+        // NPCAction.ToAction, and an AgentAction never asks a duty's CanBePerformed, so an action check and a duty check by one
+        // agent for one encounter on one tick are two attacks, each with its own roll and its own ctx.Source. The repeated
+        // CanBePerformed asks of one duty start (selection, the step run, the inspection UI) share a source and still share a verdict.
+        string key = npc.GetInstanceID() + "|" + (int)source + "|" + (encUid ?? encounter.name);
 
         if (gm != null && _verdicts.TryGetValue(key, out var cached) && cached.Tick == tick)
             return cached.Suppress;

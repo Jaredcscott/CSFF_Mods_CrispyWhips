@@ -687,9 +687,6 @@ internal static class CardCloneService
                 var dropType = drop.GetType();
                 var dropped = GetFieldDeep(dropType, "DroppedCard")?.GetValue(drop) as CardData; // resolved SO
                 if (dropped != null && uidSet.Contains(dropped.UniqueID)) return true;
-                // Pre-WarpResolver / unresolved safety: also match the string warp ref if present.
-                if (GetFieldDeep(dropType, "DroppedCardWarpData")?.GetValue(drop) is string w
-                    && !string.IsNullOrEmpty(w) && uidSet.Contains(w)) return true;
             }
         }
         return false;

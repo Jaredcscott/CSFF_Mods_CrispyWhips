@@ -827,6 +827,15 @@ public static class ActionRouter
     // Lifted from WDI's proven FinishHandledAction: restores game state so a canceled
     // action doesn't leave the UI stuck in PLAYINGCARD / IsPerformingAction.
 
+    // One Warning per cause, however often a cancelled action runs the stub (every cancelled click does). Never cleared: a
+    // renamed member stays renamed for the whole process.
+    private static readonly HashSet<string> _warned = new(StringComparer.Ordinal);
+
+    private static void WarnOnce(string cause, string message)
+    {
+        if (_warned.Add(cause)) Log.Warn($"[ActionRouter] {message}");
+    }
+
     private static IEnumerator HandledActionStub(object receivingCard)
     {
         SetGameState("PLAYINGCARD");
@@ -838,27 +847,47 @@ public static class ActionRouter
 
     private static void SetGameState(string stateName)
     {
+        var gm = CardUtil.GetGameManagerInstance();
+        if (gm == null) return;
+        ApplyGameState(gm, stateName);
+    }
+
+    // The write itself, taking the manager so a stand-in can drive it (the sweep suite's P10-14 Context).
+    private static void ApplyGameState(object gm, string stateName)
+    {
         try
         {
-            var gm = CardUtil.GetGameManagerInstance();
-            if (gm == null) return;
             var gmType = gm.GetType();
             var prop = CardUtil.GetCachedProperty(gmType, "CurrentGameState");
             var field = prop == null ? CardUtil.GetCachedField(gmType, "CurrentGameState") : null;
             var valueType = prop?.PropertyType ?? field?.FieldType;
-            if (valueType == null || !valueType.IsEnum) return;
+            if (valueType == null || !valueType.IsEnum)
+            {
+                WarnOnce("game-state-member:" + gmType.FullName,
+                    $"{gmType.FullName}.CurrentGameState is missing or is not an enum (a game update may have renamed or retyped it), so a cancelled action can leave the UI stuck in PLAYINGCARD.");
+                return;
+            }
 
             var value = Enum.Parse(valueType, stateName);
             var setter = prop?.GetSetMethod(nonPublic: true);
             if (setter != null) setter.Invoke(gm, new[] { value });
-            else field?.SetValue(gm, value);
+            else if (field != null) field.SetValue(gm, value);
+            else
+                WarnOnce("game-state-readonly:" + gmType.FullName,
+                    $"{gmType.FullName}.CurrentGameState has no setter (a game update may have changed it), so a cancelled action can leave the UI stuck in PLAYINGCARD.");
         }
-        catch (Exception ex) { Log.Debug($"[ActionRouter] SetGameState({stateName}) failed: {Log.ExceptionText(ex)}"); }
+        catch (Exception ex)
+        {
+            WarnOnce("game-state-write:" + stateName,
+                $"Setting GameManager.CurrentGameState to {stateName} failed (a game update may have renamed or removed that GameStates value), so a cancelled action can leave the UI stuck in PLAYINGCARD: {Log.ExceptionText(ex)}");
+        }
     }
 
     private static void SetIsPerformingAction(object card, bool value)
     {
         if (card == null) return;
-        Reflect.SetMember(card, "IsPerformingAction", value);
+        if (!Reflect.SetMember(card, "IsPerformingAction", value))
+            WarnOnce("is-performing-action:" + card.GetType().FullName,
+                $"{card.GetType().FullName}.IsPerformingAction is missing or could not be written (a game update may have renamed or retyped it), so a cancelled action can leave the card stuck in its performing state.");
     }
 }

@@ -5,17 +5,24 @@ namespace CSFFModFramework.Api;
 /// <summary>
 /// Read-only view of mods discovered and loaded by the framework.
 /// Populated by the time <see cref="FrameworkEvents.Loaded"/> fires.
-/// Returns an empty list if queried before framework load completes.
+/// Before load completes, or after a load phase failed, <see cref="All"/> holds only
+/// the mods discovered so far (possibly none) and warns once.
 /// </summary>
 public static class ModRegistry
 {
+    // Warn once per session: LoadSucceeded stays false for the rest of the session after one failed phase.
+    private static bool _incompleteLoadWarned;
+
     /// <summary>All mods the framework discovered this session, sorted by name.</summary>
     public static IReadOnlyList<ModInfo> All
     {
         get
         {
-            if (!LoadOrchestrator.LoadSucceeded)
-                FrameworkLog.Warn("ModRegistry.All queried before framework load completed — returning empty list");
+            if (!LoadOrchestrator.LoadSucceeded && !_incompleteLoadWarned)
+            {
+                _incompleteLoadWarned = true;
+                FrameworkLog.Warn("ModRegistry.All queried while framework load has not completed successfully (still loading, or a load phase failed) - the list holds only the mods discovered so far and may be empty");
+            }
 
             var src = LoadOrchestrator.LoadedMods;
             if (src == null || src.Count == 0)

@@ -12,7 +12,7 @@ namespace CSFFModFramework.Loading;
 /// <code>
 /// [
 ///   {
-///     "EnvironmentUID":  "&lt;CT4 card UniqueID — mod JSON card, or the NEW UID when cloning&gt;",
+///     "EnvironmentUID":  "&lt;CT4 card UniqueID - mod JSON card, or the NEW UID when cloning&gt;",
 ///     "CloneOfEnvironmentUID": "&lt;optional: vanilla CT4 UID to mirror at runtime&gt;",
 ///     "LocationUID":     "&lt;required with CloneOf: UID assigned to the cloned CT8 location card&gt;",
 ///     "DisplayName":     "&lt;required with CloneOf: player-visible name for both clones&gt;",
@@ -49,7 +49,7 @@ namespace CSFFModFramework.Loading;
 /// create one-way connectivity on the world map.</para>
 ///
 /// <para>MiniJson is used for parsing because JsonUtility.FromJson silently nulls
-/// arrays of objects — CLAUDE.md rule.</para>
+/// arrays of objects - CLAUDE.md rule.</para>
 /// </summary>
 internal static class WorldMapLoader
 {
@@ -101,7 +101,7 @@ internal static class WorldMapLoader
         /// <summary>
         /// Optional one-way compass exits from THIS mod node back to a vanilla environment
         /// (design principle P2). Each exit injects a forward-only travel DA onto this node's
-        /// CT8 card pointing at the target vanilla CT4 — NEVER a reverse DA on the vanilla CT8
+        /// CT8 card pointing at the target vanilla CT4 - NEVER a reverse DA on the vanilla CT8
         /// (the mod space is reachable only via its portal, never by routing in from vanilla).
         /// Multiple mods may exit to the same vanilla env without conflict; the DAs live on
         /// different mod CT8 cards. Null when the node declares no vanilla exits.
@@ -123,7 +123,7 @@ internal static class WorldMapLoader
         /// clone contains any of these cards, the entry is cleared and re-seeded from
         /// DefaultEnvCardDrops on the next visit.
         /// Use this to clear stale inherited board cards that were saved before
-        /// <see cref="StripAllInheritedDrops"/> was active — e.g. the Caves_WaterfallCaves
+        /// <see cref="StripAllInheritedDrops"/> was active - e.g. the Caves_WaterfallCaves
         /// "Exit" card (b956acdc…) that leaked into old saves of the ACT vein caves.
         /// Null when not declared.
         /// </summary>
@@ -165,7 +165,7 @@ internal static class WorldMapLoader
     /// these cards are spawned / removed at runtime when their conditions change.
     /// Use for seasonal crops, perk-unlocked NPCs, quest items, etc.
     /// <para><strong>Note:</strong> ConditionalDrops are NOT seeded into
-    /// <c>EnvironmentsData</c> — they do not persist across sessions. Use
+    /// <c>EnvironmentsData</c> - they do not persist across sessions. Use
     /// <see cref="ExtraDropUIDs"/> for resource cards that must persist their
     /// depletion state (veins, trees).</para>
     /// </summary>
@@ -198,18 +198,18 @@ internal static class WorldMapLoader
     internal sealed class GateConditionDefinition
     {
         /// <summary>"Always", "PerkEquipped", "ImprovementBuilt", "StatThreshold", or "Season".
-        /// "Always" is unconditionally true — for a <c>SealTrigger</c>, use it when a gate should
+        /// "Always" is unconditionally true - for a <c>SealTrigger</c>, use it when a gate should
         /// be sealed by default for every player rather than only once some perk/state is
         /// reached (e.g. a challenge wall meant to block ALL players, including those on an
         /// existing save who install the mod without ever taking a specific perk).</summary>
         public string Type;
         /// <summary>Perk UniqueID (PerkEquipped; true for a perk granted during the run as well as one picked
         /// at character creation, since 2.28.0), improvement UniqueID (ImprovementBuilt), GameStat
-        /// UniqueID (StatThreshold), or a season name — "Spring"|"Summer"|"Autumn"|"Winter",
-        /// case-insensitive (Season) — compared against <c>Api.GameQuery.CurrentSeason</c>.
+        /// UniqueID (StatThreshold), or a season name - "Spring"|"Summer"|"Autumn"|"Winter",
+        /// case-insensitive (Season) - compared against <c>Api.GameQuery.CurrentSeason</c>.
         /// <para>Not the same shape as <see cref="ConditionalDropDefinition"/>'s "SeasonRange" (a
         /// numeric 1-4 index range used in a different JSON context, <c>ConditionalDrops</c>, not
-        /// <c>SealTrigger</c>/<c>ConnectionGates.GateConditions</c>) — don't conflate the two.</para>
+        /// <c>SealTrigger</c>/<c>ConnectionGates.GateConditions</c>) - don't conflate the two.</para>
         /// </summary>
         public string UID;
         /// <summary>Environment UniqueID where the improvement must be built (ImprovementBuilt only).</summary>
@@ -237,22 +237,22 @@ internal static class WorldMapLoader
         /// <summary>Conditions that force the gate LOCKED when met, overriding
         /// <see cref="GateConditions"/> entirely (any one met → locked; no logic mode).
         /// Lets a second, negative axis close a connection an improvement/perk gate would
-        /// otherwise hold open — e.g. a StatThreshold on a crime/notoriety stat (CMC Village
-        /// Guards banishment) — without registering a second, conflicting gate on the same
+        /// otherwise hold open - e.g. a StatThreshold on a crime/notoriety stat (CMC Village
+        /// Guards banishment) - without registering a second, conflicting gate on the same
         /// <see cref="ConnectionUID"/>. Empty = no lock override. (2.20.0)</summary>
         public List<GateConditionDefinition> LockConditions = new();
         /// <summary>When true (default), removes the travel DA pointing toward
         /// <see cref="ConnectionUID"/> from <see cref="NeighborCt8UID"/> while the gate is closed.</summary>
         public bool HideTravelDA = true;
         /// <summary>When true, the stripped travel DA is re-added when the gate opens.
-        /// When false (default), the strip is permanent — the DA stays removed even after unlock.</summary>
+        /// When false (default), the strip is permanent - the DA stays removed even after unlock.</summary>
         public bool RestoreDAOnUnlock = false;
         /// <summary>UniqueID of the CT8 location card that carries the reverse travel DA to strip.
         /// Null = auto-detected from the connections list (bidirectional strip of all edges).</summary>
         public string NeighborCt8UID;
-        /// <summary>"Env" (default — hides the whole target env + all its connections) or "Edge"
+        /// <summary>"Env" (default - hides the whole target env + all its connections) or "Edge"
         /// (hides only the single connection between this node and <see cref="ConnectionUID"/>,
-        /// via <c>ConnectionGateService.RegisterEdgeGate</c> — use when the target env has other
+        /// via <c>ConnectionGateService.RegisterEdgeGate</c> - use when the target env has other
         /// connections that must stay unaffected, e.g. a multi-spoke cave hub).</summary>
         public string Granularity = "Env";
     }
@@ -272,9 +272,9 @@ internal static class WorldMapLoader
         public string EnvUID;
         /// <summary>Quest UniqueID (QuestActive).</summary>
         public string QuestUID;
-        /// <summary>Start of range — season index 1–4 (SeasonRange) or day number (DayRange).</summary>
+        /// <summary>Start of range - season index 1–4 (SeasonRange) or day number (DayRange).</summary>
         public int From;
-        /// <summary>End of range — inclusive. Season indices: 1=Spring 2=Summer 3=Autumn 4=Winter.</summary>
+        /// <summary>End of range - inclusive. Season indices: 1=Spring 2=Summer 3=Autumn 4=Winter.</summary>
         public int To;
     }
 
@@ -302,26 +302,26 @@ internal static class WorldMapLoader
     /// </summary>
     internal sealed class SealableGateDefinition
     {
-        /// <summary>UniqueID of the CT4 environment this gate's edge/env-gate targets — the
+        /// <summary>UniqueID of the CT4 environment this gate's edge/env-gate targets - the
         /// OTHER end of the connection, viewed from the node that declares this entry.</summary>
         public string ConnectionUID;
         /// <summary>
-        /// "Marker" (default) — a persistent boolean marker in <see cref="MarkerEnvUID"/>'s
+        /// "Marker" (default) - a persistent boolean marker in <see cref="MarkerEnvUID"/>'s
         /// <c>CurrentlyBuiltImprovements</c> records "cleared"; symmetric strip/restore on both
         /// sides; permanent once cleared unless <see cref="ResealCondition"/> is set. Matches
         /// ACT's cave-passage model.
-        /// <para>"CardPresence" — no marker; sealed/open state is derived from which of
+        /// <para>"CardPresence" - no marker; sealed/open state is derived from which of
         /// <see cref="ChallengeCardUID"/>/<see cref="ClearedTransformInto"/> is currently present
         /// on each <see cref="DirectionalGates"/> side's board/env-save. Each side can seal
         /// independently, and a native card-JSON regrowth timer (not this service) handles
         /// reseal by transforming the card back. Matches H&amp;F's forest-trail model.</para>
         /// </summary>
         public string StateModel = "Marker";
-        /// <summary>"Env" (default — hides the whole target env + all its connections, via
+        /// <summary>"Env" (default - hides the whole target env + all its connections, via
         /// <c>ConnectionGateService.RegisterGate</c>) or "Edge" (hides only the single connection
-        /// between this node and <see cref="ConnectionUID"/>, via <c>RegisterEdgeGate</c> — use
+        /// between this node and <see cref="ConnectionUID"/>, via <c>RegisterEdgeGate</c> - use
         /// when the target env has other connections that must stay unaffected). Ignored when
-        /// <see cref="StateModel"/> is "CardPresence" — <see cref="DirectionalGates"/> controls
+        /// <see cref="StateModel"/> is "CardPresence" - <see cref="DirectionalGates"/> controls
         /// DA/map-line visibility directly in that model.</summary>
         public string Granularity = "Env";
         /// <summary>Optional override for which CT8 carries the DA to strip. Null = auto-detected
@@ -330,24 +330,24 @@ internal static class WorldMapLoader
         /// <summary>Condition that causes this gate to seal. Reuses the same condition shape as
         /// <c>ConnectionGates</c> (Type: "PerkEquipped" | "ImprovementBuilt" | "StatThreshold" |
         /// "Season"). Players who never meet this condition are never gated.
-        /// <para><b>"Season" is the first non-monotonic trigger shipped</b> — unlike
+        /// <para><b>"Season" is the first non-monotonic trigger shipped</b> - unlike
         /// PerkEquipped/ImprovementBuilt, it legitimately flips true→false→true every year. This
         /// is why <see cref="Injection.SealableGateService"/>'s <c>OnPoll</c> tracks a per-gate
         /// trigger-active transition (forces one extra <c>ConnectionGateService.EvaluateAll()</c>
         /// when the trigger goes false, so a road nobody dug through still reopens once the
         /// season ends) and why <c>CheckResealTimer</c> no longer gates on a session-scoped
-        /// "cleared" flag before checking elapsed days — both needed once a trigger can go false
+        /// "cleared" flag before checking elapsed days - both needed once a trigger can go false
         /// again within the same play session.</para></summary>
         public GateConditionDefinition SealTrigger;
         /// <summary>UniqueID of the challenge card (wall/barrier/overgrowth) that appears while
         /// sealed and not yet cleared.</summary>
         public string ChallengeCardUID;
         /// <summary>LocalizationKey prefix of the DismantleAction on <see cref="ChallengeCardUID"/>
-        /// that clears the gate (e.g. a dig or hack action already shipped on that card's own JSON —
+        /// that clears the gate (e.g. a dig or hack action already shipped on that card's own JSON -
         /// this construct does not change the challenge card's CardData, only who reacts to it).</summary>
         public string ClearActionKeyPrefix;
         /// <summary>When true, the clear action may fire multiple times before the gate actually
-        /// opens (e.g. a multi-hit durability wall) — the handler re-checks the challenge card's
+        /// opens (e.g. a multi-hit durability wall) - the handler re-checks the challenge card's
         /// UsageDurability/board-presence before treating it as cleared. False (default) = the
         /// action's first firing clears it immediately (e.g. a single hack/transform action).</summary>
         public bool MultiHit;
@@ -356,22 +356,22 @@ internal static class WorldMapLoader
         /// native mechanic instead of transforming (e.g. ACT's dig-to-destroy walls).</summary>
         public string ClearedTransformInto;
         /// <summary>Optional distinct marker key for this gate's persistent cleared-state flag.
-        /// Defaults to <c>ChallengeCardUID + "_cleared"</c> — set explicitly only when multiple
+        /// Defaults to <c>ChallengeCardUID + "_cleared"</c> - set explicitly only when multiple
         /// gates share a ChallengeCardUID (unusual).</summary>
         public string MarkerUID;
         /// <summary>Environment whose <c>CurrentlyBuiltImprovements</c> holds the persistent
-        /// cleared-state marker. Usually the node's own hub/approach env — may differ from
+        /// cleared-state marker. Usually the node's own hub/approach env - may differ from
         /// <see cref="ConnectionUID"/> (e.g. ACT stores all three cave passage markers on the
         /// Tin Cave hub env, not on Copper/Iron/Waterfall).</summary>
         public string MarkerEnvUID;
         /// <summary>Every environment where the service should watch for and (re)spawn
         /// <see cref="ChallengeCardUID"/> while sealed. Must include every board a player could
-        /// arrive at that needs the challenge card present — e.g. both the vanilla approach side
+        /// arrive at that needs the challenge card present - e.g. both the vanilla approach side
         /// AND the portal-landing side, so a direct-portal entrant cannot bypass the gate.</summary>
         public List<string> SeedOnEnvUIDs = new();
         /// <summary>
         /// "Marker" state model only. Optional reseal timer. Null (default) = permanent once
-        /// cleared. "CardPresence" gates never need this — their regrowth is a native card-JSON
+        /// cleared. "CardPresence" gates never need this - their regrowth is a native card-JSON
         /// timer the service simply observes via <see cref="DirectionalGates"/>.
         /// </summary>
         public GateResealDefinition ResealCondition;
@@ -397,11 +397,11 @@ internal static class WorldMapLoader
         /// <summary>Known CT8 location card UID carrying this side's travel DA. Null = resolve
         /// dynamically at run start by scanning for the CT8 whose own DA travels to the
         /// declaring node's env/location (use for a vanilla neighbor whose CT8 UID isn't
-        /// stable/documented — e.g. H&amp;F's Primeval Woods entry side).</summary>
+        /// stable/documented - e.g. H&amp;F's Primeval Woods entry side).</summary>
         public string Ct8Uid;
         /// <summary>Cardinal direction (0=N,1=S,2=E,3=W) of the DA to strip/restore on
         /// <see cref="Ct8Uid"/>. Required when <see cref="Ct8Uid"/> is set (static match).
-        /// Null when resolving dynamically — the DA is instead matched by destination
+        /// Null when resolving dynamically - the DA is instead matched by destination
         /// (travels to the declaring node), which is more robust than a fixed direction
         /// on an env whose layout this mod does not own.</summary>
         public int? Direction;
@@ -410,7 +410,7 @@ internal static class WorldMapLoader
         public List<string> ExcludeCt8Uids;
         /// <summary>When true, this side's sealed state also toggles the shared
         /// ConnectionUID↔(declaring node) map line. Exactly one side should normally set this
-        /// (a map line cannot be "half hidden") — matches H&amp;F, where only the
+        /// (a map line cannot be "half hidden") - matches H&amp;F, where only the
         /// vanilla-approach side controls map-line visibility.</summary>
         public bool ControlsMapLine;
     }
@@ -533,12 +533,12 @@ internal static class WorldMapLoader
 
     /// <summary>
     /// Warns when a mod's <c>ConnectionGates</c>/<c>SealableGates</c>/<c>ConditionalDrops</c>
-    /// targets an <c>EnvironmentUID</c> declared by a DIFFERENT mod's node — nothing currently
+    /// targets an <c>EnvironmentUID</c> declared by a DIFFERENT mod's node - nothing currently
     /// prevents mod B from shipping a gate that silently hides/shows mod A's content, or a
     /// conditional drop that reads mod A's improvement state (design doc §3.F "navigation
-    /// isolation" gap). Targeting a vanilla or unrecognized env is not flagged — only known
+    /// isolation" gap). Targeting a vanilla or unrecognized env is not flagged - only known
     /// cross-mod targeting is. Diagnostic only (Log.Warn); does not reject the mod or the entry,
-    /// since a deliberate cross-mod integration is a legitimate (if rare) use case — the
+    /// since a deliberate cross-mod integration is a legitimate (if rare) use case - the
     /// <c>/audit-mod</c> map-JSON validator promotes this to a build-time-visible finding.
     /// </summary>
     private static void ValidateCrossModOwnership(List<MapNodeDefinition> allNodes)
@@ -569,9 +569,9 @@ internal static class WorldMapLoader
         Dictionary<string, string> ownerByEnv, string fieldLabel)
     {
         if (string.IsNullOrEmpty(targetUid)) return;
-        if (!ownerByEnv.TryGetValue(targetUid, out var ownerMod)) return;          // vanilla/unrecognized — fine
-        if (ownerMod.Equals(node.SourceMod, StringComparison.Ordinal)) return;      // targets its own node — fine
-        Log.Warn($"WorldMapLoader: {node.SourceMod} node '{node.EnvironmentUID}' {fieldLabel} targets '{targetUid}', owned by mod '{ownerMod}' — cross-mod gate/drop targeting is unusual; confirm this is intentional");
+        if (!ownerByEnv.TryGetValue(targetUid, out var ownerMod)) return;          // vanilla/unrecognized - fine
+        if (ownerMod.Equals(node.SourceMod, StringComparison.Ordinal)) return;      // targets its own node - fine
+        Log.Warn($"WorldMapLoader: {node.SourceMod} node '{node.EnvironmentUID}' {fieldLabel} targets '{targetUid}', owned by mod '{ownerMod}' - cross-mod gate/drop targeting is unusual; confirm this is intentional");
     }
 
     /// <summary>
@@ -594,7 +594,7 @@ internal static class WorldMapLoader
 
         if (candidates.Count > 1)
         {
-            Log.Error($"WorldMap full replacement conflict: {candidates[0].modName} and {candidates[1].modName} both ship WorldMap/FullMap.json — falling back to additive mode. Only one mod may own a full map replacement per session.");
+            Log.Error($"WorldMap full replacement conflict: {candidates[0].modName} and {candidates[1].modName} both ship WorldMap/FullMap.json - falling back to additive mode. Only one mod may own a full map replacement per session.");
             return null;
         }
 
@@ -642,7 +642,7 @@ internal static class WorldMapLoader
                 }
                 catch (Exception ex)
                 {
-                    Log.Warn($"WorldMapLoader: {modName} FullMap — skipping malformed node: {Log.ExceptionText(ex)}");
+                    Log.Warn($"WorldMapLoader: {modName} FullMap - skipping malformed node: {Log.ExceptionText(ex)}");
                 }
             }
         }
@@ -673,7 +673,7 @@ internal static class WorldMapLoader
             }
             catch (Exception ex)
             {
-                Log.Warn($"WorldMapLoader: {modName} — skipping malformed node entry: {Log.ExceptionText(ex)}");
+                Log.Warn($"WorldMapLoader: {modName} - skipping malformed node entry: {Log.ExceptionText(ex)}");
             }
         }
         return result;
@@ -684,7 +684,7 @@ internal static class WorldMapLoader
         var envUID = GetString(dict, "EnvironmentUID");
         if (string.IsNullOrEmpty(envUID))
         {
-            Log.Warn($"WorldMapLoader: {modName} — node missing required EnvironmentUID, skipping");
+            Log.Warn($"WorldMapLoader: {modName} - node missing required EnvironmentUID, skipping");
             return null;
         }
 
@@ -707,11 +707,11 @@ internal static class WorldMapLoader
         {
             if (string.IsNullOrEmpty(node.LocationUID))
             {
-                Log.Warn($"WorldMapLoader: {modName} — node '{envUID}' declares CloneOfEnvironmentUID but no LocationUID, skipping");
+                Log.Warn($"WorldMapLoader: {modName} - node '{envUID}' declares CloneOfEnvironmentUID but no LocationUID, skipping");
                 return null;
             }
             if (string.IsNullOrEmpty(node.DisplayName))
-                Log.Warn($"WorldMapLoader: {modName} — clone node '{envUID}' has no DisplayName; it will show the template's name");
+                Log.Warn($"WorldMapLoader: {modName} - clone node '{envUID}' has no DisplayName; it will show the template's name");
             // Default localization keys follow the vanilla "<name>_CardName" convention.
             node.NameLocalizationKey    ??= node.LocationUID + "_CardName";
             node.EnvNameLocalizationKey ??= node.EnvironmentUID + "_CardName";
@@ -789,7 +789,7 @@ internal static class WorldMapLoader
 
     /// <summary>
     /// Accepts "North"/"South"/"East"/"West" (case-insensitive) or a {"x":…, "z":…}
-    /// object. Returns null when absent — the injector derives the direction from
+    /// object. Returns null when absent - the injector derives the direction from
     /// the two nodes' map coordinates.
     /// </summary>
     private static UnityEngine.Vector4? ParseTravelDirection(Dictionary<string, object> d)
@@ -800,7 +800,7 @@ internal static class WorldMapLoader
         {
             var v = CardinalStringToVector(s);
             if (v == null)
-                Log.Warn($"WorldMapLoader: unknown TravelDirection '{s}' — expected North/South/East/West or an x/z object");
+                Log.Warn($"WorldMapLoader: unknown TravelDirection '{s}' - expected North/South/East/West or an x/z object");
             return v;
         }
 
@@ -853,7 +853,7 @@ internal static class WorldMapLoader
             var connUID = GetString(gd, "ConnectionUID");
             if (string.IsNullOrEmpty(connUID))
             {
-                Log.Warn($"WorldMapLoader: {modName} node '{envUID}' ConnectionGate missing ConnectionUID — skipped");
+                Log.Warn($"WorldMapLoader: {modName} node '{envUID}' ConnectionGate missing ConnectionUID - skipped");
                 continue;
             }
             var gate = new ConnectionGateDefinition
@@ -901,7 +901,7 @@ internal static class WorldMapLoader
         {
             if (item is not Dictionary<string, object> dd) continue;
             var uid = GetString(dd, "UID");
-            if (string.IsNullOrEmpty(uid)) { Log.Warn($"WorldMapLoader: {modName} ConditionalDrop missing UID — skipped"); continue; }
+            if (string.IsNullOrEmpty(uid)) { Log.Warn($"WorldMapLoader: {modName} ConditionalDrop missing UID - skipped"); continue; }
 
             var drop = new ConditionalDropDefinition
             {
@@ -947,14 +947,14 @@ internal static class WorldMapLoader
 
             if (string.IsNullOrEmpty(connUID) || string.IsNullOrEmpty(challengeUID) || string.IsNullOrEmpty(clearKey))
             {
-                Log.Warn($"WorldMapLoader: {modName} node '{envUID}' SealableGate missing a required field (ConnectionUID/ChallengeCardUID/ClearActionKeyPrefix) — skipped");
+                Log.Warn($"WorldMapLoader: {modName} node '{envUID}' SealableGate missing a required field (ConnectionUID/ChallengeCardUID/ClearActionKeyPrefix) - skipped");
                 continue;
             }
 
             var markerEnv = GetString(gd, "MarkerEnvUID");
             if (!isCardPresence && string.IsNullOrEmpty(markerEnv))
             {
-                Log.Warn($"WorldMapLoader: {modName} node '{envUID}' SealableGate '{connUID}' (StateModel=Marker) missing required MarkerEnvUID — skipped");
+                Log.Warn($"WorldMapLoader: {modName} node '{envUID}' SealableGate '{connUID}' (StateModel=Marker) missing required MarkerEnvUID - skipped");
                 continue;
             }
 
@@ -979,7 +979,7 @@ internal static class WorldMapLoader
             }
             else
             {
-                Log.Warn($"WorldMapLoader: {modName} node '{envUID}' SealableGate '{connUID}' missing SealTrigger — this gate will never seal");
+                Log.Warn($"WorldMapLoader: {modName} node '{envUID}' SealableGate '{connUID}' missing SealTrigger - this gate will never seal");
             }
 
             if (isCardPresence)
@@ -987,15 +987,15 @@ internal static class WorldMapLoader
                 gate.DirectionalGates = ParseDirectionalGates(gd, modName, envUID, connUID);
                 if (gate.DirectionalGates == null || gate.DirectionalGates.Count == 0)
                 {
-                    Log.Warn($"WorldMapLoader: {modName} node '{envUID}' SealableGate '{connUID}' (StateModel=CardPresence) has no DirectionalGates — skipped");
+                    Log.Warn($"WorldMapLoader: {modName} node '{envUID}' SealableGate '{connUID}' (StateModel=CardPresence) has no DirectionalGates - skipped");
                     continue;
                 }
                 if (string.IsNullOrEmpty(gate.ClearedTransformInto))
-                    Log.Warn($"WorldMapLoader: {modName} node '{envUID}' SealableGate '{connUID}' (StateModel=CardPresence) has no ClearedTransformInto — sealed state can never be detected as open");
+                    Log.Warn($"WorldMapLoader: {modName} node '{envUID}' SealableGate '{connUID}' (StateModel=CardPresence) has no ClearedTransformInto - sealed state can never be detected as open");
             }
             else if (gate.SeedOnEnvUIDs.Count == 0)
             {
-                Log.Warn($"WorldMapLoader: {modName} node '{envUID}' SealableGate '{connUID}' has no SeedOnEnvUIDs — the challenge card will never be spawned");
+                Log.Warn($"WorldMapLoader: {modName} node '{envUID}' SealableGate '{connUID}' has no SeedOnEnvUIDs - the challenge card will never be spawned");
             }
 
             if (gd.TryGetValue("ResealCondition", out var rawReseal) && rawReseal is Dictionary<string, object> rd)
@@ -1024,7 +1024,7 @@ internal static class WorldMapLoader
             var watchEnv = GetString(sd, "WatchEnvUID");
             if (string.IsNullOrEmpty(watchEnv))
             {
-                Log.Warn($"WorldMapLoader: {modName} node '{envUID}' SealableGate '{connUID}' DirectionalGate missing WatchEnvUID — skipped");
+                Log.Warn($"WorldMapLoader: {modName} node '{envUID}' SealableGate '{connUID}' DirectionalGate missing WatchEnvUID - skipped");
                 continue;
             }
             var side = new DirectionalGateSide
@@ -1037,7 +1037,7 @@ internal static class WorldMapLoader
                 ControlsMapLine = GetBool(sd, "ControlsMapLine", false),
             };
             if (!string.IsNullOrEmpty(side.Ct8Uid) && side.Direction == null)
-                Log.Warn($"WorldMapLoader: {modName} node '{envUID}' SealableGate '{connUID}' DirectionalGate has Ct8Uid but no Direction — DA matching falls back to destination-match");
+                Log.Warn($"WorldMapLoader: {modName} node '{envUID}' SealableGate '{connUID}' DirectionalGate has Ct8Uid but no Direction - DA matching falls back to destination-match");
             list.Add(side);
         }
         return list.Count > 0 ? list : null;
@@ -1062,13 +1062,13 @@ internal static class WorldMapLoader
             var dirStr = GetString(ed, "Direction");
             if (string.IsNullOrEmpty(target))
             {
-                Log.Warn($"WorldMapLoader: {modName} node '{envUID}' VanillaExit missing TargetVanillaEnvUID — skipped");
+                Log.Warn($"WorldMapLoader: {modName} node '{envUID}' VanillaExit missing TargetVanillaEnvUID - skipped");
                 continue;
             }
             var dirVec = CardinalStringToVector(dirStr);
             if (dirVec == null)
             {
-                Log.Warn($"WorldMapLoader: {modName} node '{envUID}' VanillaExit has invalid/missing Direction '{dirStr ?? "null"}' (need North/South/East/West) — skipped");
+                Log.Warn($"WorldMapLoader: {modName} node '{envUID}' VanillaExit has invalid/missing Direction '{dirStr ?? "null"}' (need North/South/East/West) - skipped");
                 continue;
             }
             list.Add(new VanillaExitDefinition

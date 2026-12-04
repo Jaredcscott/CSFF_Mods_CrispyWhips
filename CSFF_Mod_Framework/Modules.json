@@ -12,7 +12,7 @@
       "name": "Core and Mod-wide",
       "summary": "Plugin entry, ModInfo, csproj, docs and licenses, shared utilities (Util, ReflectionCache), the LitJSON stub, SafePatcher and art review state.",
       "modWide": true,
-      "paths": ["Plugin.cs", "GlobalUsing.cs", "ModInfo.json", "CSFFModFramework.csproj", "README.md", "README.zh.md", "CHANGELOG.md", "CLAUDE.md", "LICENSE", "ASSET_CREDITS.md", "THIRD_PARTY_LICENSES.md", ".gitignore", "Modules.json", "Features.json",
+      "paths": ["Plugin.cs", "Patching/InitStatsHook.cs", "GlobalUsing.cs", "ModInfo.json", "CSFFModFramework.csproj", "README.md", "README.zh.md", "CHANGELOG.md", "CLAUDE.md", "LICENSE", "ASSET_CREDITS.md", "THIRD_PARTY_LICENSES.md", ".gitignore", "Modules.json", "Features.json",
                 "Util/**", "Reflection/**", "Stubs/**", "Patching/SafePatcher.cs", ".art/review/**"]
     },
     {
@@ -47,9 +47,9 @@
     {
       "id": "injection",
       "name": "Declarative Content Injectors",
-      "summary": "Blueprint tabs and container fix, perks (injection, relocation, origin tag, starting stats), drops, improvements, smelting, tag groups (TagGroups.json), cross-slot matching rules (MatchAcross), trading values, flavour matrix, modifier packages, quests, STA activation and the blueprint flag fix.",
+      "summary": "Blueprint tabs and container fix, perks (injection, relocation, origin tag, starting stats), drops, improvements, smelting, tag groups (TagGroups.json), cross-slot matching rules (MatchAcross), the gold, silver and lead block for mod any-metal slots, trading values, flavour matrix, modifier packages, quests, STA activation and the blueprint flag fix.",
       "paths": ["Injection/BlueprintInjector.cs", "Injection/PerkInjector.cs", "Injection/PerkStartingItemStats.cs", "Injection/DropInjector.cs", "Injection/ImprovementInjector.cs",
-                "Injection/SmeltingRecipeInjector.cs", "Injection/TagGroupService.cs", "Injection/LiquidConversionTable.cs", "Injection/LiquidConversionInjector.cs", "Injection/KitContentsTable.cs", "Injection/KitContentsService.cs", "Injection/StatResetsTable.cs", "Injection/StatResetsService.cs", "Injection/EnvPreCreateTable.cs", "Injection/EnvPreCreateService.cs", "Injection/MatchAcrossRules.cs", "Injection/MatchAcrossService.cs", "Injection/TradingValueInjector.cs", "Injection/FlavourMatrixInjector.cs",
+                "Injection/SmeltingRecipeInjector.cs", "Injection/TagGroupService.cs", "Injection/LiquidConversionTable.cs", "Injection/LiquidConversionInjector.cs", "Injection/KitContentsTable.cs", "Injection/KitContentsService.cs", "Injection/StatResetsTable.cs", "Injection/StatResetsService.cs", "Injection/EnvPreCreateTable.cs", "Injection/EnvPreCreateService.cs", "Injection/MatchAcrossRules.cs", "Injection/MatchAcrossService.cs", "Injection/PreciousMetalSlotRules.cs", "Injection/PreciousMetalSlotGuard.cs", "Injection/TradingValueInjector.cs", "Injection/FlavourMatrixInjector.cs",
                 "Injection/ModifierPackageInjector.cs", "Injection/QuestInjector.cs", "Injection/StaActivationService.cs",
                 "Loading/PerkRelocationService.cs", "Loading/BlueprintContainerSaveLoadFix.cs", "Patching/PerkOriginTagPatch.cs", "Patching/BlueprintFlagFix.cs", "TagGroups.json"]
     },
@@ -65,7 +65,7 @@
     {
       "id": "portal",
       "name": "Portal Hub",
-      "summary": "Map-mod portals: PortalService, PortalRegistry, MapModLoader, PortalTravelPatch, the arrival guard, the Portal Kit and placed portal, hub exit, Wayfinder perk and the animated portal GIF.",
+      "summary": "Map-mod portals: PortalService, PortalRegistry, MapModLoader, the arrival guard, the Portal Kit and placed portal, hub exit, Wayfinder perk and the animated portal GIF.",
       "paths": ["Portal/**", "CardData/Hub/**", "CardData/Gif/Portal*.json", "CharacterPerk/csffmfw_perk_wayfinder.json", "Patching/BugFixes/PortalArrivalNextEnvGuard.cs",
                 "Resource/GIF/Portal_Placed.gif", ".art/Portal_Placed_gif.json", ".art/gif_work/Portal_Placed.png"]
     },

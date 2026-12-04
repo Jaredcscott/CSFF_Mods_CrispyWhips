@@ -9,7 +9,7 @@
   "CardDescription": {
     "ParentObjectID": "csffmfwportalkit",
     "LocalizationKey": "CSFFMFW_PortalKit_CardDescription",
-    "DefaultText": "A kit containing everything needed to raise a Portal Hub. Place it anywhere — then use the portal to travel to other worlds."
+    "DefaultText": "A kit containing everything needed to raise a Portal Hub. Place it anywhere and use the portal to travel to other worlds."
   },
   "CardImage": { "m_FileID": 0, "m_PathID": 0 },
   "CardImageWarpData": "Portal_Kit",

@@ -431,6 +431,15 @@ internal static class LoadOrchestrator
             else
                 Log.Debug("[Skip] MatchAcrossService: no blueprint declares MatchAcross");
 
+            // 8d. Gold, silver and lead block (2.29.4, EA 0.70b, owner decision Q3): a mod blueprint's "any metal"
+            //     slots refuse Metal Type 150-170 (see PreciousMetalSlotGuard). After GameSourceModify, so the
+            //     slots are judged as patched; the patch is installed only when some mod blueprint has one.
+            RunPhase(sw, "PreciousMetalSlotGuard", () =>
+            {
+                PreciousMetalSlotGuard.LoadAll();
+                PreciousMetalSlotGuard.ApplyPatch(Plugin.Harmony);
+            });
+
             // 8a. Resolve sprites for cards and perks
             RunPhase(sw, "SpriteResolver", () => SpriteResolver.ResolveAll(allData, mods));
 
