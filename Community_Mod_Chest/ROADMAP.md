@@ -1,122 +1,100 @@
 # Roadmap: Community Mod Chest
-Version at time of writing: 1.70.4
-Date: 2026-11-24
-Audit score: 9/10 - PASS (0 CRITICAL)
+Version at time of writing: 1.70.5
+Date: 2026-12-05
+Audit score: 9/10 - FAIL (1 CRITICAL: forage Herbalism forage-doubling dead on EA 0.70b)
 
 ## Current State
 
-**Theme**: A broad community-suggested content collection for Card Survival: Fantasy Forest - apparel/armor, character traits, pottery and sculpting, camp decor, fishing gear, cats/companions, and a full east-of-the-river village simulation (Inn with an achievement board, Academy with seven courses, residents with errands and schedules, a Town Watch with crime/jail/escape, clay digging, a market stall) plus disciplined optional cross-mod interop. Audited module-by-module (`Modules.json`: 14 content modules + a mod-wide bucket).
+**Theme**: The studio's largest village-simulation content mod: a community-suggested superset spanning apparel, gear, pottery, fishing, camp decor, traits and a full east-of-the-river Village (Inn, Academy, Market Stall, Town Watch, jail-escape, six named residents with schedules, trust/crime economy, seasons). 15 content modules plus a mod-wide bucket.
 
-**Content**: 118 items / 109 blueprints / 98 locations (86 CT2 + 7 CT10 + CT8/other) / 60 perks / 256 custom images / 9 environments / 2 STA / 98 C# patcher files.
+**Content**: 118 items / 109 blueprints / 98 Location cards (CT2/CT8/CT10) / 60 perks / 256 custom images / 2 SelfTriggeredActions / 100 Patcher `.cs` files.
 
-**Stability**: 9/10 - 0 CRITICAL (3 X1 cross-mod refs HIDE/STRIP-covered; versions synced at 1.70.4), 0 open Design Gap, 0 red retrospectives. Since the 2026-11-15 consolidation the mod moved 1.70.2 -> 1.70.3 -> 1.70.4 (Banana Monk's Discord player-report fixes, including the Herbs and Fungi winter-season forage parity), and the forage and world modules were re-audited fresh on 2026-11-24. Two reliability items closed: the mod-wide A13 reflected-signature coverage gap (`ReflectedNames.json` pins 75 files, `lts_signals.py` reads 0 unguarded for CMC) and the MarketStall help-section localization key (S-M1). 13 of 15 modules are CURRENT across all three audit dimensions; `modwide`'s mod-report and critical-analysis read STALE after the 1.70.4 version-cut touched modwide files (version-only, benign). Thirteen module critical-analyses are SOLID; TWO now SHIP WITH CAVEATS: home (its MINOR Wicker Chair note) and world (the shipped em-dash). The one-point dock is still the 5-warning threshold, now led by the mod-wide em-dash finding, whose newly documented PLAYER-VISIBLE subset (academy dialog, world cards, a modwide config string) ships U+2014 to players, plus the carried items W1 / structures S-W3 / forage B6/G5 / env W1-W3 / blueprints W9 warnings and the perks weight-bomb flag.
+**Stability**: 9/10 - FAIL. One EA 0.70b game-update regression (forage Herbalism patch dead), four open warnings (one player-visible art, one EA 0.70b verification, two cosmetic/docs), a handful of inert minors. Every other advertised loop is wired and sound on EA 0.70b.
 
 **Open work**:
-- **mod-wide em-dash sweep (Phase 1, the player-visible half is new emphasis)**: the fleet no-em-dash rule is violated across five modules, and U+2014 ships to players. Player-visible: academy's 7 Professor-dialog / blueprint-description LocalizationKeys (CSV both columns + JSON `DefaultText`), world's 6 CardData cards + 7 EN / 8 CN CSV rows, modwide's `Plugin.cs:43` BepInEx config-description string. Code/comment bulk: residents 227, academy ~115 `.cs`, modwide `Plugin.cs` 35 + `CLAUDE.md` 12, forage 8, world 33. The world module CA is SHIPS WITH CAVEATS until the shipped half is cleared.
-- 2 carried shallow warnings (Phase 1): **items W1** (`ReedHandWraps.json` draws the FootWraps sandal sprite on an arm-armour card, identical to FootWraps in inventory/equip; same ref on `Bp_ReedHandWraps.json`), **structures S-W3** (five Copper Chest cards carry 10 slots + 50000 weight but no `SpillsInventoryOnDestroy`; not reachable today, defensive).
-- 3 further carried warnings: **forage B6/G5** (`HerbalismForagePatch.cs` `IsNpcUser` reads `InGameNPCOrPlayer.NPC` with no `WarnOnce`; silent, balance-leak-only, member present at EA 0.69e; the one silent-miss site the 2026-11-14 B6 cluster did not reach), and **env W1/W3** (all 9 CT4 interiors omit `CardDescription`, cosmetic; all 9 CT8 locations omit `CardTagsWarpData`/`CardTagsWarpType`, latent; both carried from the 2026-09-05 env pass and re-confirmed at 9/9).
-- 1 new cosmetic warning: **achievements README Forest Crown metal overclaim** (README.md:172 says "a copper Metal Sheet" but `Bp_CMC_Crown.json` gates on `GpTag_FW_MetalSheet`, any sheet; an under-claim, copper-themed by design).
-- **RESOLVED since 2026-11-15 (not open):** A13 reflection-drift signatures-table coverage is CLOSED (`ReflectedNames.json` + `Lts-ReflectedNames.Tests.ps1`, `lts_signals.py` reads 0 unguarded for CMC, `0ce7589a6`); structures S-M1 MarketStall help-section key is in place (`c6a1fd9a1`).
-- Minors: Wicker Chair inert "Sit" (home G8), `ForageInjectionPatch.cs` `Modules.json` scoping-label mismatch (move to `world`/`civic`; not player-facing), traits Usage-600 redundant write, items M1-M7 cosmetic groups, 17 perks `SunsCost`/`MoonsCost`-both-0 soft warnings.
-- 1 in-game check (not code): `Perk_MineralRich` / `Perk_PottersApprentice` Encumbrance read (their item counts already match their descriptions); plus the companions `cmc_stray_cat_no_second_stray` and gear fishing-population Runtime Verification rows.
-- 1 CMC yellow Pending Verification retro: `cmc-guard-combat-no-damage` (law, T4.35) - a live in-game read, not code. Its diagnostic is gated behind `EnableGuardDiagnostics` (`51ff18e95`) with the retro signal preserved.
-- Unshipped built work: `Documentation/Design/Community_Mod_Chest_Nexus_Requests_As_Built.md` rows 1.1-1.9 (Nexus player requests) are built and in `CHANGELOG.md`, not released, and must batch with `CSFFModFramework` 2.29.0/2.29.1 to Nexus (framework-batching rule; Nexus serves CMC 1.69.26).
+- `cmc-guard-combat-no-damage` (yellow, Pending Verification): whether the Town Watch's own combat encounters land damage. Diagnostic gated behind `EnableGuardDiagnostics`; closes on a live guard-fight log (T4.35). No code action owed.
+- No red retrospectives open.
 
-**Framework compliance**: Tier 2. ~78 C# files use `ActionRouter` / `SpawnService` / `TickEvents` / `ContentModPlugin` / `Api.*`. `ContentModPlugin` base with `SoftDependency` and per-patch `TryApply` (no `PatchAll`), no ModCore/ModLoader/Pikachu dependency, no deprecated `DropCollectionGuardPatch`, no unfiltered hot-path prefixes. On the proven H&F architecture. The `51ff18e95`/`4da232b50` sweeps routed every shared-helper silent reflection miss through a member-named `WarnOnce`, and `0ce7589a6` closed the A13 signatures-table coverage gap (`ReflectedNames.json` pins 75 files; `lts_signals.py` reads 0 unguarded for CMC). No framework-hardening gap remains open.
+**Framework compliance**: Framework Tier 2 throughout (`ActionRouter`, `SpawnService`, `TickEvents`, `EncounterGuards`, `InitStatsHook`, `OptionalTailMethod`, declarative `BlueprintTabs`/`DropInjections`/`InjectImprovementInto`/`SealableGates`/`KitContents`). The mod cleanly absorbed the two EA 0.70b API shifts (`InGameNPC.GetStatValue` optional tail, `InitializeStatsAndActions` becoming a coroutine) through the shared helpers - every schedule patch except the one forage drop-selection patch (C1). No deprecated patterns (`DropCollectionGuardPatch`, unfiltered hot-path prefixes, `ModLoaderVerison`) present. Chinese localization CLEAN (3477/3477). Versions synced 1.70.5 across ModInfo/Plugin/README.
 
 ---
 
-## Phase 0: Stabilize  *(no blocking work - audit score 9/10, 0 red retrospectives)*
+## Phase 0: Stabilize
 
-No CRITICAL, no Design Gap, no red retro. The open items are reliability polish, three shallow warnings, and an unshipped release, not blockers; they live in Phase 1. The one yellow retro (`cmc-guard-combat-no-damage`) is human-verification debt in the playthrough tracker, not a code phase.
+> Fix before any new content lands, and before CMC ships on EA 0.70b.
+
+| Item | Type | Priority | Complexity |
+|------|------|----------|------------|
+| Retarget `HerbalismForagePatch.cs` postfix from `GameManager.SelectCardCollection` to `SelectCardCollectionInEnvironment` (EA 0.70b moved the live drop path; README:111 forage-doubling is silently dead) | CRITICAL fix | P0 | Quick |
+| Add a call-path pin (not just member-name) for the forage patch in `Framework-ReflectedSignatures.Tests.ps1` so the next game update fails loud | Hardening gate | P0 | Quick |
+| Raise a harness row confirming the live +25% forage-doubling once the fix lands and the EA 0.70b harness returns | Verification | P0 | Quick (blocked on harness) |
+| Close `cmc-guard-combat-no-damage` on the next live guard fight (T4.35); diagnostic already gated | Retro close | P1 | Quick (human-run) |
 
 ---
 
 ## Phase 1: Foundation
 
-> The live code/data items this pass. All are a one-field art swap, a defensive spill flag, a fleet em-dash sweep, a signatures-table entry, a Sanctuary-passive parity, a redundant-write removal, or release hygiene - none architectural. The 2026-11-12/13 fix wave and the 2026-11-14 em-dash / LostCat / breadcrumb closures are RESOLVED and moved to the Done rows below.
+> Table-stakes for a healthy release.
 
 | Item | Type | Priority | Complexity |
 |------|------|----------|------------|
-| **items W1** (NEW): point `ReedHandWraps.json` (and `Bp_ReedHandWraps.json`) `CardImageWarpData` at a dedicated sprite or `HandWraps` so the arm wraps stop sharing the FootWraps sandal image; the two cards currently look identical in inventory and on the equipment screen. Player-visible, no gameplay effect | Mechanical (player-visible art) | P1 | Quick |
-| **structures S-W3** (NEW): add `"SpillsInventoryOnDestroy": true` to the five `CMC_CopperChest*.json` files, matching every other destroyable capacity-bearing CT2 card in the mod. Not reachable today (no action destroys these UIDs); defensive, before later work gives a chest a destroy/transform action | Mechanical (latent, defensive) | P1 | Quick |
-| **mod-wide em-dash sweep** (REFRAMED, elevated): replace U+2014 with a hyphen or colon across five modules. Take the PLAYER-VISIBLE half first in localization-parity commits (academy's 7 LocalizationKeys in both CSVs + JSON `DefaultText`; world's 6 CardData cards + their EN/CN CSV rows; modwide's `Plugin.cs:43` config string), then the code/comment bulk (residents 227, academy ~115 `.cs`, modwide `Plugin.cs`/`CLAUDE.md`, forage, world). The achievements board fix ran the same sweep (gated `CMC-AchievementBoardDash.Tests.ps1`); consider a repo-wide shipped-content em-dash check, since the hook guards only new agent writes. The world CA is SHIPS WITH CAVEATS until the shipped half is cleared | Fleet house-rule (player-visible + code) | P1 | Medium |
-| **forage B6/G5** (NEW): add a `WarnOnce("InGameNPCOrPlayer-shape")` to `HerbalismForagePatch.cs` `IsNpcUser` (`:195-200`), reading both members via `Reflect.TryGetMember` and firing only when BOTH `Player` and `NPC` are absent. The one silent reflection-miss site the 2026-11-14 B6 breadcrumb cluster did not reach; balance-leak-only on a future `NPC` rename, member present at EA 0.69e | Reliability (hardening) | P1 | Quick |
-| **env W1/W3** (NEW): add `CardDescription` + EN/CN rows to the 9 CT4 interior cards (or record the deliberate absence - W1, cosmetic), and `CardTagsWarpData: ["tag_EnvIndoors"]` + `CardTagsWarpType: 3` to the 9 CT8 interior locations to match their CT4 partner (W3, latent). Carried from 2026-09-05, re-confirmed at 9/9; neither is read today | Env metadata completeness | P2 | Quick |
-| **achievements README Forest Crown overclaim** (NEW): reword README.md:172 "a copper Metal Sheet" to "a Metal Sheet (copper, by its look)", since `Bp_CMC_Crown.json` gates on `GpTag_FW_MetalSheet` (any sheet). Cosmetic under-claim; next time the line is touched | Description honesty | P2 | Quick |
-| **Minor fixes**: give the Wicker Chair a Sanctuary passive (Log Bench parity) or drop its no-op "Sit" (home G8); move `ForageInjectionPatch.cs`'s `Modules.json` entry to `world`/`civic`; drop the redundant `CMCIronFishingRod` Usage-600 write in `PerkItemInitPatch.cs` (traits). The items M1-M7 and perks soft-cost groups are cosmetic/inert | Description/content | P2 | Quick |
-| **In-game check (not a code change)**: one Encumbrance check on the `Perk_MineralRich` / `Perk_PottersApprentice` starting bundles (counts already match their descriptions) | Verification | P2 | Quick (human) |
-| **Tooling (not a mod change)**: teach the pre-flight to read GameStat `Statuses[].IconWarpData` for M11 and to treat `KitContents.json` `Items[].Card` as a producer for acquisition coverage - the M11 trait-art and K33 landmark rows are pre-flight false positives | Tooling | P2 | Quick |
-| **Release the built Nexus-fix work** (rows 1.1-1.9 = CMC 1.70.2), batched with `CSFFModFramework` 2.29.0/2.29.1 to Nexus | Release hygiene | P1 | Medium |
-| Achievements em-dash board text (23 U+2014 in board JSON + both CSVs) | Mechanical (text) | - | Done (`CMC-AchievementBoardDash.Tests.ps1`, re-verified by the achievements CA 2026-11-15) |
-| Companions LostCat-DupeGuard (saved-board read in `LostCatPatch.cs`) | Mechanical | - | Done (`4da232b50`; companions CA 2026-11-15 SOLID; `CannotBeTransferred` route refuted) |
-| Gear armor-idempotency (value-collision comment fix) | Clarity | - | Done (gear CA 2026-11-15 rose to SOLID) |
-| Modwide "all three cats" ModInfo wording -> "both tamed cats" | Description | - | Done (`4da232b50`) |
-| Code-quality B6 breadcrumb cluster (academy/companions/gear/residents/world LogDebug->LogWarning) | Reliability (low) | - | Done (`CMC-WarningGap-2026-11`, release build 0 warnings) |
-| A13 reflection-drift signatures-table coverage (mod-wide LTS) | Reliability (latent) | - | Done (`0ce7589a6`; `Development_Tools/Lts/ReflectedNames.json` pins 75 files, `Lts-ReflectedNames.Tests.ps1`; `lts_signals.py` reads 0 unguarded for CMC) |
-| `CMC_MarketStall` `CardHelpSection` LocalizationKey (structures S-M1) | Localization | - | Done (`c6a1fd9a1`; `CMC_MarketStall_CardHelpSection`) |
-| Academy G3 / apothecary MC1/MC2+powder errand+double-accept / gear M5/G5 / forage M3 / home M3 / companions A10/G5 / modwide A10/A13 silent-miss / inn W1/W2/A13 / defensive cluster | Mechanical/reliability | - | Done (`91966efff`/`51ff18e95`, gated) |
-| Versions synced across ModInfo/Plugin.cs/README (1.70.4); B7b mismatch resolved | Version hygiene | - | Done |
-| Chinese localization parity (CLEAN, 3477/3477) | Localization | - | Done |
-| Framework Tier 2 adoption (~78 C# files; StatAccess migration); home G3 (trellis unbuildable) | Framework/reliability | - | Done (StatAccess / `4c2fdf998` / 70th-74th passes) |
+| File a save-reload playthrough row for the apothecary EA 0.70b `InitStatsHook.Register` change (W2) - confirm portrait/commute state resets | EA 0.70b verification | P1 | Quick |
+| Ship the batched Nexus release: `CSFFModFramework` 2.29.0/2.29.1 + CMC 1.70.5 together (framework-batching rule; Nexus serves CMC 1.69.26), only after C1 lands | Release | P1 | Medium |
+| Version hygiene / Chinese parity | Already clean (1.70.5 x3; 3477/3477) - no action | - | - |
 
 ---
 
 ## Phase 2: Core Expansion
 
-> CMC is already very broad; there is no obvious core-loop gap. Expansion should be demand-driven (new community suggestions), not invented here. The 2026-11-14/15 audit-refresh work below is now DONE.
+> CMC is feature-complete across 15 modules and under the studio feature-freeze (hardening only until the dashboard is green). No new content is invented here. The mod's remaining declared scope lives in its plan.
 
-### Refresh the domain sub-audits and re-stamp the modules  *(DONE 2026-11-14/15)*
-**What**: items, perks, structures and blueprints were fully re-run on 2026-11-15; forage code-quality, environments and images were also re-run fresh on 2026-11-15 (forage CQ 10/10 with one B6/G5 breadcrumb warning; environments 9/9 CT4/CT8 pairs clean with W1/W3 carried; images 256 PNGs, 0 CRITICAL, the four prior sprite warnings confirmed resolved). The module re-audit wave (gear, world, achievements, residents, academy, companions, modwide) re-stamped every module at HEAD, so all 15 are CURRENT across all three dimensions. The feature map (v1.68.16) is the one advisory-only report still worth a `/feature-map Community_Mod_Chest` refresh when convenient.
-**Why**: the staleness board is clean; the next consolidation reads current verdicts rather than a live-confirm workaround.
-**Requires**: none.
-**Complexity**: Quick (feature-map refresh only).
+### Audit remediation (the only scheduled plan work)
+**What**: the `## Audit remediation` section of `Documentation/Plans/Community_Mod_Chest/MASTER_PLAN.md`, refreshed by `/audit-to-plan` - the C1 forage fix and the open warnings, promoted as fixes.
+**Why**: these are the concrete, scheduled changes; everything else is parked or complete.
+**Requires**: none (fixes are independent).
+**Complexity**: Quick-Medium.
 
 ---
 
 ## Phase 3: Integration & Depth
 
-> Cross-mod interop is already wired and HIDE-gated; depth here is maintenance plus one pending contribution.
+> Cross-mod hooks are already wired and HIDE/STRIP-gated (H&F hemp/foods, Sirus23 wool/cheese, ACT teas/armor, DurosCoinage coins). One parked integration remains.
 
-### Keep the four interop partners healthy
-**What**: HerbsAndFungi (hemp, Inn foods, forage), Sirus23 (wool apparel, Inn cheese), AdvancedCopperTools (Inn teas, Armorer course grants five ACT armor recipes), DurosCoinage (Market Stall coins). Each foreign UID is HIDE/STRIP-gated per `Interop_Registry.md` (`Patcher/AcademyCourseService.cs`) and re-arms if the partner installs later.
-**Why**: a partner-mod data rename silently breaks the gated content; the X1 preflight pins (`Preflight-CrossModRefs.Tests.ps1:51-53`) catch structural drift. The blueprints W9 doctrine warning tracks the same three foreign UIDs in `RequiredCardWarpData`, run-time-safe but still open in the mod's own preflight.
-**Requires**: coordination with each partner mod's release.
-**Complexity**: Medium (only when a partner changes).
-
-### Fold Chiwei's CustomMouse + AudioFixes into a common-patches mod (Nexus c178551927; parked 2026-11-06 from the archived plan's row 1.8)
-**What**: Chiwei offered their CustomMouse and AudioFixes mods, with source, for a new common-patches mod.
-**Why**: a community contribution; the owner accepted the direction.
-**Requires**: Chiwei's source upload + licence/credit terms agreed (as with the Lamp Oil port); check overlap with framework 2.29.0's sound-name fix.
-**Waiting on**: Chiwei's upload of the source ("I will upload the mod's source code"); nothing to read until then. When it lands, write a new plan under `Documentation/Plans/Community_Mod_Chest/`.
-**Unknown**: which "new mod" Chiwei means.
-**Complexity**: Medium (blocked on the upload).
+### Chiwei common-patches mod (plan row 1.8)
+**What**: fold Chiwei's CustomMouse + AudioFixes into a shared common-patches mod.
+**Why**: community-contributed utility the owner wants shipped standalone; overlaps framework 2.29.0's sound-name fix.
+**Requires**: Chiwei's source upload plus licence/credit terms (owner decision 2026-11-06: no code before the upload). WAITING ON CHIWEI.
+**Complexity**: Medium.
 
 ---
 
 ## Phase 4: Polish
 
-> Text and the human-verification backlog.
+> Art, docs and text that make the mod feel finished. None is progression-blocking.
 
 | Item | What | Complexity |
 |------|------|------------|
-| Verify the yellow retro in-game | Guard-combat damage for Thorne/Corrin/Vane (T4.35); set `EnableGuardDiagnostics`, relaunch, read the `[GuardCombatDiag]` lines; results recorded via `/playthrough-test-plan record`. Closing it unblocks the modwide A10 diagnostic retirement | Medium (human) |
-| Verify the LostCat dupe-guard fix in-game | `cmc_stray_cat_no_second_stray` (pending): spawn the stray, carry him unfed to another board, return to the Foraging Forest at dusk, expect no second stray. Code-certain and gate-pinned at the source level | Medium (human) |
-| Feature map refresh | `/feature-map Community_Mod_Chest` replaces the advisory v1.68.16 report | Quick |
+| ReedHandWraps art (W1) | `ReedHandWraps.json`/`Bp_ReedHandWraps.json` draw the `FootWraps` sandal sprite on an arm-armour card; point both at `HandWraps` or ship a dedicated PNG | Quick |
+| traits README docs-honesty (W3) | README.md:197 "Pieces for modders" omits the EA 0.70b `TraitCompositeResyncPatch` stand-down (CHANGELOG already correct); add the clause | Quick |
+| achievements comment (W4) | `AchievementKillEffectsPatch.cs:60` hard-codes "79 `cmcStatAch*` stats"; 86 ship today - drop or date-stamp the count | Quick |
+| forage `Modules.json` label | Move `ForageInjectionPatch.cs` from `forage` to `world`/`civic` (it only raises Village CT8 capacity) | Quick |
+| traits Usage-600 | Drop the redundant `SetUsageDurability("CMCIronFishingRod", 600f)` in `PerkItemInitPatch.cs:25` (JSON already authors it) | Quick |
+| civic Monument verify | Tracker row: read Founder's Monument `+25 Sanctuary` on and off the Village board | Quick (human-run) |
+| preflight M11 tooling | Teach `Development_Tools/Audit-Mod-Preflight.ps1` M11 to read `GameStat`/`NPCStat` `Statuses[].IconWarpData` so the 13 credited trait-status icons stop false-flagging (tooling, not a CMC file) | Medium |
 
 ---
 
 ## Long-term Vision
 
-> Where CMC should be at v1.70+.
+> Where this mod should be at v2.0.
 
-CMC is a stable, mature content-and-simulation anchor for the fleet - in active-workspace maintenance, not feature expansion. Its natural endpoint is a village simulation whose every advertised loop is confirmed in-game, with the one yellow retro closed, the three shallow 2026-11-15 warnings landed (the Reed Hand Wraps art, the Copper Chest spill flag, the residents em-dash sweep), the A13 signatures-table coverage filled across the mod, the built Nexus-fix release shipped (batched with framework 2.29.0/2.29.1), and the feature map refreshed. `CompanionFollowDiagnostics` retired 2026-10-29; the remaining justified diagnostic retirement is `GuardCombatDiagnosticPatch`, once its own retro (`cmc-guard-combat-no-damage`) confirms.
+Community Mod Chest is already at its natural endpoint as a content superset: a living village layered on the base-game survival loop, with the depth (residents, law, economy, seasons, escape) that distinguishes it from a card pack. The v2.0 role is maintenance and game-version resilience, not expansion: keep every reflected game member call-path-pinned so the next EA update fails loud instead of silently (the C1 forage regression is the lesson), keep the cross-mod interop honest as partner mods move, and keep the 15-module audit green. The biggest content addition that would become natural at that scale is a second village or trade route reusing the WorldMap/resident/economy machinery already built - but that is not justified under the current feature-freeze and should be revisited only on a concrete owner or community request.
 
-**Potential major additions** (not yet justified - revisit after the reliability pass and the Nexus-fix release):
-- A declarative `Modifiers.json` / `FlavourMatrix` pass if community suggestions call for food-synergy depth - fits the Inn/cooking theme.
-- Further Academy courses only if a concrete community request arrives - the seven-course frame is complete as shipped.
+**Potential major additions** (not yet justified - revisit after the feature-freeze lifts):
+- A second settlement or trade route reusing the resident/schedule/economy framework - fits the established village theme without new systems.
+- Deeper Academy course payoffs (more craftable rewards per course) - extends an existing frame rather than adding one.
 
-Anything worth building belongs in a plan under `Documentation/Plans/Community_Mod_Chest/` (none open since 2026-11-06, when the Nexus-request plan was archived to `Documentation/Design/Community_Mod_Chest_Nexus_Requests_As_Built.md`); never a stub under `Documentation/Ideas/`.
+Any of these worth building belongs in `Documentation/Plans/Community_Mod_Chest/MASTER_PLAN.md` (or its Considered table, with the reason, if not); never a stub under `Documentation/Ideas/`.
 
 ---
 
@@ -124,27 +102,24 @@ Anything worth building belongs in a plan under `Documentation/Plans/Community_M
 
 | Trigger | Action |
 |---------|--------|
-| After any new content | Run `/audit-mod Community_Mod_Chest`, the domain audits it names, then `/consolidate-audit Community_Mod_Chest` |
-| Game version update | Run `/update-mod-version`, refresh `lib/Assembly-CSharp.dll`, re-run `/diagnose-log`; re-check the A13 reflected members against the new `.decomp` |
-| After fixing a defect | Run `/critical-analysis Community_Mod_Chest` to verify |
-| Partner-mod release | Re-check the X1 HIDE/STRIP pins in `Preflight-CrossModRefs.Tests.ps1` |
-| A yellow retro confirmed in-game | `/resolve-retro <slug>`, then retire its diagnostic logging |
-| Before a Nexus upload | Confirm the framework-batching constraint (CMC 1.69.26+ needs framework 2.29.0/2.29.1 live) and run `python Development_Tools/Check-KnownReds.py check` |
+| After any new content phase | Run `/audit-mod Community_Mod_Chest` and update this roadmap |
+| Game version update | Run `/update-mod-version`, re-derive every reflected member against the new decompile (the C1 lesson), re-run `/diagnose-log` |
+| After fixing a critical issue | Run `/critical-analysis Community_Mod_Chest` to verify the fix |
+| After Phase 2 complete | Run `/export-to-repo Community_Mod_Chest` and bump the version |
 
 ---
 
 ## Skill Cheatsheet for This Mod
 
 ```
-/audit-mod Community_Mod_Chest          - preflight + mod health check, updates .audit/
-/consolidate-audit Community_Mod_Chest  - merge .audit/ reports into summary, ideas, ROADMAP
-/critical-analysis Community_Mod_Chest  - adversarial review
-/repair-items Community_Mod_Chest       - auto-fix item JSON issues
-/repair-blueprints Community_Mod_Chest  - auto-fix blueprint JSON issues
-/build-mod Community_Mod_Chest          - build Release DLL
-/deploy-mods Community_Mod_Chest        - build + deploy to game
-/playthrough-test-plan                  - file/record the yellow-retro check
-/export-to-repo Community_Mod_Chest     - push to public repo
+/audit-mod Community_Mod_Chest         - full health check, updates .audit/
+/critical-analysis Community_Mod_Chest - adversarial review
+/repair-items Community_Mod_Chest      - auto-fix item JSON issues
+/repair-blueprints Community_Mod_Chest - auto-fix blueprint JSON issues
+/build-mod Community_Mod_Chest         - build Release DLL
+/deploy-mods Community_Mod_Chest       - build + deploy to game
+/update-mod-version Community_Mod_Chest <ver> - bump version in all 3 files
+/export-to-repo Community_Mod_Chest    - push to public repo
 ```
 
 ## Plan Reconciliation Log

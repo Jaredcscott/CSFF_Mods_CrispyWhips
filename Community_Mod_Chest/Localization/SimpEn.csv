@@ -622,7 +622,7 @@ CMC_InnExit_CardName,Inn Door
 CMC_InnExit_DA_Exit,Exit
 CMC_InnExit_DA_Exit_Fade,Leaving the inn...
 CMC_InnCounter_CardName,Inn Counter
-CMC_InnCounter_CardDescription,"The Inn Keeper serves hot meals and rents out beds from behind this counter. Drag Salt, metal Nuggets, or Duros Coins onto the counter to fund your Inn Account (holds up to 500); a meal draws 30 and a night's stay 50 from that balance (more while you are Wanted or Banished). Drag Firewood onto the counter to sell it: every fourth bundle earns a Salt. There is usually odd work available too, paid in Salt. From first snow to thaw the Inn sells no meals and the Inn Keeper takes no commissions; the Snowed-In Supper is a social evening, not a meal."
+CMC_InnCounter_CardDescription,"The Inn Keeper serves hot meals and rents out beds from behind this counter. Drag Salt, metal Nuggets, or Duros Coins onto the counter to fund your Inn Account (holds up to 1500); a meal draws 30 and a night's stay 50 from that balance (more while you are Wanted or Banished). Drag Firewood onto the counter to sell it: every fourth bundle earns a Salt. There is usually odd work available too, paid in Salt. From first snow to thaw the Inn sells no meals and the Inn Keeper takes no commissions; the Snowed-In Supper is a social evening, not a meal."
 CMC_InnCounter_DA_Meal,Purchase Meal
 CMC_InnCounter_DA_Meal_Desc,"Draws 30 from your Inn Account (more while you are Wanted or Banished). A hearty bowl of stew, bread and a cup of water: about what a good meal of your own would give you. Closed from first snow to thaw: the roads are shut and the Inn sells no food (the Snowed-In Supper is a social evening, not a meal)."
 CMC_InnCounter_DA_Sleep,Stay the Night
@@ -646,7 +646,7 @@ CMC_InnCounter_DA_Sleep_Interrupt_Bowel,I really need to Poop!
 CMC_InnCounter_DA_Work,Work Odd Jobs
 CMC_InnCounter_Prog_Account,Inn Account
 CMC_InnCounter_CI_Deposit,Deposit Currency
-CMC_InnCounter_CI_Deposit_Desc,"Adds the value of the dragged Salt, Nugget, or Duros Coin to the Inn Account (max 500)."
+CMC_InnCounter_CI_Deposit_Desc,"Adds the value of the dragged Salt, Nugget, or Duros Coin to the Inn Account (max 1500)."
 CMC_InnCounter_CI_SellFirewood,Sell Firewood
 CMC_InnCounter_CI_SellFirewood_Desc,Hand over a bundle of firewood for the hearth. Every fourth bundle earns a Salt.
 CMC_InnKeeper_AgentName,Inn Keeper
@@ -2944,7 +2944,7 @@ CMC_InnCounter_Morris_ActionName,Play Morris
 CMC_InnCounter_Morris_ActionDescription,"Drag your Morris Board onto the counter and play a resident at Nine Men's Morris for 25 from your Inn Account. The sharper your Focus, the better your odds, but even a very sharp player only breaks even. A win pays twice the stake. You keep the board. Needs someone at the Inn with you, and room in your account for the winnings."
 CMC_InnCounter_ArmWrestle_ActionName,Arm Wrestle
 CMC_InnCounter_ArmWrestle_ActionDescription,"Set your elbow on the table and arm-wrestle a resident for 25 from your Inn Account. A fit character wins more often and an exhausted one seldom; a very fit one only breaks even. A win pays twice the stake. Every bout costs 8 Stamina. Needs someone at the Inn with you, and room in your account for the winnings."
-CMC_Wager_NoRoom,Your Inn Account is too full to take the winnings: it holds up to 500.
+CMC_Wager_NoRoom,Your Inn Account is too full to take the winnings: it holds up to 1500.
 CMC_Morris_Win,You win the game against {1}: {0} added to your Inn Account.
 CMC_Morris_Lose,You lose the game to {1}: {0} leaves your Inn Account.
 CMC_ArmWrestle_Win,You put down {1}'s arm: {0} added to your Inn Account.

@@ -684,7 +684,7 @@ CMC_InnExit_CardName,Inn Door,旅店大门
 CMC_InnExit_DA_Exit,Exit,离开
 CMC_InnExit_DA_Exit_Fade,Leaving the inn...,正在离开旅店……
 CMC_InnCounter_CardName,Inn Counter,旅店柜台
-CMC_InnCounter_CardDescription,"The Inn Keeper serves hot meals and rents out beds from behind this counter. Drag Salt, metal Nuggets, or Duros Coins onto the counter to fund your Inn Account (holds up to 500); a meal draws 30 and a night's stay 50 from that balance (more while you are Wanted or Banished). Drag Firewood onto the counter to sell it: every fourth bundle earns a Salt. There is usually odd work available too, paid in Salt. From first snow to thaw the Inn sells no meals and the Inn Keeper takes no commissions; the Snowed-In Supper is a social evening, not a meal.",旅店老板在这个柜台后供应热食、出租床铺。将盐、金属块或杜洛斯硬币拖到柜台上即可为你的旅店账户充值（上限500）；一顿饭扣除30，一晚住宿扣除50（被通缉或被放逐期间会更多）。将木柴拖到柜台上出售：每四捆换一份盐。这里通常也有些零工可做，报酬以盐支付。从初雪到解冻期间，旅店不售饭菜，旅店老板也不接委托；雪困晚宴是一场社交聚会，不提供饭食。
+CMC_InnCounter_CardDescription,"The Inn Keeper serves hot meals and rents out beds from behind this counter. Drag Salt, metal Nuggets, or Duros Coins onto the counter to fund your Inn Account (holds up to 1500); a meal draws 30 and a night's stay 50 from that balance (more while you are Wanted or Banished). Drag Firewood onto the counter to sell it: every fourth bundle earns a Salt. There is usually odd work available too, paid in Salt. From first snow to thaw the Inn sells no meals and the Inn Keeper takes no commissions; the Snowed-In Supper is a social evening, not a meal.",旅店老板在这个柜台后供应热食、出租床铺。将盐、金属块或杜洛斯硬币拖到柜台上即可为你的旅店账户充值（上限1500）；一顿饭扣除30，一晚住宿扣除50（被通缉或被放逐期间会更多）。将木柴拖到柜台上出售：每四捆换一份盐。这里通常也有些零工可做，报酬以盐支付。从初雪到解冻期间，旅店不售饭菜，旅店老板也不接委托；雪困晚宴是一场社交聚会，不提供饭食。
 CMC_InnCounter_DA_Meal,Purchase Meal,购买餐食
 CMC_InnCounter_DA_Meal_Desc,"Draws 30 from your Inn Account (more while you are Wanted or Banished). A hearty bowl of stew, bread and a cup of water: about what a good meal of your own would give you. Closed from first snow to thaw: the roads are shut and the Inn sells no food (the Snowed-In Supper is a social evening, not a meal).",从你的旅店账户中扣除30（被通缉或被放逐期间会更多）。一大碗炖菜、面包和一杯水：大约相当于你自己做的一顿好饭。从初雪到解冻期间不供应：道路封闭，旅店不售食物（雪困晚宴是一场社交聚会，不提供饭食）。
 CMC_InnCounter_DA_Sleep,Stay the Night,留宿一晚
@@ -708,7 +708,7 @@ CMC_InnCounter_DA_Sleep_Interrupt_Bowel,I really need to Poop!,我真的很想�
 CMC_InnCounter_DA_Work,Work Odd Jobs,做零工
 CMC_InnCounter_Prog_Account,Inn Account,旅店账户
 CMC_InnCounter_CI_Deposit,Deposit Currency,存入货币
-CMC_InnCounter_CI_Deposit_Desc,"Adds the value of the dragged Salt, Nugget, or Duros Coin to the Inn Account (max 500).",把拖动的盐、金属块或杜洛斯币的价值存入旅店账户（上限500）。
+CMC_InnCounter_CI_Deposit_Desc,"Adds the value of the dragged Salt, Nugget, or Duros Coin to the Inn Account (max 1500).",把拖动的盐、金属块或杜洛斯币的价值存入旅店账户（上限1500）。
 CMC_InnCounter_CI_SellFirewood,Sell Firewood,出售柴火
 CMC_InnCounter_CI_SellFirewood_Desc,Hand over a bundle of firewood for the hearth. Every fourth bundle earns a Salt.,交出一捆柴火供炉灶使用。每四捆换一份盐。
 CMC_InnKeeper_AgentName,Inn Keeper,旅店老板
@@ -3073,7 +3073,7 @@ CMC_InnCounter_Morris_ActionName,Play Morris,玩九子棋
 CMC_InnCounter_Morris_ActionDescription,"Drag your Morris Board onto the counter and play a resident at Nine Men's Morris for 25 from your Inn Account. The sharper your Focus, the better your odds, but even a very sharp player only breaks even. A win pays twice the stake. You keep the board. Needs someone at the Inn with you, and room in your account for the winnings.",把你的九子棋盘拖到柜台上，与一位居民下九子棋，从旅店账户中押25点。你的专注越高，胜率越高，但即使非常敏锐的玩家也只是不赔不赚。赢了可得双倍押注。棋盘仍归你。需要有人在旅店陪你，且账户中要有足够空间容纳奖金。
 CMC_InnCounter_ArmWrestle_ActionName,Arm Wrestle,掰手腕
 CMC_InnCounter_ArmWrestle_ActionDescription,"Set your elbow on the table and arm-wrestle a resident for 25 from your Inn Account. A fit character wins more often and an exhausted one seldom; a very fit one only breaks even. A win pays twice the stake. Every bout costs 8 Stamina. Needs someone at the Inn with you, and room in your account for the winnings.",把手肘撑在桌上，与一位居民掰手腕，从旅店账户中押25点。体能好的角色赢得更多，精疲力竭的角色很少能赢；体能极佳者也只是不赔不赚。赢了可得双倍押注。每一局消耗8点体力。需要有人在旅店陪你，且账户中要有足够空间容纳奖金。
-CMC_Wager_NoRoom,Your Inn Account is too full to take the winnings: it holds up to 500.,你的旅店账户已满，装不下奖金：上限为500点。
+CMC_Wager_NoRoom,Your Inn Account is too full to take the winnings: it holds up to 1500.,你的旅店账户已满，装不下奖金：上限为1500点。
 CMC_Morris_Win,You win the game against {1}: {0} added to your Inn Account.,你赢了与{1}的这盘棋：旅店账户增加{0}点。
 CMC_Morris_Lose,You lose the game to {1}: {0} leaves your Inn Account.,你输给了{1}：旅店账户减少{0}点。
 CMC_ArmWrestle_Win,You put down {1}'s arm: {0} added to your Inn Account.,你压倒了{1}的手臂：旅店账户增加{0}点。

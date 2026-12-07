@@ -18,12 +18,21 @@ namespace CommunityModChest.Patcher
     /// obfuscated), so the predicate is <see cref="HerbUids"/> (vanilla herbs and mushrooms plus CMC's two rare
     /// herbs) or a card tagged with one of the mod tags in <see cref="HerbTagNames"/> (Herbs & Fungi's cards).
     ///
-    /// Postfixes GameManager.SelectCardCollection - the private method that returns the
+    /// Postfixes GameManager.SelectCardCollectionInEnvironment - the private method that returns the
     /// rolled CardsDropCollection copy consumed by ProduceCards. It sits ONLY on the
-    /// action-execution path (ActionRoutine); the dismantle-hover preview calls
+    /// action-execution path (ActionRoutine, through ActionRoutineInEnvironment and ActionRoutineSteps, which
+    /// calls it twice); the dismantle-hover preview calls
     /// GetCollectionDropsReport directly, so previews are untouched and the CLAUDE.md
     /// ban on prefixing WillProduceCards / GetCollectionDropsReport / CanUseCollection
     /// is respected (this is a postfix on a different method, filtered to Forage).
+    ///
+    /// Through 1.70.5 this patched GameManager.SelectCardCollection. EA 0.70b reduced that method to a
+    /// wrapper nothing calls (it forwards to SelectCardCollectionInEnvironment with EnvID.Empty), while
+    /// ActionRoutineSteps calls SelectCardCollectionInEnvironment itself (.decomp/GameManager.cs, EA 0.70b), so
+    /// the patch applied and its postfix never ran: no Herbalism bonus on 0.70b. The first four parameters
+    /// are the same, so __0 (CardAction) and __3 (InGameNPCOrPlayer) bind as before; the fifth, EnvID
+    /// _SourceEnvironment, is not read. Pinned with its caller by
+    /// Development_Tools/Tests/Framework-ReflectedSignatures.Tests.ps1 (CMC plan row AF1).
     ///
     /// When the player holds the Herbalism degree (Academy course, in-run perk), every
     /// non-null herb or mushroom entry in the selected collection's CurrentDrop list is
@@ -84,10 +93,10 @@ namespace CommunityModChest.Patcher
                 return;
             }
 
-            var method = AccessTools.Method(gmType, "SelectCardCollection");
+            var method = AccessTools.Method(gmType, "SelectCardCollectionInEnvironment");
             if (method == null)
             {
-                Plugin.Logger.LogWarning("[HerbalismForagePatch] GameManager.SelectCardCollection not found - forage doubling inactive.");
+                Plugin.Logger.LogWarning("[HerbalismForagePatch] GameManager.SelectCardCollectionInEnvironment not found - forage doubling inactive.");
                 return;
             }
 
@@ -96,7 +105,7 @@ namespace CommunityModChest.Patcher
         }
 
         // __result = CardsDropCollection (rolled copy), __0 = CardAction,
-        // __3 = InGameNPCOrPlayer _User (a struct: Player flag + InGameNPC NPC)
+        // __3 = InGameNPCOrPlayer _User (a struct: Player flag + InGameNPC NPC); __4 (EnvID) is not read
         private static void SelectCardCollection_Postfix(object __result, object __0, object __3)
         {
             try

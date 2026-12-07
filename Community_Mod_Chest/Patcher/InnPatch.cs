@@ -8,7 +8,8 @@ namespace CommunityModChest.Patcher
     /// <summary>
     /// Village Inn Counter mechanics (the counter card inside the cmcInnInterior env;
     /// the cmcInn entrance card itself only has the vanilla-cabin-style "Enter" DA):
-    ///   - The counter holds an "Inn Account" balance (SpecialDurability1, max 500).
+    ///   - The counter holds an "Inn Account" balance (SpecialDurability1, max <see cref="AccountMax"/>; 500 until
+///     1.70.6, raised so one gold nugget's deposit fits whole, owner 2026-12-07 "Raise the cap").
     ///     Drag Salt / a metal Nugget (any type) / a Duros Coin onto the counter (the
     ///     "Deposit Currency" CI) to add its value to the balance - see
     ///     <see cref="CurrencyValue"/>. A deposit is rejected outright (item untouched)
@@ -38,7 +39,7 @@ namespace CommunityModChest.Patcher
         private const string BalanceStat   = "SpecialDurability1";
         private const float  MealPrice     = InnPrices.MealPrice;   // 30 (Chiwei, c178573716)
         private const float  SleepPrice    = InnPrices.SleepPrice;  // 50
-        private const float  AccountMax    = 500f;
+        private const float  AccountMax    = 1500f; // = InnWagerPatch.AccountMax = the counter's SpecialDurability1 MaxValue (CMC-InnAccountCap.Tests.ps1)
         private const string SaltGuid      = "f91b5676fc26c0e48a4ee6fd9dfc2ffa";
         internal const string FirewoodCountStatUid = "cmcStatInnFirewoodCount";
         internal const int FirewoodPerSalt = 4;

@@ -1662,7 +1662,7 @@
         "cmcMorrisBoard",
         "bpcmcmorrisboard"
       ],
-      "notes": "Round 2 D7 to D9 (275bf863a, d34a4ce6f). Patcher/InnWagerPatch.cs holds the shared stake (25), the Inn Account debit and credit clamped 0 to 500 and a seedable RNG hook. Honest dice 45 percent, Loaded Dice 60 percent with a 15 percent catch (+8 crime), Morris 30 percent plus 20 percent x Focus/96, arm wrestling 30 percent plus 20 percent x Fitness/3200 less 10 points when Exhausted. W0.22 was not measured: the full stat ranges are used. Every odd is a placeholder."
+      "notes": "Round 2 D7 to D9 (275bf863a, d34a4ce6f). Patcher/InnWagerPatch.cs holds the shared stake (25), the Inn Account debit and credit clamped 0 to AccountMax (1500 since 1.70.6, 500 before) and a seedable RNG hook. Honest dice 45 percent, Loaded Dice 60 percent with a 15 percent catch (+8 crime), Morris 30 percent plus 20 percent x Focus/96, arm wrestling 30 percent plus 20 percent x Fitness/3200 less 10 points when Exhausted. W0.22 was not measured: the full stat ranges are used. Every odd is a placeholder."
     },
     {
       "name": "Sit In and Study Alone",

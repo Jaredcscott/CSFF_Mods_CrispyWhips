@@ -53,7 +53,7 @@ namespace CommunityModChest.Patcher
         /// <summary>The one stake every Inn game uses, in Inn Account points (half a meal). Tunable placeholder.</summary>
         internal const float Stake = 25f;
         /// <summary>The Inn Account ceiling (InnPatch's AccountMax, the counter card's SpecialDurability1 MaxValue).</summary>
-        internal const float AccountMax = 500f;
+        internal const float AccountMax = 1500f;
 
         internal const float BoneWinChance = 0.45f;
         internal const float LoadedWinChance = 0.60f;

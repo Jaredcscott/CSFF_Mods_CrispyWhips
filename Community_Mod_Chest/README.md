@@ -1,6 +1,6 @@
 # Community Mod Chest
 
-**Version:** 1.70.5
+**Version:** 1.70.6
 
 **Language:** English, Simplified Chinese
 
@@ -104,7 +104,7 @@ Twelve explorable locations east of the River Clearing. Build the **River Bridge
 
 ## Village buildings
 
-- **Village Inn:** enter it like a cabin. Drop Salt, metal Nuggets or a Duros coin on the Inn Counter to fund an Inn Account (up to 500). **Purchase Meal** costs 30 (36 while Wanted, 45 while Banished) and **Stay the Night** 50 (60 while Wanted, 75 while Banished). **Purchase Meal** is a hearty bowl of stew, bread and water, about as filling as a good meal of your own, for two Salt. **Stay the Night** rents a room: a **Rented Bed** appears on the Inn floor for 6 hours. Sleep in it when you like, and if something wakes you, lie down again while the time lasts; one room at a time. **Work Odd Jobs** is a 4-hour shift for 4 to 8 Salt, once a day, with no balance needed (even the worst shift buys two meals). While you have a Village Crime record, **Community Service** is 4 unpaid hours that take 6 off it. **Sell Firewood** pays a Salt for every fourth bundle. The fireplace is kept lit for free.
+- **Village Inn:** enter it like a cabin. Drop Salt, metal Nuggets or a Duros coin on the Inn Counter to fund an Inn Account (up to 1500). **Purchase Meal** costs 30 (36 while Wanted, 45 while Banished) and **Stay the Night** 50 (60 while Wanted, 75 while Banished). **Purchase Meal** is a hearty bowl of stew, bread and water, about as filling as a good meal of your own, for two Salt. **Stay the Night** rents a room: a **Rented Bed** appears on the Inn floor for 6 hours. Sleep in it when you like, and if something wakes you, lie down again while the time lasts; one room at a time. **Work Odd Jobs** is a 4-hour shift for 4 to 8 Salt, once a day, with no balance needed (even the worst shift buys two meals). While you have a Village Crime record, **Community Service** is 4 unpaid hours that take 6 off it. **Sell Firewood** pays a Salt for every fourth bundle. The fireplace is kept lit for free.
 - **Village Academy:** study opens after the Inn Keeper's introduction. Fund a Tuition Account (up to 1,000) at the lectern. Sessions are 2 hours and cost 100 (120 Wanted, 150 Banished; a Banished student is never turned away). Courses: Architecture (72 h), Metallurgy (60 h), Herbalism (30 h), Fishing, Armorer and Medicine (24 h each) and Carpentry (24 h). Every session, the final exam included, also teaches the course's skill +3, up to +15 from each course (Architecture: Crafting, Metallurgy: Smithing, Herbalism and Medicine: Herbalism, Fishing: Fishing, Armorer: Metalworking, Carpentry: Woodworking). Passing a Final Exam grants a hidden Graduate perk:
   - **Architecture** gives the Water-Driven Sawmill and Grinding Mill recipes with no research (anyone can still research them; with Metallurgy it also unlocks the Forge and Workshop Kit), all from Water-Driven Infrastructure, plus the Beaver Blessing.
   - **Metallurgy** gives the Metal Sheet recipe (every metal, bronze included) with no research.
@@ -238,4 +238,4 @@ Full history is in `CHANGELOG.md`.
 
 ## Install
 
-Copy the mod folder into `BepInEx/plugins/Community_Mod_Chest/`, with `Community_Mod_Chest.dll` inside it. A clean load logs `Community Mod Chest v1.70.5 loaded.`
+Copy the mod folder into `BepInEx/plugins/Community_Mod_Chest/`, with `Community_Mod_Chest.dll` inside it. A clean load logs `Community Mod Chest v1.70.6 loaded.`

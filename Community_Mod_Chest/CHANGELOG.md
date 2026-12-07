@@ -5,6 +5,18 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [1.70.6] - 2026-12-07
+
+### Changed
+
+- **The Inn Account holds up to 1500.** It held 500, so a gold or silver nugget dropped on the Inn Counter was cut down to 500 and the rest was lost. A gold nugget (1350) or a silver one (900) now goes into an account with room for it whole, and the counter shows what it is worth.
+- Technical: `Patcher/InnPatch.cs` and `Patcher/InnWagerPatch.cs` `AccountMax` and `CardData/Location/CMC_InnCounter.json` `SpecialDurability1.MaxValue` go from 500 to 1500 together (the card stat would clamp first), with the counter description, the Deposit Currency text and the wager's "too full" line in English and Chinese. The Academy's Tuition Account (the lectern's Special4, `AcademyPatch.AccountMax` 1000) is a separate account and is unchanged. A saved balance needs no migration. Owner decision 2026-12-07, "Raise the cap". Gate: `Development_Tools/Tests/CMC-InnAccountCap.Tests.ps1` (the built cap must hold the dearest nugget deposit, and the three caps must agree; watched red on the 1.70.6 build from before this change).
+
+### Fixed
+
+- **Fantasy Forest EA 0.70: the Herbalism course's forage bonus works again.** On EA 0.70 a Herbalism graduate's herbs and mushrooms never came in double, because the game stopped using the step the bonus was attached to. Each herb or mushroom you forage once more has a one-in-four chance to come in double; a villager's forage is still not doubled.
+- Technical: `Patcher/HerbalismForagePatch.cs` postfixes `GameManager.SelectCardCollectionInEnvironment` instead of `SelectCardCollection`, which EA 0.70b left as a wrapper nothing calls (`ActionRoutineSteps` calls the `InEnvironment` method directly, `.decomp/GameManager.cs`); the first four parameters are unchanged, so the `__0`/`__3` bindings hold and the new `EnvID` is not read. Plan row AF1, audit summary C1. Gate: `Development_Tools/Tests/Framework-ReflectedSignatures.Tests.ps1` now pins the call path `ActionRoutine > ActionRoutineInEnvironment > ActionRoutineSteps` to the patched method (watched red with the row on the old target).
+
 ## [1.70.5] - 2026-12-03
 
 ### Fixed
