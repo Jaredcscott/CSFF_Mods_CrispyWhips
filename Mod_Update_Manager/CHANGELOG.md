@@ -5,6 +5,14 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [2.1.82] - 2026-12-07
+
+### Changed
+
+- **Refreshed the embedded mod suite with Community Mod Chest 1.70.6.** Its Herbalism course gives its forage bonus again on Fantasy Forest EA 0.70 (a graduate's herbs and mushrooms come in double about one time in four), and the Inn Account holds up to 1500, so a gold or silver nugget is no longer cut down to 500. Beside it, unchanged: CSFF Mod Framework 2.29.5, Herbs and Fungi 1.14.26, Advanced Copper Tools 1.18.19, Water Driven Infrastructure 1.13.4, Homestead Perks 1.3.12, Repeat Action 2.2.7, Quick Transfer 1.9.8, Skill Speed Boost 1.11.4, Partner Overhaul 1.1.10, Harsh Wilds 0.11.13, Far Territory 0.1.18, Forest Lore 0.1.11, Utility Belt 0.1.13 and Sirus23 Mod Collection 1.22.17.
+
+---
+
 ## [2.1.81] - 2026-12-06
 
 ### Changed
