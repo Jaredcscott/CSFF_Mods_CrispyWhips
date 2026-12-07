@@ -29,7 +29,7 @@
   "PerkDescription": {
     "ParentObjectID": "hsptraitsperkbookshelfkit",
     "LocalizationKey": "HSP_Perk_BookshelfKit_PerkDescription",
-    "DefaultText": "Start with a dismantled bookshelf, which vanilla gives you no way to build. Use Place to stand it up wherever you want it: it stores your things, keeps food fresh longer and raises your Sanctuary. Heavy: it weighs 1500, so set it down before a long trip."
+    "DefaultText": "Start with a dismantled bookshelf, which vanilla gives you no way to build. Use Place to stand it up anywhere sheltered and lit, the spot vanilla's own bookshelf needs: it stores your things, keeps food fresh longer and raises your Sanctuary. Heavy: it weighs 1500, so set it down before a long trip."
   },
   "PerkUnlockConditions": { "ParentObjectID": "", "LocalizationKey": "", "DefaultText": "" },
   "PerkIcon": { "m_FileID": 0, "m_PathID": 0 },

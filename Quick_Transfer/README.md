@@ -1,8 +1,8 @@
 # Quick Transfer
 
-**Version:** 1.9.7
+**Version:** 1.9.8
 **Author:** Jared (crispywhips)
-**For:** Card Survival: Fantasy Forest (EA 0.69c)
+**For:** Card Survival: Fantasy Forest (EA 0.70b)
 **Language:** English and Chinese (on-screen text)
 **Requires:** BepInEx 5.4.23.4+ and CSFFModFramework
 

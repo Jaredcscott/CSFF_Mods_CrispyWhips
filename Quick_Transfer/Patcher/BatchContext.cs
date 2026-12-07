@@ -32,6 +32,19 @@ namespace Quick_Transfer.Patcher
         /// <summary>False when a member could not be read; such a context never stops a batch.</summary>
         public bool Readable { get; }
 
+        /// <summary>
+        /// True while the <c>GraphicsManager</c> this context was read from is still alive. A finished run
+        /// (a save-reload or a main-menu round-trip) destroys that scene singleton (<c>GraphicsManager</c>
+        /// is an <c>MBSingleton</c> and is not <c>DontDestroyOnLoad</c>), while the process-static undo
+        /// record still points at this context. So a record left over from a finished run reads
+        /// <see cref="Readable"/> true (its value at click time) yet <c>GraphicsAlive</c> false. The undo
+        /// watcher and <c>RequestUndo</c> read this to tell "the run ended" (clear the record quietly) from
+        /// "a member was renamed" (the once-per-cause warning a re-read of the dead object through
+        /// <see cref="ReadAgain"/> would raise). An unreadable context, whose <c>graphics</c> is null, reads
+        /// false.
+        /// </summary>
+        public bool GraphicsAlive => IsAlive(graphics);
+
         /// <summary>The inspected card (an <c>InGameCardBase</c>), or null when nothing is inspected.</summary>
         public object InspectedCard { get; }
 

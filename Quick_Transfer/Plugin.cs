@@ -36,26 +36,26 @@ public class Plugin : BaseUnityPlugin
 {
     private const string PluginGuid = "crispywhips.quick_transfer";
     public const string PluginName = "Quick_Transfer";
-    public const string PluginVersion = "1.9.7";
+    public const string PluginVersion = "1.9.8";
 
     internal new static ManualLogSource Logger;
     private static Harmony _harmony;
 
     public static Plugin Instance { get; private set; }
 
-    // Configuration — existing
+    // Configuration - existing
     public static ConfigEntry<int> TransferAmount { get; private set; }
     public static ConfigEntry<KeyCode> ModifierKey { get; private set; }
     public static ConfigEntry<KeyCode> IncreaseKey { get; private set; }
     public static ConfigEntry<KeyCode> DecreaseKey { get; private set; }
     public static ConfigEntry<bool> YieldCountKeysToRepeatAction { get; private set; }
 
-    // Configuration — modifier presets
+    // Configuration - modifier presets
     public static ConfigEntry<bool> EnableModifierPresets { get; private set; }
     public static ConfigEntry<int> ShiftPresetAmount { get; private set; }
     public static ConfigEntry<int> CtrlPresetAmount { get; private set; }
 
-    // Configuration — full stack mode
+    // Configuration - full stack mode
     public static ConfigEntry<bool> FullStackMode { get; private set; }
 
     // Configuration - trigger button, preset reset, batch sound

@@ -1,0 +1,5 @@
+{
+    "//Chest": "Vanilla Chest (carried; Place turns it into ChestPlaced). The game ships it with no card art (EA 0.70b, asset-verified 2026-12-03), so it gets this mod's picture.",
+    "CardImageWarpData": "HSP_Chest",
+    "CardImageWarpType": 3
+}

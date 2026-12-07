@@ -434,6 +434,8 @@ herbsfungideathcap_EatRaw,Eat (DANGER!)
 herbsfungideathcap_EatRaw_Desc,Eat the death cap. This will poison you severely - likely fatally!
 herbsfungideathcap_SpoilageTime_Spoiled,The death cap has decomposed - but is no less dangerous.
 herbsfungideathcap_SpoilageTime_StatName,Spoilage
+herbsfungideathcap_UsageDurability_Dried,The death cap has dried - and it is just as deadly.
+herbsfungideathcap_UsageDurability_StatName,Dry
 herbsfungidriedchanterelle_Eat,Eat
 herbsfungidriedchanterelle_Eat_Desc,Eat the dried chanterelle. Chewy but nutritious.
 herbsfungidriedchanterelle_SpecialDurability1_Cooked,The dried chanterelle is cooked.

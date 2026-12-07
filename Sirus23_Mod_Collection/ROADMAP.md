@@ -1,39 +1,42 @@
 # Roadmap: Sirus23 Mod Collection
-Version at time of writing: 1.22.14
-Date: 2026-11-15
-Audit score: 10/10 - PASS (consolidated 2026-11-15)
+Version at time of writing: 1.22.16
+Date: 2026-12-05
+Audit score: 10/10 - PASS (consolidated 2026-12-05)
 
 ## Current State
 
 **Theme**: Animal companions (Wolf, Fox, Owl, Hawk, plus Ferret and Truffle Hog), a full working sheep farm (milking, wool, cheese, butter, dairy dishes, pens and perks), draught oxen, and Felt Working (felted wool clothing, a bedroll, a rug, dyeing, a set bonus and Lanolin waterproofing) - a companionship-and-husbandry layer over base-game survival.
 
-**Content**: 74 items / 30 blueprints / 8 structures / 9 perks / 78 custom images (plus 4 declarative `Animals/*.json` species manifests, 1 liquid and 2 spawn triggers).
+**Content**: 74 items / 30 blueprints / 8 structures / 9 perks / 78 custom images (plus 4 declarative `Animals/*.json` species manifests and 1 liquid).
 
-**Stability**: 10/10 - 0 CRITICAL, 3 WARNING, 0 minor. All three warnings are code-quality / long-term-support items, each filed by a module lane that scored its own module 10/10: W3 (two owl patches read `GameManager` transition members through the raw silent-miss `CardUtil.GetMemberValue` with no signatures-table row), W4 (Truffle Hog `ActionSounds` reflection miss is silent while its two siblings are loud), and W5 (the Truffle Hog "Train to Root" action is appended behind the vanilla piglet's three Feeds - a potential-softlock-if-live on Truffle Hog obtainability, unconfirmed statically because the vanilla Feed trigger tags are obfuscated in the export). Build clean (0/0), versions synced at 1.22.14, Bin/Release in sync, EN/CN parity CLEAN (704/704). The prior pass's two open items both closed: W2 (companion regression gate) was built (`3dd52c540`, 72/0) and m1 (Fox/Owl CI4 LocalizationKey style) was renamed (`4a08ae16c`).
+**Stability**: 10/10 - 0 CRITICAL, 2 WARNING, 1 MINOR. Both warnings are modwide long-term-support / docs items with no player-facing effect on the shipped build: W6 (the README `**For:**` line still names EA 0.69c while the mod is built and patched against EA 0.70b) and W7 (three by-name null paths in `ConfigurePregnancyPassive` fall through with no breadcrumb - a future-game-update drift hazard, the member names already drift-pinned). The one MINOR (m2) is 86 pre-existing, ratchet-tracked em-dash characters across 19 files, not a scored finding in any lane. Build clean (0/0), versions synced at 1.22.16, Bin/Release in sync, EN/CN parity CLEAN (704/704), EA 0.70b supported.
 
-**Open work**: no open or pending retrospectives name Sirus23 / S23 (INDEX.md confirmed). Three open WARNINGs, all code-quality / LTS: W5 (Truffle Hog Train-action ordering, the highest-stakes - a potential silent softlock on obtainability if a vanilla piglet Feed accepts acorns, not confirmable offline; safe-either-way fix is to insert Train at the FRONT of `piglet.CardInteractions`), W3 (the two owl transition-guard reads) and W4 (the Truffle Hog `ActionSounds` read) - both W3 and W4 are latent game-update-drift gaps, maintainability not current bugs. Verification debt otherwise: in-game rows T2.2205 (hawk/owl uniqueness fix), T2.2167/T2.2200 (hawk/owl reciprocal companionship), T2.2144 (Wild Sheep live trap/hunt loop), the owl recall-whistle night clause, and a new row for the W5 Truffle Hog training path await a human/harness pass. Code is not blocked on them.
+**Resolved since the last roadmap (1.22.14, 2026-11-15)**: all three warnings that pass carried are closed - W3 (owl transition-guard reflection coverage) pinned in `ReflectedNames.json` (`0ce7589a6`), and W4 (Truffle Hog `ActionSounds` silent miss) + W5 (Truffle Hog "Train to Root" ordering) both fixed in `afb2ecca2` (Train is now `CardInteractions[0]`; every reflected read warns on null). The mod-wide reflection-name coverage backlog (L1) is done (`lts_signals` reads 0 unguarded Sirus23 files). EA 0.70b support landed (`59c78f2fa`, `13f2cc0534`): the only game-removed content the mod referenced was the `Env_Coop` allowlist entry, dropped with its pinned gate updated in the same change.
 
-**Framework compliance**: Tier 2 throughout (ActionRouter / SpawnService / TickEvents / EncounterGuards / ContentModPlugin across 9 C# files); no `DropCollectionGuardPatch`, no unfiltered hot-path prefix, no `ModLoaderVerison`/`ModEditorVersion` in ModInfo.json. Blueprints/perks inject declaratively (BlueprintTabs.json / CharacterPerk/), wild animals via `Animals/*.json`. Hard-requires CSFFModFramework 2.29.2 (the Recall Whistle, the unpenned-sheep nightly check, and the young-bird suppressor call framework code older versions lack).
+**Open work**: no open or pending retrospectives name Sirus23 / S23 (INDEX.md re-greped fresh this cycle). Two open WARNINGs (W6 README version, W7 pregnancy-gate breadcrumbs) and one MINOR (m2 em-dash cleanup), all modwide, none player-facing on the shipped build. Verification debt otherwise: in-game rows T2.2205 (hawk/owl uniqueness), T2.2167/T2.2200 (hawk/owl reciprocal companionship), T2.2144 (Wild Sheep live trap/hunt loop) and the new T2.574 (W5 Truffle Hog training path) await a human/harness pass. Code is not blocked on them.
+
+**Framework compliance**: Tier 2 throughout (ActionRouter x23 / SpawnService x22 / TickEvents x7 / EncounterGuards / ContentModPlugin across the C# files); no `DropCollectionGuardPatch`, no unfiltered hot-path prefix, no `ModLoaderVerison`/`ModEditorVersion` in ModInfo.json. Blueprints/perks inject declaratively (BlueprintTabs.json / CharacterPerk/), wild animals via `Animals/*.json`. Hard-requires CSFFModFramework 2.29.2 (the Recall Whistle, the unpenned-sheep nightly check, and the young-bird suppressor call framework code older versions lack).
 
 ---
 
 ## Phase 0: Stabilize  *(skipped - audit score 10/10 >= 8 and 0 open retrospectives)*
 
-> No CRITICAL issue and no open retrospectives, so there is nothing that must land before new content. W5 is a potential-softlock-if-live, not a confirmed break (its liveness cannot be resolved offline), so it is a Phase 1 hardening/fix item rather than a Phase 0 blocker - but it is the top of Phase 1, because the inverse outcome would be a silent softlock of the Truffle Hog. The prior pass's one correctness-adjacent item (W1) is built; the two items the last roadmap listed in Phase 1 (W2 gate, m1 rename) both shipped, so Phase 1 is now a short hardening row set.
+> No CRITICAL issue, no open retrospective, and no confirmed broken loop. The one potential-softlock the prior passes carried (W5, Truffle Hog obtainability ordering) is now FIXED, so nothing must land before new content.
 
 ---
 
 ## Phase 1: Foundation
 
-> One potential-softlock fix and two long-term-support hardening rows remain open; everything else in this phase is already green. They harden an otherwise ship-ready mod against a vanilla-interaction ordering hazard and a future game update.
+> Two long-term-support / docs rows and one optional style cleanup remain open; everything else in this phase is already green. None affects the shipped build.
 
 | Item | Type | Priority | Complexity |
 |------|------|----------|------------|
-| **Put the Truffle Hog "Train to Root" action FIRST on the vanilla piglet** (W5): `Patcher/TruffleHogPatch.cs:144-201` appends the acorn-triggered, 95%-Trust-gated Train `CardOnCardAction` to the END of `piglet.CardInteractions`, behind the vanilla `BoarFreePiglet`'s three ungated Feeds. Per CLAUDE.md "only the FIRST drag action whose conditions pass fires," IF a vanilla Feed accepts Edible Acorns the full-Trust training drag fires the Feed and the Truffle Hog becomes unobtainable, silently. The vanilla Feed trigger tags are obfuscated in the 0.69e export so this is UNCONFIRMED offline, but the fix is safe regardless: insert Train at the FRONT (below 95% Trust its condition fails and the game falls through to Feed). Confirm with a harness/playthrough row (H&F present, drag Edible Acorns onto a full-Trust piglet, verify the Truffle Hog transform). | Potential-softlock fix + verify | P1 | Quick (fix) + 1 harness row |
-| **Add signatures-table coverage for the owl and Truffle Hog string-reflection sites** (W3 + W4): `Patcher/OwlRoostPatch.cs:99-100` and `Patcher/OwlPestControlPatch.cs:75` read `GameManager.EnvironmentTransition` / `LeavingEnvironment` through the raw silent-miss `CardUtil.GetMemberValue` (W3); `Patcher/TruffleHogPatch.cs:160-161` reaches `CardAction.ActionSounds` by `GetField` and `?.SetValue` swallows a null lookup (W4). None has a row in `Development_Tools/Tests/Framework-ReflectedSignatures.Tests.ps1`. Add `bool`-typed rows for the two owl members (attributed to the two owl paths) and a `TruffleHogPatch.cs` row for `CardAction.ActionSounds` (which also retires the two sibling unguarded-but-loud sites), OR route the owl reads through the framework's loud `RequiredMember`/`WarnMissingMember` wrappers and give the `ActionSounds` null branch a one-line warning. The same raw-reflection idiom appears in 14 mod C# files / 118 sites (`lts_signals reflect_guard.uncovered`: companions/wolf/working/sheep/owl/modwide), so the full version is a mod-wide signatures-table sweep; W3 + W4 are the first three files. | LTS / reflection gate | P1 | Medium |
-| **Companion regression gate** (W2) - **DONE** `3dd52c540` (2026-11-12), re-verified 72/0 on 2026-11-14. `Sirus23-CompanionRecallAndStay.Tests.ps1` pins `IndoorOrCaveEnv.EnvUids`, the Recall Whistle companion-UID match + 6-second verify/restore window, `CompanionStayPatch.StayCapableCompanionUids` and `CompanionContainerGuardPatch.ProtectedUids`. No longer open. | Regression gate (shipped) | - | - |
-| **Fox/Owl CI4 LocalizationKey rename** (m1) - **DONE** `4a08ae16c` (2026-11-14). Both CI4 actions now use the `FC_<X>Companion_CI4_*` form; CSV rows renamed in place, text byte-identical, parity CLEAN. No longer open. | Cosmetic / key hygiene (shipped) | - | - |
-| Version hygiene / localization / framework tier / module-report staleness - **already green** (synced 1.22.14, SimpCn parity CLEAN 704/704, Tier 2 adopted, all module dimensions CURRENT). Maintain, do not redo. | Hygiene (maintained) | - | - |
+| **Name the real game version in the README `**For:**` line** (W6): `README.md:5` reads `(EA 0.69c)` but the mod is built and patched against EA 0.70b (`[1.22.16]` removes the 0.70-removed `Env_Coop`; the repo baseline is `CSFF-JsonData_EA_0-70b`). The identical stale string ships in the H&F, ACT, WDI and UtilityBelt READMEs, so the clean fix is a one-pass fleet-wide `**For:**` bump that also folds the line into the version-support step of future updates. | Docs honesty (cross-mod) | P1 | Quick |
+| **Breadcrumb the three `ConfigurePregnancyPassive` null skips** (W7): `Patcher/GameLoadPatch.cs:815/:821/:840` reach `PassiveEffect.Conditions`, `ReceivingRequiredDurabilityRanges` and `Special4RateModifier` through `Reflect.GetMember`, each falling through on a null with no log. A future game-update rename would silently leave the tame ewe breeding on the cloned vanilla COW's conditions/rate. The member names are already drift-pinned in `ReflectedNames.json`; only the runtime breadcrumb is missing. Add a cause-naming `Logger?.LogWarning` to each null path (the working-module `DroppedCards`/`ActionSounds`/`DaytimeCost` guard shape). | LTS / reflection breadcrumb | P1 | Quick |
+| **Clear the ratchet-tracked em-dashes** (m2): 86 U+2014 characters across 19 files (code comments, `Features.json`, the CSVs, a few card descriptions), all pre-existing and pinned in `EmDash-Baseline.json`. Replace with a hyphen or colon and lower the three modwide pins; do it when any named file is next touched. | Style ratchet (optional) | P2 | Quick |
+| **W3 owl reflection coverage** - **DONE** `0ce7589a6` (2026-11-24). Both owl patch files pinned in `ReflectedNames.json`; `Lts-ReflectedNames.Tests.ps1` fails on a rename. No longer open. | LTS gate (shipped) | - | - |
+| **W4 Truffle Hog `ActionSounds` + W5 Train ordering** - **DONE** `afb2ecca2` (2026-12-01). Train is `CardInteractions[0]`; the `ActionSounds` miss warns before the no-sound fallback; gate `Sirus23-TruffleHogTrain.Tests.ps1` (red 2, green 6). No longer open. | Fix + gate (shipped) | - | - |
+| Version hygiene / localization / framework tier / module staleness - **already green** (synced 1.22.16, SimpCn parity CLEAN 704/704, Tier 2 adopted, all 30 module dimensions CURRENT). Maintain, do not redo. | Hygiene (maintained) | - | - |
 
 ---
 
@@ -51,23 +54,19 @@ Audit score: 10/10 - PASS (consolidated 2026-11-15)
 
 ## Phase 3: Integration & Depth
 
-> Cross-mod hooks are already live (H&F Truffle Hog + Lanolin-for-Fat; Partner Overhaul dairy dishes; Harsh Wilds predator-raid doubling; Far Territory owl-island exclusion; ACT/CMC interior follow; wool yarn onto any base-game loom). The framework generalization that was the clean W1 fix is now SHIPPED.
+> Cross-mod hooks are already live (H&F Truffle Hog + Lanolin-for-Fat; Partner Overhaul dairy dishes; Harsh Wilds predator-raid doubling; Far Territory owl-island exclusion; ACT/CMC interior follow; wool yarn onto any base-game loom). The reflection-hardening and front-insert generalizations that were open last pass are now SHIPPED.
 
 ### Multi-UID young-animal suppression (framework) - DONE
 **What**: The declarative `Animals/*.json` `Spawn.AlsoSuppressWhileCardsOnBoard` key (framework 2.29.2, `275b52b3d`) lets a wild species be suppressed while EITHER its grown companion OR its juvenile is on the board.
-**Status**: Built and wired end to end (schema parse -> validator -> asset factory -> `AnimalLifecycleTicker`); Sirus23 1.22.14 uses it on both the Hawk (`fc_eyas`) and the Owl (`fc_owlet`). Gated fleet-wide by `Sirus23-YoungBirdSuppressor.Tests.ps1`. This is the reusable path for any future "find young, then tame wild" species - a manifest field, not per-mod C#.
+**Status**: Built and wired end to end; Sirus23 uses it on both the Hawk (`fc_eyas`) and the Owl (`fc_owlet`). Gated fleet-wide by `Sirus23-YoungBirdSuppressor.Tests.ps1`. The reusable path for any future "find young, then tame wild" species - a manifest field, not per-mod C#.
 
-### Reflection-site hardening sweep (mod-wide)
-**What**: W3 and W4 are the owl-and-working slice of a mod-wide gap: `lts_signals reflect_guard.uncovered` lists 14 C# files / 118 string-reflection sites with zero Sirus23 rows in `Framework-ReflectedSignatures.Tests.ps1`. A full sweep adds one signatures-table row per reflected game member across companions/wolf/working/sheep/owl/modwide, so any update rename is caught by the test harness rather than by a player.
-**Why**: Closes the silent game-update-drift class across the whole mod, not just the three files W3/W4 name. The framework already ships the loud `RequiredMember`/`WarnMissingMember` wrappers; this is the static-gate complement.
-**Requires**: none; W3 (the two owl files) and W4 (the one Truffle Hog file) are the first increment.
-**Complexity**: Medium (per module), Complex in aggregate.
+### Reflection-site hardening sweep (mod-wide) - DONE
+**What**: W3/W4 were the owl-and-working slice of a mod-wide gap: `lts_signals reflect_guard.uncovered` once listed 14 C# files / 118 string-reflection sites with zero Sirus23 rows.
+**Status**: Closed - every by-name game member is now pinned in `Development_Tools/Lts/ReflectedNames.json` (`lts_signals` reads 0 unguarded Sirus23 files on 2026-12-04, gate `Lts-ReflectedNames.Tests.ps1`). The remaining runtime complement is W7's three pregnancy-passive breadcrumbs (Phase 1), the only silent fall-through null paths left.
 
-### Front-insert discipline for mod drag actions on vanilla cards
-**What**: W5 is one instance of a general shape - a mod `CardOnCardAction` injected onto a vanilla card that already carries same-given-card interactions should go at the FRONT and carry a condition that fails in the non-target state, so the vanilla action still works below the gate. The owlet-nest Climb append and any future vanilla-card drag are the same shape.
-**Why**: Avoids the documented silent-softlock class (only the first matching drag action fires) for every vanilla-card injection, not just the Truffle Hog Train action.
-**Requires**: W5 (the Truffle Hog fix) is the first increment.
-**Complexity**: Quick per site.
+### Front-insert discipline for mod drag actions on vanilla cards - PROVEN TEMPLATE
+**What**: W5 was one instance of a general shape - a mod `CardOnCardAction` injected onto a vanilla card that already carries same-given-card interactions must go at the FRONT with a condition that fails in the non-target state, so the vanilla action still works below the gate.
+**Status**: Shipped for the Truffle Hog (`afb2ecca2`, Train is `CardInteractions[0]`, gated). This is now the proven template for every such injection (the owlet-nest Climb append, any future vanilla-card drag); apply it and gate the index-0 position.
 
 ---
 
@@ -77,9 +76,11 @@ Audit score: 10/10 - PASS (consolidated 2026-11-15)
 
 | Item | What | Complexity |
 |------|------|------------|
-| Description / caption watch | README captions are all honest as of `46f2692ff`; re-check the still-unconfirmed captions (hawk/owl uniqueness / T2.2205, hawk/owl reciprocity / T2.2167-T2.2200, Wild Sheep live loop / T2.2144, owl recall night clause) when their tracker rows pass, and flip them then | Quick |
-| Eyas placeholder art | The Eyas uses the Owlet's picture for now (README:140); a dedicated Eyas sprite would finish the hawk-raising loop's art. | Quick |
-| Washed Wool placeholder art | Washed Wool uses Wool's picture for now (README:249). | Quick |
+| README `**For:**` version bump (W6) | Fleet-wide docs fix: update the stale `(EA 0.69c)` line to the verified EA version across the five mods that share the template field | Quick |
+| Em-dash cleanup (m2) | Replace the 86 ratchet-tracked em-dashes with a hyphen or colon and lower the `EmDash-Baseline.json` pins when a named file is next touched | Quick |
+| Description / caption watch | README captions are honest as of the last pass; re-check the still-unconfirmed captions (hawk/owl uniqueness / T2.2205, hawk/owl reciprocity / T2.2167-T2.2200, Wild Sheep live loop / T2.2144, the W5 Truffle Hog path / T2.574) when their tracker rows pass, and flip them then | Quick |
+| Eyas placeholder art | The Eyas uses the Owlet's picture for now (README:140); a dedicated Eyas sprite would finish the hawk-raising loop's art | Quick |
+| Washed Wool placeholder art | Washed Wool uses Wool's picture for now (README:249) | Quick |
 | J27 self-sink heuristic (fleet, not this mod) | Teach `/audit-items`'s J27 check to count a card's own self-targeted destroying CI as downstream use, so the four carcass false positives stop costing an adjudication line every pass | Medium |
 
 ---
@@ -88,9 +89,9 @@ Audit score: 10/10 - PASS (consolidated 2026-11-15)
 
 > Where this mod should be at v1.23+.
 
-Sirus23 is a mature, feature-complete companion-and-husbandry collection; its next version is about ordering-and-reflection hardening and reuse, not new systems. With W1 built, the framework's multi-UID suppression shipped, and the W2 companion regression gate in place, the remaining gaps are one ordering fix (W5, a safe front-insert plus a harness confirm) and coverage: the mod's string-reflection sites still have no signatures-table rows (W3 names the two owl files, W4 the one Truffle Hog file; the mod-wide set is 14 files). The natural endpoint is a mod where every mod drag action injected onto a vanilla card is placed FRONT-first behind a failing-in-the-wrong-state gate, every patch has a regression gate, every reflected game member has a drift-catching signature row, and the declarative `Animals/*.json` system it helped prove out is clean enough that a new species is a manifest, not a patcher. The biggest addition not yet justified is a second tier of husbandry depth (a goat or a second dairy animal) - natural only once the sheep/dairy loop's own verification debt (T2.2144 and the live-play rows) is cleared.
+Sirus23 is a mature, feature-complete companion-and-husbandry collection; its next version is maintenance and reuse, not new systems. With W1 built, the framework's multi-UID suppression shipped, the W2 companion regression gate in place, the W3/W4/W5 hardening done and EA 0.70b supported, the open work is two modwide housekeeping rows (W6 README version, W7 pregnancy breadcrumbs) and optional em-dash cleanup. The natural endpoint is a mod where every mod drag action injected onto a vanilla card is placed FRONT-first behind a failing-in-the-wrong-state gate (proven), every patch has a regression gate, every reflected game member has a drift-catching pin (done) with a loud runtime breadcrumb (W7 is the last gap), and the declarative `Animals/*.json` system it helped prove out is clean enough that a new species is a manifest, not a patcher. The biggest addition not yet justified is a second tier of husbandry depth (a goat or a second dairy animal), natural only once the sheep/dairy loop's own verification debt (T2.2144 and the live-play rows) is cleared.
 
-**Potential major additions** (not yet justified - revisit after Phase 3):
+**Potential major additions** (not yet justified - revisit after the verification debt clears):
 - A second dairy/husbandry species reusing the sheep system's pen/feeder/perk scaffolding - fits the farm theme, but only after the sheep live-play rows confirm the existing loop end to end.
 - A companion "command" or recall depth pass (multi-companion coordination) - fits the companion theme, but current scope (one of each, mutual-exclusion bonuses) is already coherent and complete.
 
@@ -104,7 +105,7 @@ Any of these worth building belongs in `Documentation/Plans/Sirus23_Mod_Collecti
 |---------|--------|
 | After any new content phase | Run `/audit-mod Sirus23_Mod_Collection` and update this roadmap |
 | Game version update | Run `/update-mod-version`, check CLAUDE.md for EA version notes, re-run `/diagnose-log`; refresh `lib/Assembly-CSharp.dll` |
-| After the W5 fix or adding the W3/W4 signatures rows (or any correctness/LTS item) | Run `/critical-analysis Sirus23_Mod_Collection` (or the owl/working module pass) to verify |
+| After the W7 breadcrumbs or any correctness/LTS item | Run `/critical-analysis Sirus23_Mod_Collection` (or the modwide module pass) to verify |
 | Before a Nexus upload | Batch-ship with the framework (2.29.2+ minimum); run `/nexus-publish status` and confirm the RefCheck gate |
 
 ---
@@ -124,7 +125,6 @@ Any of these worth building belongs in `Documentation/Plans/Sirus23_Mod_Collecti
 ```
 
 ---
-
 
 ## Plan Reconciliation Log
 

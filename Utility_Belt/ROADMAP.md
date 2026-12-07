@@ -1,25 +1,31 @@
 # Roadmap: Utility Belt
-Version at time of writing: 0.1.9
-Date: 2026-11-13
-Audit score: 10/10 (PASS, 0 CRITICAL / 0 DESIGN GAP / 0 WARNING / 0 MINOR - release ready)
+Version at time of writing: 0.1.12
+Date: 2026-12-05
+Audit score: 9/10 (SHIPS WITH CAVEATS, 0 CRITICAL / 0 DESIGN GAP / 3 WARNING / 2 MINOR)
 
 ## Current State
 
-**Theme**: A quality-of-life mod that gathers small utilities into one download for players who would rather install one thing. It bundles Repeat Action 2.2.7, Quick Transfer 1.9.7 and Skill Speed Boost 1.11.4, and adds its own accessibility, display, inventory, capacity and equipment options. It ships no cards, items, blueprints, structures or perks by design.
+**Theme**: A quality-of-life mod that gathers small utilities into one download for players who would rather install one thing. It bundles Repeat Action 2.2.7, Quick Transfer 1.9.8 and Skill Speed Boost 1.11.4, and adds its own accessibility, display, inventory, capacity and equipment options. It ships no cards, items, blueprints, structures or perks by design.
 
-**Content**: 0 items / 0 blueprints / 0 structures / 0 perks / 0 custom images (adds no card content by design). ~33 C# source files; ~32 `Config.Bind` entries in `Plugin.cs` across its config sections (Accessibility, Capacity, Card Size, Character, Diagnostics, Display, Equipment, General, Hotkeys, RepeatAction).
+**Content**: 0 items / 0 blueprints / 0 structures / 0 perks / 0 custom images (adds no card content by design; it draws four procedural overlay sprites in code, cached once). ~33 C# source files; ~32 `Config.Bind` entries in `Plugin.cs` across its config sections (Accessibility, Capacity, Card Size, Character, Diagnostics, Display, Equipment, General, Hotkeys, RepeatAction).
 
-**Stability**: 10/10 by the `/audit-mod` rubric: 0 CRITICAL, 0 open retrospectives, 0 DESIGN GAP, 0 WARNING (`.audit/summary.md`, Score Derivation). Code-quality is 10/10 production-ready with no open warnings. W1 (the prior `OverlayText` broken-template fallback logged at `LogDebug`) was fixed in source commit `2097484cd` (raised to a per-key-latched `LogWarning`, gated by `UtilityBelt-OverlayTextFallbackLog.Tests.ps1`) and closed in the 2026-11-13 consolidation; the 2026-11-13 modwide re-audits re-verified it. Preflight's two V5 warnings are UI-object destroys, not cards (adjudicated DROPPED by critical-analysis). The module-scoped audit (`Modules.json`, 8 feature modules + `modwide`) is clean: the eight feature modules are seeded stubs that inherit the whole-mod verdict, and the live `modwide` run (2026-11-13, v0.1.9, commit `2097484cd` / `45fa565524`) is SOLID (critical-analysis) and 0/0 (mod-report, code-quality).
+**Stability**: 9/10 (SHIPS WITH CAVEATS). 0 CRITICAL, 0 DESIGN GAP, 0 open retrospectives. Three low-severity WARNINGs stand after the live EA 0.70b module re-audits (2026-12-04/05): CA-ZOOM1 (card-size zoom-button two-row fill fidelity, `Patcher/CardSizePatch.cs:84`, display-only), hotkeys W1 (Blueprint Pins Invoke-path catch logs `{ex.Message}` not `{ex}`, `BlueprintPins.cs:89-92`), and modwide W2/M3 (stale README game-version header, `README.md:5`). Two MINORs: randomiser J1 (dev-only exclusion-scan abort) and reflected-signature test-coverage debt (plan GF1). Every module `code-quality` run is 10/10 except hotkeys (9/10, W1); the `capacity` and `modwide` critical-analyses land SHIPS WITH CAVEATS. Details and the full reconciliation are in `.audit/summary.md`.
 
-**Open work**: none in `Documentation/Retrospectives/INDEX.md` (no row names UtilityBelt, UB, `ub-*` or `crispywhips.utility_belt`). Both plans drained and are archived as `Documentation/Design/UtilityBelt_As_Built.md` and `Documentation/Design/UtilityBelt_0_1_4_As_Built.md`; no `Documentation/Plans/UtilityBelt/` folder exists. The one remaining thread is verification debt, not code: a set of pending in-game tracker rows in `.claude/playthrough-test-status.json` (the 0.1.0-0.1.4 feature checks and the 0.1.6 Never Follow Cards row T2.1429) await human confirmation. The mod stays at the repo root until it is fully human tested (owner, 2026-10-12; see the Plan Reconciliation Log), then moves to `Stable/`.
+**Open work**: none in `Documentation/Retrospectives/INDEX.md` (no row names UtilityBelt, UB, `ub-*` or `crispywhips.utility_belt`). An LTS hardening plan exists at `Documentation/Plans/UtilityBelt/MASTER_PLAN.md` (rows HN1, HN2, GF1-GF3, IN1-IN3, CT1-CT2; hardening-only, no new player-visible behaviour). The three open WARNING fixes are tracked in Phase 0 below and in `.audit/summary.md`; `/audit-to-plan` promotes only CRITICAL / Design-Gap work, so it added nothing this pass, and the related hardening is already covered by plan rows GF1 and HN2. The two founding feature plans are drained and archived as `Documentation/Design/UtilityBelt_As_Built.md` and `Documentation/Design/UtilityBelt_0_1_4_As_Built.md`. Verification debt: the pending `ub_*` tracker rows in `.claude/playthrough-test-status.json`, and specifically no EA 0.70b run has confirmed Extra Carry Weight raises the limit on the current engine (the three confirming rows all predate the 0.70b break). The mod stays at the repo root until it is fully human tested (owner, 2026-10-12; see the Plan Reconciliation Log), then moves to `Stable/`.
 
-**Framework compliance**: N/A by design. Utility Belt declares no `[BepInDependency]`; it is a Harmony-only client-side QoL mod that ships no content, so it does not consume framework Tier 2 services (ActionRouter, SpawnService, TickEvents, ContentModPlugin). The bundled Quick Transfer and Skill Speed Boost modules carry their own framework soft-dependency. Patches use compile-time `typeof(...)` targets, cached and null-guarded reflection, and `OnDestroy` unpatches and unsubscribes.
+**Framework compliance**: N/A by design. Utility Belt declares no `[BepInDependency]`; it is a Harmony-only client-side QoL mod that ships no content, so it does not consume framework Tier 2 services (ActionRouter, SpawnService, TickEvents, ContentModPlugin). The bundled Quick Transfer and Skill Speed Boost modules carry their own framework soft-dependency. Patches use compile-time `typeof(...)` targets, cached and null-guarded reflection, and `OnDestroy` unpatches and unsubscribes. The EA 0.70b signature-shape fix in `Capacity.cs` is pinned by `Framework-ReflectedSignatures.Tests.ps1` (290/290).
 
 ---
 
 ## Phase 0: Stabilize
 
-> Skipped: audit score 10/10 and no open retrospectives. Nothing to stabilize.
+> The mod ships (no CRITICAL, no design gap, no open retrospective), but three open WARNINGs stand after the EA 0.70b re-audits. All three are low-severity and tracked here and in `.audit/summary.md`; `/audit-to-plan` promotes only CRITICAL / Design-Gap work, so it added no remediation section this pass. Clear them before the next public release. None blocks shipping.
+
+| Item | Type | Priority | Complexity |
+|------|------|----------|------------|
+| W3 - README line 5 `**For:** ... (EA 0.69c)` to the live version (re-read `CURRENT_VERSION.txt`; today EA 0.70b). Player-visible; sweep the same header across QuickTransfer / SkillSpeedBoost / Sirus23 in the same pass | Docs accuracy | P0 | Quick |
+| W2 - hotkeys: `BlueprintPins.cs:89-92` catch log `{ex.Message}` to `{ex}` so a `ShowTab` throw keeps its inner cause | Log diagnosability | P0 | Quick |
+| W1 - CA-ZOOM1: `ZoomUpdatePrefix` (`Patcher/CardSizePatch.cs:84`) call the 3-arg `SetAddedLines` overload matching vanilla (`_FillTopDown:true` + split-rows flag) so overridden two-row zoom rows fill like the game's own. Already dispatched to a fleet wave row | Harmony fidelity | P0 | Medium |
 
 ---
 
@@ -29,18 +35,18 @@ Audit score: 10/10 (PASS, 0 CRITICAL / 0 DESIGN GAP / 0 WARNING / 0 MINOR - rele
 
 | Item | Type | Priority | Complexity |
 |------|------|----------|------------|
-| Versions synced across ModInfo (0.1.9) / Plugin.cs (0.1.9) / README (0.1.9); CHANGELOG `## [0.1.9] - 2026-11-11` agrees | Version hygiene | done | Quick |
-| SimpCn.csv parity (30/30 clean) | Localization | done | Quick |
-| W1 fixed: `OverlayText.Format` broken-template fallback raised to a per-key-latched `LogWarning` (`2097484cd`), gated by `UtilityBelt-OverlayTextFallbackLog.Tests.ps1` | Log hygiene | done | Quick |
-| Audit freshness: whole-mod `.audit/` trio consolidated 2026-11-13; live `modwide` module run SOLID / 10/10 at 0.1.9 (re-run 2026-11-13, commit `2097484cd` / `45fa565524`) | Audit freshness | done | Quick |
-| Bundled-module versions re-embedded in lockstep (RA 2.2.7, QT 1.9.7, SSB 1.11.4), checked by `UtilityBelt-Bundle.Tests.ps1` | Bundle hygiene | done | Quick |
-| Pending `ub_*` tracker rows (person-looks plus `ub_u2_clock`, and the 0.1.6 T2.1429 Never Follow Cards check) | Verification debt | P2 | human, not code |
+| Versions synced across ModInfo (0.1.12) / Plugin.cs (0.1.12) / README (0.1.12); CHANGELOG `[0.1.12]` agrees | Version hygiene | done | Quick |
+| SimpCn.csv parity (30/30 clean, 0 em-dash) | Localization | done | Quick |
+| EA 0.70b survival: the game switched every mod off on boot; 0.1.12 restores the standard BepInEx boot and the `Capacity.cs` reflection fix is signature-pinned (290/290) | Game-update hygiene | done | Quick |
+| GF1 - reflected-signature table rows for the mod's 13 string-reflection files, so a future EA rename fails at test time instead of silently inerting a feature | Framework Tier 2 / drift guard | P1 | Medium |
+| Bundled-module versions re-embedded in lockstep (RA 2.2.7, QT 1.9.8, SSB 1.11.4), checked by `UtilityBelt-Bundle.Tests.ps1` | Bundle hygiene | done | Quick |
+| Pending `ub_*` tracker rows, and a new scripted harness row confirming Extra Carry Weight on EA 0.70b | Verification debt | P2 | human / harness, not code |
 
 ---
 
 ## Phase 2: Core Expansion
 
-> Utility Belt is feature-complete for its stated scope: both plans drained, and no plan folder exists. It is a QoL bundle, not a content mod; a new option needs a new plan under `Documentation/Plans/UtilityBelt/` first.
+> Utility Belt is feature-complete for its stated scope. Its current plan (`Documentation/Plans/UtilityBelt/MASTER_PLAN.md`) is LTS hardening, not new content, per the owner's 2026-10-27 instruction to harden for stable long-term support before any further development. A new option needs a new plan feature first.
 
 ---
 
@@ -49,10 +55,16 @@ Audit score: 10/10 (PASS, 0 CRITICAL / 0 DESIGN GAP / 0 WARNING / 0 MINOR - rele
 > The mod's integration surface is its reason for existing: it bundles and hooks three standalone mods.
 
 ### Keep bundled module versions in lockstep with their standalones
-**What**: Repeat Action 2.2.7, Quick Transfer 1.9.7 and Skill Speed Boost 1.11.4 are embedded from `..\RepeatAction`, `..\QuickTransfer` and `..\SkillSpeedBoost` (`Utility_Belt.csproj`). When a standalone ships a new version, rebuild UB to re-embed it and bump UB. The 0.1.7-0.1.11 bumps were exactly this (0.1.11 carries RA 2.2.7, QT 1.9.7 and SSB 1.11.4; 0.1.10 carries QT 1.9.5; 0.1.9 carries QT 1.9.4 and RA 2.2.5: Prioritize Most Spoiled ranks every card of each sibling pile first, and a run stops when a wild animal walks onto the board).
+**What**: Repeat Action 2.2.7, Quick Transfer 1.9.8 and Skill Speed Boost 1.11.4 are embedded from `..\RepeatAction`, `..\QuickTransfer` and `..\SkillSpeedBoost` (`Utility_Belt.csproj`). When a standalone ships a new version, rebuild UB to re-embed it and bump UB.
 **Why**: a bundled module drifting behind its standalone is the one honesty risk unique to this mod's design.
 **Requires**: each module's own release commit and version bump.
 **Complexity**: Quick per bump, checked by `Development_Tools/Tests/UtilityBelt-Bundle.Tests.ps1`.
+
+### Harden the LockApi cross-mod seam (plan CT1)
+**What**: Quick Transfer and Repeat Action resolve `Utility_Belt.LockApi.IsLocked(object)` by reflection. A producer rename or a consumer-constant drift silently stops both bundled mods skipping locked cards. Plan CT1 gates the signature on both sides.
+**Why**: it is the 0.1.7 / 0.1.8 lock-respect class, cross-mod this time, and no gate pins the producer signature today.
+**Requires**: coordination with QuickTransfer and RepeatAction (consumers).
+**Complexity**: Medium.
 
 ---
 
@@ -62,8 +74,9 @@ Audit score: 10/10 (PASS, 0 CRITICAL / 0 DESIGN GAP / 0 WARNING / 0 MINOR - rele
 
 | Item | What | Complexity |
 |------|------|------------|
-| Description accuracy pass | Re-read ModInfo Description and README against config defaults after each option added (0.1.7-0.1.9 are fix-only, so the "New in..." notes correctly stop at 0.1.6 with no under-claim) | Quick |
-| Log-level consistency | DONE (W1): the `OverlayText.Format` broken-template fallback now logs a per-key-latched `LogWarning`, matching the sibling `Get` path, so a shipped broken translation leaves a trace in a standard bug-report log. Fixed `2097484cd`, gated by `UtilityBelt-OverlayTextFallbackLog.Tests.ps1` | Quick (done) |
+| Description accuracy pass | Re-read ModInfo Description and README against config defaults after each option added; the "New in..." notes correctly stop at 0.1.6 (0.1.7-0.1.12 are fix-only) | Quick |
+| README game-version header | = Phase 0 W3; keep the `**For:**` line current with `CURRENT_VERSION.txt` on every game update | Quick |
+| Log diagnosability | = Phase 0 W2 (BlueprintPins Invoke catch) plus plan HN2's modwide silent-log-level gate generalising the W1/OverlayText class | Quick |
 
 ---
 
@@ -71,14 +84,14 @@ Audit score: 10/10 (PASS, 0 CRITICAL / 0 DESIGN GAP / 0 WARNING / 0 MINOR - rele
 
 > Where Utility Belt should be at v1.0.
 
-A single, trusted QoL download that a player installs once and forgets, covering the accessibility, display, inventory and equipment conveniences the base game lacks, while staying honest that its three headline features are standalone mods bundled for convenience. Its natural endpoint is a stable 1.0 once every option has a recorded in-game verification and the three bundled modules have each reached their own 1.0-equivalent maturity, at which point it moves to `Stable/`.
+A single, trusted QoL download that a player installs once and forgets, covering the accessibility, display, inventory and equipment conveniences the base game lacks, while staying honest that its three headline features are standalone mods bundled for convenience. Its natural endpoint is a stable 1.0 once every option has a recorded in-game verification on the current engine and the three bundled modules have each reached their own 1.0-equivalent maturity, at which point it moves to `Stable/`.
 
-**Potential major additions** (not yet justified; revisit after the pending tracker rows are closed):
+**Potential major additions** (not yet justified; revisit after the pending tracker rows and the three open WARNINGs are closed):
 - A per-feature on/off summary readout, extending the Diagnostics > Log Module Sources line, so a player sees at a glance what is active.
 
 Not a candidate: an in-game config menu is ruled out by Considered row 34 of `Documentation/Design/UtilityBelt_As_Built.md` (BepInEx ConfigurationManager already edits every UB option, as the README says).
 
-Any addition worth building belongs in a new `Documentation/Plans/UtilityBelt/MASTER_PLAN.md` (or its Considered table, with the reason); never a stub under `Documentation/Ideas/`.
+Any addition worth building belongs in `Documentation/Plans/UtilityBelt/MASTER_PLAN.md` (or its Considered table, with the reason); never a stub under `Documentation/Ideas/`.
 
 ---
 
@@ -87,7 +100,7 @@ Any addition worth building belongs in a new `Documentation/Plans/UtilityBelt/MA
 | Trigger | Action |
 |---------|--------|
 | After any new option/feature | Run `/audit-mod UtilityBelt` and update this roadmap |
-| Game version update | Run `/update-mod-version`, check CLAUDE.md for EA version notes, re-run `/diagnose-log` |
+| Game version update | Run `/update-mod-version`, check CLAUDE.md for EA version notes, refresh the README `**For:**` header, re-run `/diagnose-log` |
 | A bundled module ships a new standalone version | Rebuild UB to re-embed it, bump UB, run `UtilityBelt-Bundle.Tests.ps1` |
 | After fixing any issue | Run `/critical-analysis UtilityBelt` to verify |
 

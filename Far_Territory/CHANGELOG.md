@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.18] - 2026-12-06
+
+### Fixed
+
+- **Forest Lore's Standing Stones now appear on Wildrye Plain in every new run, not only in the first few runs of one play session.** The stones are placed by a small check that allowed three placements and then gave up, and it counted every placement, even the ones that worked, and never started over; so after three new runs in one session of the game, the plain of the fourth got no stones until the game was restarted. Each new run now starts the count again. Not yet checked in a running game.
+- Technical: `Patcher/LandmarkSeed.cs` clears `_spawnAttempts`, `_capWarned`, `_awaitingConfirm`, `_cooldown`, `_notReadyChecks` and `_notReadyWarned` from an `OnRunStart` handler subscribed once to `GameManager.OnGMInitialized` inside the `_initialized` guard. Fleet plan row H4; gate `Development_Tools/Tests/FarTerritory-LandmarkSeed.Tests.ps1` (rule `run-reset`).
+
 ## [0.1.17] - 2026-12-03
 
 ### Fixed

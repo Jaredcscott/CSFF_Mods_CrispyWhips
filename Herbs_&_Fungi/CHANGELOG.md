@@ -5,6 +5,16 @@ All notable changes to this mod. Dates are release dates.
 ---
 
 
+## [1.14.26] - 2026-12-06
+
+### Fixed
+
+- **The Drying Tray finishes herbs and mushrooms with its "Drying complete!" note.** Lion's Mane, Black Trumpet, Hemp Flower, King Oyster, Morel, Golden Oyster, Reishi, Chaga, Shiitake, Yarrow, Ginseng and Chanterelle now turn into their dried card on the tray once they are 95% dry. Before, the tray's own finishing step never ran, and each one turned only on its own at full dryness, with no note. The dried card is the same either way.
+- **Death Cap can be dried.** On a Drying Tray it now dries like the other mushrooms and turns into Dried Death Cap, which nothing could make before. It is just as deadly.
+- Technical: in `CardData/Item/DryingTray.json` the 12 "Finish Drying" `CookingRecipes` set `ConditionsCard` 1 (Ingredient) and `UsageRange` 22.8-24. The range had read the tray (`ConditionsCard` 0, Usage 100) as 0.95-1.0, and the game compares the absolute Usage value, so it never held. Fleet plan FG-52.
+- Technical: `CardData/Item/DeathCap.json` gains the species "Dry" Usage durability (MaxValue 24, rate 0.02, turns into `herbs_fungi_death_cap_dried` when full), and its Drying Tray recipe joins the other 12 (`ConditionsCard` 1, `UsageRange` 22.8-24). Before, the card had no Usage durability and the recipe never held, so Dried Death Cap could not be obtained. Fleet plan FG-56.
+
+
 ## [1.14.25] - 2026-12-03
 
 Fixes from the 2026-12-01 audit of the whole mod, and from a player report on Discord (2026-11-28).

@@ -29,7 +29,7 @@
   "PerkDescription": {
     "ParentObjectID": "hsptraitsperkwellkit",
     "LocalizationKey": "HSP_Perk_WellKit_PerkDescription",
-    "DefaultText": "Start with a well kit. Use Place to dig and raise your well wherever you want it — it can only be placed once."
+    "DefaultText": "Start with a well kit. Use Place to dig and raise your well wherever you want it: it can only be placed once."
   },
   "PerkUnlockConditions": { "ParentObjectID": "", "LocalizationKey": "", "DefaultText": "" },
   "PerkIcon": { "m_FileID": 0, "m_PathID": 0 },

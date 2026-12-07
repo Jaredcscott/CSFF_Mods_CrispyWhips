@@ -2,6 +2,17 @@
 
 All notable changes to this mod are documented here.
 
+## [1.9.8] - 2026-12-06
+
+### Changed
+
+- The README's game line now reads Fantasy Forest EA 0.70b, the version 1.9.7 was made for (it still said EA 0.69c). Three comment headers in `Plugin.cs` use a plain hyphen. No change to how the mod plays.
+
+### Fixed
+
+- **Loading a save no longer writes a false "a member was renamed" warning to the log when a batch from the run you left could still have been undone.** Leaving a run (loading a save, or returning to the main menu) ends the batch you could have undone. The Undo Key already read "Nothing to undo" after a reload and moved nothing, and it still does; the only change is that stray log warning, which claimed a game member had been renamed when the run had simply ended.
+- Technical: `BatchRecord.Last` and the batch generation are process-static with no per-run reset, so a reload leaves a stale undo record whose `BatchContext` points at the run's destroyed `GraphicsManager` (an `MBSingleton`, not `DontDestroyOnLoad`). `WatchUndoContext` and `RequestUndo` now clear that record before re-reading it, keyed on the stored object's liveness (new `BatchContext.GraphicsAlive`): a dead `GraphicsManager` is treated as "the run ended" (cleared with a `LogDebug` breadcrumb) instead of re-read, which reached `BatchContext.ReadFrom`'s `!IsAlive` branch and raised "Batch destination guard inactive ... a member was renamed". A live member that is genuinely renamed still warns, as before. Audit plan 3.1 (G5). Gate: `Development_Tools/Tests/QuickTransfer-UndoRecordAcrossReload.Tests.ps1` (source-shape; watched red with the liveness guard removed from each method). In-game proof: reload-twice harness row T2.2315 pins it (pending; run by the plan's Prompt 8, not yet confirmed).
+
 ## [1.9.7] - 2026-12-04
 
 ### Fixed

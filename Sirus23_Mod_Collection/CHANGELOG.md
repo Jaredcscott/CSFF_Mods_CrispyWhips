@@ -5,6 +5,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [1.22.17] - 2026-12-06
+
+### Fixed
+
+- **A sheep taken or wandered off in the night can no longer leave its remains beside it.** If the game ever failed to remove the sheep, the night roll still left Sheep Remains, an orphan lamb and Predator Tracks while the sheep stayed. The sheep is now removed first, and the remains, lamb and tracks appear only once it is gone; a failed removal writes a warning to the log instead. No change on a normal night.
+- Technical: `Patcher/SheepPenPatch.cs` `RollForSheep` reads `CardUtil.TryRemoveCard`'s result on both loss branches, as `RollAwaySheep` already did (audit W8). Gate: `Development_Tools/Tests/Sirus23-SheepModule.Tests.ps1` P-ROLL, re-pinned to remove-first (watched red on the pre-fix order).
+
 ## [1.22.16] - 2026-12-03
 
 ### Fixed

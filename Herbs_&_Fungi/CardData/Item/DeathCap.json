@@ -66,6 +66,41 @@
             }
         }
     },
+    "UsageDurability": {
+        "OverrideIconWarpData": "Hammer",
+        "OverrideIconWarpType": 3,
+        "ParentObjectID": "herbs_fungi_death_cap",
+        "LocalizationKey": "herbsfungideathcap_UsageDurability_StatName",
+        "Active": true,
+        "FloatValue": 0.0,
+        "CardStatName": {
+            "ParentObjectID": "herbs_fungi_death_cap",
+            "LocalizationKey": "herbsfungideathcap_UsageDurability_StatName",
+            "DefaultText": "Dry"
+        },
+        "MinValue": 0.0,
+        "MaxValue": 24.0,
+        "RatePerDaytimePoint": 0.02,
+        "RateMultiplier": 1.0,
+        "HasActionOnFull": true,
+        "OnFull": {
+            "ActionDescription": {
+                "ParentObjectID": "herbs_fungi_death_cap",
+                "LocalizationKey": "herbsfungideathcap_UsageDurability_Dried",
+                "DefaultText": "The death cap has dried - and it is just as deadly."
+            },
+            "ReceivingCardChanges": {
+                "ModType": 2,
+                "TransformInto": {
+                    "m_FileID": 0,
+                    "m_PathID": 0
+                },
+                "TransformIntoWarpData": "herbs_fungi_death_cap_dried",
+                "TransformIntoWarpType": 3,
+                "SpawnTransformAtSource": true
+            }
+        }
+    },
     "DismantleActions": [
         {
             "ReceivingCardFlavourBonus": true,

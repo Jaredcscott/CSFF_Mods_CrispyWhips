@@ -1,86 +1,90 @@
 # Roadmap: Homestead Perks
-Version at time of writing: 1.3.10
-Date: 2026-11-15
-Audit score: 9/10
+Version at time of writing: 1.3.11
+Date: 2026-12-06
+Audit score: 8/10
 
 ## Current State
 
-**Theme**: Forty-five character-creation perks, most of them kits you carry and Place once to raise a vanilla structure or station with no research or building. Fills vanilla's gap of many structures (stool, bookshelf, chest, mines, stations) that have no buildable blueprint, and of the day-one base-building start.
+**Theme**: Forty-five character-creation perks, most of them kits you carry and Place once to raise a vanilla structure or station with no research or building. It fills vanilla's gaps: the structures and stations (bookshelf, chest, mines, workbench, loom and more) that have no buildable blueprint, and the day-one base-building start.
 
-**Content**: 34 items / 0 blueprints / 0 structures / 45 perks / 4 custom images / 5 GameSourceModify files / 1 KitContents.json
+**Content**: 34 items / 0 blueprints / 1 Location card (`HSP_MushroomBed`, CT2, the vanilla bed restored after EA 0.70b removed it) / 45 perks / 4 custom images / 5 GameSourceModify files / 1 KitContents.json. The 1.3.11 cycle shipped Chest art (the carried `Chest` and placed `ChestPlaced` each get `HSP_Chest.png` via a `GameSourceModify` patch, commit `d6618aeb23`), up from 3 images / 3 GSM, and removed the Rustic Stool EA 0.70b dropped.
 
-**Stability**: 9/10 - PASS. 0 critical, 0 design gaps, 1 cosmetic WARNING, 0 open MINOR. The single open finding (items W1, surfaced in the 2026-11-15 items re-read) is `HSP_PathKit.json` missing the `CardTagsWarpData`/`CardTagsWarpType` pair every other item ships; its net runtime effect is identical either way (WarpResolver has nothing to walk whether the key is absent or present-but-empty), so it is an authoring-consistency repair, not a behavior defect. The prior-carried river-gate finding (W1 in earlier passes, `HSP_LeveeKit.json` gating "on a river" with `tag_Env_River`) was REFUTED 2026-11-04 - HSP's Levee, Log Boom and Cellar kits each mirror the base-game blueprint's own river gate (`tag_Env_River` env-card vs `tag_River` location-card, on purpose), pinned by `Development_Tools/Tests/HomesteadPerks-RiverGatesMatchVanilla.Tests.ps1`. The 2026-10-20 cosmetic `DefaultText` drifts (Bookshelf/Rustic Table) are resolved, re-confirmed in the 2026-11-15 perks pass.
+**Stability**: 8/10 - PASS. 0 open CRITICAL, 0 design gap, 2 WARNING open, 0 MINOR. The mod is fully playable and the build is clean (0/0). Open findings (both player-facing text): W1 the Mushroom Bed Kit perk and card text claim twice-Garden-Plot growth the restored bed does not have (six surfaces); W2 the Rustic Table and Bookshelf Kit perks say "wherever you want it" though both need a sheltered, lit spot. Resolved since 2026-12-05: W3 Chest art shipped (`d6618aeb23`, pins removed); the stool/chest README paragraph (W4) fixed at HEAD (`ec886e3f06`); the three metadata MINORs (Features.json header, verdicts.json stool orphan, five stale T2.1738 rows) landed in `323a5e3ecd`; em-dashes swept to 0 in `fd9fad5325`.
 
-**Open work**: no open (red) retrospectives. `CMC-HSP-compat` is Graduated (closed 2026-10-19). Remaining work is pending in-game verification only (not a stability risk, not code work).
+**One CRITICAL filed and fixed this period**: the 2026-12-06 modwide `/audit-mod` filed a `Modules.json` coverage gap (the four Chest-art files matched no module glob). It was FIXED at committed HEAD by the peer commit `ec886e3f06` during this consolidation run (the furnishings `paths` array now owns all four); `module_map.py check HomesteadPerks` exits 0. The water-module WARNING that the Levee Kit uses `tag_Env_River` stays REFUTED (a deliberate vanilla mirror, pinned 5/5 green); do not switch it to `tag_River`.
 
-**Framework compliance**: Tier 2, fully adopted. Since 1.3.10 the Homestead Kit unpacks through framework 2.29.0's `KitContentsService` reading `KitContents.json` (the mod's own `Patcher/HomesteadKitPatch.cs` was removed, commit bb6d278b5). The only remaining runtime C# is `Patcher/PathKitPatch.cs` (the Build Path spend guard), done through `ActionRouter` (Cancel) and `CardUtil`/`GameQuery`. Zero raw Harmony patches; the A/B/E hazard surface is avoided by construction. No deprecated patterns (`DropCollectionGuardPatch` absent, no `ModLoaderVerison`/`ModEditorVersion`, perks/blueprints injected declaratively). The mod requires framework 2.29.0 or later (stated honestly in ModInfo/README, and 1.3.10 is live on Nexus).
+**Open work**: no open retrospective specific to this mod. `CMC-HSP-compat` is Graduated (the perk-UID alias was fixed on CMC's side, confirmed in-game 2026-10-05); `RETRO_CLOSURE_PLAN_2026-09-01` is still Open, but its one HSP step is superseded by that graduation.
+
+**Framework compliance**: Tier 2, fully. The one C# file (`Patcher/PathKitPatch.cs`) is a `ContentModPlugin` using `ActionRouter`; the Homestead Kit unpacks declaratively through framework 2.29.0's `KitContentsService` reading `KitContents.json` (no mod-side patch). No deprecated pattern is present (`DropCollectionGuardPatch`, unfiltered hot-path prefix, manual perk/blueprint injection, `ModLoaderVerison`).
 
 ---
 
 ## Phase 0: Stabilize
 
-> Skipped - audit score is 9/10 and there are no open retrospectives. The one open finding (W1, Path Kit tag pair) is a cosmetic authoring-consistency item, not a stabilization risk; it is carried in Phase 1. The former river-gate W1 is refuted, not a stabilization item.
+> The score is 8/10 (>= 8) with no open retrospective, so Phase 0 is not strictly required. The modwide `Modules.json` CRITICAL and the W4 README fix both landed at HEAD in `ec886e3f06` during the 2026-12-06 consolidation; the two items below are the only findings open at HEAD, both player-facing text.
+
+| Item | Type | Priority | Complexity |
+|------|------|----------|------------|
+| W1: correct the Mushroom Bed growth-rate claim on all six surfaces (`Pk_MushroomBedKit.json`, `README.md:61`, `SimpEn.csv:282`+`:287`, `SimpCn.csv:282`+`:287`) | Docs-honesty / text | P0 | Quick |
+| W2: reword Rustic Table + Bookshelf Kit "wherever you want it" to disclose sheltered-and-lit (2 perk descriptions + their CSV rows) | Docs-honesty / text | P0 | Quick |
 
 ---
 
 ## Phase 1: Foundation
 
-> Table-stakes health, nearly all met. Versions match (ModInfo = Plugin.cs = README = 1.3.10), build clean (0/0), bin/Release in sync, SimpCn.csv present at 288/288 parity, and 1.3.10 is on Nexus. Two optional cosmetic items remain.
+> Mostly already satisfied; listed so a regression stays visible.
 
 | Item | Type | Priority | Complexity |
 |------|------|----------|------------|
-| W1: add `"CardTagsWarpData": [], "CardTagsWarpType": 3` to `HSP_PathKit.json` to match `HSP_HomesteadKit.json` (Path Kit is not a structure and must not carry `tag_Structure`) | Authoring consistency | P3 | Quick |
-| Em-dash style pass on the 11 CSV rows using U+2014, realigning SimpCn in the same commit (fleet no-em-dash rule) | Localization polish | P3 | Quick |
-
-Both are cosmetic with no runtime effect; do them on the next item-touching or text-touching commit rather than as standalone edits. Neither blocks shipping.
-
-W1 (earlier sense: switch the Levee's river gate to `tag_River`) is NOT to be built: it is REFUTED. Vanilla `Bp_Levee` gates on `tag_Env_River`, vanilla `Bp_LogBoom` on `tag_River`, and vanilla `Bp_Cellar` refuses both, so HSP already matches the base game (pinned by `Development_Tools/Tests/HomesteadPerks-RiverGatesMatchVanilla.Tests.ps1`, 4f29aa4fa). Switching it would make HSP's Levee diverge from the game's own.
+| Versions synced 1.3.11 across ModInfo/Plugin/README - keep in sync on the next bump | Version hygiene | P1 | Quick (done) |
+| Chinese localization 289/289 parity - keep every EN edit paired with its CN row | Localization | P1 | Quick (done) |
+| Em-dashes now 0 across all files (`fd9fad5325`) - keep the next text pass em-dash-free, SimpCn realigned in the same commit | Localization / style | P1 | Quick (done) |
+| Re-run `/critical-analysis`, `/audit-mod` and `/code-quality HomesteadPerks modwide` to refresh the mod-level files (they predate EA 0.70b) and clear the `modwide/code-quality` STALE flag | Audit hygiene | P2 | Quick |
 
 ---
 
 ## Phase 2: Core Expansion
 
-> This mod is feature-complete against its own scope (its MASTER_PLAN drained and archived 2026-10-16). No new content is justified by current scope. There is no open CRITICAL/Design Gap finding, so `/audit-to-plan` has nothing to promote and no MASTER_PLAN was created this pass.
+> The mod's feature scope was deliberately drained and archived (2026-10-16, `Documentation/Design/HomesteadPerks_Vanilla_Balance_As_Built.md`). It is content-complete as a "place a kit, get a vanilla structure" set; no pending feature backlog remains on disk. The one expansion the audit surfaces:
 
-None scheduled. The natural adjacencies have all been considered and either built or recorded in an archive's Considered table (see the Plan Reconciliation Log and `Documentation/Design/HomesteadPerks_*_As_Built.md`).
+### Mushroom Bed growth advantage (optional)
+**What**: if the "twice as fast as a Garden Plot" claim is to be kept, build the speed-up into `HSP_MushroomBed.json`'s two grow recipes (a larger per-cycle advance, or a second concurrent recipe), since the restored vanilla bed never had one.
+**Why**: today the claim is false (W1). Either the text drops it (the default repair) or the recipe earns it (new design).
+**Requires**: an owner decision on W1 - text-only vs. real design.
+**Complexity**: Medium.
 
 ---
 
 ## Phase 3: Integration & Depth
 
-> Cross-mod hooks. The existing couplings are deliberate and fail-open; no new integration is needed.
+> The cross-mod surface is already wired and stable (framework `KitContents`, ACT copper nails + flint caves, Forest Lore flint caves, the CMC overlap documented and safe). No new integration is justified by current scope.
 
-### Existing couplings (keep healthy, do not extend without cause)
-**What**: the Homestead Kit delivery now depends on CSFF Mod Framework 2.29.0's `KitContentsService` (hard dependency, stated honestly); the Homestead Kit grants `advanced_copper_tools_copper_nails` gated on the card existing (fails open if ACT absent); ACT and Forest Lore caves count as flint deposits for the Flint Mine Kit; the CMC overlap (Founders Kit / Extra Rain Cistern Kit) is documented and safe.
-**Why**: these are already shipped and resolved (CMC renamed its colliding perk 1.68.20).
-**Requires**: nothing - monitor only when the framework or a partner mod's version changes.
-**Complexity**: n/a (maintenance)
+### Blank-vanilla-grant coverage (now complete)
+**What**: the Chest art shipped this cycle (`d6618aeb23`) following the Bookshelf's art-less-vanilla-grant pattern (PNG + `GameSourceModify` on the carried and placed UIDs), and the two acknowledgement pins were removed.
+**Why**: the last player-visible blank card face is closed. The only remaining art-less grant is the vanilla Well (a faithful vanilla structure, water module); track only if the owner later wants it faced.
+**Requires**: nothing - done.
+**Complexity**: n/a.
 
 ---
 
 ## Phase 4: Polish
 
-> Art and text that make the mod feel finished.
-
 | Item | What | Complexity |
 |------|------|------------|
-| Chest Kit / Wall Shelf Kit icons | Both currently ship vanilla `Shelf` as a placeholder; a generated distinct icon once OpenArt has credits (the one open non-code decision carried from the 2026-10-16 archive) | Medium |
-| Em-dash CSV pass | Carried from Phase 1 - convert the 11 U+2014 rows to hyphen/colon | Quick |
-| W1 tag-pair fix | Carried from Phase 1 - add the empty `CardTagsWarpData`/`CardTagsWarpType` pair to `HSP_PathKit.json` | Quick |
+| README / perk text honesty pass (W1/W2) | Two player-facing descriptions overstate (Mushroom Bed rate) or misname (Rustic Table/Bookshelf placement) content | Quick |
+| mod-level report refresh | `mod-report.md`, `critical-analysis.md`, `feature-map.md` are still v1.3.7; the fresh module runs supersede them but the mod-level files should be re-run | Quick |
 
 ---
 
 ## Long-term Vision
 
-> Where this mod should be at v1.4+.
+> Where this mod should be at v1.4.
 
-Homestead Perks is at its natural endpoint as a day-one base-building perk pack: it hands the player, at character creation, every structure and station vanilla otherwise gates behind research and multi-stage builds, plus several vanilla pieces (stool, bookshelf, chest) that vanilla gives no way to build at all. The scope is complete. The biggest addition that would become natural only at larger scale is a "pack up / reclaim" action that turns a placed structure back into its kit - new content rather than a gap to close, and likely out of character for a character-creation perk mod, so it stays unbuilt until a player signal justifies it.
+Homestead Perks is at its natural endpoint as a character-creation base-building starter: 45 perks that hand the player day-one kits for nearly every vanilla structure and station that otherwise needs research or building. With the Chest art shipped this cycle and the Modules.json / README fixes landed at HEAD, the remaining work is finishing (the W1/W2 text honesty), not expansion. The one content decision open is whether the Mushroom Bed should truly grow faster than a Garden Plot (then it earns its own recipe) or match it (then the text is corrected). Beyond that, the mod tracks the game: each EA version that adds or removes a structure is a candidate kit to add or retire, as EA 0.70b's stool removal and Mushroom Bed restoration just showed.
 
-**Potential major additions** (not yet justified - revisit only on player demand):
-- Pack Up / reclaim DA to turn a placed structure back into a carriable kit - fits the kit theme but changes the one-way Place contract.
-- Distinct custom art across all 34 kit cards (most reuse vanilla sprites by design) - polish, not function.
-
-Any of these worth building belongs in a new plan under `Documentation/Plans/HomesteadPerks/` (or its Considered table with the reason), never a stub under `Documentation/Ideas/`.
+**Potential major additions** (not yet justified - revisit after the honesty pass):
+- A kit for any vanilla structure a future EA version adds that has no buildable blueprint - the mod's whole pattern.
+- A real Mushroom Bed growth advantage - only if the owner wants the "faster" claim kept as design (see Phase 2).
 
 ---
 
@@ -90,8 +94,8 @@ Any of these worth building belongs in a new plan under `Documentation/Plans/Hom
 |---------|--------|
 | After any new content phase | Run `/audit-mod HomesteadPerks` and update this roadmap |
 | Game version update | Run `/update-mod-version`, check CLAUDE.md for EA version notes, re-run `/diagnose-log` |
-| After fixing a critical issue | Run `/critical-analysis HomesteadPerks` to verify the fix |
-| Framework version bump | Confirm the mod's `lib/CSFFModFramework.dll` minimum still matches what Nexus serves before releasing |
+| After fixing a WARNING or a text claim | Run `/critical-analysis HomesteadPerks` to verify the fix |
+| After a text or art phase | Run `/export-to-repo HomesteadPerks` and bump the patch version |
 
 ---
 
@@ -101,13 +105,12 @@ Any of these worth building belongs in a new plan under `Documentation/Plans/Hom
 /audit-mod HomesteadPerks         - full health check, updates .audit/
 /critical-analysis HomesteadPerks - adversarial review
 /repair-items HomesteadPerks      - auto-fix item JSON issues
+/create-image HomesteadPerks ...  - generate card art
 /build-mod HomesteadPerks         - build Release DLL
 /deploy-mods HomesteadPerks       - build + deploy to game
 /update-mod-version HomesteadPerks <ver> - bump version in all 3 files
-/nexus-publish upload HomesteadPerks     - publish to Nexus
+/export-to-repo HomesteadPerks    - push to public repo
 ```
-
----
 
 ## Plan Reconciliation Log
 

@@ -600,6 +600,18 @@ namespace Quick_Transfer.Patcher
                 // The undo needs to know the destination still holds: an unreadable context cannot show that, so it
                 // refuses (a batch fails open on an unreadable context; an undo fails closed).
                 var context = record.Context;
+                // A context whose GraphicsManager has been destroyed belongs to a finished run (a save-reload or a
+                // main-menu round-trip): the run ended, nothing was renamed. Clear the record and refuse here, keyed
+                // on the stored object's liveness, BEFORE ReadAgain, so the dead object is never re-read and no false
+                // "a member was renamed" warning is raised. The watcher usually clears it first; this covers an Undo
+                // press within a few frames of the reload, before the watcher's next tick.
+                if (context != null && !context.GraphicsAlive)
+                {
+                    BatchRecord.Clear(batchGeneration + 1);
+                    Logger.LogDebug("[QT] Undo: the batch's run has ended (its GraphicsManager was destroyed); record cleared");
+                    NothingToUndo("the batch's run has ended");
+                    return;
+                }
                 var now = context?.ReadAgain();
                 if (context == null || !context.Readable || now == null || !now.Readable)
                 {
@@ -750,6 +762,16 @@ namespace Quick_Transfer.Patcher
             if (record == null || Time.frameCount % 5 != 0) return;
             var context = record.Context;
             if (context == null || !context.Readable) return;
+            // A finished run (a save-reload or a main-menu round-trip) destroys the GraphicsManager this
+            // record's context was read from, while the process-static record lives on. Re-reading that dead
+            // object through ReadAgain would raise the "a member was renamed" breadcrumb for a run that
+            // simply ended, so clear the record here, keyed on the stored object's liveness, BEFORE ReadAgain.
+            if (!context.GraphicsAlive)
+            {
+                BatchRecord.Clear(record.Generation + 1);
+                Logger.LogDebug("[QT] Undo record cleared: the run ended (its GraphicsManager was destroyed)");
+                return;
+            }
             var changed = context.ChangedFrom(context.ReadAgain());
             if (changed == null) return;
             BatchRecord.Clear(record.Generation + 1);

@@ -456,6 +456,8 @@ herbsfungideathcap_EatRaw,Eat (DANGER!),食用（危险！）
 herbsfungideathcap_EatRaw_Desc,Eat the death cap. This will poison you severely - likely fatally!,食用毒鹅膏。这将使您严重中毒——很可能致命！
 herbsfungideathcap_SpoilageTime_Spoiled,The death cap has decomposed - but is no less dangerous.,毒鹅膏已腐烂——但依然危险。
 herbsfungideathcap_SpoilageTime_StatName,Spoilage,腐败
+herbsfungideathcap_UsageDurability_Dried,The death cap has dried - and it is just as deadly.,毒鹅膏已经晒干，毒性丝毫未减。
+herbsfungideathcap_UsageDurability_StatName,Dry,干燥
 herbsfungidriedchanterelle_Eat,Eat,食用
 herbsfungidriedchanterelle_Eat_Desc,Eat the dried chanterelle. Chewy but nutritious.,食用干鸡油菌。有嚼劲但营养丰富。
 herbsfungidriedchanterelle_SpecialDurability1_Cooked,The dried chanterelle is cooked.,干鸡油菌已烹熟。

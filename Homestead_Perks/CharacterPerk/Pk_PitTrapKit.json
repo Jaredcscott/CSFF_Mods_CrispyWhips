@@ -29,7 +29,7 @@
   "PerkDescription": {
     "ParentObjectID": "hsptraitsperkpittrapkit",
     "LocalizationKey": "HSP_Perk_PitTrapKit_PerkDescription",
-    "DefaultText": "Start with a pit trap kit. Use Place to dig your pit trap wherever you want it — it can only be placed once."
+    "DefaultText": "Start with a pit trap kit. Use Place to dig your pit trap wherever you want it: it can only be placed once."
   },
   "PerkUnlockConditions": { "ParentObjectID": "", "LocalizationKey": "", "DefaultText": "" },
   "PerkIcon": { "m_FileID": 0, "m_PathID": 0 },

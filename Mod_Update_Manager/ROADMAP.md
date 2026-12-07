@@ -1,7 +1,7 @@
 # Roadmap: Mod Update Manager
-Version at time of writing: 2.1.77
-Date: 2026-11-12
-Audit score: 10/10 - PASS (0 CRITICAL, 0 DESIGN GAP, 0 open WARNING) across the module union
+Version at time of writing: 2.1.80
+Date: 2026-12-05
+Audit score: 10/10 - PASS (0 CRITICAL, 0 DESIGN GAP, 0 open retrospective; 3 scored non-blocking warnings + 2 non-scored doc-drift) across the module union
 
 ## Current State
 
@@ -9,9 +9,9 @@ Audit score: 10/10 - PASS (0 CRITICAL, 0 DESIGN GAP, 0 open WARNING) across the 
 
 **Content**: 0 items / 0 blueprints / 0 structures / 0 perks / 0 custom card images (UTILITY mod - all card-content sections are N/A by design). Ships 253 EN + 253 CN localization keys (parity clean), consumed at runtime through `MumText` -> `LocalizationManager.GetText` with a per-glyph English fallback, and 15 embedded suite ZIPs.
 
-**Stability**: 10/10. Module-scoped audits (`Modules.json`, 8 modules): the **modwide** and **updates** modules got fresh real runs on 2026-11-03/04 (both SOLID / 10-10), covering every `.cs` file changed since the 2026-10-20 whole-mod audit (`CompatibilityChip.cs`, `GameLoadPatch.cs`, `Plugin.cs`, `SimpleJson.cs`); the other six modules are seeded stubs whose code is unchanged, inheriting the clean whole-mod report. No `.cs` has changed since the 2026-11-04 pass - the three commits since (2026-11-06/08/11) touched only CHANGELOG/plan docs and the embedded suite ZIPs - and `module_map.py status` reads CURRENT on every module and dimension. The two historical installer defects (wrong Steam app id A11; Select-All silent downgrade A12) stay fixed and gated. One advisory remains (G2).
+**Stability**: 10/10. Module-scoped audits (`Modules.json`, 8 modules): **modwide**, **updates** and **installed** have fresh real runs (modwide and installed 2026-12-05 at v2.1.80, updates 2026-11-03); the other five modules (nexus, suite, discovery, diagnostics, ui) hold seeded mod-report/critical-analysis stubs inheriting the clean whole-mod report, plus their own real code-quality runs (2026-11-15). `module_map.py status` reads CURRENT on every module and dimension. The EA 0.70b engine-move survival fix (`Plugin.cs:46` `HideFlags.HideAndDontSave`) ships in v2.1.80 and is gated. The two historical installer defects (wrong Steam app id A11; Select-All silent downgrade A12) stay fixed and gated. The G2/G5 version-parse trace was resolved 2026-12-02 (owner call D21).
 
-**Open work**: None. No open or pending retrospective in `Documentation/Retrospectives/INDEX.md` names this mod, `MUM`, or `crispywhips.mod_update_manager`. ~30 MUM playthrough-tracker rows remain pending (runtime evidence only; no code blocked on them).
+**Open work**: 0 CRITICAL / DESIGN GAP / open retrospective. Five non-blocking warnings from the 2026-12-04/05 audits (see `.audit/summary.md`): W1 stale "(Pre-release)" labels on Partner Overhaul and Sirus23 (`SuiteModRegistry.cs:85-86`, `README.md`), W2 a player-visible em-dash placeholder (`SuiteModRegistry.cs:22-23`, `SuiteVersionReader.cs:110`), W3 README still reads EA 0.69c one release into the EA 0.70b repair (fleet-wide pattern), and two non-scored internal-doc drift items (W4 this file's own pending-row count, corrected below; W5 the `IMPLEMENTATION_SUMMARY.md`/`FEATURES_IMPLEMENTED.md` v2.1.77 headers). No open or pending retrospective names this mod. 8 MUM playthrough-tracker rows remain pending / 33 confirmed (runtime evidence only, all person-only real-Nexus-account or real-key checks; no code blocked on them).
 
 **Framework compliance**: N/A - MUM declares no `[BepInDependency]` on the framework by design and ships no CardData, so Tier 2 services (ActionRouter/SpawnService/TickEvents) do not apply. Its only game touchpoint is a single stable `GameLoad.LoadMainGameData` postfix (startup-check trigger) plus a reflection bind to `LocalizationManager.GetText`. No deprecated/dangerous patterns: no `DropCollectionGuardPatch`, no unfiltered hot-path prefix, no `Resources.FindObjectsOfTypeAll`, no `Object.Destroy` on cards, no `ModLoaderVerison`/`ModEditorVersion`. Hand-reads PE/CLI metadata rather than `Assembly.Load`.
 
@@ -25,55 +25,47 @@ Audit score: 10/10 - PASS (0 CRITICAL, 0 DESIGN GAP, 0 open WARNING) across the 
 
 ## Phase 1: Foundation
 
-> Health maintenance only; no table-stakes gaps remain open.
+> Health maintenance and the five open non-blocking warnings; no table-stakes gaps remain open. The LTS hardening work lives in the plan (see `Documentation/Plans/Mod_Update_Manager/MASTER_PLAN.md`).
 
 | Item | Type | Priority | Complexity |
 |------|------|----------|------------|
+| W1: drop "(Pre-release)" from Partner Overhaul and Sirus23 in `SuiteModRegistry.cs:85-86` and move both to the Released column of `README.md` (both mods' own docs and Nexus status are past that stage) | Feature honesty | P1 | Quick |
+| W2: replace the em-dash default placeholder in `SuiteModRegistry.cs:22-23` and `SuiteVersionReader.cs:110` with a hyphen or "Unknown" (fleet no-em-dash rule, player-visible) | Fleet rule | P1 | Quick |
+| W3: set `README.md:5` and `:166` to EA 0.70b (best fleet-wide; consider deriving from `CURRENT_VERSION.txt`) | Docs currency | P1 | Quick |
+| W5: bump `IMPLEMENTATION_SUMMARY.md`/`FEATURES_IMPLEMENTED.md` header dates from 2.1.77/2026-11-03, or drop the hardcoded version | Docs currency | P2 | Quick |
+| Regenerate `feature-map.md` (stale since v2.1.32) as the regression anchor | Regression anchor | P1 | Quick |
 | Re-run `EmbeddedZipCurrency.Tests.ps1` (strict) at each release to confirm no suite mod has drifted ahead of its embed | Release hygiene | P1 | Quick |
-| Re-check each `SuiteModRegistry.cs` Category (`Released`/`PreRelease`) against the mod's live Nexus page: the 2026-11-11 suite-release-prep released several previously pre-release heads (Sirus23 1.22.14 among them) but touched no MUM `.cs`, so the README "(Pre-release)" badges may now lag reality | Release hygiene | P1 | Quick |
-| Regenerate `feature-map.md` (stale since v2.1.32 - misses the dependency validator, install-incomplete badge, rate-limit re-check, framework-stale banner, persisted filter, profiles, compat chip) | Regression anchor | P1 | Quick |
-| Keep versions synced across ModInfo/Plugin.cs/README (currently 2.1.77, matched) | Version hygiene | P1 | Quick |
-| Replace the six seeded module stubs (nexus, suite, discovery, installed, diagnostics, ui) with real per-module runs when each next changes, so each module owns its findings | Audit coverage | P2 | Quick each |
+| Replace the five seeded module stubs (nexus, suite, discovery, diagnostics, ui) with real per-module mod-report/critical-analysis runs when each next changes | Audit coverage | P2 | Quick each |
+| Keep versions synced across ModInfo/Plugin.cs/README (currently 2.1.80, matched) | Version hygiene | P1 | Quick |
 
 ---
 
 ## Phase 2: Core Expansion
 
-> No core-expansion work is pending. Every utility-depth item earlier roadmaps carried has shipped: crash-safe staged install with rollback (`SuiteInstaller.InstallSteps`), GUID-confirmed conflict tier (`PluginGuidCollisions`), single 429 retry, the "Tested: EA x.y" compat chip (`CompatibilityChip`), and runtime localization (`MumText` -> `LocalizationManager.GetText`). See `.audit/ideas.md` "Reconciled against shipped state" for the evidence. Nothing new is justified by current scope.
+> No core-expansion work is pending. Every utility-depth item earlier roadmaps carried has shipped: crash-safe staged install with rollback (`SuiteInstaller.InstallSteps`), GUID-confirmed conflict tier (`PluginGuidCollisions`), single 429 retry, the "Tested: EA x.y" compat chip (`CompatibilityChip`), runtime localization (`MumText` -> `LocalizationManager.GetText`), and the EA 0.70b engine-move survival fix. See `.audit/ideas.md` "Reconciled against shipped state" for the evidence. Nothing new is justified by current scope.
 
 ---
 
-## Phase 3: Integration & Depth
+## Phase 3: Integration & Depth (now tracked in the plan)
 
-> Cross-mod/tooling hooks that lean on the rest of the studio. Each carries an open design decision (see `.audit/ideas.md`).
+> The cross-mod and hardening work that earlier roadmaps listed here is now a row of `Documentation/Plans/Mod_Update_Manager/MASTER_PLAN.md` (an LTS hardening backlog). This phase points at the plan rather than restating it.
 
-### Honor `NexusModId` in each first-party `ModInfo.json`
-**What**: Have each first-party mod declare its own Nexus id (MUM's own `ModInfo.json` still lacks one) so mapping stops depending on the hardcoded `KnownModRegistry`.
-**Why**: Decentralizes id ownership to the mod that knows it.
-**Requires**: `/export-to-repo` coordination.
-**Complexity**: Medium.
+- **Harden now**: loud-miss breadcrumbs on the 5 reflection resolves (plan 1.1.2, the ModComparisonView half shipped 2026-12-02).
+- **Gate first**: PE/CLI parser gate (1.2.1), persisted-state forward-compat gate (1.2.2), gate the generated `KnownModRegistry` so a stale one cannot ship (1.2.3), content-hash dimension on `EmbeddedZipCurrency` (1.2.4), framework-absent soft-path gate (1.2.5).
+- **Investigate**: startup-check latch across two loads in one process (1.3.1), re-read the three `pre_game` seeded modules at the current game (1.3.2), bundled-mod Category accuracy (1.3.3, the W1 instance).
+- **Contract**: `NexusModId` in each first-party `ModInfo.json` including MUM's own (1.4.1, sequenced through the Fleet plan).
 
-### Gate the generated `KnownModRegistry`
-**What**: The registry is already generated by `Update-KnownModRegistry.ps1` from `nexus-mods.json` + each `ModInfo.json` (not hand-edited); wire that generation into the `/package-mod-suite` or `/export-to-repo` gate so a stale registry fails the gate instead of being caught after the fact by `MUM-ExternalIdentifiers.Tests.ps1`.
-**Why**: Keeps ids authoritative from one source at release time.
-**Requires**: coordination with `/export-to-repo` and the pack gate.
-**Complexity**: Medium.
-
-### Per-mod health chip
-**What**: Bake each first-party `.audit/summary.md` Overall Score into a package-time JSON MUM can show as a "Health: N/10" chip per first-party row. (The per-mod "compatible game build" chip is already shipped as `CompatibilityChip`.)
-**Why**: Surfaces studio audit state inside the installer.
-**Requires**: the consolidate pass produces the score; MUM consumes (first-party only).
-**Complexity**: Complex.
+Each plan row names its proving gate and its watched-red shape. A per-mod `.audit/summary.md` health chip inside the installer remains a Cross-Mod idea in `.audit/ideas.md`, not yet a plan row.
 
 ---
 
 ## Phase 4: Polish
 
-> MUM ships no card art, so the usual art/animation phase is N/A. Text/robustness polish only.
+> MUM ships no card art, so the usual art/animation phase is N/A. Text/robustness polish only; the open text-drift items are W1-W3 and W5 in Phase 1.
 
 | Item | What | Complexity |
 |------|------|------------|
-| G2 advisory (optional) | Promote the two `ModComparisonView` catch-path traces from LogDebug to LogInfo if version comparison ever needs field diagnosis | Quick |
+| (none beyond Phase 1) | The G2 advisory this row once held closed 2026-12-02 via `ReportParseFallback` | - |
 
 ---
 
@@ -81,14 +73,14 @@ Audit score: 10/10 - PASS (0 CRITICAL, 0 DESIGN GAP, 0 open WARNING) across the 
 
 > Where MUM should be at v3.0.
 
-MUM's natural endpoint is a self-maintaining suite hub: the registry, embeds and health chips all generated at package time from the studio's own sources, so a release is the only hand step. The biggest addition that is not yet justified is MUM self-update via `.pending` staging - high-risk because it touches its own running DLL - which becomes natural only once build-time generation (Phase 3) is proven, building on the crash-safe staged swap that already ships.
+MUM's natural endpoint is a self-maintaining suite hub: the registry, embeds and health chips all generated at package time from the studio's own sources, so a release is the only hand step. The biggest addition that is not yet justified is MUM self-update via `.pending` staging - high-risk because it touches its own running DLL - which becomes natural only once build-time generation (the plan's Gate-first rows) is proven, building on the crash-safe staged swap that already ships.
 
-**Potential major additions** (not yet justified - revisit after Phase 3):
-- Non-intrusive in-gameplay update indicator (badge vs one-time toast, gated to a safe game state) - fits the "tell me when something changed without leaving the game" role; the only surviving deferred spec.
+**Potential major additions** (not yet justified - revisit after the plan's Gate-first rows land):
+- Non-intrusive in-gameplay update indicator (badge vs one-time toast, gated to a safe game state) - fits the "tell me when something changed without leaving the game" role; it is a plan "Considered, not selected" row (new player-visible behaviour, excluded under the LTS freeze), kept with its reason.
 - Suite compatibility matrix of tested version combos - MUM flags untested installed combinations beyond the per-mod chip; fits the installer's "is this safe to run together" role.
 - In-game "What's New" popup on version bump - surfaces changelog without opening Nexus.
 
-Any of these worth building belongs in a plan under `Documentation/Plans/Mod_Update_Manager/` (which does not currently exist) or that plan's Considered table with its reason; never a stub under `Documentation/Ideas/`, which keeps no backlog since 2026-10-01.
+Any of these worth building belongs in `Documentation/Plans/Mod_Update_Manager/MASTER_PLAN.md` or its Considered table with the reason; never a stub under `Documentation/Ideas/`, which keeps no backlog since 2026-10-01.
 
 ---
 
@@ -98,7 +90,7 @@ Any of these worth building belongs in a plan under `Documentation/Plans/Mod_Upd
 |---------|--------|
 | At each release | Run `EmbeddedZipCurrency.Tests.ps1` (strict mode) to confirm no embed lagged; deploy order framework -> content mods -> `/package-mod-suite` -> MUM last |
 | After any feature phase | Run `/audit-mod Mod_Update_Manager` and update this roadmap; regenerate `/feature-map` |
-| Game version update | Run `/update-mod-version Mod_Update_Manager`, check CLAUDE.md EA notes, re-run `/diagnose-log` |
+| Game version update | Run `/update-mod-version Mod_Update_Manager`, check CLAUDE.md EA notes, re-run `/diagnose-log`, and bump the README EA line (W3) |
 | After fixing an issue | Run `/critical-analysis Mod_Update_Manager` to verify |
 
 ---

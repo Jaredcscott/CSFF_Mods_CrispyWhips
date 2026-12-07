@@ -5,6 +5,14 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [2.1.81] - 2026-12-06
+
+### Changed
+
+- **Refreshed the embedded mod suite with the 2026-12-06 releases.** Embeds Herbs and Fungi 1.14.26 (the Drying Tray finishes herbs and mushrooms, and Death Cap can be dried), Advanced Copper Tools 1.18.19 (the Tea Blending Station takes tea ingredients only), Homestead Perks 1.3.12, Quick Transfer 1.9.8, Far Territory 0.1.18 (Forest Lore's Standing Stones appear in every new run), Utility Belt 0.1.13 and Sirus23 Mod Collection 1.22.17, beside the unchanged CSFF Mod Framework 2.29.5, Repeat Action 2.2.7, Skill Speed Boost 1.11.4, Water Driven Infrastructure 1.13.4, Community Mod Chest 1.70.5, Partner Overhaul 1.1.10, Harsh Wilds 0.11.13 and Forest Lore 0.1.11.
+
+---
+
 ## [2.1.80] - 2026-12-04
 
 ### Fixed

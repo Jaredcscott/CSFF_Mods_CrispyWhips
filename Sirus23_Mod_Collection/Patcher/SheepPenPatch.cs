@@ -342,17 +342,25 @@ namespace Sirus23ModCollection.Patcher
 
             if (roll < predationChance)
             {
+                // Remove first and read the result (as RollAwaySheep does): a failed removal must not leave
+                // remains, an orphan lamb or Predator Tracks beside a sheep that is still there.
+                if (!CardUtil.TryRemoveCard(sheep))
+                {
+                    Logger?.LogWarning($"[SheepPen] {uid} was taken by a predator overnight ({where}), but the card could not be removed; it stays, and no remains or tracks are left.");
+                    return false;
+                }
                 Logger?.LogInfo($"[SheepPen] {uid} was taken by a predator overnight ({where}).");
                 SpawnService.Spawn(RemainsUid);
                 if (uid == LactatingSheepUid)
                     TryLeaveOrphanLamb();
-                CardUtil.TryRemoveCard(sheep);
                 return true;
             }
             if (roll < predationChance + escapeChance)
             {
-                Logger?.LogInfo($"[SheepPen] {uid} wandered off overnight ({where}).");
-                CardUtil.TryRemoveCard(sheep);
+                if (CardUtil.TryRemoveCard(sheep))
+                    Logger?.LogInfo($"[SheepPen] {uid} wandered off overnight ({where}).");
+                else
+                    Logger?.LogWarning($"[SheepPen] {uid} wandered off overnight ({where}), but the card could not be removed; it stays.");
             }
             return false;
         }

@@ -694,21 +694,36 @@
   "InventorySlotsWarpType": 3,
   "InventoryFilter": {
     "AcceptedCards": [],
-    "AcceptedCardsWarpData": [],
+    "AcceptedCardsWarpData": [
+      "d615853632d85db458d14016156b1a82",
+      "2bfd683e2c81d9e4ea993221475673ee",
+      "6f764b19ac04ab348b892b19e248172c",
+      "56b17a426e0a8d248995acb012eaacb0",
+      "herbs_fungi_chaga",
+      "herbs_fungi_reishi",
+      "herbs_fungi_elderflower",
+      "herbs_fungi_ginger_cut",
+      "herbs_fungi_blackcurrant",
+      "herbs_fungi_redcurrant",
+      "herbs_fungi_lingonberry",
+      "herbs_fungi_cloudberry"
+    ],
     "AcceptedCardsWarpType": 3,
     "AcceptedTypes": [],
     "AcceptedTags": [],
     "AcceptedTagsWarpData": [
       "tag_Grindable",
-      "tag_Dryable",
-      "tag_DryableFastSpoilable",
-      "tag_QuickDryable",
-      "tag_Millable",
       "tag_Herb",
-      "tag_DryingRackSanctuary"
+      "tag_DryingRackSanctuary",
+      "tag_QuickDryable"
     ],
     "AcceptedTagsWarpType": 3,
     "NOTAcceptedCards": [],
+    "NOTAcceptedCardsWarpData": [
+      "e47512cff311f1349aaf17799f1f8bf6",
+      "8c24b0ec585a7414cbcf2ef20195e3be"
+    ],
+    "NOTAcceptedCardsWarpType": 3,
     "NOTAcceptedTypes": [],
     "NOTAcceptedTags": [],
     "CardFilters": [],

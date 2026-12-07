@@ -1,6 +1,6 @@
 # Homestead Perks
 
-**Version:** 1.3.11
+**Version:** 1.3.12
 **Author:** Jared
 **Requires:** CSFFModFramework (soft dependency)
 **Language:** English, Simplified Chinese
@@ -71,7 +71,7 @@ Costs are in Suns unless a Moon or a Star is named. Weights are what the item we
 
 Moons and Stars are vanilla's rarer perk currencies: a Moon comes on in-run days 30, 60 and 90, a Star on days 120 and 240. Vanilla prices its own Cabin Start at 1 Star and Mudhut Start at 1 Moon, and since 1.3.5 this mod prices its houses, cellar, well and mines the same way. A perk you already bought stays yours.
 
-Vanilla's stool and bookshelf have no card art of their own. This mod gives both a picture, carried and placed. The Rustic Table and the Sledge can be researched in vanilla; the bookshelf, stool and chest have no unlock at all.
+Vanilla's bookshelf and chest have no card art of their own. This mod gives both a picture, carried and placed. The Rustic Table and the Sledge can be researched in vanilla; the bookshelf and chest have no unlock at all.
 
 ## Placing kits
 

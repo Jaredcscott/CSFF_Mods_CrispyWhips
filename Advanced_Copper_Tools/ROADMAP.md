@@ -1,7 +1,7 @@
 # Roadmap: Advanced Copper Tools
-Version at time of writing: 1.18.17
-Date: 2026-11-21
-Audit score: 8/10 - PASS (0 CRITICAL, 0 Design Gap; the open set is low/cosmetic/by-design/owner-call/unverified; consolidated 2026-11-21 at HEAD b5aa17f91)
+Version at time of writing: 1.18.18
+Date: 2026-12-05
+Audit score: 7/10 - PASS (0 CRITICAL, 0 Design Gap; one real economy defect open plus doc-accuracy and hygiene warnings; consolidated 2026-12-05 at HEAD 42994e5a3a)
 
 ## Current State
 
@@ -9,121 +9,100 @@ Audit score: 8/10 - PASS (0 CRITICAL, 0 Design Gap; the open set is low/cosmetic
 
 **Content**: 75 item cards / 64 blueprints / 16 structures / 7 perks / 139 custom images
 
-**Stability**: Release-functional. The Path to 10/10 pass (2026-11-20, plan rows P10-1..P10-7, commits `268544386`, `f57721dcb`, `30f7049d4`, `b4b9591ee`) closed six warnings outright (I-W1, I-W2 perk weight; I-W3 ToolBelt tags; I-W6 tap-spigot tags; I-W7 bathtub Pick-Up desync; M2 perk EquippedCards key) and adjudicated three as NOT A DEFECT / REFUTED (I-W4 TinOre, I-W5 teas tag_Plateable, M1 StickLong), each pinned by a gate in `AdvancedCopperTools-PathTo10.Tests.ps1`. The 2026-11-21 whole-mod category re-runs (items v1.18.17, structures) and the 2026-11-20 perks re-run then surfaced a fresh low-severity set folded in by the 2026-11-21 consolidation: blueprints and images clean; items 0 CRITICAL / 3 WARNING / 8 INFO (W1 Rendered Oil diet tag, W2 by-design, W3 retired-saw text); structures 0 CRITICAL / W1-W5 all minor (one unverified filter); perks 0 CRITICAL / 2 StickLong cosmetic + 1 new icon-reuse cosmetic. None is CRITICAL or a Design Gap, so the mod stays release-functional; the consolidated score holds at 8/10. Build 0 errors / 0 warnings, full EN/CN parity, bin/Release in sync, 0 cross-mod collisions, Code Quality 10/10 across all nine module scopes. All nine module reports are CURRENT (`module_map status`, HEAD b5aa17f91).
+**Stability**: Release-functional. Through November the mod reached an all-cosmetic 8/10 (Path to 10/10 pass 2026-11-20 closed six warnings and adjudicated three; four more warnings closed 2026-12-01/02: container refill D1, Oil diet tag IT-W1, retired-saw text IT-W3 saw half, tea fuel labels M3). The 2026-12-04 EA 0.70b module re-runs then surfaced one real gameplay-balance defect (the hammered Wheel Hub is a net metal generator) and two documentation defects (README advertises EA 0.69c while the build targets EA 0.70a+; CLAUDE.md carries the em-dash character), moving two module critical-analyses to SHIPS WITH CAVEATS and the composite to 7/10. Still a PASS: no CRITICAL, no Design Gap, builds 0 errors / 0 warnings, full EN/CN parity (1219/1219), bin/Release in sync, 0 cross-mod collisions, Code Quality 10/10 across all nine module scopes, save-compat clean at the 1.18.18 bump. All nine module reports CURRENT (`module_map status`, HEAD 42994e5a3a).
 
-**Open work**: Low-severity only, none blocking. One owner-call UX row (W-UX / D1, plan P10-6: the filled bathtub offers no container refill, and since `b4b9591ee` closed the game's own pour the only route is the proposed "Refill with Water" CI; owner tile 1, `owner-calls-2026-11-15.html`). Two genuine-but-low player-text items (IT-W1 Rendered Oil's Drink DA carries the plant diet tag on pure animal fat, owner review; IT-W3 the retired Iron Large Saw and 23 retired armor cards still read as live content, unlike the honest "(old)" sheet/nail). One unverified structures question (ST-W3 which vanilla grindables reach the Tea Station's six slots, needs a harness check). Cosmetic uniformity (ST-W1/W4 schema keys/placeholders; PK-icon kit/built perks share one icon; PK-M1 StickLong wood-name, flagged because the 2026-11-20 perks-report re-raised it against the gated P10-1 REFUTED adjudication - cosmetic either way). Two human-verification rows confirm the Path-to-10 static derivations (T2.2230 perk grants land on the ground and weigh what they say; T2.2231 filled tub refuses a poured bowl and a poured-tub save loads). No open or pending retrospective names this mod's own code.
+**Open work**: no open or pending retrospective is primarily this mod (`Documentation/Retrospectives/INDEX.md`: the only ACT-tagged rows are `_Archive/act-fire-placement`, `_Archive/act-copper-armor-stats`, `_Archive/act-cave-mining-drops`, all Graduated/Archived). The 2026-12-05 open set lives in `.audit/summary.md`: 1 economy defect (HAUL-1), 2 doc warnings (MW-1, MW-2), plus bathing D2/W2/W3, ST-W3 (unverified), IT-W3 armor-names half (owner call) and low cosmetics.
 
-**Framework compliance**: Tier 2. Patchers registered via `RegisterPatches`/`TryApply`; uses `ActionRouter` (AfterWrapped handlers), `TickEvents`, `SpawnService` and the `ContentModPlugin` base, plus the compile-time `ArmorWardPatch`. The armor-repair subscription runs off the framework's `FrameworkEvents.RunStarted` (not reflected `OnGMInitialized`), and `OnModDestroy` unsubscribes it before teardown. No deprecated patterns (`DropCollectionGuardPatch` absent; no unfiltered hot-path prefixes; no `ModLoaderVerison`/`ModEditorVersion` in ModInfo). Since `ArmorWardPatch` (2026-10-22) ACT's DLL carries typed game references, so its `lib/Assembly-CSharp.dll` must be refreshed on every game update alongside the framework. The liquid-oil refuel CIs and the shared Metal Sheet/Nail/Solder require framework **2.29.1** (ModInfo Description floor); if Nexus still serves an older framework, ACT must ship batched with the framework. Every reflective read in `GameLoadPatch.cs`/`PartnerBlueprintGatePatch.cs` has a loud or recoverable miss path (W-LTS, `27ffa484e`); the optional fuller hardening is to pin those sites in `Framework-ReflectedSignatures.Tests.ps1` as well (LTS plan GF1, partly addressed by `Lts/ReflectedNames.json`).
+**Framework compliance**: Tier 2. `Plugin.cs` registers patchers via `TryApply` with a `[BepInDependency]` soft dep on the framework; `SawEffectPatch`, `TeaStationPatch`, `HeatHeldLiquidPatch`, `PanMeltFatPatch`, `VanillaFireKettlePatch`, `HammerGroupPatch`, `ArmorWardPatch`, `PartnerBlueprintGatePatch`, `GameLoadPatch` are all wired; blueprint/perk injection is declarative (`BlueprintTabs.json`, auto perk injection), `InjectImprovementInto` / `SmeltingRecipes.json` used; no `DropCollectionGuardPatch`, no unfiltered hot-path prefixes, no `ModLoaderVerison`. Reflected-name coverage pinned (0 uncovered of 79 sites); framework floor 2.29.1.
 
 ---
 
-## Phase 0: Residual polish  *(low-severity, non-blocking)*
+## Phase 0: Stabilize
 
-> The Path to 10/10 pass (2026-11-20) closed I-W1, I-W2, I-W3, I-W6, I-W7, M2 and adjudicated I-W4, I-W5, M1 (full detail in `.audit/summary.md`'s Closed and Resolution-log sections). The 2026-11-21 category re-runs surfaced the set below. None blocks play. `/audit-to-plan`'s gate is CRITICAL / Design Gap / Near-Term idea only, so these live in the audit trail (`.audit/summary.md`) and here; the one owner-call row is also plan row P10-6.
+> Fix before any new content lands. The one real gameplay defect open.
 
 | Item | Type | Priority | Complexity |
 |------|------|----------|------------|
-| W-UX / D1 (plan P10-6): the filled bathtub (`CopperBathtub_Full_Placed.json`, `CopperBathtub_Warm_Placed.json`) offers "Refill from River" only. Owner call tile 1 (`owner-calls-2026-11-15.html`): A add "Refill with Water" (recommended, build verbatim in the plan), B leave river-only, C say so in help. Since `b4b9591ee` closed the game's own pour, A is the only container-refill route | Design/UX (owner call) | P2 | Medium |
-| IT-W1: Rendered Oil's "Drink" DA carries `VegetarianAction` on a bowl of pure rendered animal fat; Carnivore/Salad-Lover vs Herbivore/Meat-Lover perks react to the wrong tag. Owner review: flip to `CarnivorousAction`? Moves which diet perks react (effects unmeasured) | Data / honesty (owner review) | P2 | Quick |
-| IT-W3: the retired Iron Large Saw (and the 23 retired armor cards) still present live-recipe name/description/help in the CSV, unlike the honest "(old)" Iron Sheet/Nail. A `/repair-items` pass renames to "Iron Large Saw (old)", rewrites the text on the sheet/nail model, edits SimpEn + SimpCn and realigns JSON DefaultText in one commit (and the 23 armor names if the owner wants consistency) | Player text | P3 | Quick |
-| ST-W3: both Tea Stations' `InventoryFilter` mix vanilla and mod-only grinding/drying tags; which vanilla grindables actually reach the six slots is unverified. A harness/in-game check before any change | Data (unverified) | P3 | Quick to confirm |
-| ST-W1 / ST-W4: optional schema keys absent on 14 CT2 cards (defaults apply, no runtime effect) and empty `InventorySlotsText` placeholders on Pantry/Ore Chest/Tinned Pot. A `/repair-structures` uniformity pass | Schema uniformity | P4 | Quick |
-| PK-icon: `Perk_WheelbarrowKit`/`Perk_Wheelbarrow` and `Perk_CopperBathtub`/`Perk_BathtubKit` each share one icon across the kit/built pair (names distinct, no collision). Owner input on whether a distinct "kit" icon is wanted. PK-M1: StickLong entries in the two kit perks (cosmetic card-name; reconcile the perks-report line against the gated P10-1 REFUTED adjudication) | Cosmetic | P4 | Quick |
-
-**Closed since the last roadmap (Path to 10/10, 2026-11-20; re-rolled by the 2026-11-21 consolidation):**
-- I-W1 / I-W2 (perk starting weight): PREMISE REFUTED (grants land on the ground at Encumbrance 0, research R3) and the weight is now disclosed in each perk's description/SimpEn/SimpCn/README (4650 / 10100 / 1200). In-game check T2.2230 (pending).
-- I-W3 (ToolBelt tags), I-W6 (tap-spigot tags): FIXED - both now declare `tag_Preservable` (+ `tag_Structure` on the spigots).
-- I-W7 (bathtub Pick-Up desync): FIXED - both filled placed tubs set `MaxLiquidCapacity 0` and drop their `ModifyLiquid` Water-Level actions; the cold tub carries `AlwaysUpdate: true`. In-game check T2.2231 (pending).
-- M2 (perk EquippedCards key): FIXED - `Perk_Wheelbarrow` / `Perk_TeaBlendingStation` carry the key pair.
-- I-W4 (TinOre 900C), I-W5 (teas tag_Plateable), M1 (StickLong SD4): adjudicated NOT A DEFECT / REFUTED, each pinned by `AdvancedCopperTools-PathTo10.Tests.ps1`.
-
-**Owner-judgement notes (no open code):**
-- O1 (Ghost Bronze ward does nothing vs vanilla wildlife): CLOSED by owner 2026-11-12 (tile 4, "Keep as is"). The ward is wired and becomes live content automatically if a `DMG_Spiritual`-only threat is ever added.
-- O2 (oil rendering unlocked on animal fat only): BUILT 2026-11-13 - `Bp_Oil` now unlocks on fatty fish meat too (gate `AdvancedCopperTools-OilUnlock.Tests.ps1` 5/5).
+| HAUL-1: close the Wheel Hub net-metal loop (`Bp_WheelHub` crafts from 3 nuggets; `SmeltingRecipes.json` returns 6 on melt). Decide the fix (raise the craft cost or lower `NuggetReturn: 6`), then realign the "3 nuggets" text if the cost changes. | Economy/balance fix | P0 | Quick/Medium |
 
 ---
 
 ## Phase 1: Foundation
 
-> Table-stakes health. All currently satisfied; listed as the standing maintenance baseline. Hardening work lives in the LTS plan `Documentation/Plans/AdvancedCopperTools/MASTER_PLAN.md` (GF1, IV1, IV2).
+> Table-stakes hygiene. All low-effort, high-honesty.
 
 | Item | Type | Priority | Complexity |
 |------|------|----------|------------|
-| Keep ModInfo / Plugin.cs / README versions in lockstep | Version hygiene | P1 | Quick (done - all 1.18.17) |
-| Keep EN/CN CSV parity on every text change | Localization | P1 | Quick (done) |
-| Keep docs honest in the same commit as any behavior change (both directions - over- and under-claim) | Docs-honesty | P1 | Quick |
-| Keep ACT `lib/Assembly-CSharp.dll` on the game-update refresh list (typed refs exist via ArmorWardPatch) | Framework compliance | P1 | Quick |
-| Keep ACT's minimum framework in step with the Nexus-served version, or batch the framework upload (2.29.1 floor) | Framework compliance | P1 | Quick |
-| Keep each melt/dismantle metal drop carrying `TransferRules.Special4` so the card's metal is inherited | Data correctness | P1 | Quick (done) |
-| LTS GF1: pin ACT's string-reflection sites in `Framework-ReflectedSignatures.Tests.ps1` (needs a shared framework-test change). Every site is already loud at runtime since W-LTS; `Lts/ReflectedNames.json` now pins the names, so this adds only the typed-signature rows where the receiver/param list matters | Framework compliance | P2 | Quick (test-only, blocked on shared test) |
-| LTS IV1 / IV2: record a `Scan-PluginDrift` run against ACT on the current game; enumerate ACT metal-type drops outside `SmeltingRecipes.json` and confirm each sets SD4 | Framework compliance / data | P2 | Quick (measurement) |
+| MW-1: update `README.md:6` and `:622` from EA 0.69c to the current game version (build targets EA 0.70a+) | Docs-accuracy | P1 | Quick |
+| MW-2: replace the 6 em-dash characters in `CLAUDE.md` with hyphens/colons (hook-enforced fleet rule) | Doc hygiene / fleet-rule | P1 | Quick |
+| BATH-W2: delete or re-key the four orphaned `..._Full_Empty_*` / `..._Warm_Bath_*` CSV rows (EN + CN) | Localization hygiene | P1 | Quick |
+| BATH-W3: realign the 8 drifted bathing JSON `DefaultText` labels to the CSV (Firewood/Heat vs "Fuel", etc.) | Docs-hygiene | P1 | Quick |
+| E25: a future localization touch replaces the 38 player-text em-dashes in `SimpEn.csv` / `SimpCn.csv` | Localization hygiene (ratcheted) | P2 | Medium |
 
 ---
 
 ## Phase 2: Core Expansion
 
-> No new core content is scheduled. Every forward idea that was ever on the backlog is now a ruled-out
-> "Considered, not selected" row (see `.audit/ideas.md`, the LTS plan's Considered table C1-C8, and the
-> As_Built Considered tables). The mod is feature-complete for its current scope; do not re-propose a
-> Considered row:
->
-> - Copper Ore Crusher - vanilla already crushes ore; owner chose a WDI stamp mill (2026-10-01).
-> - Metal Alloying step - vanilla ships the bronze alloy crucible blueprints.
-> - Proximity warmth passive - vanilla fires have none to copy; the Warm Up / Wait by Fire slice shipped (1.17.0).
-> - Cave-lantern utility - the cave system was removed in 1.18.9 (owner decision).
-> - Copper Forge / Copper Still - vanilla Forge/Bloomery and `AlembicOn` already cover these.
+> The most natural content/UX additions that complete an existing loop.
+
+### Symmetric drain on the cold filled bathtub (BATH-D2)
+**What**: add an Empty Water `DismantleAction` to `CopperBathtub_Full_Placed` (transform to `..._bathtub_empty_placed`, `TransferCharges` + `TransferSpecial1`), mirroring `Warm_Placed`'s existing drain, and re-key the orphaned BATH-W2 CSV rows onto it.
+**Why**: completes the three-state tub cycle so a player who fills a tub cold can empty it without first lighting it. Non-blocking today (a workaround exists), so a convenience, not a fix.
+**Requires**: BATH-W2 (reuse the orphaned rows).
+**Complexity**: Quick/Medium
+
+### Verify and document the Tea Station filter reach (ST-W3)
+**What**: a harness/in-game check of which vanilla grindables actually reach the two Tea Blending Stations' six slots through their vanilla tags (`tag_Dryable`, `tag_Millable`, ...), then a one-line doc or tag note either way.
+**Why**: the "six herb-and-grinding slots" text is unverified against vanilla content; settle whether it does what it claims before any filter change.
+**Requires**: none.
+**Complexity**: Medium
 
 ---
 
 ## Phase 3: Integration & Depth
 
-> All natural cross-mod hooks are already wired. Maintain them as partner mods version.
+> Cross-mod hooks (all soft-dep gated today) and late-game depth. These are extension points, not gaps.
 
-| Integration | State | Coordination |
-|-------------|-------|--------------|
-| CSFFModFramework 2.29.1+ | Metal Sheet/Nail/Tin Solder + base blueprints ship in the framework under shared UIDs since ACT 1.18.0; liquid-oil refuel CIs need `GpTag_FW_Oil` | Keep ACT's minimum framework in step with the Nexus-served version before upload |
-| WaterDrivenInfrastructure | Tin Solder <-> Alloy Solder, Copper Nail <-> Rivets, Sheet <-> Cast Sheet; WDI Blast melts ACT metal; a lit Copper Brazier counts as winter heat for WDI stations; a running outlet fills an empty placed Copper Bathtub; WDI owns the ore stamp mill | Bidirectional - watch for UID drift |
-| Community Mod Chest | Copper Chest stands in for the Market Stall kit's Storage Chest; the Village Academy Armorer course hands over ACT's five armor recipes early | CMC consumes ACT content (soft dep) |
-| HerbsAndFungi | H&F herbs -> Tea Station teas; Copper Cauldron counts as an H&F brewing station; H&F oils and hemp seed oil burn directly in ACT's lamps; a Bath Soak bundle runs "Soak in the Tub" | Soft dep (recipes HIDE without H&F) |
-| Sirus23 Mod Collection | ACT-forged Copper Shears shear Sirus23 sheep before iron | Recipe hidden without Sirus23 |
-| Partner Overhaul / vanilla partners | Allied partners eat ACT's Salt-Cured Meat/Fish and Oil; a recruited partner can take the Fire keeping duty on the stove/brazier/lantern | Soft dep |
+### Keep the cross-mod material and station links green
+**What**: ACT's framework-hosted Metal Sheet/Nail/Solder feed WDI; the Copper Brazier is winter heat for WDI stations; the Copper Cauldron is an H&F brewing station; Copper Shears shear Sirus23's tame sheep; a partner can take the Fire keeping duty on the stove/brazier/lantern; CMC's Armorer course hands over ACT's armor recipes.
+**Why**: these are the mod's reach into the rest of the suite; each is gated so ACT still works standalone.
+**Requires**: coordination with the partner mod's version on any schema change.
+**Complexity**: Medium
+
+### Metal-economy net-yield sweep
+**What**: after HAUL-1, a whole-mod sweep of every craft-then-smelt pair for net-positive nugget yield (the Wheel Hub was the one that slipped the November pass).
+**Why**: catch any sibling of the Wheel Hub exploit before release.
+**Requires**: Phase 0 HAUL-1.
+**Complexity**: Medium
 
 ---
 
 ## Phase 4: Polish
 
-> No open art gaps. 139 custom PNGs; items/structures resolve to mod art or genuine vanilla sprites
-> (the one vanilla-sprite item, StoveTopMold -> `CastingMold`, is confirmed real). Standing polish triggers:
+> Art and text that make the mod feel finished. Low priority.
 
 | Item | What | Complexity |
 |------|------|------------|
-| Re-review any regenerated card art | If art is re-keyed/re-encoded, its sha1 changes and the review gallery reads it as changed | Quick |
-| Description pass on any behavior change | Keep ModInfo Description / README / CHANGELOG / PLAYER_GUIDE honest in the same commit (both directions) | Quick |
-| Retired-card text honesty (IT-W3) | Give the retired Iron Large Saw and the 23 armor cards the "(old)" treatment the sheet/nail already use | Quick |
-| Cosmetic tag/stat/icon fixes (ST-W1/W4 schema uniformity, PK-icon kit-perk icons, PK-M1 StickLong wood name) | Fold into the next content/repair pass | Quick |
+| IT-W3 armor-names half | Rename the 23 retired per-metal armor cards to "<metal> <piece> (old)" on the Iron Sheet (old) model, EN + CN + JSON (owner call) | Medium |
+| PK-icon | Optional distinct "kit" perk icons for `Perk_WheelbarrowKit`/`Perk_Wheelbarrow` and `Perk_CopperBathtub`/`Perk_BathtubKit` (owner call) | Quick |
+| HAUL-2 | Rename the `ObjectiveName: "HasCopper"` on five metal-agnostic hauling blueprints to a metal-agnostic name (cosmetic, no UI exposure) | Quick |
+| ST-W1 / ST-W4 | `/repair-structures` uniformity pass: add the empty optional keys on 14 CT2 cards; set `ParentObjectID` on Pantry/Ore Chest/Tinned Pot | Quick |
+| PK-M1 | Reconcile the perks-report StickLong line against the Path-to-10 gate at the next perk touch (cosmetic, gated REFUTED) | Quick |
 
 ---
 
 ## Long-term Vision
 
-Advanced Copper Tools has reached its intended scope: a complete copper-through-iron metalworking
-economy (parts, tools, armor in six metals, heat/light/cooking/storage stations, and a tea line) that
-dovetails with the framework's shared parts and with WDI, CMC, H&F and Sirus23. At the next major
-version the mod's role is stewardship, not growth - keep it building green against each new EA release,
-hold localization parity, keep the docs honest (both directions), keep every reflection site loud at
-runtime (and optionally pinned in the signatures gate), and absorb partner-mod UID changes. After the
-Path to 10/10 pass the remaining debt is a single owner-call UX add (D1), a couple of low player-text
-items (the Rendered Oil diet tag and the retired-saw naming) and schema/icon hygiene, not missing
-features. A larger content addition would need a new design justification that does not duplicate vanilla
-or a partner mod; none currently qualifies. The one standing design question is the Ghost Bronze
-spiritual ward (O1, owner-kept "as is"): its combat value is dead against vanilla wildlife, so its future
-is either the Fear-niche re-sell it already leans on or a new spiritual-damage threat that makes it live.
+> Where this mod should be at v1.19.
 
-**Potential major additions** (not yet justified - revisit only if the metal economy's scope changes):
-- None open. Every prior candidate is a Considered-and-ruled-out row with its reason on disk.
+A complete, balance-passed metalworking economy: every number tuned against the base game rather than carrying its current "placeholders for tuning" labels, the net-yield loops all closed, and the bathtub/tea/lighting lines each symmetric and honestly documented. The mod already fills the vanilla gap between early copper and iron with armor, stations, storage and a tool belt; the natural endpoint is that economy feeling deliberate rather than approximate, with the cross-mod links to WDI/H&F/CMC/Sirus23 all green and release-published in step with the framework floor.
 
-Anything that later clears that bar belongs in a new plan under `Documentation/Plans/AdvancedCopperTools/`
-(or its Considered table, with the reason); never a stub under `Documentation/Ideas/`, which keeps no backlog.
+**Potential major additions** (not yet justified - revisit after Phase 3):
+- A committed balance bench under `Documentation/Research/AdvancedCopperTools/` that tunes stove/saw/bedwarming/grappling/shield/bathtub/tea numbers against vanilla values (plan Considered-C8) - the single largest latent improvement.
+- A "recover tin" path on the Tinned Storage Pot's lining expiry, so the pot is not purely terminal (plan Considered-C8).
+- Tool Belt synergy: a perk that starts with the belt, or belt-aware tool actions (plan Considered-C8).
+
+Any of these worth building belongs in `Documentation/Plans/AdvancedCopperTools/MASTER_PLAN.md` (or its Considered table with the reason); never a stub under `Documentation/Ideas/`.
 
 ---
 
@@ -132,9 +111,9 @@ Anything that later clears that bar belongs in a new plan under `Documentation/P
 | Trigger | Action |
 |---------|--------|
 | After any new content phase | Run `/audit-mod AdvancedCopperTools` and update this roadmap |
-| Game version update | Run `/update-mod-version`, refresh `lib/Assembly-CSharp.dll`, check CLAUDE.md EA notes, re-run `/diagnose-log` |
+| Game version update | Run `/update-mod-version`, check CLAUDE.md for EA version notes, re-run `/diagnose-log` (EA 0.70b is the current target; MW-1 README version must track this) |
 | After fixing a critical issue | Run `/critical-analysis AdvancedCopperTools` to verify the fix |
-| Before a Nexus upload | Confirm ACT's minimum framework <= the Nexus-served framework, or batch the framework upload |
+| After Phase 2 complete | Run `/export-to-repo AdvancedCopperTools` and bump the version |
 
 ---
 
@@ -145,12 +124,12 @@ Anything that later clears that bar belongs in a new plan under `Documentation/P
 /critical-analysis AdvancedCopperTools - adversarial review
 /repair-items AdvancedCopperTools      - auto-fix item JSON issues
 /repair-blueprints AdvancedCopperTools - auto-fix blueprint JSON issues
+/repair-structures AdvancedCopperTools - auto-fix structure JSON issues
 /build-mod AdvancedCopperTools         - build Release DLL
 /deploy-mods AdvancedCopperTools       - build + deploy to game
-/nexus-publish upload AdvancedCopperTools - publish to Nexus
+/update-mod-version AdvancedCopperTools <ver> - bump version in all 3 files
+/export-to-repo AdvancedCopperTools    - push to public repo
 ```
-
----
 
 ## Plan Reconciliation Log
 

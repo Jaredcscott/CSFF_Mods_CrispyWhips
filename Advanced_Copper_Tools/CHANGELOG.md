@@ -2,6 +2,13 @@
 
 All notable changes to this mod are documented here.
 
+## [1.18.19] - 2026-12-06
+
+### Changed
+
+- **The Tea Blending Station takes tea ingredients only.** It used to accept anything dryable or millable, so raw meat, fish, sausages, dough, ore and stone fitted in its herb slots. It now takes herbs, leaves, flowers, bark, tea roots and fungi, Billberries, Springberries, Dried Lichen and Blanched Nettles, plus the Herbs and Fungi teas (Chaga, Reishi, Elderflower, Cut Ginger, the four currants and berries) when that mod is installed. Cooked Fly Agaric and Fresh Peas stay out. Dried willow bark, wild garlic and spirit mushrooms still fit, so the three teas brew as before. Lit and unlit station alike.
+- Technical: both `CardData/Location/TeaBlendingStation.json` and `TeaBlendingStationLit.json` `InventoryFilter`: `AcceptedTagsWarpData` narrowed from seven tags to `tag_Grindable`, `tag_Herb`, `tag_DryingRackSanctuary`, `tag_QuickDryable`; `AcceptedCardsWarpData` lists 4 vanilla and 8 Herbs and Fungi cards; new `NOTAcceptedCardsWarpData` (Cooked Fly Agaric, Fresh Peas) with `NOTAcceptedCardsWarpType` 3 (`CardFilter.SupportsCard` rejects NOT cards first, then admits card OR tag; an H&F id the framework cannot resolve is dropped with one Info line). Admits 39 vanilla cards, was 131. Fleet plan FG-57, owner decision 2026-12-05. Gate: `Development_Tools/Tests/AdvancedCopperTools-TeaStationFilter.Tests.ps1` (watched red on the pre-fix stations).
+
 ## [1.18.18] - 2026-12-03
 
 ### Fixed

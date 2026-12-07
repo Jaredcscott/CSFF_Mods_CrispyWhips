@@ -2,6 +2,14 @@
 
 All notable changes to this mod are documented here.
 
+## [0.1.13] - 2026-12-06
+
+Utility Belt now carries Quick Transfer 1.9.8; Repeat Action 2.2.7 and Skill Speed Boost 1.11.4 are unchanged.
+
+### Fixed
+
+- **Loading a save no longer writes a false "a member was renamed" warning to the log.** Quick Transfer 1.9.8 treats an undo batch from the run you left as ended instead of warning about it; the Undo Key behaves as before. Details are in Quick Transfer's changelog under 1.9.8.
+
 ## [0.1.12] - 2026-12-04
 
 Utility Belt now carries Repeat Action 2.2.7, Quick Transfer 1.9.7 and Skill Speed Boost 1.11.4, which carry the same fix; details are in their own changelogs under those versions.

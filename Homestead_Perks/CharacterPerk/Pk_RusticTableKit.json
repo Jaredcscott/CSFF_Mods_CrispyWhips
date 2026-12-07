@@ -29,7 +29,7 @@
   "PerkDescription": {
     "ParentObjectID": "hsptraitsperkrustictablekit",
     "LocalizationKey": "HSP_Perk_RusticTableKit_PerkDescription",
-    "DefaultText": "Start with a dismantled rustic table, no research or building needed. Use Build on it wherever you want it; it raises your Sanctuary and stores your things. Heavy: it weighs 1500, so set it down before a long trip."
+    "DefaultText": "Start with a dismantled rustic table, no research or building needed. Use Build on it anywhere sheltered and lit, the spot vanilla's own table needs; it raises your Sanctuary and stores your things. Heavy: it weighs 1500, so set it down before a long trip."
   },
   "PerkUnlockConditions": { "ParentObjectID": "", "LocalizationKey": "", "DefaultText": "" },
   "PerkIcon": { "m_FileID": 0, "m_PathID": 0 },

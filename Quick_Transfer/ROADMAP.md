@@ -1,7 +1,7 @@
 # Roadmap: QuickTransfer
-Version at time of writing: 1.9.4
-Date: 2026-11-15
-Audit score: 10/10 (consolidated 2026-11-15)
+Version at time of writing: 1.9.7
+Date: 2026-12-06
+Audit score: 9/10 - SHIPS WITH CAVEATS (consolidated 2026-12-06)
 
 ## Current State
 
@@ -9,32 +9,31 @@ Audit score: 10/10 (consolidated 2026-11-15)
 
 **Content**: 0 items / 0 blueprints / 0 structures / 0 perks / 0 custom images (C# only - the mod ships no `CardData/` and no `Resource/Picture/`).
 
-**Stability**: 10/10 - 0 CRITICAL, 3 open warnings, all below the 5-warning deduction floor. Three items that were open at the 2026-11-13 consolidation are now **closed**: **W2 (config-save disk churn)** shipped at `d943ca046`; **W3 (the `CHANGELOG.md` T2.214 under-claim)** was rewritten at `96bc8a475` (2026-11-14) to state the harness PASS; and **M1 (the `IsValidCandidate` type guard)** was fixed at `96bc8a475` - it now rejects every non-Item via `IsNonItemCard`, with tracker row **T2.2227** filed at `2bd02ac92` (2026-11-15) for the in-game confirmation. Open now, all static or tracker-currency, none a behaviour change: **W1** (`ParentLayoutGroup` is read through the silent `GetMemberValue` helper in `IsSiblingSlot`, `QuickTransferPatch.cs:1508-1509`, so a game-update rename would silently shrink Drain Matching Stacks / Tag Filter / Widen For Non-Piling Cards to the clicked slot with no log), **W2** (`InGameCardBase.Destroyed` is read the same silent way on the public `TryClickMoveOne` API, `QuickTransferPatch.cs:427`), and **W3** (the config-save caveat still has no matching tracker row). Every reflected member resolves on the EA 0.69e decompile (generated 2026-10-24) and the Deep preflight at HEAD is clean (0/0, build 0 err / 0 warn).
+**Stability**: 9/10 - SHIPS WITH CAVEATS. 0 CRITICAL, 0 design gap, 1 open warning, all non-gameplay and all below the 5-warning deduction floor. The three warnings open at the 2026-11-15 consolidation are all **closed**: the old **W1** (`ParentLayoutGroup` silent read) and **W2** (`Destroyed` silent read on the public API) were made loud at `3bf53e6798` (2026-12-01) via `Reflect.TryGetMember` + `WarnFeatureOnce`, gated by `QuickTransfer-SilentReflectionGuard.Tests.ps1`; the old config-save **W3** closed when row **T2.2248** was filed (2026-12-01). The 36-site reflection-signature debt is **retired** - every reflected name is pinned in `ReflectedNames.json` and `reflect_names.py check` holds `uncovered: 0` against the EA 0.70b decompile. Fixed 2026-12-06: **W1** (the em-dash character in three `Plugin.cs` comment headers, now plain hyphens, baseline pin dropped) and **W2** (the `README.md` `For:` line now reads `EA 0.70b`). Open now: **W3** (NEW, transfer): the dead-`GraphicsManager` short-circuit added by `6398675abc` runs in `RequestUndo` BEFORE the `Readable` check (`QuickTransferPatch.cs:608` vs `:615`), so a never-readable (member-rename) context is mislabeled "the batch's run has ended" instead of "the destination cannot be read". `WatchUndoContext` checks `Readable` first and is correct. W3 was settled from source at the 2026-12-06 consolidation (real and reachable; the player overlay and end state are unchanged, only a misleading `LogDebug` cause line differs), so it is a WARNING, not a CRITICAL. The mod survives the EA 0.70b engine move: 1.9.7 adds `gameObject.hideFlags = HideFlags.HideAndDontSave` as the first statement of `Plugin.Awake`, without which Unity 2022 destroys the BepInEx manager object and disables every mod's `Update`/coroutines.
 
-**Open work**: No 🔴 Open retrospective names this mod. One 🟡 Pending Verification retro, `wikimod-old-save-load-crash`, names Quick Transfer only as a symptom witness (a player's batch "found nothing" on a board WikiMod's stale `AddSlot` had emptied) - a third-party cause, not a QT defect. Several in-game verification rows remain `pending` in `.claude/playthrough-test-status.json`: T2.2227 (the new M1 Tag Filter row), T2.668 (locked-clicked-card), T2.1267 (hotkey text-box guard), T2.333 (WDI Workshop scan cost), T2.652 (real-keyboard count-key sharing), and T2.214, which now carries a 2026-11-13 harness PASS and stays open only for clause (d) (a frozen liquid / CT8 sibling guard, AI judge UNSEEN) that no harness step sets up. These are human-at-a-build checks of already-shipped code, not code work. A tracker row is also owed for the W2-config-save fix's in-game bar ("a nudged amount surviving a quit and relaunch").
+**Open work**: No 🔴 Open retrospective names this mod. One 🟡 Pending Verification retro, `wikimod-old-save-load-crash`, names Quick Transfer only as a symptom witness (a player's batch "found nothing" on a board WikiMod's stale `AddSlot` had emptied) - a third-party cause, not a QT defect. In-game verification rows still `pending` in `.claude/playthrough-test-status.json`: T2.2315 (the undo record clearing across a save-reload, filed 2026-12-05 by the `6398675abc` fix), T2.214 (clause (d) only - a frozen liquid / CT8 sibling guard that no harness step sets up; the row carries a 2026-11-13 harness PASS on every other clause), T2.2227 (the M1 Tag Filter fix), T2.2248 (a nudged amount surviving a quit and relaunch), and T2.652 (real-keyboard count-key sharing). Three rows the earlier roadmap listed as open are now **confirmed**: T2.333 (WDI Workshop scan cost, 2026-10-04), T2.1267 (hotkey text-box guard, 2026-10-12) and T2.668 (locked-clicked-card, 2026-10-29). The pending rows are human-at-a-build checks of already-shipped code, not code work.
 
-**Framework compliance**: Soft-dependency on CSFFModFramework (`Plugin.cs:34`, `SoftDependency`), used only for the overlay's localization loader; without the framework the mod still loads and the overlay falls back to built-in English. The mod patches the UI event handlers `CardGraphics.OnPointerClick` (prefix + postfix) and `SoundManager.PerformCardAppearanceSound` (prefix) directly. The Tier-2 services (`ActionRouter`, `SpawnService`, `TickEvents`) are **not applicable** here: they exist to keep mods off game *coroutines* and spawn paths, and this mod patches neither - it intercepts a UI click event and spawns/destroys no cards (it replays the vanilla click). No deprecated patterns present (no `DropCollectionGuardPatch`, no unfiltered hot-path prefix, no `ModLoaderVerison`/`ModEditorVersion`, no manual perk/blueprint injection - there is no content to inject). The 36 string-reflection signature sites across `QuickTransferPatch.cs` and `BatchContext.cs` are unguarded by `Framework-ReflectedSignatures.Tests.ps1` but all verified present in EA 0.69e and all but the two W1/W2 sites breadcrumbed once-per-cause; adding their rows to the signatures table is tracked debt, not a defect.
+**Framework compliance**: Soft-dependency on CSFFModFramework (`Plugin.cs:34`, `SoftDependency`), used only for the overlay's localization loader; without the framework the mod still loads and the overlay falls back to built-in English. The mod patches the UI event handlers `CardGraphics.OnPointerClick` (prefix + postfix) and `SoundManager.PerformCardAppearanceSound` (prefix) directly. The Tier-2 services (`ActionRouter`, `SpawnService`, `TickEvents`) are **not applicable** here: they exist to keep mods off game *coroutines* and spawn paths, and this mod patches neither - it intercepts a UI click event and spawns/destroys no cards (it replays the vanilla click). No deprecated patterns present (no `DropCollectionGuardPatch`, no unfiltered hot-path prefix, no `ModLoaderVerison`/`ModEditorVersion`, no manual perk/blueprint injection - there is no content to inject). Every reflected game member was re-confirmed against the EA 0.70b decompile (regenerated 2026-12-02) by the 2026-12-04 and 2026-12-06 transfer module re-runs (`reflect_guard.uncovered: 0`, `reflect_names.py check` 0 failures), and the signature-coverage debt earlier roadmaps tracked is retired. The one open transfer caveat W3 is a diagnostic-ordering issue at undo time, not a silent miss: the correct member-rename Warning still fires loudly at click time.
 
 ---
 
-## Phase 0: Stabilize  *(skipped - audit score 10/10, no open retrospectives)*
+## Phase 0: Stabilize  *(skipped - 0 CRITICAL, no open retrospectives)*
 
-Nothing blocks shipping. The three open warnings are static observability and tracker-currency items; they are sequenced into Phase 1, not stabilization.
+Nothing blocks shipping. The three open warnings are a comment-character lint, a doc-label drift, and a misleading-diagnostic reorder; all are sequenced into Phase 1, not stabilization.
 
 ---
 
 ## Phase 1: Foundation
 
-> Table-stakes maintenance. None of these changes code behaviour; W1 and W2 are one-line observability hardening and W3 is a tracker filing plus a doc follow-up.
+> Table-stakes maintenance. None of the three changes the player-visible behaviour; each clears one caveat holding the verdict below a clean PASS.
 
 | Item | Type | Priority | Complexity |
 |------|------|----------|------------|
-| W1 - give the `ParentLayoutGroup` read in `IsSiblingSlot` (`QuickTransferPatch.cs:1508-1509`) a once-per-cause `WarnFeatureOnce`, routing it through `Reflect.TryGetMember` to match its `SlotType`/`CanHostPile`/`CopyCardPile` neighbours, so a game-update rename of a member Drain Matching Stacks / Tag Filter / Widen For Non-Piling Cards all depend on is loud instead of a silent partial degradation | Observability hardening | P1 | Quick |
-| W2 - give the `InGameCardBase.Destroyed` read in `TryClickMoveOne` (`QuickTransferPatch.cs:427`) a once-per-cause breadcrumb, matching the `CannotBeTransferred` read two lines below it, so a rename on the public cross-mod API surfaces instead of silently skipping the destroyed-card guard | Observability hardening | P1 | Quick |
-| W3 - file a `/playthrough-test-plan` row for the W2-config-save fix's in-game bar ("a nudged amount surviving a quit and relaunch"), then the `CHANGELOG.md` caveat can close the way T2.214's did | Verification hygiene | P2 | Quick |
-| Doc follow-up - update the `[Unreleased]` M1 CHANGELOG entry to name the now-filed tracker row T2.2227, in place of "no tracker row covers it" (a now-stale under-claim, below floor) | Docs-honesty | P2 | Quick |
+| W3 - in `RequestUndo` (`QuickTransferPatch.cs:602-620`), move the `if (context == null || !context.Readable ...)` short-circuit ahead of the `!GraphicsAlive` branch (mirror `WatchUndoContext`), or tighten the branch to `context != null && context.Readable && !context.GraphicsAlive`; then extend `QuickTransfer-UndoRecordAcrossReload.Tests.ps1` to assert, for `RequestUndo`, that a `Readable` check precedes the `GraphicsAlive` branch, watched red on the current bytes. Restores the accurate "destination cannot be read" diagnostic for a member-rename context | Reliability / observability | P1 | Quick |
+| W1 - em-dash characters at `Plugin.cs:46,53,58`: **done 2026-12-06**, plain hyphens, `QuickTransfer/Plugin.cs` pin dropped from `EmDash-Baseline.json` | Fleet-rule lint | P1 | Done |
+| W2 - `README.md:5` `For:` line: **done 2026-12-06**, reads `EA 0.70b` | Docs-honesty | P1 | Done |
 
-Version strings are synced at 1.9.4 across ModInfo/Plugin.cs/README, Chinese parity is CLEAN (18/18), and BinSync is clean - these foundation items are already satisfied and need only to stay that way. Release hygiene is current too: **1.9.4 is live on Nexus** (nexusModId 25, `Quick-Transfer-EA-0.69e`, changelog posted), published at `476cf2c15` on 2026-11-11. The config-save fix, the T2.214 pooled-pile fix, the M1 Tag Filter fix and the W3 CHANGELOG rewrite are all `[Unreleased]` and will go out with the next version bump or suite repack.
+Version strings are synced at 1.9.7 across ModInfo/Plugin.cs/README/CHANGELOG, Chinese parity is CLEAN (18/18), and BinSync is clean - these foundation items are already satisfied and need only to stay that way. Release hygiene: **1.9.7 is live on Nexus** (`lastPublishedCommit 2d8d793ff`, 2026-12-04, the EA 0.70b repair release). All three open warnings are post-release polish that can ride the next version bump or suite repack; W3 is the only one that touches code, and it ships with its gate extension.
 
 ---
 
@@ -42,7 +41,7 @@ Version strings are synced at 1.9.4 across ModInfo/Plugin.cs/README, Chinese par
 
 > No core expansion is indicated. Flagged honestly rather than invented.
 
-The mod is feature-complete for its scope. Its surface already covers adjustable presets, Half/AllButOne, Full Stack, Legacy Custom and middle-click triggers, Drain Matching Stacks, Widen For Non-Piling Cards, Tag Filter, Spoiled Only, Prioritize Most Spoiled, Undo, the Transfer Hotkey, per-container Exclude/Remember keys, batch-sound consolidation, and an English/Chinese overlay. Every advertised feature has a live consumer (audit feature-honesty PASS), and no audit warning or design gap implies a missing capability. A pure input utility has none of the content-pattern gaps (food to preserve, stations to deepen, kits to disassemble) that would justify a new content phase. There is no `Documentation/Plans/QuickTransfer/` folder, which correctly reflects that there is no scheduled unbuilt work.
+The mod is feature-complete for its scope. Its surface already covers adjustable presets, Half/AllButOne, Full Stack, Legacy Custom and middle-click triggers, Drain Matching Stacks, Widen For Non-Piling Cards, Tag Filter, Spoiled Only, Prioritize Most Spoiled, Undo, the Transfer Hotkey, per-container Exclude/Remember keys, batch-sound consolidation, and an English/Chinese overlay. Every advertised feature has a live consumer (audit feature-honesty PASS), and no audit warning or design gap implies a missing capability. A pure input utility has none of the content-pattern gaps (food to preserve, stations to deepen, kits to disassemble) that would justify a new content phase. The mod has a plan folder, `Documentation/Plans/QuickTransfer/MASTER_PLAN.md`, but it is a hardening/verification remediation plan (reflection-coverage gating, a config-string gate, cross-mod contract pins, save-reload investigation), not unbuilt feature content; its section 1 ("Harden now") has largely landed, and the save-reload undo investigation (3.1) shipped at `6398675abc` with the W3 reorder as its follow-up.
 
 ---
 
@@ -58,7 +57,7 @@ The mod is feature-complete for its scope. Its surface already covers adjustable
 ### Utility Belt lock + click-move API *(shipped)*
 **What**: A batch never moves a card locked in Utility Belt (`Utility_Belt.LockApi.IsLocked`); Utility Belt in turn calls QT's public `TryClickMoveOne`/`LastRefusal` for Auto-Pull and Store Products.
 **Why**: Two-way integration so locked items stay put and UB can reuse QT's one-card move.
-**Status**: Live via `UtilityBeltLockBridge` (GUID `crispywhips.utility_belt`).
+**Status**: Live via `UtilityBeltLockBridge` (GUID `crispywhips.utility_belt`). Pinning this published cross-mod C# API against a signature-drift gate is MASTER_PLAN section 4.1.
 
 **Future bridges** are reactive, not planned: add one only when a specific sibling mod surfaces a concrete need (as Repeat Action and Utility Belt did). Do not pre-build speculative integration surface for a utility this mature.
 
@@ -70,19 +69,19 @@ The mod is feature-complete for its scope. Its surface already covers adjustable
 
 | Item | What | Complexity |
 |------|------|------------|
-| (none) | No card art to draw (0 cards; the overlay is text, localized EN/CN). Description accuracy is a feature-honesty PASS - README config keys and defaults match `Plugin.cs`. The one doc item (the stale M1 CHANGELOG sentence) is sequenced in Phase 1. | - |
+| (none) | No card art to draw (0 cards; the overlay is text, localized EN/CN). Description accuracy is a feature-honesty PASS - README config keys and defaults match `Plugin.cs`. The one doc item (the stale `For:` version label) is sequenced in Phase 1 as W2. | - |
 
 ---
 
 ## Long-term Vision
 
-QuickTransfer is a mature, feature-complete convenience utility, and its natural endpoint is a maintenance posture rather than growth. At its next version the realistic goal is simply "still works, still clean": surviving game updates (refresh `lib/Assembly-CSharp.dll`, re-check the reflected members the warn-once breadcrumbs guard - and close the two W1/W2 gaps so every one of them is loud), keeping the config-save in-game bar tracked, and keeping the two cross-mod bridges honest as their partner mods evolve. The biggest justified "addition" is reactive - a third cross-mod bridge if and only if a sibling mod needs one - not speculative new transfer mechanics, which would only bloat an already-broad feature surface.
+QuickTransfer is a mature, feature-complete convenience utility, and its natural endpoint is a maintenance posture rather than growth. It has already weathered the EA 0.70b engine move; at its next version the realistic goal is simply "still works, still clean": surviving game updates (refresh `lib/Assembly-CSharp.dll`, re-check the reflected members the warn-once breadcrumbs guard, all of which are now loud on a rename), keeping the config-save and undo-across-reload in-game bars tracked, and keeping the two cross-mod bridges honest as their partner mods evolve. The biggest justified "addition" is reactive - a third cross-mod bridge if and only if a sibling mod needs one - not speculative new transfer mechanics, which would only bloat an already-broad feature surface.
 
 **Potential major additions** (not yet justified - revisit only on a concrete player request):
 - A new cross-mod bridge for a specific sibling mod - fits the established `RepeatActionBridge`/`UtilityBeltLockBridge` pattern, but only when that mod surfaces a real need.
 - A richer per-container ruleset (per-tag defaults, not just an on/off and a remembered amount) - fits the per-container theme, but the current two keys cover the demand seen so far.
 
-Any of these worth building belongs in a plan under `Documentation/Plans/QuickTransfer/` (or its Considered table, with the reason, if not); never create a stub under `Documentation/Ideas/`, which keeps no backlog since 2026-10-01.
+Any of these worth building belongs in `Documentation/Plans/QuickTransfer/MASTER_PLAN.md` (or its Considered table, with the reason, if not); never create a stub under `Documentation/Ideas/`, which keeps no backlog since 2026-10-01.
 
 ---
 
@@ -91,7 +90,7 @@ Any of these worth building belongs in a plan under `Documentation/Plans/QuickTr
 | Trigger | Action |
 |---------|--------|
 | After any code change | Run `/audit-mod QuickTransfer` (module-scoped) and re-consolidate; update this roadmap |
-| Game version update | Run `/update-mod-version`, check CLAUDE.md for EA version notes, re-check the reflected members (`CardVisuals`, `SlotType`, `ParentLayoutGroup`, `CannotBeTransferred`, `Destroyed`, `HoveredCard`, `CardPileCount`, `CopyCardPile`), re-run `/diagnose-log` |
+| Game version update | Run `/update-mod-version`, check CLAUDE.md for EA version notes, refresh `lib/Assembly-CSharp.dll`, re-check the reflected members (`CardVisuals`, `SlotType`, `ParentLayoutGroup`, `CannotBeTransferred`, `Destroyed`, `HoveredCard`, `CardPileCount`, `CopyCardPile`, `GraphicsM`) against the fresh decompile, re-run `/diagnose-log` |
 | After fixing a warning | Re-run the affected module's `/code-quality QuickTransfer` to verify the fix |
 | Before a public release | `/nexus-publish status`, then upload if behind; confirm the deployed DLL matches the committed build |
 
@@ -101,7 +100,7 @@ Any of these worth building belongs in a plan under `Documentation/Plans/QuickTr
 
 ```
 /audit-mod QuickTransfer         - full module-scoped health check, updates .audit/
-/code-quality QuickTransfer      - C# reliability/maintainability scan (where W1/W2 live)
+/code-quality QuickTransfer      - C# reliability/maintainability scan (where W1/W3 live)
 /critical-analysis QuickTransfer - adversarial review
 /build-mod QuickTransfer         - build Release DLL
 /deploy-mods QuickTransfer       - build + deploy to game
@@ -109,6 +108,7 @@ Any of these worth building belongs in a plan under `Documentation/Plans/QuickTr
 /nexus-publish status            - live-vs-local version check (no key needed)
 /export-to-repo QuickTransfer    - push to public repo
 ```
+
 
 ## Plan Reconciliation Log
 

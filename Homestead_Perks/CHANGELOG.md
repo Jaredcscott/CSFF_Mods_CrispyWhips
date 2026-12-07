@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.3.12] - 2026-12-06
+
+- **Rustic Table Kit and Bookshelf Kit say where they can go.** Their descriptions said to set the furniture up wherever you want it, but the game builds the table and places the bookshelf only somewhere sheltered and lit, as it always has. The text now says so, in English and Chinese, as the Workbench Kit already did. Nothing changes in game.
+- The Chest Kit's chest now has a picture, carried and placed (the base game draws it blank).
+- Perk descriptions use plain punctuation instead of long dashes; no wording or behaviour changes.
+
 ## 1.3.11 (2026-12-03)
 
 - **Rustic Table Kit gives the table alone, now 15 Suns.** Game version EA 0.70b removed the vanilla Rustic Stool (both the carried and the placed card) from the game, so the perk could only hand you a card that no longer exists. It now starts you with the Dismantled Rustic Table, priced like the other single-furniture kits (15 Suns, was 25). The two picture patches that gave the stool its art are deleted with it.

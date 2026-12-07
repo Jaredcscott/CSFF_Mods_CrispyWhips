@@ -1,5 +1,5 @@
 {
-  "_comment": "Subsystem modules for module-scoped audits (Development_Tools/ModuleMap/module_map.py). Every tracked file belongs to exactly one module, is a sharedTable (rows attributed by the UID or LocalizationKey they name), or is a picture/.art file owned by the module whose card names it. GameSourceModify patches are listed by file name, and the pictures only they name (Bookshelf, Rustic Stool) are caught by name globs, since GameSourceModify is not a card folder. `module_map.py check HomesteadPerks` must exit 0.",
+  "_comment": "Subsystem modules for module-scoped audits (Development_Tools/ModuleMap/module_map.py). Every tracked file belongs to exactly one module, is a sharedTable (rows attributed by the UID or LocalizationKey they name), or is a picture/.art file owned by the module whose card names it. GameSourceModify patches are listed by file name, and the pictures only they name (Bookshelf, Chest) are caught by name globs or listed by name, since GameSourceModify is not a card folder. `module_map.py check HomesteadPerks` must exit 0.",
   "sharedTables": [
     "Localization/*.csv",
     "BlueprintTabs.json"
@@ -56,9 +56,11 @@
     {
       "id": "furnishings",
       "name": "Furnishings and Workstations",
-      "summary": "Wall Shelf, Rustic Table, Bookshelf (and its vanilla art patches), Workbench, Sawhorses, Pottery Wheel and Chest kit perks.",
+      "summary": "Wall Shelf, Rustic Table, Bookshelf (and its vanilla art patches), Workbench, Sawhorses, Pottery Wheel and Chest kit perks, and the art for the vanilla Chest and ChestPlaced the Chest Kit grants.",
       "paths": ["**/*WallShelfKit*", "**/*RusticTable*", "**/*Bookshelf*", "**/*WorkbenchKit*", "**/*SawhorsesKit*", "**/*PotteryWheelKit*", "**/*ChestKit*",
-                "GameSourceModify/b20f8d758e211da47ad594a05765085a.json", "GameSourceModify/e3af25c394ce2464782a287c05a16be2.json"]
+                "GameSourceModify/b20f8d758e211da47ad594a05765085a.json", "GameSourceModify/e3af25c394ce2464782a287c05a16be2.json",
+                ".art/HSP_Chest.json", "Resource/Picture/HSP_Chest.png",
+                "GameSourceModify/2daa7f9ceb2e7534a943e22c3cc6b027.json", "GameSourceModify/518988b4e21511f4e953d652f87517bd.json"]
     },
     {
       "id": "travel",

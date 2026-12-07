@@ -29,7 +29,7 @@
   "PerkDescription": {
     "ParentObjectID": "hsptraitsperkfurnacekit",
     "LocalizationKey": "HSP_Perk_FurnaceKit_PerkDescription",
-    "DefaultText": "Start with a furnace kit. Use Place to assemble your furnace wherever you want it — it can only be placed once."
+    "DefaultText": "Start with a furnace kit. Use Place to assemble your furnace wherever you want it: it can only be placed once."
   },
   "PerkUnlockConditions": { "ParentObjectID": "", "LocalizationKey": "", "DefaultText": "" },
   "PerkIcon": { "m_FileID": 0, "m_PathID": 0 },

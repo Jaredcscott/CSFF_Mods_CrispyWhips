@@ -25,7 +25,10 @@ namespace FarTerritory.Patcher;
 ///
 /// <para>Bounds (code-quality 2026-10-11, G5 and G): <c>SpawnService.Spawn</c> returns null on success and failure
 /// alike (<c>GiveCard</c> is void), so "placed" is logged only once a later check finds the stones on the board,
-/// and a session spends at most <see cref="MaxSpawnAttempts"/> spawns before one warning stops it. The not-ready
+/// and a run spends at most <see cref="MaxSpawnAttempts"/> spawns before one warning stops it. Every spawn counts,
+/// successful ones too, and the counters are statics of a class that lives as long as the game process, so
+/// <see cref="OnRunStart"/> clears them on <c>GameManager.OnGMInitialized</c> (every run start), subscribed once per
+/// process in <see cref="Initialize"/> (plan H4, root CLAUDE.md "Per-Run Event Registration"). The not-ready
 /// retry stays a retry but warns once after <see cref="NotReadyWarnChecks"/> checks in a row on the plain, so a
 /// renamed location card cannot silently cost Forest Lore players their landmark.</para>
 /// </summary>
@@ -52,6 +55,29 @@ internal static class LandmarkSeed
         if (_initialized) return;
         _initialized = true;
         TickEvents.Interval(5f, CheckAndSpawn, "FarTerritoryLandmarkSeed");
+        try
+        {
+            GameManager.OnGMInitialized -= OnRunStart;
+            GameManager.OnGMInitialized += OnRunStart;
+        }
+        catch (Exception ex)
+        {
+            Plugin.ModLog.LogWarning($"[LandmarkSeed] could not subscribe the per-run reset to GameManager.OnGMInitialized ({ex.GetType().Name}: {ex.Message}); the spawn cap then lasts for the whole game process.");
+        }
+    }
+
+    /// <summary>A new run (save load or main-menu round trip) starts with no spawn spent and nothing pending. Per
+    /// process, deliberately not cleared: <c>_initialized</c> (the tick registers once) and <c>_absentLogged</c> (a
+    /// Debug-only note, and whether Forest Lore is installed cannot change inside one process).</summary>
+    private static void OnRunStart()
+    {
+        _cooldown = 0;
+        _spawnAttempts = 0;
+        _awaitingConfirm = false;
+        _capWarned = false;
+        _notReadyChecks = 0;
+        _notReadyWarned = false;
+        Plugin.ModLog.LogDebug("[LandmarkSeed] new run: the spawn cap and its latches are cleared.");
     }
 
     private static void CheckAndSpawn()

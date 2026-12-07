@@ -15,20 +15,6 @@
         }
       ]
     },
-    "Picture/HSP_RusticStool.png": {
-      "status": "approved",
-      "notes": "",
-      "sha1": "0d70abf4429d948a0673912df2a36f6193bf2968",
-      "at": "2026-10-21T18:39:39+00:00",
-      "history": [
-        {
-          "status": "approved",
-          "notes": "",
-          "sha1": "9949563084df600e55f28604fc794cfba7bdb0ab",
-          "at": "2026-10-14T09:05:02+00:00"
-        }
-      ]
-    },
     "Picture/HSP_WellKit.png": {
       "status": "approved",
       "notes": "",

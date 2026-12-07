@@ -1,0 +1,30 @@
+{
+  "target": "HSP_Chest.png",
+  "sourceCard": [
+    "GameSourceModify/2daa7f9ceb2e7534a943e22c3cc6b027.json (vanilla Chest, carried)",
+    "GameSourceModify/518988b4e21511f4e953d652f87517bd.json (vanilla ChestPlaced)"
+  ],
+  "subject": "a plain wooden storage chest: a low rectangular box of rough warm brown planks with a flat closed lid, two simple dark iron straps wrapped around the body and a small iron hasp latch on the front, no open lid, no contents, no ornament",
+  "model": "nano-banana-2",
+  "mode": "image2image",
+  "params": {
+    "imageCount": 1,
+    "aspectRatio": "2:3",
+    "resolution": "1K",
+    "autoEnhancePrompt": false,
+    "visualReferences": ["vanilla Forge_Off (style), WNi65rbzcbMWvsAnHJhp"]
+  },
+  "historyId": "sbsLCxSWKt80UnNn075S",
+  "projectId": "RoH182lqmIleNXyuW1Rb",
+  "resource_url": "https://cdn.openart.ai/openart-ai/production/2026-12/create-image/XbhdRvvhTk0K7JCPQP3H/image_1796502450465_1dcd735a_1796502450525_d54d14ea.png",
+  "credits": null,
+  "generated": "2026-12-05",
+  "processed": {
+    "tool": "Development_Tools/CardArt/process_card_art.py (keyed, palette, trim_card_art.py framing)",
+    "size": [512, 768],
+    "transparent_pct": 64.5,
+    "opaque_white_border_pct": 0.0,
+    "bytes": 65751
+  },
+  "note": "Same prompt template as HSP_Bookshelf.json with this subject; Avoid list extended by open lid, contents, treasure, coins, ornament, carving, curved dome lid. One sample at 1K, owner gallery review pending (Prompt 6 files the row). Vanilla Chest and ChestPlaced draw no sprite (VanillaArtlessCards_EA_0-70b.txt, asset-checked 2026-12-03)."
+}
