@@ -2,7 +2,7 @@
 
 Fixes a batch of bugs in the base game's Partner companions and adds opt-in diagnostics for reporting new ones. It also gives your Partner a voice: a short spoken conversation you can open from its Talk menu. Its only cards are the opt-in Ember Pot (off by default).
 
-**Version:** 1.1.10
+**Version:** 1.1.11
 **Author:** Jared
 **Language:** English and Simplified Chinese (the mod's own text: the conversation's lines, the Ember Pot's cards and the "Looks at ease." Comfort label; all other in-game text is the game's). CSFFModFramework loads the Chinese text, so without it the Comfort label stays in English. Setting names and descriptions are English only.
 **Requires:** BepInEx 5. CSFFModFramework is a soft dependency: it loads the Talk conversation and sets load order. Without it every fix still works and the Talk menu is exactly the game's.

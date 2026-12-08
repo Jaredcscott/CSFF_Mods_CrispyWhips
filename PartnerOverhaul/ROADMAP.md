@@ -1,98 +1,100 @@
 # Roadmap: Partner Overhaul
-Version at time of writing: 1.1.7
-Date: 2026-11-15
-Audit score: 10/10 - PASS (0 open findings at any severity)
+Version at time of writing: 1.1.10
+Date: 2026-12-05
+Audit score: 8/10 - PASS (0 CRITICAL; 1 design-level gate bug, 5 warnings open)
 
 ## Current State
 
-**Theme**: A Harmony-fix mod for the base game's Partner companions (eating, cleaning, watering, fire-keeping, duty marks, display) that also gives the Partner a voice: an opt-in spoken "Talk with" conversation system (openers by mood/personality, world topics, memories, player-state remarks, bond milestones, first-visit remarks). For players who keep a Partner and want it to behave sensibly and feel alive.
+**Theme**: A Harmony-fix mod for the base game's Partner companions (eating, cleaning, watering, fire keeping, duty marks, display) that also gives the Partner a voice: an opt-in spoken "Talk with" conversation (openers by mood and personality, world topics, memories, player-state remarks, bond milestones, first-visit remarks). For players who keep a Partner and want it to behave sensibly and feel alive. Live on Nexus at v1.1.10 (uploaded 2026-12-04, EA 0.70b).
 
-**Content**: 2 items / 1 blueprint / 0 structures / 0 perks / 2 custom images (the opt-in Ember Pot and its lit form). Everything else is behaviour patches plus ~34 NPCStat marker files and ~60 DialogLine ScriptableObjects for the conversation system, and 7 `GameSourceModify` files (Agent_Partner registration + 6 per-NPC voice-stat files).
+**Content**: 2 items / 1 blueprint / 0 structures / 0 perks / 2 custom images (the opt-in Ember Pot and its lit form). The rest of the mod is the behaviour layer: 23 `Patcher/*.cs` Harmony classes, 169 DialogLine ScriptableObjects + 1 DialogScene for the conversation system, 34 `NPCStat/` marker SOs holding per-Partner conversation state (memories, milestones, heard topics, regions, gift-season, voice stats), and 8 `GameSourceModify` files (Agent_Partner registration plus the per-NPC voice stats).
 
-**Stability**: 10/10 - PASS. 0 open CRITICAL, 0 design gaps, 0 open warnings, 0 open minor items. The three findings the prior roadmap tracked are all CLOSED and committed 2026-11-14, and confirmed by the 2026-11-15 module re-runs: W3 (ModInfo Description now names the Expedition Stories opt-in, `372b51462`), V4 (the talk and topics patches walk DialogLine once per run boot, `43a5a71cd`), M2 (Modules.json dropped five phantom modwide globs, `351fdb8de`). All 12 modules read CURRENT; every real module is SOLID.
+**Stability**: 8/10 - PASS. 0 CRITICAL, 0 open retrospectives. This run's consolidation reconciled the 2026-12-04 module passes (all 12 modules CURRENT at EA 0.70b) and carried findings the prior 10/10 summary had dropped: 1 design-level gate bug (the "a lit Hearth" topic never appears), 5 warnings, 3 minor items, 1 tracked INFO (em-dash debt). None is a crash or vanilla-corruption defect, which is why v1.1.10 ships cleanly; all are real open work.
 
-**Open work**: No open retrospective names PartnerOverhaul, "PO" or `crispywhips.partner_overhaul`. Both feature plans are built and archived as `Documentation/Design/PartnerOverhaul_As_Built.md` and `Documentation/Design/PartnerOverhaul_Balance_And_Conversations_As_Built.md`; there is no `Documentation/Plans/PartnerOverhaul/` backlog. What remains is one release action (a Nexus re-upload carrying both the ASSET_CREDITS fix and the new `SimpCn.csv`), two person-gated runtime rows (T2.507, T2.1378), and optional polish.
+**Open work**: No open retrospective names PartnerOverhaul, "PO" or `crispywhips.partner_overhaul`. The open audit findings are listed in Phase 0 below. Both feature plans are built and archived (`Documentation/Design/PartnerOverhaul_As_Built.md`, `Documentation/Design/PartnerOverhaul_Balance_And_Conversations_As_Built.md`); the one live plan is the LTS hardening plan `Documentation/Plans/PartnerOverhaul/MASTER_PLAN.md` (H1-H8, Queued), to which this run's `/audit-to-plan` adds an Audit remediation section for the findings below. Two person-gated runtime rows stay open in the tracker (`po_c1_talk_with_partner_answer` T2.507, `po_partner_sound_dialog_scope_defecate_person` T2.1378).
 
-**Framework compliance**: Soft-dependency on CSFFModFramework (present, correct `[BepInDependency(... SoftDependency)]`). This is a behaviour-patch mod, so the Tier 2 content-injection services (ActionRouter / SpawnService / TickEvents / ContentModPlugin) are largely N/A - a grep of `Patcher/*.cs` finds zero hits, and the mod patches vanilla duty/dialog/stat paths directly via Harmony and reflection, all guarded (warn-once breadcrumbs, per-run latches, in-place transpiler mutation). No deprecated patterns (no `DropCollectionGuardPatch`, no `ModLoaderVerison`/`ModEditorVersion`, no unfiltered hot-path prefix). The only framework-backed content, the Ember Pot, loads declaratively; its C# only strips warmth / hides the blueprint when the option is off.
+**Framework compliance**: Soft dependency on CSFFModFramework (present, correct `[BepInDependency(... SoftDependency)]`). This is a behaviour-patch mod, so the Tier 2 content-injection services (ActionRouter / SpawnService / TickEvents / ContentModPlugin) are largely N/A: a grep of `Patcher/*.cs` finds zero hits, and the mod patches vanilla duty / dialog / stat paths directly via Harmony and reflection, all guarded (warn-once breadcrumbs, per-run latches, in-place transpiler mutation, `InitStatsHook` driving the compiled `MoveNext` rather than the inlinable iterator builder). No deprecated patterns (no `DropCollectionGuardPatch`, no unfiltered hot-path prefix, no `ModLoaderVerison`/`ModEditorVersion`). The only framework-backed content, the Ember Pot, loads declaratively; its C# only strips warmth and hides the blueprint when the option is off.
 
 ---
 
-## Phase 0: Stabilize  *(audit score is 10/10, no open findings and no open retrospectives - clear)*
+## Phase 0: Stabilize
 
-> No code, data or docs defect is open. The three prior-round items (W3 Description, V4 DialogLine scan, M2 Modules.json globs) all closed and committed 2026-11-14. The one remaining item is a release action, not a fix.
+> One design-level gate bug and five warnings are open from this consolidation. None blocks the live
+> release, but the design gap and the two reliability/doc warnings are the work to land before any new
+> content. `/audit-to-plan` schedules these into `Documentation/Plans/PartnerOverhaul/MASTER_PLAN.md`.
 
 | Item | Type | Priority | Complexity |
 |------|------|----------|------------|
-| Re-upload to Nexus so the live v1.1.7 package carries the corrected `ASSET_CREDITS.md` (fixed in repo at `2e49f980a`; the live package, uploaded 2026-10-30, still has the old "ships no card art" line) **and** the new `SimpCn.csv` (shipped `609a48e32`, not in the live package). | Release action | P0 | Quick |
+| DG1: fix the `topics` "a lit Hearth" gate - `PO_PartnerTalk_Topics.json` Hearth answer `FuelRange {1.0,1.0}` matches only fuel in [1.0,1.1) (near burnout), so the advertised topic never appears; change to the inverted `{1.0,0.0}` (fuel >= 1 = lit), then confirm in a run | Design gap fix | P0 | Quick |
+| W3: start `PartnerDiagnosticsPatch` `PollAlliedNpcDuties` unconditionally in `ApplyPatch` (its loop self-gates) so the fishing-line-freeze trace survives a live config toggle | Reliability fix | P0 | Quick |
+| W1: drop "or a Hearth (Awakened)" / "and Hearth (Awakened)" from `README.md:54,102` and the `Plugin.cs:138` config tooltip (EA 0.70 removed the card) | Docs-honesty (over-claim) | P1 | Quick |
+| W2: name the goat kid and lamb carcass in the README / ModInfo butcher bullet, and file a tracker row once a run confirms the Butcher action on both | Docs + tracker | P1 | Quick |
+| W4: file a harness/human row confirming the EA 0.70b `InitStatsHook` run-start hook fires (the shared plumbing for 6 call sites, migrated in `638abe04d`, "not run in game") | Runtime verification | P1 | Medium |
+| W5: file the PO-X1 tracker row for the CMC Village / Village Inn topics (mirror `po_x2_mill_remark` T2.523) | Tracker coverage | P1 | Quick |
+| Minor: strip the inert router boilerplate on 7 `PO_PartnerExpress_Router_*.json`; add the `EmberPotPatch.cs:98,100` hide-path breadcrumb; decide the `Weather_1_DrizzleLightSnow` snow-topic asymmetry; chip at the 52-char em-dash debt when those files are next edited | Polish | P2 | Quick |
 
 ---
 
 ## Phase 1: Foundation
 
-> Table-stakes housekeeping. All satisfied as of this writing.
+> Table-stakes hygiene. Most is already in good shape for this mod.
 
 | Item | Type | Priority | Complexity |
 |------|------|----------|------------|
-| Version sync across ModInfo.json / Plugin.cs / README.md | Version hygiene | P1 | DONE (all read 1.1.7) |
-| `Localization/SimpCn.csv` first Chinese pass (218 keys; W1) | Localization | P1 | DONE 2026-11-13 (`609a48e32`, owner decision 2026-11-12; parity CLEAN 218/218; not yet read in a running game or by a Chinese speaker) |
-
-The first `SimpCn.csv` has landed, so the parity gate now binds this mod: every later EN row must ship its CN row in the same commit. Gate: `Development_Tools/Tests/PartnerOverhaul-ChineseLocalization.Tests.ps1` (parity plus placeholders, which the parity script does not read). One remaining follow-up: add PartnerOverhaul to `$script:LocParityFleetMods` in `Check-LocalizationParity.ps1` so a no-arg fleet parity run covers it too (today only the PO-specific gate does). The `Config.Bind` setting names/descriptions (14) and the no-framework "Looks at ease." Comfort label remain English by design - the framework loads the CSV and those strings are not CSV-backed.
+| Versions synced across ModInfo.json / Plugin.cs / README.md (all 1.1.10) | Version hygiene | done | - |
+| Chinese localization: `SimpCn.csv` ships, parity CLEAN 218/218 | Localization | done | - |
+| LTS plan H2: real (non-seeded) code-quality for `playerfixes` and `reports` at the current decompile | Code quality | P1 | Medium |
+| LTS plan H1/H7: pin PO's released + save-bearing NPCStat UIDs and its receiver-dependent reflected members against game-update drift | Hardening | P1 | Medium |
 
 ---
 
 ## Phase 2: Core Expansion
 
-> The mod's two feature plans are built and archived; new content is not currently justified beyond small, grounded extensions. The conversation system is the mod's growth surface.
+> The mod's new-content surface is deliberately small (a Harmony-fix mod with one opt-in CardData). No
+> new content is scheduled: LTS mode (owner, 2026-10-27, "solidify and harden for stable long-term
+> support"), and both standing content ideas are in the plan's Considered table with a recorded reason.
 
-### More soft "Talk about..." topic hooks for other installed mods' landmarks
-**What**: extend the existing optional-topic pattern (CMC Village/Inn, WDI mills - both confirmed in-game, T2.513/T2.523) with topics for other mods' signature landmarks, each gated on a `RequiredCardsOnBoard`/`RequiredEnvironment` check so it is silently absent without that mod.
-**Why**: the Talk-with system is where the mod's recent value is; each hook is cheap and adds flavour only when the paired mod is present, with no hard dependency.
-**Requires**: none (but see the shared DialogLine index in Phase 4 - it would keep the boot-scan count flat as topics are added).
-**Complexity**: Quick per topic (one DialogLine + one gated route + one EN/CN localization row pair).
-
-### Close the last two runtime-verification rows
-**What**: close the 2 remaining pending tracker rows - T2.507 (the "Talk with" answer appears in the Partner's Talk menu, the without-framework leg) and T2.1378 (the sound/dialog person-scope half split from T2.104) - via the playthrough tracker. 43 of the mod's 45 rows are already in `confirmedItems`; these two are the person/precondition-gated remainder.
-**Why**: T2.507 is the entry point to the mod's headline conversation feature; closing it confirms the system is reachable in a running game, not just in data.
-**Requires**: `/playthrough-test-plan record` on a human-run build.
-**Complexity**: Medium (human verification, not code).
+### No new content this cycle
+**What**: nothing. Both candidate additions (a second Ember Pot fuel tier; more soft "Talk about..." topic hooks for other mods' landmarks) are Considered rows C1/C2 in `MASTER_PLAN.md`.
+**Why**: C1 is settled by the owner (2026-10-20, keep +8, the pot slows cooling and does not replace a fire); C2 is new player content out of LTS scope. Revisit in a future feature pass only.
+**Requires**: an owner decision to leave LTS mode.
+**Complexity**: n/a
 
 ---
 
 ## Phase 3: Integration & Depth
 
-> Cross-mod hooks; all current ones are soft and optional.
+> The soft cross-mod hooks already shipped; the remaining work is making them verifiable, not adding more.
 
-### Deeper soft integrations with CMC / WDI
-**What**: the Talk-with system already references CMC's Village/Inn and WDI's mills. Natural next steps are memory/first-visit hooks for other mods' distinctive locations, following the same absent-without-the-mod pattern.
-**Why**: emergent flavour that rewards running the mods together, at no cost to players who do not.
-**Requires**: coordination only where a landmark's UID is referenced; no version lockstep (soft gates).
-**Complexity**: Medium.
+### Track the shipped CMC / WDI topic hooks
+**What**: the Talk-with topics already integrate Community Mod Chest (Village, Village Inn) and Water-Driven Infrastructure (grinding mill, water mill) via soft gates. The WDI mill topic is confirmed (`po_x2_mill_remark` T2.523); the CMC Village / Inn topics (PO-X1) have no tracker row at all (summary W5).
+**Why**: a wired, advertised cross-mod feature with no row regresses with no FAIL to catch it. Closing W5 makes the integration verifiable, which is the depth this phase is about for a fix mod.
+**Requires**: W5 (Phase 0).
+**Complexity**: Quick (tracker row).
 
 ---
 
 ## Phase 4: Polish
 
-> Code and text refinements; the mod's art is already complete.
+> Art is complete (2 custom images, both with a real `CardImageWarpData` pair and passing the image audit). Remaining polish is text and cruft.
 
 | Item | What | Complexity |
 |------|------|------------|
-| Shared single-pass DialogLine index (beyond V4) | V4 (closed 2026-11-14) reduced the talk and topics patches to one `DialogLine` walk per boot each, but `PartnerExpeditionStoryPatch` and `PartnerExpressVoicePatch` still walk once each, outside V4's scope. Replace every walk with one boot-populated `Dictionary<string,DialogLine>` cleared at run boot (or resolve lines via the framework's cached `AllScriptableObjectDict` by type). Bounded one-time cost today, no gameplay effect; worth doing if more dialog subsystems land. | Medium |
-| Docs-honesty propagation check | A small check that lists README "not yet confirmed"/"has not yet been seen" caveats whose named `po_` tracker row is now in `confirmedItems`, and symmetrically flags a critical-analysis asserting "none confirmed" against a per-row-id read. Makes a W2-class under-claim catchable instead of needing a manual both-directions re-read each consolidation. | Medium |
-| Description-vs-wired-opt-in check (W3 direction) | A check that every `ConfigEntry` in an opt-in config section with a wired `ApplyPatch` has a matching clause in the `ModInfo.json` Description and README opt-in list. Would have caught the Expedition Stories omission (W3, fixed 2026-11-14) and guards future opt-ins. | Medium |
+| Inert router cruft | Remove the boilerplate `ActionToPerform`/`PossibleAnswers` on 7 `PO_PartnerExpress_Router_*.json` (confirmed inert; invites a future editor to treat the router as playable) | Quick |
+| Em-dash debt | Replace the 52 em-dash characters in 10 C# files (comments + one `ReflectionHelper.cs:14` log string) with hyphens/colons, then lower the pins via `Count-EmDashes.py ratchet` | Quick |
+| Light-snow topic asymmetry | Decide whether `Weather_1_DrizzleLightSnow` should carry a Snow topic in cold weather (it carries a Rain topic in warm); add a gated Snow answer if intended | Quick |
 
 ---
 
 ## Long-term Vision
 
-> Where this mod should be at v1.2.
+> Where this mod should be at v1.2.0.
 
-Partner Overhaul's natural endpoint is a fully human-verified bug-fix layer plus a mature, localized conversation companion. With the first Chinese localization pass now shipped (`609a48e32`), the 218-key conversation system - the bulk of the mod's value - reaches Chinese players; the remaining open step toward that endpoint is closing the last two runtime-verification rows so the headline conversation entry point (T2.507) is confirmed in a running game, not just in data. Beyond that, the conversation surface grows topic-by-topic as other mods add landmarks, with no change to the fix layer.
+Partner Overhaul's natural endpoint is a fully-verified, drift-resistant companion-behaviour and conversation layer: every shipped fix and conversation feature backed by a harness or human tracker row, every reflected game member and save-bearing UID pinned against game updates, and the docs-honesty join between README prose and the tracker mechanized so caveats cannot drift. It fills the role of making the base game's Partner behave sensibly and feel alive without changing game balance. The LTS hardening plan (H1-H8) is that endpoint's work list; v1.2.0 is reached when the plan drains and the open findings above are closed and confirmed.
 
-**Potential major additions** (not yet justified - revisit after Phase 2):
-- A broader topic framework that lets other mods register their own "Talk about..." topics declaratively - fits the mod's theme if several mods want to hook the conversation system, but over-engineered for the current two integrations.
-- A second warmth tier above the Ember Pot - explicitly declined by the owner (2026-10-20, T2.526): the pot is meant to slow cooling, not replace a fire, so a stronger variant is out of scope for now.
-
-Any of these worth building belongs in a plan under `Documentation/Plans/PartnerOverhaul/` (or its Considered table, with the reason, if not); never a stub under `Documentation/Ideas/`.
+**Potential major additions** (not yet justified - revisit only on leaving LTS mode):
+- A second Ember Pot warmth/fuel tier - fits the one shipped warmth item, but the owner chose to keep the single +8 tier for now (Considered C1).
+- More soft "Talk about..." topic hooks for other installed mods' landmarks - fits the shipped CMC/WDI pattern, but is new player content (Considered C2).
 
 ---
 
@@ -101,11 +103,9 @@ Any of these worth building belongs in a plan under `Documentation/Plans/Partner
 | Trigger | Action |
 |---------|--------|
 | After any new content phase | Run `/audit-mod PartnerOverhaul` and update this roadmap |
-| Game version update | Run `/update-mod-version`, check CLAUDE.md for EA version notes, re-run `/diagnose-log` |
-| After fixing a critical issue | Run `/critical-analysis PartnerOverhaul` to verify the fix |
-| After Phase 2 complete | Run `/export-to-repo PartnerOverhaul` and bump minor version |
-| Before the next Nexus upload | Confirm `ASSET_CREDITS.md` ships corrected (fixed `2e49f980a`) and `SimpCn.csv` is in the package |
-| Any later `SimpEn.csv` edit | Ship the matching `SimpCn.csv` row in the same commit (parity now binds the mod) |
+| Game version update | Run `/update-mod-version`, check CLAUDE.md for EA version notes, re-run `/diagnose-log`; re-trace the reflected game members (the EA 0.70b iterator move already bit the run-start hooks) |
+| After fixing a critical issue | Run `/critical-analysis PartnerOverhaul` (module-scoped) to verify the fix |
+| After Phase 0 fixes land | Re-run the module audits for `topics` and `partnerai`, then `/consolidate-audit PartnerOverhaul` |
 
 ---
 
@@ -113,17 +113,14 @@ Any of these worth building belongs in a plan under `Documentation/Plans/Partner
 
 ```
 /audit-mod PartnerOverhaul         - full health check, updates .audit/
-/critical-analysis PartnerOverhaul - adversarial review
+/critical-analysis PartnerOverhaul - adversarial review (module-scoped)
 /repair-items PartnerOverhaul      - auto-fix item JSON issues
 /repair-blueprints PartnerOverhaul - auto-fix blueprint JSON issues
 /build-mod PartnerOverhaul         - build Release DLL
 /deploy-mods PartnerOverhaul       - build + deploy to game
 /update-mod-version PartnerOverhaul <ver> - bump version in all 3 files
 /export-to-repo PartnerOverhaul    - push to public repo
-/nexus-publish upload PartnerOverhaul - upload release + changelog to Nexus
 ```
-
----
 
 ## Plan Reconciliation Log
 

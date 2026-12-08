@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.11 (2026-12-07)
+
+### Fixed
+
+- **Fantasy Forest EA 0.70c: the Partner's Fire Keeping finds its fuel again.** EA 0.70c added a parameter to the game's duty-condition check, and 1.1.10 was built against the old one, so on 0.70c the two Fire Keeping fuel checks this mod adds (the Charcoal-or-fuel check and the reserved-wood check) fail every time and answer "no fuel", which can leave the fire to go out beside the Partner. This version is built against EA 0.70c.
+- Technical: `Patcher/CharcoalFuelDecision.cs` and `Patcher/ReserveAwareDecision.cs` call `GeneralCondition.ConditionsValid` directly; EA 0.70c appended an optional `InGameNPC _NPCForStatEquivalencies`, so the 1.1.10 binary's member reference (`ConditionsValid(bool, InGameCardBase, InGameCardBase, InGameNPC, bool, EnvID)`) no longer resolves and raises `MissingMethodException`; each `Evaluate` catches it and returns false (vanilla's OnFalse), with one warning per session (read from the code; not yet watched in a 0.70c game). Rebuilt against the EA 0.70c `lib/Assembly-CSharp.dll`; `Development_Tools/RefCheck` reports the 1.1.10 DLL with 1 unresolved reference and this build with none (200 game references).
+
 ## 1.1.10 (2026-12-04)
 
 ### Fixed
