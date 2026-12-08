@@ -246,6 +246,7 @@ public static class SpawnService
                 SpawningLiquid.DefaultLiquid, tick, default(EnvDictKey), InGameNPCOrPlayer.Null,
                 null, true, null, null,
             };
+            args = PadOptionalArguments(addCard, args);
             if (addCard.Invoke(gm, args) is not IEnumerator routine)
             {
                 Log.Warn($"[SpawnService] SpawnWithStats('{data.UniqueID}'): AddCard returned no coroutine.");
@@ -262,6 +263,25 @@ public static class SpawnService
             Log.Warn($"[SpawnService] SpawnWithStats('{data.UniqueID}') threw: {Log.ExceptionText(inner)}");
             return false;
         }
+    }
+
+    // MethodInfo.Invoke wants one argument per parameter, optional ones included: give each trailing
+    // optional parameter its declared default (a struct default such as EnvID reads back null, so it
+    // is built instead). ResolveAddCard only accepts an overload whose extra parameters are optional.
+    private static object[] PadOptionalArguments(MethodInfo method, object[] args)
+    {
+        var ps = method.GetParameters();
+        if (ps.Length <= args.Length) return args;
+        var padded = new object[ps.Length];
+        Array.Copy(args, padded, args.Length);
+        for (var i = args.Length; i < ps.Length; i++)
+        {
+            var p = ps[i];
+            padded[i] = p.HasDefaultValue && p.DefaultValue != null
+                ? p.DefaultValue
+                : (p.ParameterType.IsValueType ? Activator.CreateInstance(p.ParameterType) : null);
+        }
+        return padded;
     }
 
     private static OptionalFloatValue Inactive() => new OptionalFloatValue(_Active: false, 0f);
@@ -440,7 +460,8 @@ public static class SpawnService
     // Vector2Int, EnvDictKey, InGameNPCOrPlayer, SlotInfo, bool, NPCTrackingInfo,
     // List<InGameCardBase>): private, and SpecialDrop is a private nested enum, so it is resolved
     // by reflection. Two other overloads exist (the save-load one and a 29-parameter one); this is
-    // the only one whose 5th parameter is a TransferedDurabilities and that has 17 parameters.
+    // the only one whose 5th parameter is a TransferedDurabilities and that has at least 17 parameters
+    // (EA 0.70 appended an optional EnvID, making it 18).
     private static MethodInfo ResolveAddCard()
     {
         if (_addCardResolveAttempted) return _addCardMethod;
@@ -461,7 +482,11 @@ public static class SpawnService
                 {
                     if (m.Name != "AddCard") return false;
                     var ps = m.GetParameters();
-                    return ps.Length == 17
+                    // 17 through EA 0.69e; EA 0.70 appended an optional EnvID _ActionEnvironment (18), and
+                    // an exact count missed it, so every spawn with stats fell back to default stats.
+                    // Any trailing parameter past the 17 we pass must be optional; SpawnWithStats fills it.
+                    return ps.Length >= 17
+                        && ps.Skip(17).All(p => p.IsOptional)
                         && ps[0].ParameterType == typeof(CardData)
                         && ps[3].ParameterType == specialDropType
                         && ps[4].ParameterType == typeof(TransferedDurabilities)

@@ -4,6 +4,13 @@ All notable changes to CSFFModFramework are documented here.
 
 ---
 
+## [2.29.6] - 2026-12-07
+
+### Fixed
+
+- **Fantasy Forest EA 0.70: cards that mods hand over with set qualities arrive with them again.** Since EA 0.70 the framework's way of giving a card with chosen stats (a log's wood, a nugget's metal, a tool's wear) could not find the game's own call any more, so those cards arrived at their default stats instead, which for many materials means unusable (a Plank of no wood). Mods that give cards this way include Community Mod Chest (hireling chores, commissions, the market stall, the town wood pile, the jail, the cat's gifts, boar hunts), Sirus23 (companion hunts, the recall whistle, the sheep pen, the owl roost), Water-Driven Infrastructure (typed nuggets, sawn planks) and the framework's own kit contents.
+- Technical: `Api/SpawnService.ResolveAddCard` required exactly 17 parameters on `GameManager.AddCard`'s drop overload; EA 0.70 appended an optional `EnvID _ActionEnvironment` (18), so the lookup returned null, warned once and `SpawnWithStats` returned false on every call. It now accepts trailing optional parameters and `PadOptionalArguments` fills them with their defaults. Gate: `Development_Tools/Tests/Framework-SpawnServiceAddCard.Tests.ps1` (runs the built resolver against `lib/Assembly-CSharp.dll` in a child process; watched red on the deployed pre-fix build against EA 0.70c).
+
 ## [2.29.5] - 2026-12-04
 
 ### Fixed

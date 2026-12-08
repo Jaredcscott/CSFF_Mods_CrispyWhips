@@ -1,7 +1,7 @@
 # Roadmap: CSFF Mod Framework
-Version at time of writing: 2.29.3
-Date: 2026-12-02 (refreshed by `/consolidate-audit`)
-Audit score: 6/10 - FAIL: 1 CRITICAL (2026-12-02 re-consolidation at HEAD `a34146416`. The two api `StatAccess` CRITICALs that drove the 2026-11-22 7/10 FAIL are now FIXED (2026-12-01, AF1/AF2), re-verified against the decompile by the 2026-12-02 api re-audit; 13 warnings fixed in the same batch (AF3-AF17). The new FAIL is worldmap C1: `CoordRegistry` never checks a mod node's cell against vanilla's own map, and the committed EA 0.70b data refresh puts 8 shipped FarTerritory/ForestLore nodes on visible vanilla cells (verified against `DefaultWorldMap.json`, 8 collisions). The worldmap auditor filed C1 as latent-until-bump; the bump is now committed (`CURRENT_VERSION.txt` reads `CSFF-JsonData_EA_0-70b`), so C1 is LIVE at HEAD and unfixed (`CoordRegistry.cs`/`WorldMapInjector.cs` unchanged since the audit). The worldmap re-read also filed W3-W11 + M2-M5 (all latent); discovery's two standing warnings surfaced (missed by the 2026-11-22 pass). summary.md is authoritative at 6/10 FAIL.)
+Version at time of writing: 2.29.5
+Date: 2026-12-05 (refreshed by `/consolidate-audit`)
+Audit score: 6/10 - FAIL: 1 CRITICAL (2026-12-05 re-consolidation at framework HEAD `2d8d793ffb`, repo HEAD `d13673ff16`. The two api `StatAccess` CRITICALs that drove the 2026-11-22 7/10 FAIL stay FIXED (2026-12-01, AF1/AF2), and the 2026-12-04 EA 0.70b repair release re-fixed StatAccess for the new `ChangeStatValue` optional parameter. The FAIL is worldmap C1: `CoordRegistry` never checks a mod node's cell against vanilla's own map, the EA 0.70b data refresh puts 8 shipped FarTerritory/ForestLore nodes on visible vanilla cells, and both mods have now SHIPPED those nodes to Nexus (FarTerritory 0.1.17, ForestLore 0.1.11, 2026-12-04), so C1 moved from latent to a live HOTFIX. The Dec-4 re-audits of api/core/injection/loading/performance/animals/worldmap are otherwise clean (three small NEW findings: loading W-load1 wiring-gate order, injection W-inj10 LTS StructFieldRefAccess coverage gap, animals W-animals-1 unconfirmed-in-game 0.70b migration; one lead upgraded: api W-api3 ActionRouter Cancel-vs-AfterWrapped). metalparts went STALE. summary.md is authoritative at 6/10 FAIL.)
 
 > **This is the framework, not a content mod.** The content-mod roadmap template (Tier 2 migration,
 > theme expansion, art) mostly does not apply: the framework DEFINES Tier 2, and its own content is a
@@ -28,14 +28,15 @@ against, plus a set of base-game bug fixes and shared hosted content. 17 content
 (Salt-Cured Meat & Fish + brine intermediates + 2 liquids) / Lamp Oil (Stearin Cake + blueprint + liquid) /
 custom images / ~203 `.cs` source files / 18 audited modules.
 
-**Stability**: 6/10 - FAIL: 1 CRITICAL (worldmap C1, LIVE). Build clean (Release, 0/0), versions synchronized
-at 2.29.3 across ModInfo.json / Plugin.cs / CHANGELOG.md / README.md, localization and Chinese parity CLEAN
-(157/157), every vanilla reference re-verified against the now-current EA 0.70b game data. The two api
-`StatAccess` CRITICALs that drove the prior FAIL are FIXED (AF1/AF2) and re-verified; the FAIL is now worldmap
-C1 - the framework's only coord guard (`CoordRegistry`) checks mod-vs-mod only, and the committed EA 0.70b
-refresh drops 8 shipped FarTerritory/ForestLore nodes onto visible vanilla cells (corrupt map rendering +
-undefined pathfinding, zero log). Seventeen of eighteen modules are 0-finding SOLID / 10-10 or materially
-improved since 2026-12-01; the FAIL is one subsystem's coord guard with a concrete two-part fix.
+**Stability**: 6/10 - FAIL: 1 CRITICAL (worldmap C1, LIVE + shipped to Nexus). Build clean (Release, 0/0),
+versions synchronized at 2.29.5 across ModInfo.json / Plugin.cs, every vanilla reference re-verified against
+the current EA 0.70b game data. The two api `StatAccess` CRITICALs that drove the prior FAIL are FIXED
+(AF1/AF2) and re-verified, and the EA 0.70b `ChangeStatValue` optional-tail break was re-fixed in the 2026-12-04
+repair release; the FAIL is worldmap C1 - the framework's only coord guard (`CoordRegistry`) checks mod-vs-mod
+only, the EA 0.70b refresh drops 8 shipped FarTerritory/ForestLore nodes onto visible vanilla cells (corrupt
+map rendering + undefined pathfinding, zero log), and both mods have now published those nodes to Nexus, so the
+fix is a HOTFIX. Fifteen of nineteen modules are 0-finding SOLID / 10-10; metalparts is STALE (re-audit due);
+the FAIL is one subsystem's coord guard with a concrete three-part fix.
 
 **Open work**: 0 red (Open) retrospectives. 2 yellow debts: `wikimod-old-save-load-crash` (2.25.25/26 rescue
 patches not re-verified in-game) and `questinjector-blueprint-reset-risk` / `RETRO_CLOSURE_PLAN_2026-07-23`
@@ -49,15 +50,16 @@ target for every content mod.
 
 ## Phase 0: Stabilize
 
-> Fix before any new content lands. Active this pass: the audit score is FAIL on one LIVE CRITICAL in the
-> worldmap coord guard. It corrupts the vanilla map for a player running FarTerritory or ForestLore on EA
-> 0.70b, so it must land before any 0.70b release of those mods or the framework.
+> Fix before any new content lands. Active this pass, and now a HOTFIX: the audit score is FAIL on one LIVE
+> CRITICAL in the worldmap coord guard. It corrupts the vanilla map for a player running FarTerritory or
+> ForestLore on EA 0.70b, and both mods have already SHIPPED the colliding nodes to Nexus (FarTerritory
+> 0.1.17, ForestLore 0.1.11, 2026-12-04), so this is no longer "before the next release" but a republish.
 
 | Item | Type | Priority | Complexity |
 |------|------|----------|------------|
 | **C1** `Injection/CoordRegistry.cs:45-100` seed `_claimedCoords` from `DefaultWorldMap.json`'s vanilla cells (resolve the export path from `CURRENT_VERSION.txt`) before the mod pass; reject/relocate a mod node on a visible vanilla cell with the Error the mod-vs-mod path emits | CRITICAL fix (framework half) | P0 | Medium |
 | **C1** fix preflight `F21` (`Development_Tools/Audit-Mod-Preflight.ps1:1104-1117`) to perform the vanilla-cell check its own fix text describes; red on a planted colliding node, green on the shipped maps | CRITICAL gate | P0 | Medium |
-| **C1** relocate the 8 colliding FarTerritory (`ftEnvScreeSlope`/`ftEnvSteamingShelf`/`ftEnvWindgapCol`/`ftEnvFjordHead`/`ftEnvSealSkerry`/`ftEnvPuffinCliffs`) and ForestLore (`flEnvOldBattlefield`/`flEnvRockShelter`) nodes off the vanilla cells | CRITICAL fix (downstream, FT/FL repos) | P0 | Medium |
+| **C1** relocate the 8 colliding FarTerritory (`ftEnvScreeSlope`/`ftEnvSteamingShelf`/`ftEnvWindgapCol`/`ftEnvFjordHead`/`ftEnvSealSkerry`/`ftEnvPuffinCliffs`) and ForestLore (`flEnvOldBattlefield`/`flEnvRockShelter`) nodes off the vanilla cells AND republish both mods to Nexus (0.1.17 / 0.1.11 already carry the collision) | CRITICAL fix (downstream, FT/FL repos) | P0 | Medium |
 
 ---
 
@@ -75,8 +77,13 @@ target for every content mod.
 | **W-wm7** add the `IsTransitioning` guard to `WorldMapInjector.OnEnvWatchTick` (after the in-game race check) and resolve the CT8-persistence comment contradiction | Race hardening | P1 | Medium |
 | **W-wm3/W-wm8/M-wm3** diagnostic breadcrumbs: a once-per-gate Warn on a non-prefixed `SealableGates` clear; count only successful writes in `EnvCapacityPatcher`; a breadcrumb on the `elemType == null` reflection miss in `TravelDaCacheResync` | Diagnostics | P1 | Quick |
 | **W-api2** `RecipeInjector.InjectCookingRecipe` stop carrying the template's player-facing fields (`Special*Change`, `ActionName`, `CustomCookingText`), without disturbing ACT/H&F recipe text (deferred AF4) | API contract | P1 | Medium |
+| **W-api3** `ActionRouter` set `state` from `afterMatches` before the Cancel handler's early return, so an AfterWrapped `Before` is not stranded without its `After` (CONFIRMED 2026-12-04; developer-facing) | API contract | P1 | Medium |
 | **W-inj8** `SmeltingRecipeInjector` correct the template-recipe doc (after a harness read of the live `CompatibleTags`) and set `Destroy` by name | Robustness + doc | P1 | Medium |
+| **W-inj10** teach the LTS reflect-guard the `StructFieldRefAccess` idiom: add it to `REFLECT_RE`, or pin `BlueprintElement`'s four field names in `Framework-ReflectedSignatures.Tests.ps1` (covers `PreciousMetalSlotGuard` + `MatchAcrossService`) | Gate coverage | P1 | Quick |
+| **W-load1** make `Framework-PreciousMetalSlotGuard.Tests.ps1` assert the `LoadAll` call runs after `GameSourceModifier.ApplyAll` (phase order), not just that it is present | Gate coverage | P1 | Quick |
 | **W-disc1** add a unit suite for `ModTag.Derive` and the `HasFrameworkOnlyMarkers` chain (pure, Unity-free C#, zero coverage today) | Test coverage | P1 | Medium |
+| **W-animals-1** re-run harness rows `HW/T2.1182`, `FW/T2.273`, `FW/T2.456` to confirm the shipped 0.70b `InitStatsHook`/optional-tail migration in a running game | Runtime confirmation | P1 | Medium |
+| **metalparts** re-audit the STALE module (a source commit touched the shared metal-parts content after its last audit) to clear its stamp | Audit hygiene | P1 | Quick |
 
 ---
 
@@ -122,8 +129,11 @@ Salt-Cured, Lamp Oil / Stearin UIDs; red by removing one pinned UID, green on th
 | **W-core2** README game-version header | Update `README.md:8` from "EA 0.69c" to whatever `CURRENT_VERSION.txt` reads (now `CSFF-JsonData_EA_0-70b`) | Quick |
 | **W-core1** core em-dash sweep | ASCII the 73 U+2014 across 10 core files (`CLAUDE.md`, `Plugin.cs`, `Util/CardUtil.cs`, ...); `Count-EmDashes.py ratchet` afterwards | Quick |
 | **W-portal1** portal em-dash sweep | ASCII the em-dash in `Portal/MapModLoader.cs`, `Portal/PortalRegistry.cs`, `Portal/PortalService.cs` (incl. two log strings) | Quick |
+| **W-animals-2** animals em-dash sweep | ASCII the 333 U+2014 across the 19 animals C# files (`TrapIntegrator.cs` 65, `DutyBuilder.cs` 31, ...); ratchet afterwards | Quick |
 | **M-wm4** stale comment | Fix `EnvCapacityPatcher.cs:79` "DurabilityStat is a struct" (it is a class) | Quick |
 | **M-wm5** preflight A8 tooling | Tighten `Audit-Mod-Preflight.ps1` A8 to not match `JsonUtility.FromJson` in comments | Quick |
+| **M-load1** phase-letter comments | Relabel `LoadOrchestrator.cs` phase comments back into sequence (`8, 8a, 8b, ...`) next time the file is touched | Quick |
+| **M-perf1** decomp line-number drift | Refresh or desymbolize the 5 `.decomp/*.cs:<line>` comment citations in `CatchUpBudgetClamp.cs`/`CatchUpTickBatching.cs` (0.69e numbers, behaviour re-verified true on 0.70b) | Quick |
 | **M-anim-G3** CardMotionLoader log | Demote `Motion/CardMotionLoader.cs:54` zero-content summary to Debug (LTS row) | Quick |
 
 ---
@@ -132,7 +142,7 @@ Salt-Cured, Lamp Oil / Stearin UIDs; red by removing one pinned UID, green on th
 
 > Where the framework should be at v2.30.
 
-The framework is feature-complete at 2.29.3; its long-term job is to stay drift-proof and contract-honest as
+The framework is feature-complete at 2.29.5; its long-term job is to stay drift-proof and contract-honest as
 the game updates, and to keep its public `Api.*` facade and its WorldMap coord model matching the live game
 data. v2.30 is the version that ships the C1 vanilla-cell coord guard (so a game-data update can never again
 silently drop a mod node onto a vanilla cell), clears the worldmap fail-direction and crash-guard hardening,
