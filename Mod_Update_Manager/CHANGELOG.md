@@ -5,6 +5,14 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [2.1.83] - 2026-12-07
+
+### Changed
+
+- **Refreshed the embedded mod suite for Fantasy Forest EA 0.70c.** Embeds CSFF Mod Framework 2.29.6 (cards that mods hand over with set qualities, such as a log's wood or a nugget's metal, arrive with them again on EA 0.70), Partner Overhaul 1.1.11 (the Partner's Fire Keeping finds its fuel again on EA 0.70c) and Harsh Wilds 0.11.14 (butchering its carcasses while hollow gives the extra drops again on EA 0.70c). Every suite mod is rebuilt against EA 0.70c; beside them, unchanged: Herbs and Fungi 1.14.26, Advanced Copper Tools 1.18.19, Water Driven Infrastructure 1.13.4, Community Mod Chest 1.70.6, Homestead Perks 1.3.12, Repeat Action 2.2.7, Quick Transfer 1.9.8, Skill Speed Boost 1.11.4, Far Territory 0.1.18, Forest Lore 0.1.11, Utility Belt 0.1.13 and Sirus23 Mod Collection 1.22.17.
+
+---
+
 ## [2.1.82] - 2026-12-07
 
 ### Changed
