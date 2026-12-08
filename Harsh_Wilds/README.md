@@ -1,6 +1,6 @@
 # Harsh Wilds
 
-**Version:** 0.11.13
+**Version:** 0.11.14
 **Author:** Jared
 **Requires:** CSFFModFramework 2.29.1 or later
 **Status:** pre-release. Rewards (meat, affinity, coats, rites) were tuned to their base-game equivalents in 0.11.6; the threats' chances, numbers and lengths are still first guesses not yet balanced against play. Where a feature is not yet confirmed in a running game, its section says so.

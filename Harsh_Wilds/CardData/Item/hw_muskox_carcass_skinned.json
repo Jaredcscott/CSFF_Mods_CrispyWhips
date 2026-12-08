@@ -12433,14 +12433,14 @@
                       "m_FileID": 0,
                       "m_PathID": 0
                     },
-                    "InputStatWarpData": "4d45348916ae6d047b2d5209cc086a83",
+                    "InputStatWarpData": "850468f601ecb5d4881ccf2a0a08249f",
                     "InputStatWarpType": 3,
                     "UseStatPercentage": false,
                     "Value": {
                       "Active": true,
                       "InputValueRange": {
-                        "x": 4.0,
-                        "y": 10.0
+                        "x": 672.0,
+                        "y": 11520.0
                       },
                       "OutputValueRange": {
                         "x": 50.0,
@@ -12455,14 +12455,14 @@
                       "m_FileID": 0,
                       "m_PathID": 0
                     },
-                    "InputStatWarpData": "4d45348916ae6d047b2d5209cc086a83",
+                    "InputStatWarpData": "850468f601ecb5d4881ccf2a0a08249f",
                     "InputStatWarpType": 3,
                     "UseStatPercentage": false,
                     "Value": {
                       "Active": true,
                       "InputValueRange": {
-                        "x": 8.0,
-                        "y": 10.0
+                        "x": 5372.0,
+                        "y": 11520.0
                       },
                       "OutputValueRange": {
                         "x": 25.0,
@@ -14643,14 +14643,14 @@
                       "m_FileID": 0,
                       "m_PathID": 0
                     },
-                    "InputStatWarpData": "4d45348916ae6d047b2d5209cc086a83",
+                    "InputStatWarpData": "850468f601ecb5d4881ccf2a0a08249f",
                     "InputStatWarpType": 3,
                     "UseStatPercentage": false,
                     "Value": {
                       "Active": true,
                       "InputValueRange": {
-                        "x": 4.0,
-                        "y": 10.0
+                        "x": 672.0,
+                        "y": 11520.0
                       },
                       "OutputValueRange": {
                         "x": 50.0,
@@ -14665,14 +14665,14 @@
                       "m_FileID": 0,
                       "m_PathID": 0
                     },
-                    "InputStatWarpData": "4d45348916ae6d047b2d5209cc086a83",
+                    "InputStatWarpData": "850468f601ecb5d4881ccf2a0a08249f",
                     "InputStatWarpType": 3,
                     "UseStatPercentage": false,
                     "Value": {
                       "Active": true,
                       "InputValueRange": {
-                        "x": 8.0,
-                        "y": 10.0
+                        "x": 5372.0,
+                        "y": 11520.0
                       },
                       "OutputValueRange": {
                         "x": 25.0,
@@ -17018,14 +17018,14 @@
                       "m_FileID": 0,
                       "m_PathID": 0
                     },
-                    "InputStatWarpData": "4d45348916ae6d047b2d5209cc086a83",
+                    "InputStatWarpData": "850468f601ecb5d4881ccf2a0a08249f",
                     "InputStatWarpType": 3,
                     "UseStatPercentage": false,
                     "Value": {
                       "Active": true,
                       "InputValueRange": {
-                        "x": 4.0,
-                        "y": 10.0
+                        "x": 672.0,
+                        "y": 11520.0
                       },
                       "OutputValueRange": {
                         "x": 50.0,
@@ -17040,14 +17040,14 @@
                       "m_FileID": 0,
                       "m_PathID": 0
                     },
-                    "InputStatWarpData": "4d45348916ae6d047b2d5209cc086a83",
+                    "InputStatWarpData": "850468f601ecb5d4881ccf2a0a08249f",
                     "InputStatWarpType": 3,
                     "UseStatPercentage": false,
                     "Value": {
                       "Active": true,
                       "InputValueRange": {
-                        "x": 8.0,
-                        "y": 10.0
+                        "x": 5372.0,
+                        "y": 11520.0
                       },
                       "OutputValueRange": {
                         "x": 25.0,

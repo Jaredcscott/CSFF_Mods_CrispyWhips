@@ -1,43 +1,51 @@
 # Roadmap: Harsh Wilds
-Version at time of writing: 0.11.11
-Date: 2026-11-15
-Audit score: 9/10 - PASS. Re-consolidated 2026-11-15 at HarshWilds HEAD (latest source commit `e177213fe`): the four comment-only cleanups the prior consolidation carried (W3 court-card comments, W4 mistletoe-blueprint comment, m8 spirit-sickness comment, m9 liquid-bowls note) all shipped 2026-11-15 and are closed. The one historical CRITICAL (C2, the blank Fairy Stone art) stays closed since 2026-11-14 (`0a1c8754c`). The only finding still open is W5, an owner-gallery art rework.
+Version at time of writing: 0.11.13
+Date: 2026-12-05
+Audit score: 6/10 - FAIL: 1 CRITICAL. Re-consolidated 2026-12-05 at HEAD `03a704999e` after the EA 0.70b engine move and the 0.11.12/0.11.13 releases. A fresh modwide re-audit found one open CRITICAL: `README.md:5`/`README.md:339`/`ModInfo.json` advertise CSFFModFramework 2.29.1 as the floor, but the 0.11.13 CHANGELOG says the threat switches need 2.29.4 on EA 0.70, and both the mod and the framework are already on Nexus. The prior open Warning (W5, creature white-background art) is CLOSED (owner kept the style, 2026-12-02); the Fairy Stone picture was approved the same day.
 
 ## Current State
 
 **Theme**: Optional threats for a harder forest (creatures, raids, hazards, world events, afflictions, fair folk) plus the forest's old powers - spirits, rites, brews, ritual objects and three timed realms - each danger behind its own config switch. For players who want a rougher, more mythic survival run.
 
-**Content**: 46 items / 36 blueprints / 3 placed Locations (CT2) + 11 Realm env/location/exit cards (CT4/CT8) / 0 perks / 74 custom images. Plus 57 SelfTriggeredActions, 13 Animal manifests, 8 Encounters, 2 GameSourceModify art/door patches.
+**Content**: 46 items / 36 blueprints / 8 liquids / 3 placed Locations (CT2) + 11 Realm env/location/exit cards (CT4/CT8) / 0 perks / 74 custom images. Plus 57 SelfTriggeredActions, 39 Event cards, 13 Animal manifests, 8 Encounters, 2 GameSourceModify art/door patches.
 
-**Stability**: 9/10 - PASS (2026-11-15 re-consolidation). No open CRITICAL and no design gap. The one historical blocker - the Fairy Stone the mod grants and spends is vanilla's cut `NOT_USED_FairyStone` (`563078cfd4356834f960cdd2e3085b3f`), which had no Sprite and rendered blank - was fixed on 2026-11-14 (`0a1c8754c`): a `GameSourceModify` `CardImageWarpData` patch now points it at the shipped `hw_fairy_stone.png`, and the UID is pinned in `Art-ArtlessVanillaGrant.Tests.ps1` against regression. The four comment-only cleanups the prior roadmap listed as Phase 1 work (W3, W4, m8, m9) all shipped 2026-11-15 in `e177213fe` and are done. The mod is otherwise sound: all 15 real module runs SOLID for their own scope, the source tree is clean (build 0/0, localization + Chinese parity + acquisition all clean, 0 released UIDs removed/renamed), and the earlier C1 (golden-hind orphans) stays closed and reconfirmed. **What remains open is W5, an owner-gallery art rework**: `hw_muskox.png`/`hw_wisent.png` still ship the isolated-white-background style the owner rejected for the lynx, and `hw_frostdemon.png`/`hw_bandit.png` are in the same state.
+**Stability**: 6/10 - FAIL. One open CRITICAL (framework floor, a three-string player-facing doc fix plus a README version-history bump) blocks a clean verdict. Everything mechanical, content, environment, blueprint and code-reliability is otherwise sound: all 15 modules' code-quality is 10/10, every module critical-analysis except modwide (BROKEN on the floor claim) is SOLID or SHIPS WITH CAVEATS, the EA 0.70b engine move was handled correctly (the new `InitStatsHook.cs` patches the now-coroutine `InitializeStatsAndActions` MoveNext; the Restless Dead sprite and the knife tool-group rename landed), localization + Chinese parity + acquisition are clean, and 0 released UIDs were removed/renamed. The open non-CRITICAL work is player-facing text accuracy (five doc fixes), three code-quality maintainability warnings, five stale authoring comments, and the unfinished mud-volcano reskin.
 
-**Open work**: No open or pending retrospective in `Documentation/Retrospectives/INDEX.md` names HarshWilds, its abbreviation, or its plugin GUID.
+**Open work**: No open or pending retrospective in `Documentation/Retrospectives/INDEX.md` names HarshWilds, its abbreviation, or its plugin GUID. Pending in-game verification: the three rites tracker rows that PASSED before the EA 0.70b run-start-hook fix need a fresh run on an EA 0.70b build (`.claude/playthrough-test-status.json`), plus the standing threat-tuning and realm/art rows.
 
-**Framework compliance**: Tier 2 - the mod routes everything through framework services (ActionRouter via `ActionUser`/`SmithingBurnHook`/`ForageBiteHook`, EncounterGuards for the heron/realm/owl guards, SpawnService, declarative Animals/Encounter/SelfTriggeredAction loading, `ContentModPlugin` base). No deprecated patterns: no `DropCollectionGuardPatch`, no unfiltered hot-path prefixes, no `ModLoaderVerison`/`ModEditorVersion`, no manual perk/blueprint injection. Requires CSFFModFramework 2.29.1+ (the floor follows its use of `Api.Localized` in `HwNotice.cs`).
+**Framework compliance**: Tier 2 - the mod routes everything through framework services (ActionRouter via `ActionUser`/`SmithingBurnHook`/`ForageBiteHook`, the new `InitStatsHook` run-start dispatcher for Switchboard + the four guards, EncounterGuards, SpawnService, declarative Animals/Encounter/SelfTriggeredAction loading, `ContentModPlugin` base). No deprecated patterns. Needs CSFFModFramework **2.29.4** on EA 0.70b (the floor the shipped switches actually require; the player-facing docs still wrongly say 2.29.1, Phase 0 below).
 
 ---
 
-## Phase 0: Stabilize  *(cleared - skipped: audit score 9/10 >= 8, no open retrospectives)*
+## Phase 0: Stabilize  *(ACTIVE - audit score 6/10, one open CRITICAL)*
 
-> No stabilization blocker remains. The one true blocker (C2, the blank Fairy Stone art) shipped its fix in `0a1c8754c`; its in-game check is tracker row T2.2224. The remaining open item is owner-gallery art (W5), folded into Phase 4 below.
+> Fix before the next Nexus upload. All of Phase 0 is player-facing docs, not mechanics.
+
+| Item | Type | Priority | Complexity |
+|------|------|----------|------------|
+| **C3 - raise the framework floor to 2.29.4** in `README.md:5`, `README.md:339` and the `ModInfo.json` Description (all say 2.29.1), then re-upload to Nexus and repaste the description | CRITICAL fix (feature honesty) | P0 | Quick |
+| **W6 - add 0.11.12 and 0.11.13 bullets to README's "Version history"** (it stops at 0.11.11), naming the new floor; do it in the same edit as C3 | Docs currency | P0 | Quick |
+| **W7 - correct the Foraging-bites odds claim** (`README.md:138`): "a tenth" is unreachable with obtainable gear (needs the uncraftable Bee Suit); reword to a fifth-to-a-quarter, or name the Bee Suit and mark it not craftable | Docs accuracy (mechanical overclaim) | P0 | Quick |
+| **W8 - fix the Fairy Ring "oak and birch" wording** (`README.md:246` and `hw_fairy_ring.json`'s `//FairyRing` comment): the pool is oak and pine, no birch | Docs accuracy | P0 | Quick |
+| **W9 - drop "an amulet or" from the Spirit Jar description** (`hw_spirit_jar.json` DefaultText + `SimpEn.csv`/`SimpCn.csv` rows): no amulet accepts a spirit essence | Docs accuracy (mechanical overclaim) | P0 | Quick |
+| **W10 - reword the Beast Totem Take Down caveat** (`README.md:220`): it says "not yet checked at all" but T2.1814 PASSED 2026-10-29 | Docs under-claim | P0 | Quick |
 
 ---
 
 ## Phase 1: Foundation
 
-> Mostly already in place - recorded here as the maintained baseline. The comment cleanups left after C2 all shipped 2026-11-15.
+> Baseline hygiene plus the lower-severity cleanups. Mostly already in place.
 
 | Item | Type | State |
 |------|------|-------|
-| Versions synchronized across ModInfo.json / Plugin.cs / README.md at 0.11.11 | Version hygiene | DONE - keep synced via `/update-mod-version` |
+| Versions synchronized across ModInfo.json / Plugin.cs / README.md at 0.11.13 | Version hygiene | DONE - keep synced via `/update-mod-version` |
 | Chinese localization parity (`SimpCn.csv`, 1162/1162, no stale/no-CJK/extra) | Localization | DONE - keep rows paired per commit |
-| Framework Tier 2 adoption (ActionRouter / SpawnService / EncounterGuards / declarative loaders) | Framework | DONE |
-| Stale court-card art comments (W3): `hw_fairy_king.json` / `hw_fairy_queen.json` `//Court` comments now name their own shipped pictures and say the candidate awaits `/review-art`, not a vanilla PLACEHOLDER. | Comment fix | DONE - shipped 2026-11-15 (`e177213fe`) |
-| Missing design-rationale comment (W4): `hw_bp_bless_grove_mistletoe.json` gained a `//Mistletoe` header naming plan section 26 and the vanilla clone source `Bp_BlessGrove`. | Comment fix | DONE - shipped 2026-11-15 (`e177213fe`) |
-| Loose comment phrasing (m8): `hw_spiritsickness.json`'s comment now names the live gate, the `hw_stat_*_spirit_angry_pending` marker, not the angry event card. | Comment fix | DONE - shipped 2026-11-15 (`e177213fe`) |
-| Liquid-bowls exemption count (m9): `.art/liquid_bowls.json`'s `_note` now counts five spirit liquids. | Comment fix | DONE - shipped 2026-11-15 (`e177213fe`) |
-| Run the owner `/review-art` gallery on the new pictures: the Fairy Stone (`0a1c8754c`), the 11 shipped 2026-11-13 (incl. the realms images) **and the W5 rework candidates (muskox, wisent, frost demon, bandit)**, then retire the "newly drawn and not yet seen in a game" caveats | Art review | P1 |
-| Close pending in-game verification rows (`.claude/playthrough-test-status.json`): the Fairy Stone art row T2.2224, the heron-feel row T2.1327 and T2.1811-T2.1814, then drop the matching "not yet confirmed in a running game" caveats from the README in the same commit | Verification | P1, ongoing |
+| Framework Tier 2 adoption + the EA 0.70b `InitStatsHook` run-start fix (gated by `Framework-IteratorBuilderPostfix.Tests.ps1`) | Framework | DONE |
+| **W11 - reconcile five stale `.art` object sidecars** (`hw_charm_dragon/goat/lynx`, `hw_totem_beast`, `hw_cloak_lynx`) that still say "awaiting /review-art" though the art shipped | Process hygiene | P1 |
+| **m10-m14 - sweep five stale authoring `//` comments** (events bug-trap x2 + eclipse, events blight x2, rites mistletoe) against the fields they describe | Comment fix | P1 |
+| **W12, W13, W14 - three code-quality maintainability warnings** (raids `HeronRaidGuard` prose-prefix classification + silent `continue`; modwide `InitStatsHook`/`Switchboard` silent `gm==null`); all LOW/defensible, source edits for a dev-code session | Code quality | P1 |
+| Re-run the three rites tracker rows (`hw_casting_bones_reading_matches_raid_state`, the two `hw_athame_incense_rows_*`) on an EA 0.70b build; they PASSED before the run-start-hook fix | Verification | P1 |
+| Re-run `/critical-analysis HarshWilds` to refresh the stale top-level file (2026-10-21, pre-EA-0.70b) | Audit hygiene | P1 |
 
 ---
 
@@ -46,12 +54,16 @@ Audit score: 9/10 - PASS. Re-consolidated 2026-11-15 at HarshWilds HEAD (latest 
 > The mod's three archived plans are drained; its remaining substance is tuning, not new systems.
 
 ### Threat-balance tuning pass
-**What**: tune the threats' chances, numbers and lengths (raids, world events, afflictions, hazards, rare-beast arrival rolls) from recorded harness and person runs. ModInfo and README both disclose these as "first guesses not yet balanced against play".
+**What**: tune the threats' chances, numbers and lengths (raids, world events, afflictions, hazards, rare-beast arrival rolls) from recorded harness and person runs. ModInfo and README disclose these as "first guesses not yet balanced against play".
 **Why**: every threat is wired and honest, but un-tuned; this is the single largest lever on how the mod actually feels.
-**Requires**: the pending tracker rows reporting.
-**Complexity**: Complex (spans sessions; feed from the Benches/measurement discipline, not ad-hoc probes).
+**Requires**: the pending tracker rows reporting; feed from the Benches/measurement discipline, not ad-hoc probes.
+**Complexity**: Complex (spans sessions).
 
-> The former Phase 2 owner-decision (W2, the HandAction-only ritual/shrine/calling blueprint convention) is **resolved by-design** (2026-11-12): it matches vanilla's own convention (87/87 vanilla rite-named blueprints carry a one-entry action-tag list) and is pinned by `HarshWilds-RiteActionTags.Tests.ps1`. No longer open.
+### (optional) A craftable full bug-protection garment (ideas.md i7)
+**What**: revive the cut `NOT_USED_Bp_BeeSuit` (a `GameSourceModify`/blueprint grant) or ship a mod "netted hood" at BugProtection 5, so the "about a tenth" forage-bite reduction W7 names is actually reachable.
+**Why**: today the best obtainable gear reaches a fifth-to-a-quarter; the headline protection number is unachievable. Either make it reachable (this) or stop advertising it (W7).
+**Requires**: W7 decision (reword vs build).
+**Complexity**: Medium. Owner design call.
 
 ---
 
@@ -67,24 +79,22 @@ Shipped integrations (keep working on game/framework updates): H&F/CMC lit incen
 
 | Item | What | Complexity |
 |------|------|------------|
-| **Rework the muskox/wisent (and frost demon/bandit) pictures off the white background (W5)** | `hw_muskox.png`, `hw_wisent.png`, `hw_frostdemon.png`, `hw_bandit.png` still render as an isolated animal on flat `#FFFFFF`, the style the owner rejected for `hw_lynx.png` (redrawn full-bleed 2026-10-12). Queue all four for the same full-bleed forest/habitat rework, referencing `Bear_Wild`/`Wolf_Wild` and the current `hw_lynx.png`, through the owner's `/review-art` / `/create-image-variants` gallery. It is a pre-release Warning, but the rework call is the owner's. | Medium |
-| Owner `/review-art` pass on the Fairy Stone (C2 art) | `hw_fairy_stone.png` is one freshly generated sample awaiting the owner's gallery look; T2.2224 holds the in-game render check. | Quick |
-| Own art for the three danger events still on base-game pictures | Moonstruck (on `Moontouched`), The Mud Volcano Erupts (on `Dirt_Pile`), The Restless Dead (on `Skull`) - not named by m5, disclosed stand-ins. Optional. | Quick-Medium |
-| Description / caveat pass | As each Phase 1 verification row and the `/review-art` pass close, drop the matching "not yet confirmed" / "newly drawn" caveat from the README in the same commit. | Quick |
-
-> Resolved since the last roadmap: W3, W4, m8, m9 (the four comment-only cleanups, shipped 2026-11-15 in `e177213fe`). Earlier: C2 (the Fairy Stone art shipped `0a1c8754c`), m3 (25 blueprints gained `WhenCreatedSoundsWarpData`), m5 (11 new pictures replaced base-game stand-ins), m1/m2 (stale rarebeasts comments). No longer Phase 0/1/4 blockers.
+| **W15 - finish the mud volcano picture** | `hw_event_mudvolcano.json` still ships the vanilla `Dirt_Pile` stand-in; its own art was generated (2026-10-09) but never keyed. `/process-card-art HarshWilds hw_event_mudvolcano --from <recorded resource_url>`, then point `CardImageWarpData` at `hw_event_mudvolcano`. Tracked by `hw_mudvolcano_real_play_and_art_person`. | Quick-Medium |
+| Owner `/review-art` sign-off bookkeeping | Most new pictures (Fairy Stone, the creature set, the realm images) now hold `approved` verdicts; close out any sidecar that still reads "awaiting" (overlaps W11). | Quick |
+| Description / caveat pass | As each pending verification row closes, drop the matching "not yet confirmed" / "newly drawn" caveat from the README in the same commit. | Quick |
 
 ---
 
 ## Long-term Vision
 
-Harsh Wilds is feature-complete against all three of its archived plans: the threat/powers content update, the vanilla-balance/niche pass and the two audit-remediation rows are built and shipped, and the last card that rendered blank (the Fairy Stone) now has art. Its natural endpoint at v1.0 is a **balanced, fully-illustrated** version of the current scope - every threat's numbers tuned against real play, every card on its own owner-approved art (the four creature portraits still on the owner-rejected white background being the last art-style gap, W5), and every "not yet confirmed" caveat retired as its tracker row passes. The role it fills is the studio's "harder, more mythic forest" layer, composed of optional switches so a player tunes their own difficulty.
+Harsh Wilds is feature-complete against all three of its archived plans. Its natural endpoint at v1.0 is a **balanced, fully-documented** version of the current scope: every threat's numbers tuned against real play, every player-facing claim accurate (the framework floor and the five doc fixes of Phase 0 close the current accuracy gaps), and every "not yet confirmed" caveat retired as its tracker row passes on the EA 0.70b build. The role it fills is the studio's "harder, more mythic forest" layer, composed of optional switches so a player tunes their own difficulty.
 
 **Potential major additions** (not yet justified - revisit after the tuning pass):
+- A craftable full bug-protection garment (see Phase 2 / ideas.md i7) - the smallest concrete addition, and it closes a real reachability gap.
 - A difficulty "preset" meta-switch that sets several threat switches at once - fits the config-switch architecture if players find per-threat tuning fiddly.
-- Deeper realm progression (a reason to return to a realm beyond the one-bargain-a-run limit) - fits the realms theme but needs a designed loop before it earns a slot.
+- Deeper realm progression (a reason to return beyond the one-bargain-a-run limit) - fits the realms theme but needs a designed loop before it earns a slot.
 
-Anything worth building belongs in a fresh `Documentation/Plans/HarshWilds/MASTER_PLAN.md` (or its Considered table, with the reason, if ruled out); none exists now: the Fairy Stone remediation (AF1) is built and its plan archived at `Documentation/Design/Harsh_Wilds_Audit_Remediation_2026-11-14_As_Built.md`. The C1 remediation plan is done and archived at `Documentation/Design/Harsh_Wilds_Audit_Remediation_2026-11_As_Built.md`. Never create a stub under `Documentation/Ideas/`.
+Anything worth building belongs in `Documentation/Plans/HarshWilds/MASTER_PLAN.md` (the `## Audit remediation` section, re-created by `/audit-to-plan` for the Phase 0 fixes) or its Considered table; never create a stub under `Documentation/Ideas/`.
 
 ---
 
@@ -92,11 +102,12 @@ Anything worth building belongs in a fresh `Documentation/Plans/HarshWilds/MASTE
 
 | Trigger | Action |
 |---------|--------|
+| When a release raises a shipped feature's runtime floor | Bump the player-facing "Requires" line and README version-history in the SAME commit (the C3 class); a `/nexus-publish` RefCheck catches member-existence drift, not a runtime-behaviour floor |
 | After any new content phase | Run `/audit-mod HarshWilds` and update this roadmap |
-| When reviving any vanilla `NOT_USED_`/art-less card | Ship its `GameSourceModify` `CardImageWarpData` patch + PNG in the same change and pin the UID (the C2 class, now realised for the Fairy Stone) |
-| When one same-role picture is reworked in a gallery pass | Sweep every sibling in the same role (board Sprite + EncounterImage) so none is left behind in the rejected style (the W5 class) |
+| When a `CardImageWarpData` or stat value changes | Update the card's `//` comment and `.art/<name>.json` sidecar in the same commit (the m10-m14 / W11 class) |
+| When reviving any vanilla `NOT_USED_`/art-less card | Ship its `GameSourceModify` `CardImageWarpData` patch + PNG in the same change and pin the UID (the C2 class) |
 | Before any Nexus upload | Confirm the release zip carries no removed-content orphans (the C1 class); `dotnet clean -c Release` if in doubt |
-| Game version update | Run `/update-mod-version`, check CLAUDE.md for EA version notes, re-run `/diagnose-log`; refresh `lib/Assembly-CSharp.dll` |
+| Game version update | Run `/update-mod-version`, check CLAUDE.md for EA version notes, re-run `/diagnose-log`; refresh `lib/Assembly-CSharp.dll` and the Unity modules |
 | After fixing a critical issue | Run `/critical-analysis HarshWilds` to verify the fix |
 | After Phase 2 tuning | Run `/export-to-repo HarshWilds` and bump version |
 
@@ -106,12 +117,13 @@ Anything worth building belongs in a fresh `Documentation/Plans/HarshWilds/MASTE
 
 ```
 /audit-mod HarshWilds           - full health check, updates .audit/
-/critical-analysis HarshWilds   - adversarial review
+/critical-analysis HarshWilds   - adversarial review (top-level file is stale, pre-EA-0.70b)
 /repair-items HarshWilds        - auto-fix item JSON issues
 /repair-blueprints HarshWilds   - auto-fix blueprint JSON issues
-/review-art HarshWilds          - owner gallery pass (Fairy Stone + 11 pending + W5 rework)
+/review-art HarshWilds          - owner gallery pass
 /build-mod HarshWilds           - build Release DLL
 /deploy-mods HarshWilds         - build + deploy to game
+/nexus-publish upload HarshWilds - upload the new release + changelog (after C3)
 /package-mod-suite              - rebuild MUM suite (HW is a suite mod)
 /update-mod-version HarshWilds <ver> - bump version in all 3 files
 /export-to-repo HarshWilds      - push to public repo

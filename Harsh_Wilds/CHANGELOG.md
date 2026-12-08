@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.11.14 (2026-12-08)
+
+### Fixed
+
+- **Fantasy Forest EA 0.70c: butchering a Harsh Wilds carcass while hollow gives its extra drops again.** EA 0.70c removed the hidden Hollowness Status stat and moved vanilla's carcasses to the now-visible Hollowness level. The lynx, lindwurm, frost demon, lake beast, musk ox, wisent and white wisent carcasses still read the removed stat. They now read the new one with vanilla's own ranges, the same change the game made to its own carcasses.
+- Technical: 32 drop-chance `StatsModifiers` in eight `CardData/Item/hw_*carcass*.json` files move from `HollownessStatus` (`4d45348916ae6d047b2d5209cc086a83`) to `HollownessLevel` (`850468f601ecb5d4881ccf2a0a08249f`), with input ranges 4-10 to 672-11520 and 8-10 to 5372-11520 (outputs unchanged), matching all 112 vanilla modifiers in the EA 0.70c extraction.
+
 ## 0.11.13 (2026-12-03)
 
 ### Fixed
